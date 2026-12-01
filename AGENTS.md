@@ -22,7 +22,7 @@
   - 所有日志外交按钮（退约、造假、潜艇议定书、情报互换、拆船、封存）必须具备真实的战略取舍或外交影响力/建造效率代价，禁止无成本刷分；
   - AI 接受度采用多维透明化 `desc` 分解，财政压力结合 `military_expenses_share`、财政赤字与黄金储备缓冲（`scaled_gold_reserves`）计算。
 - **与 `Iron & Steam: Naval Overhaul` 联动**：
-  - 兼容桥接通过 `common/on_actions/zz_nte_overhaul_compat.txt` 与 `dlc/dlc_nte_overhaul/`、`gui/zz_nte_frontend_dlc.gui` 实现，任何加载顺序下不产生硬依赖或报错。
+  - 兼容桥接通过 `common/on_actions/zz_nte_overhaul_compat.txt` 与 `dlc/dlc_nte_overhaul/`、`gui/frontend/frontend_dlc.gui` 实现，任何加载顺序下不产生硬依赖或报错。
 
 ## 3. 提交与改动前校验
 - 每次修改脚本或本地化文件后，必须校验：

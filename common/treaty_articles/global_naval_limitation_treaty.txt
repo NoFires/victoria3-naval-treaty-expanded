@@ -1,6 +1,6 @@
 ﻿global_naval_limitation_treaty = {
 	kind = mutual
-	cost = 200
+	cost = 100
 
 	icon = "gfx/interface/icons/alert_icons/has_navy_in_reserve.dds"
 
@@ -11,7 +11,7 @@
 	usage_limit = once_per_treaty
 
 	unlocked_by_technologies = {
-		international_relations
+		ironclad_tech
 	}
 
 	visible = {
@@ -37,6 +37,7 @@
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_COLLAPSED
 			NOT = { has_global_variable = gnl_dissolved_flag }
+			NOT = { has_global_variable = gnl_peace_achieved }
 		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_FORMED
@@ -60,6 +61,7 @@
 	requirement_to_maintain = {
 		trigger = {
 			NOT = { has_global_variable = gnl_dissolved_flag }
+			NOT = { has_global_variable = gnl_peace_achieved }
 			scope:first_country = {
 				country_rank >= rank_value:major_power
 				is_subject = no

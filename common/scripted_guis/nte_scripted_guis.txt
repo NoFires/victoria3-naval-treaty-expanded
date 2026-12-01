@@ -41,3 +41,22 @@ nte_gnl_rank_self_sgui = {
 		var:nte_locked_tier_rank = scope:rank
 	}
 }
+
+nte_gnl_is_chair_sgui = {
+	scope = country
+
+	is_valid = {
+		exists = global_var:global_gnl_chair_country
+		this = global_var:global_gnl_chair_country
+	}
+}
+
+nte_gnl_rank_other_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = gnl_participating_country
+		has_variable = nte_locked_tier_rank
+		var:nte_locked_tier_rank >= 6
+	}
+}

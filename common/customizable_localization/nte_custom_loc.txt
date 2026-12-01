@@ -1,60 +1,120 @@
-﻿nte_rank1_line = {
+﻿nte_rank1_label = {
 	type = country
 	text = {
 		trigger = { exists = global_var:gnl_rank1_country }
-		localization_key = nte_rank1_filled
+		localization_key = nte_rank1_label_filled
 	}
 	text = {
 		trigger = { NOT = { exists = global_var:gnl_rank1_country } }
-		localization_key = nte_rank1_vacant
+		localization_key = nte_rank1_label_vacant
 	}
 }
 
-nte_rank2_line = {
+nte_rank1_nums = {
+	type = country
+	text = {
+		trigger = { exists = global_var:gnl_rank1_country }
+		localization_key = nte_rank1_nums_filled
+	}
+	text = {
+		trigger = { NOT = { exists = global_var:gnl_rank1_country } }
+		localization_key = nte_rank_nums_vacant
+	}
+}
+
+nte_rank2_label = {
 	type = country
 	text = {
 		trigger = { exists = global_var:gnl_rank2_country }
-		localization_key = nte_rank2_filled
+		localization_key = nte_rank2_label_filled
 	}
 	text = {
 		trigger = { NOT = { exists = global_var:gnl_rank2_country } }
-		localization_key = nte_rank2_vacant
+		localization_key = nte_rank2_label_vacant
 	}
 }
 
-nte_rank3_line = {
+nte_rank2_nums = {
+	type = country
+	text = {
+		trigger = { exists = global_var:gnl_rank2_country }
+		localization_key = nte_rank2_nums_filled
+	}
+	text = {
+		trigger = { NOT = { exists = global_var:gnl_rank2_country } }
+		localization_key = nte_rank_nums_vacant
+	}
+}
+
+nte_rank3_label = {
 	type = country
 	text = {
 		trigger = { exists = global_var:gnl_rank3_country }
-		localization_key = nte_rank3_filled
+		localization_key = nte_rank3_label_filled
 	}
 	text = {
 		trigger = { NOT = { exists = global_var:gnl_rank3_country } }
-		localization_key = nte_rank3_vacant
+		localization_key = nte_rank3_label_vacant
 	}
 }
 
-nte_rank4_line = {
+nte_rank3_nums = {
+	type = country
+	text = {
+		trigger = { exists = global_var:gnl_rank3_country }
+		localization_key = nte_rank3_nums_filled
+	}
+	text = {
+		trigger = { NOT = { exists = global_var:gnl_rank3_country } }
+		localization_key = nte_rank_nums_vacant
+	}
+}
+
+nte_rank4_label = {
 	type = country
 	text = {
 		trigger = { exists = global_var:gnl_rank4_country }
-		localization_key = nte_rank4_filled
+		localization_key = nte_rank4_label_filled
 	}
 	text = {
 		trigger = { NOT = { exists = global_var:gnl_rank4_country } }
-		localization_key = nte_rank4_vacant
+		localization_key = nte_rank4_label_vacant
 	}
 }
 
-nte_rank5_line = {
+nte_rank4_nums = {
+	type = country
+	text = {
+		trigger = { exists = global_var:gnl_rank4_country }
+		localization_key = nte_rank4_nums_filled
+	}
+	text = {
+		trigger = { NOT = { exists = global_var:gnl_rank4_country } }
+		localization_key = nte_rank_nums_vacant
+	}
+}
+
+nte_rank5_label = {
 	type = country
 	text = {
 		trigger = { exists = global_var:gnl_rank5_country }
-		localization_key = nte_rank5_filled
+		localization_key = nte_rank5_label_filled
 	}
 	text = {
 		trigger = { NOT = { exists = global_var:gnl_rank5_country } }
-		localization_key = nte_rank5_vacant
+		localization_key = nte_rank5_label_vacant
+	}
+}
+
+nte_rank5_nums = {
+	type = country
+	text = {
+		trigger = { exists = global_var:gnl_rank5_country }
+		localization_key = nte_rank5_nums_filled
+	}
+	text = {
+		trigger = { NOT = { exists = global_var:gnl_rank5_country } }
+		localization_key = nte_rank_nums_vacant
 	}
 }
 

@@ -687,33 +687,28 @@ nte_global.10 = {
 	duration = 3
 
 	option = {
-		name = nte_global.10.a # Accommodate modern multi-slot hulls (+10% global limit if Chair, -2 stability)
+		name = nte_global.10.a # Chair accommodates modern hull designs (+10% global limit, -2 stability)
 		default_option = yes
-		if = {
-			limit = {
-				exists = global_var:global_gnl_chair_country
-				this = global_var:global_gnl_chair_country
-				has_global_variable = gnl_tonnage_base_limit
-			}
-			change_global_variable = {
-				name = gnl_tonnage_base_limit
-				multiply = 1.10
-			}
-			set_global_variable = {
-				name = gnl_tonnage_base_limit
-				value = {
-					value = global_var:gnl_tonnage_base_limit
-					round = yes
-					max = nte_era_base_limit_max
-				}
-			}
-			every_country = {
-				limit = { has_variable = gnl_participating_country }
-				nte_update_country_tonnage_vars = yes
+		trigger = {
+			exists = global_var:global_gnl_chair_country
+			this = global_var:global_gnl_chair_country
+			has_global_variable = gnl_tonnage_base_limit
+		}
+		change_global_variable = {
+			name = gnl_tonnage_base_limit
+			multiply = 1.10
+		}
+		set_global_variable = {
+			name = gnl_tonnage_base_limit
+			value = {
+				value = global_var:gnl_tonnage_base_limit
+				round = yes
+				max = nte_era_base_limit_max
 			}
 		}
-		else = {
-			add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
+		every_country = {
+			limit = { has_variable = gnl_participating_country }
+			nte_update_country_tonnage_vars = yes
 		}
 		if = {
 			limit = { NOT = { has_global_variable = gnl_treaty_stability } }
@@ -723,6 +718,37 @@ nte_global.10 = {
 		nte_sync_global_stability_bars = yes
 		ai_chance = {
 			base = 50
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.10.c # Non-chair presses Admiralty refit autonomy (race panic, Armed Forces happy, -2 stability)
+		default_option = yes
+		trigger = {
+			NOT = {
+				AND = {
+					exists = global_var:global_gnl_chair_country
+					this = global_var:global_gnl_chair_country
+					has_global_variable = gnl_tonnage_base_limit
+				}
+			}
+		}
+		add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+			set_global_variable = { name = gnl_treaty_stability value = 75 }
+		}
+		change_global_variable = { name = gnl_treaty_stability add = -2 }
+		nte_sync_global_stability_bars = yes
+		ai_chance = {
+			base = 45
 			modifier = {
 				trigger = { has_law_or_variant = law_type:law_professional_navy }
 				add = 30
@@ -1019,6 +1045,30 @@ nte_global.15 = {
 			modifier = {
 				trigger = { is_at_war = yes }
 				factor = 0.3
+			}
+			# Prevent AI Great Powers from joining into an already-locked cap far below their existing fleet
+			modifier = {
+				trigger = {
+					NOT = { has_global_variable = gnl_founding_window }
+					has_global_variable = gnl_tonnage_base_limit
+					nte_country_cached_effective_tonnage > {
+						value = global_var:gnl_tonnage_base_limit
+						multiply = nte_prospective_tier_ratio
+					}
+				}
+				factor = 0.08
+			}
+			modifier = {
+				trigger = {
+					NOT = { has_global_variable = gnl_founding_window }
+					has_global_variable = gnl_tonnage_base_limit
+					nte_country_cached_effective_tonnage > {
+						value = global_var:gnl_tonnage_base_limit
+						multiply = nte_prospective_tier_ratio
+						multiply = 1.25
+					}
+				}
+				factor = 0
 			}
 		}
 	}

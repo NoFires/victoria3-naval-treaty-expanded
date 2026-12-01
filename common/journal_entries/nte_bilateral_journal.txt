@@ -85,3 +85,119 @@
 	weight = 150
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
+
+# Supervising / Enforcer perspective for Bilateral Naval Limitation Treaties
+je_nte_bilateral_enforcer = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = global_naval_limitation_union_group
+
+	activation_description = {
+		custom_tooltip = {
+			text = je_nte_bilateral_enforcer_activation_tt
+			always = no
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = nte_bilateral_enforcer_status_over
+				trigger = {
+					exists = var:nte_bilateral_enforcing_target
+					var:nte_bilateral_enforcing_target = { has_variable = nte_bilateral_over_limit_flag }
+				}
+			}
+			triggered_desc = {
+				desc = nte_bilateral_enforcer_status_near
+				trigger = {
+					exists = var:nte_bilateral_enforcing_target
+					var:nte_bilateral_enforcing_target = { has_variable = nte_bilateral_near_limit_flag }
+				}
+			}
+			triggered_desc = {
+				desc = nte_bilateral_enforcer_status_compliant
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	scripted_progress_bar = nte_bilateral_enforcer_quota_bar
+	scripted_button = nte_btn_bilateral_attache_inspection
+	scripted_button = nte_btn_bilateral_ease_terms
+
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		name = "widget_nte_hide_default_buttons"
+		container = "custom_widget_container_buttons"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		name = "widget_nte_decree_grid"
+		container = "custom_widget_container_2"
+	}
+
+	map_color = {
+		if = {
+			limit = { owner ?= { has_variable = nte_bilateral_over_limit_flag } }
+			value = "nte_sanctioned_red"
+		}
+		else_if = {
+			limit = { owner ?= { has_variable = nte_bilateral_restricted_flag } }
+			value = "nte_bilateral_restricted_crimson"
+		}
+		else_if = {
+			limit = { owner ?= { nte_map_is_bilateral_enforcer = yes } }
+			value = "nte_bilateral_enforcer_bronze"
+		}
+	}
+
+	map_color_second = {
+		if = {
+			limit = { owner ?= { has_variable = nte_bilateral_near_limit_flag } }
+			value = "nte_grace_orange"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { owner ?= { has_variable = nte_bilateral_over_limit_flag } }
+			custom_tooltip_no_bullet = "nte_bil_map_tt_over"
+		}
+		else_if = {
+			limit = { owner ?= { has_variable = nte_bilateral_restricted_flag } }
+			custom_tooltip_no_bullet = "nte_bil_map_tt_restricted"
+		}
+		else_if = {
+			limit = { owner ?= { nte_map_is_bilateral_enforcer = yes } }
+			custom_tooltip_no_bullet = "nte_bil_map_tt_enforcer"
+		}
+	}
+
+	outcome = {
+		header = je_nte_bilateral_enforcer_done_header
+		effect_header = je_nte_bilateral_enforcer_done_effect_header
+		color = "gold_positive"
+		conclusion_desc = je_nte_bilateral_enforcer_done_desc
+		trigger = {
+			OR = {
+				NOT = { exists = var:nte_bilateral_enforcing_target }
+				var:nte_bilateral_enforcing_target = {
+					OR = {
+						is_country_alive = no
+						NOT = { has_variable = nte_bilateral_restricted_flag }
+					}
+				}
+			}
+		}
+		effect = {
+			remove_variable = nte_bilateral_enforcing_target
+			remove_variable = nte_bilateral_enforced_tonnage
+			remove_variable = nte_bilateral_enforced_cap
+			remove_variable = nte_bilateral_enforced_ratio_pct
+		}
+	}
+
+	weight = 140
+}

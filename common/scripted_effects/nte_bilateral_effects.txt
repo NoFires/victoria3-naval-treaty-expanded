@@ -1,4 +1,78 @@
-﻿nte_bilateral_on_start = {
+﻿# Sync target's bilateral compliance metrics onto its enforcer's oversight journal entry (called in restricted country scope)
+nte_sync_bilateral_enforcer_je = {
+	if = {
+		limit = {
+			has_variable = nte_bilateral_restricted_flag
+			exists = var:nte_bilateral_enforcer
+			var:nte_bilateral_enforcer = { is_country_alive = yes }
+			has_variable = nte_bilateral_tonnage
+			has_variable = nte_bilateral_cap
+			has_variable = nte_bilateral_ratio_pct
+		}
+		save_scope_as = nte_sync_restricted
+		var:nte_bilateral_enforcer = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { exists = var:nte_bilateral_enforcing_target }
+						var:nte_bilateral_enforcing_target ?= scope:nte_sync_restricted
+					}
+				}
+				set_variable = { name = nte_bilateral_enforcing_target value = scope:nte_sync_restricted }
+				set_variable = { name = nte_bilateral_enforced_tonnage value = scope:nte_sync_restricted.var:nte_bilateral_tonnage }
+				set_variable = { name = nte_bilateral_enforced_cap value = scope:nte_sync_restricted.var:nte_bilateral_cap }
+				set_variable = { name = nte_bilateral_enforced_ratio_pct value = scope:nte_sync_restricted.var:nte_bilateral_ratio_pct }
+				if = {
+					limit = { NOT = { has_journal_entry = je_nte_bilateral_enforcer } }
+					add_journal_entry = { type = je_nte_bilateral_enforcer }
+				}
+				je:je_nte_bilateral_enforcer ?= {
+					set_bar_progress = {
+						name = nte_bilateral_enforcer_quota_bar
+						value = {
+							value = scope:nte_sync_restricted.var:nte_bilateral_tonnage
+							divide = {
+								value = scope:nte_sync_restricted.var:nte_bilateral_cap
+								min = 1
+							}
+							multiply = 100
+							min = 0
+							max = 120
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Reassign or clear the enforcer's oversight slot when a bilateral limitation ends (called in enforcer scope, with scope:nte_ended_restricted)
+nte_clear_bilateral_enforcer_slot = {
+	if = {
+		limit = {
+			exists = var:nte_bilateral_enforcing_target
+			var:nte_bilateral_enforcing_target ?= scope:nte_ended_restricted
+		}
+		remove_variable = nte_bilateral_enforcing_target
+		remove_variable = nte_bilateral_enforced_tonnage
+		remove_variable = nte_bilateral_enforced_cap
+		remove_variable = nte_bilateral_enforced_ratio_pct
+		ordered_country = {
+			limit = {
+				is_country_alive = yes
+				NOT = { this = scope:nte_ended_restricted }
+				has_variable = nte_bilateral_restricted_flag
+				exists = var:nte_bilateral_enforcer
+				var:nte_bilateral_enforcer ?= prev
+			}
+			order_by = nte_country_cached_effective_tonnage
+			position = 0
+			nte_sync_bilateral_enforcer_je = yes
+		}
+	}
+}
+
+nte_bilateral_on_start = {
 	scope:article_options.source_country = {
 		set_variable = nte_bilateral_restricted_flag
 		set_variable = {
@@ -32,6 +106,7 @@
 			add_journal_entry = { type = je_nte_bilateral_treaty }
 		}
 		add_modifier = { name = nte_bilateral_capital_slowdown months = 2 }
+		nte_sync_bilateral_enforcer_je = yes
 		save_scope_as = nte_bilateral_target
 		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=BILATERAL_STARTED|restricted=[THIS.GetCountry.GetNameNoFormatting]|enforcer=[THIS.GetCountry.MakeScope.Var('nte_bilateral_enforcer').GetCountry.GetNameNoFormatting]"
 	}
@@ -59,12 +134,18 @@ nte_bilateral_on_end_clean = {
 			limit = {
 				exists = var:nte_bilateral_enforcer
 				var:nte_bilateral_enforcer = { is_country_alive = yes }
-				var:nte_bilateral_enforcer = {
-					has_variable = nte_bilateral_renewal_target
-					var:nte_bilateral_renewal_target ?= scope:nte_bilateral_clean_target
-				}
 			}
-			var:nte_bilateral_enforcer = { remove_variable = nte_bilateral_renewal_target }
+			save_scope_as = nte_ended_restricted
+			var:nte_bilateral_enforcer = {
+				if = {
+					limit = {
+						has_variable = nte_bilateral_renewal_target
+						var:nte_bilateral_renewal_target ?= scope:nte_bilateral_clean_target
+					}
+					remove_variable = nte_bilateral_renewal_target
+				}
+				nte_clear_bilateral_enforcer_slot = yes
+			}
 		}
 		remove_variable = nte_bilateral_restricted_flag
 		remove_variable = nte_bilateral_enforcer
@@ -126,12 +207,18 @@ nte_bilateral_monthly_check = {
 				limit = {
 					exists = var:nte_bilateral_enforcer
 					var:nte_bilateral_enforcer = { is_country_alive = yes }
-					var:nte_bilateral_enforcer = {
-						has_variable = nte_bilateral_renewal_target
-						var:nte_bilateral_renewal_target ?= scope:nte_restricted_country_check
-					}
 				}
-				var:nte_bilateral_enforcer = { remove_variable = nte_bilateral_renewal_target }
+				save_scope_as = nte_ended_restricted
+				var:nte_bilateral_enforcer = {
+					if = {
+						limit = {
+							has_variable = nte_bilateral_renewal_target
+							var:nte_bilateral_renewal_target ?= scope:nte_restricted_country_check
+						}
+						remove_variable = nte_bilateral_renewal_target
+					}
+					nte_clear_bilateral_enforcer_slot = yes
+				}
 			}
 			remove_variable = nte_bilateral_restricted_flag
 			remove_variable = nte_bilateral_enforcer
@@ -190,6 +277,7 @@ nte_bilateral_monthly_check = {
 					}
 				}
 			}
+			nte_sync_bilateral_enforcer_je = yes
 			if = {
 				limit = { NOT = { has_variable = nte_bilateral_months_active } }
 				set_variable = { name = nte_bilateral_months_active value = 1 }

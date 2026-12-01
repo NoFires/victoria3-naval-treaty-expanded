@@ -1,5 +1,4 @@
-﻿# Naval Treaty Expanded - GNL role entries (one per member, added by nte_add_gnl_journal_entries).
-# The overview entry keeps membership decisions; each role entry carries only its own buttons.
+﻿# Naval Treaty Expanded - GNL linked office entries (Russia Tsarpoints pattern: each office holds 2-3 focused directives and links from the overview directory).
 
 nte_gnl_treaty_council = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"

@@ -1,4 +1,4 @@
-﻿# GNL journal family: the overview entry plus three role entries that carry the buttons.
+﻿# GNL journal family: the overview entry plus three linked office entries that carry focused directives.
 nte_add_gnl_journal_entries = {
 	if = {
 		limit = { NOT = { has_journal_entry = global_naval_limitation_union } }
@@ -40,6 +40,9 @@ global_naval_limitation_on_start = {
 		}
 		set_global_variable = { name = gnl_stability_drift value = 1 }
 		set_global_variable = { name = gnl_treaty_stability value = 75 }
+		set_global_variable = { name = gnl_founding_window days = 30 }
+		set_global_variable = { name = gnl_months_active value = 0 }
+		set_global_variable = { name = gnl_peaceful_months value = 0 }
 		set_global_variable = gnl_invitations_pending
 		scope:article_options.first_country = {
 			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_FORMED|first=[THIS.GetCountry.GetNameNoFormatting]"
@@ -93,8 +96,14 @@ nte_gnl_refresh_members = {
 	}
 
 	if = {
-		limit = { NOT = { has_global_variable = gnl_tiers_initialized } }
+		limit = {
+			OR = {
+				NOT = { has_global_variable = gnl_tiers_initialized }
+				has_global_variable = gnl_founding_window
+			}
+		}
 		set_global_variable = gnl_tiers_initialized
+		remove_global_variable = gnl_tonnage_base_limit
 		nte_assign_locked_tiers = yes
 	}
 	else = {
@@ -156,14 +165,14 @@ nte_gnl_refresh_members = {
 	nte_sync_global_stability_bars = yes
 }
 
-# Invite every eligible great power once (nte_global.15).
+# Invite every eligible great power (10-year cooldown if declined).
 nte_gnl_send_invitations = {
 	every_country = {
 		limit = {
 			nte_gnl_invitation_eligible = yes
 			NOT = { has_variable = nte_gnl_invited }
 		}
-		set_variable = nte_gnl_invited
+		set_variable = { name = nte_gnl_invited months = 120 }
 		trigger_event = { id = nte_global.15 days = 5 popup = yes }
 	}
 }
@@ -401,11 +410,91 @@ nte_dissolve_global_treaty = {
 		remove_global_variable = gnl_rank3_country
 		remove_global_variable = gnl_rank4_country
 		remove_global_variable = gnl_rank5_country
+		remove_global_variable = gnl_founding_window
+		remove_global_variable = gnl_months_active
+		remove_global_variable = gnl_peaceful_months
 		every_country = {
 			if = {
 				limit = { has_variable = gnl_participating_country }
 				trigger_event = { id = nte_global.9 }
 			}
+			remove_variable = nte_gnl_invited
+			remove_variable = gnl_participating_country
+			remove_variable = nte_joined_notified
+			remove_variable = nte_grace_months
+			remove_variable = nte_global_near_limit_flag
+			remove_variable = nte_global_over_limit_flag
+			remove_variable = nte_locked_tier_ratio
+			remove_variable = nte_locked_tier_rank
+			remove_variable = nte_current_tonnage
+			remove_variable = nte_current_legal_limit
+			remove_variable = nte_tonnage_remaining
+			remove_variable = nte_quota_usage_pct
+			remove_variable = nte_qualitative_breach_flag
+			remove_variable = nte_qualitative_panic_sent
+			remove_variable = nte_tonnage_falsification_active
+			remove_variable = nte_falsification_caught_penalty
+			remove_variable = nte_scrapping_program_active
+			remove_variable = nte_voted_revision_flag
+			remove_variable = nte_iso_voted_flag
+			remove_variable = nte_iso_voted_yes
+			remove_variable = nte_mothball_cooldown
+			remove_variable = nte_intel_cooldown
+			remove_variable = nte_falsification_cooldown
+			remove_variable = nte_scrap_cooldown
+			remove_variable = nte_escalator_threat_country
+			remove_variable = nte_escalator_clause_active
+			remove_variable = nte_country_holiday_accepted
+			remove_variable = nte_submarine_protocol_active
+			remove_variable = nte_overhaul_flavor_received
+			remove_variable = nte_exposure_crisis_cooldown
+			remove_variable = overhaul_arms_race_paused_by_treaty
+			remove_variable = naval_arms_race_frozen_cd
+			nte_clear_all_global_modifiers = yes
+		}
+	}
+}
+
+# Honorable peaceful conclusion after 15 years of high-stability compliance
+nte_conclude_peaceful_treaty = {
+	if = {
+		limit = { has_global_variable = gnl_formed }
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PEACE_ACHIEVED"
+		set_global_variable = { name = gnl_peace_achieved months = 12 }
+		remove_global_variable = gnl_formed
+		remove_global_variable = gnl_tiers_initialized
+		remove_global_variable = global_gnl_chair_country
+		remove_global_variable = gnl_tonnage_base_limit
+		remove_global_variable = gnl_voting_active
+		remove_global_variable = gnl_voting_months_left
+		remove_global_variable = gnl_isolation_vote_active
+		remove_global_variable = gnl_isolation_months_left
+		remove_global_variable = gnl_vote_weighted_sum
+		remove_global_variable = gnl_vote_total_weight
+		remove_global_variable = gnl_iso_yes_weight
+		remove_global_variable = gnl_iso_total_weight
+		remove_global_variable = gnl_isolation_target
+		remove_global_variable = gnl_escalator_threat_active
+		remove_global_variable = gnl_conference_months
+		remove_global_variable = gnl_conference_pending
+		remove_global_variable = gnl_conf_reaffirm_weight
+		remove_global_variable = gnl_conf_expand_weight
+		remove_global_variable = gnl_revision_cooldown
+		remove_global_variable = gnl_isolation_cooldown
+		remove_global_variable = gnl_holiday_cooldown
+		remove_global_variable = gnl_naval_holiday_active
+		remove_global_variable = gnl_last_vote_pct_change
+		remove_global_variable = gnl_stability_drift
+		remove_global_variable = gnl_treaty_stability
+		remove_global_variable = gnl_rank1_country
+		remove_global_variable = gnl_rank2_country
+		remove_global_variable = gnl_rank3_country
+		remove_global_variable = gnl_rank4_country
+		remove_global_variable = gnl_rank5_country
+		remove_global_variable = gnl_founding_window
+		remove_global_variable = gnl_months_active
+		remove_global_variable = gnl_peaceful_months
+		every_country = {
 			remove_variable = nte_gnl_invited
 			remove_variable = gnl_participating_country
 			remove_variable = nte_joined_notified
@@ -684,55 +773,58 @@ nte_global_treaty_monthly_pulse = {
 		}
 	}
 
-	# 2. Check non-member Escalator Clause threats (uses O(1) cached tonnage)
+	# 2. Check non-member Escalator Clause threats (after initial 6-month founding grace; requires a non-signatory Great Power exceeding 85% of Rank 1's cap or 100% of Rank 2's cap)
 	remove_global_variable = gnl_escalator_threat_active
 	every_country = { remove_variable = nte_escalator_threat_country }
 	if = {
 		limit = {
-			exists = global_var:gnl_rank2_country
-			global_var:gnl_rank2_country = {
-				has_variable = gnl_participating_country
-				has_variable = nte_current_legal_limit
-			}
+			has_global_variable = gnl_months_active
+			global_var:gnl_months_active >= 6
 		}
-		global_var:gnl_rank2_country = {
-			set_local_variable = {
-				name = escalator_threshold
-				value = {
-					value = var:nte_current_legal_limit
-					multiply = 0.80
-				}
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			exists = global_var:gnl_rank1_country
-			global_var:gnl_rank1_country = {
-				has_variable = gnl_participating_country
-				has_variable = nte_current_legal_limit
-			}
-		}
-		global_var:gnl_rank1_country = {
-			set_local_variable = {
-				name = escalator_threshold
-				value = {
-					value = var:nte_current_legal_limit
-					multiply = 0.80
-				}
-			}
-		}
-	}
-	if = {
-		limit = { exists = local_var:escalator_threshold }
-		every_country = {
+		if = {
 			limit = {
-				NOT = { has_variable = gnl_participating_country }
-				country_rank >= rank_value:major_power
-				nte_country_cached_effective_tonnage > local_var:escalator_threshold
+				exists = global_var:gnl_rank1_country
+				global_var:gnl_rank1_country = {
+					has_variable = gnl_participating_country
+					has_variable = nte_current_legal_limit
+				}
 			}
-			set_variable = nte_escalator_threat_country
-			set_global_variable = gnl_escalator_threat_active
+			global_var:gnl_rank1_country = {
+				set_local_variable = {
+					name = escalator_threshold
+					value = {
+						value = var:nte_current_legal_limit
+						multiply = 0.85
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = global_var:gnl_rank2_country
+				global_var:gnl_rank2_country = {
+					has_variable = gnl_participating_country
+					has_variable = nte_current_legal_limit
+				}
+			}
+			global_var:gnl_rank2_country = {
+				set_local_variable = {
+					name = escalator_threshold
+					value = var:nte_current_legal_limit
+				}
+			}
+		}
+		if = {
+			limit = { exists = local_var:escalator_threshold }
+			every_country = {
+				limit = {
+					NOT = { has_variable = gnl_participating_country }
+					country_rank >= rank_value:great_power
+					nte_country_cached_effective_tonnage > local_var:escalator_threshold
+				}
+				set_variable = nte_escalator_threat_country
+				set_global_variable = gnl_escalator_threat_active
+			}
 		}
 	}
 
@@ -799,7 +891,7 @@ nte_global_treaty_monthly_pulse = {
 			trigger_event = { id = nte_global.7 days = 3 }
 		}
 	}
-	if = {
+	else_if = {
 		limit = { has_global_variable = gnl_conference_pending }
 		change_global_variable = { name = gnl_conference_pending subtract = 1 }
 		if = {
@@ -818,8 +910,51 @@ nte_global_treaty_monthly_pulse = {
 		}
 	}
 
-	# 7. Auto-dissolve only if no living member remains or stability reached 0; a withdrawal alone never ends the treaty
+	# 7. Track active & sustained peaceful months; conclude peacefully or auto-dissolve
 	if = {
+		limit = { NOT = { has_global_variable = gnl_months_active } }
+		set_global_variable = { name = gnl_months_active value = 1 }
+	}
+	else = {
+		change_global_variable = { name = gnl_months_active add = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = gnl_peaceful_months } }
+		set_global_variable = { name = gnl_peaceful_months value = 0 }
+	}
+	if = {
+		limit = {
+			local_var:member_count >= 2
+			local_var:breach_count = 0
+			local_var:qualitative_breach_count = 0
+			has_global_variable = gnl_treaty_stability
+			global_var:gnl_treaty_stability >= 80
+		}
+		change_global_variable = { name = gnl_peaceful_months add = 1 }
+	}
+	else_if = {
+		limit = { global_var:gnl_peaceful_months > 0 }
+		set_global_variable = {
+			name = gnl_peaceful_months
+			value = {
+				value = global_var:gnl_peaceful_months
+				subtract = 2
+				min = 0
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			local_var:member_count >= 2
+			has_global_variable = gnl_peaceful_months
+			global_var:gnl_peaceful_months >= 180
+			has_global_variable = gnl_treaty_stability
+			global_var:gnl_treaty_stability >= 85
+		}
+		nte_conclude_peaceful_treaty = yes
+	}
+	else_if = {
 		limit = {
 			OR = {
 				local_var:member_count < 1

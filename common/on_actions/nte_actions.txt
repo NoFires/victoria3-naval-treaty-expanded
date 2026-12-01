@@ -26,6 +26,12 @@ on_flagship_battle_won = {
 	}
 }
 
+on_wargoal_enforced = {
+	on_actions = {
+		nte_punitive_disarmament_enforced
+	}
+}
+
 nte_monthly_tonnage_cache_action = {
 	effect = {
 		if = {
@@ -382,7 +388,7 @@ nte_yearly_flavor_pulse = {
 	}
 }
 
-# Great powers that rise after the founding get one invitation of their own.
+# Great powers that rise after the founding get periodic invitations (10-year cooldown after declining).
 nte_yearly_gnl_invitation = {
 	effect = {
 		if = {
@@ -391,8 +397,72 @@ nte_yearly_gnl_invitation = {
 				nte_gnl_invitation_eligible = yes
 				NOT = { has_variable = nte_gnl_invited }
 			}
-			set_variable = nte_gnl_invited
+			set_variable = { name = nte_gnl_invited months = 120 }
 			trigger_event = { id = nte_global.15 popup = yes }
+		}
+	}
+}
+
+# Enforces an actual binding 10-year bilateral naval limitation treaty when a punitive enforcement play succeeds
+nte_punitive_disarmament_enforced = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:actor
+				exists = scope:target
+				scope:target = {
+					is_country_alive = yes
+					has_variable = nte_punitive_enforcer
+					var:nte_punitive_enforcer ?= scope:actor
+				}
+			}
+			scope:target = { remove_variable = nte_punitive_enforcer }
+			scope:actor = {
+				set_variable = { name = nte_bilateral_enforced_by_war months = 4 }
+			}
+			if = {
+				limit = {
+					scope:target = {
+						has_variable = nte_bilateral_restricted_flag
+						var:nte_bilateral_enforcer ?= scope:actor
+					}
+				}
+				scope:target = {
+					set_variable = { name = nte_bilateral_months_active value = 0 }
+					remove_variable = nte_bilateral_grace_months
+					remove_variable = nte_bilateral_crisis_triggered
+					add_modifier = { name = nte_bilateral_capital_slowdown years = 3 }
+					save_scope_as = nte_bilateral_target
+				}
+				scope:actor = {
+					trigger_event = { id = nte_bilateral.20 days = 2 }
+				}
+			}
+			else_if = {
+				limit = {
+					scope:target = { NOT = { has_variable = nte_bilateral_restricted_flag } }
+				}
+				create_treaty = {
+					name = nte_punitive_disarmament_treaty_name
+					first_country = scope:actor
+					second_country = scope:target
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{
+							article = bilateral_naval_limitation_treaty
+							source_country = scope:target
+							target_country = scope:actor
+						}
+					}
+				}
+				scope:target = {
+					if = {
+						limit = { NOT = { has_modifier = nte_bilateral_capital_slowdown } }
+						add_modifier = { name = nte_bilateral_capital_slowdown years = 3 }
+					}
+				}
+			}
 		}
 	}
 }

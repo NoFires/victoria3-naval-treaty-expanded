@@ -165,7 +165,7 @@
 		}
 	}
 
-	# Membership decisions only; council, compliance and diplomacy buttons live on the role entries.
+	# Membership decisions only (1 tidy row); council, compliance, and diplomacy live in linked office entries via the directory.
 	scripted_button = nte_btn_invoke_escalator_clause
 	scripted_button = nte_btn_peaceful_withdrawal
 
@@ -286,9 +286,10 @@
 		color = "gold_positive"
 		conclusion_desc = nte_outcome_peace_desc
 		trigger = {
-			NOT = { has_global_variable = gnl_formed }
-			NOT = { has_global_variable = gnl_dissolved_flag }
-			NOT = { has_variable = nte_withdrawn_from_treaty }
+			has_global_variable = gnl_peace_achieved
+		}
+		effect = {
+			add_modifier = { name = nte_maritime_peace_dividend_modifier years = 10 }
 		}
 	}
 
@@ -299,6 +300,7 @@
 		conclusion_desc = nte_outcome_withdrawn_desc
 		trigger = {
 			has_global_variable = gnl_formed
+			NOT = { has_global_variable = gnl_peace_achieved }
 			NOT = { has_variable = gnl_participating_country }
 		}
 	}
@@ -310,6 +312,7 @@
 		conclusion_desc = nte_outcome_collapse_desc
 		# Also closes every copy once the treaty is gone, otherwise no outcome is valid after dissolution.
 		trigger = {
+			NOT = { has_global_variable = gnl_peace_achieved }
 			OR = {
 				NOT = { has_global_variable = gnl_formed }
 				has_global_variable = gnl_dissolved_flag

@@ -16,11 +16,11 @@ types nte_ladder_widget_types
 	}
 
 	type nte_ladder_row = widget {
-		size = { @nte_ladder_width 28 }
+		size = { @nte_ladder_width 30 }
 
 		background = {
 			using = dark_area
-			alpha = 0.25
+			alpha = 0.28
 		}
 
 		# Gold tint marks the seat held by the country viewing this journal entry.
@@ -31,68 +31,133 @@ types nte_ladder_widget_types
 			alpha = 0.18
 		}
 
-		widget = {
-			block "flag_visible" {}
-			size = { 27 18 }
-			position = { 6 0 }
-			parentanchor = vcenter
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 8 0 }
+			spacing = 8
 
-			tiny_flag = {
-				block "flag_datacontext" {}
+			widget = {
+				size = { 27 18 }
+
+				tiny_flag = {
+					block "flag_visible" {}
+					block "flag_datacontext" {}
+				}
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 24 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 15
+				block "row_label" {}
+			}
+
+			textbox = {
+				autoresize = yes
+				minimumsize = { 108 0 }
+				align = right|nobaseline
+				fontsize = 15
+				block "row_nums" {}
 			}
 		}
-
-		textbox = {
-			autoresize = yes
-			align = nobaseline
-			margin_left = 42
-			parentanchor = vcenter
-			fontsize = 15
-			block "row_text" {}
-		}
 	}
-	# Decree card (pattern of vanilla tsarpoints_decree_button, own type so other mods' gui overrides cannot break it).
+
+	# Decree card (Victorian ledger card with background art, clear status strip, and bottom action button).
 	type nte_decree_card = widget {
-		size = { 248 96 }
+		size = { 248 106 }
 		alpha = "[TransparentIfFalse(ScriptedButton.IsPossible)]"
 		tooltip = "nte_decree_card_tt"
 
 		background = {
 			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.25
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
 		}
 		background = {
 			visible = "[ScriptedButton.HasIcon]"
-			alpha = 0.2
+			alpha = 0.24
 			using = top_illu_properties
 			texture = "[ScriptedButton.GetIcon]"
 		}
 
-		textbox = {
-			position = { 10 8 }
-			autoresize = yes
-			align = nobaseline
-			fontsize = 16
-			elide = right
-			maximumsize = { 228 -1 }
-			raw_text = "#b [ScriptedButton.GetName]#!"
-		}
+		vbox = {
+			size = { 100% 100% }
+			margin = { 8 6 }
+			spacing = 4
 
-		# A real action button, as in vanilla tsarpoints_decree_button.
-		button = {
-			size = { 218 31 }
-			position = { 0 -10 }
-			parentanchor = bottom|hcenter
-			using = default_button_action
-			enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
-			onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
-			tooltip = "nte_decree_card_tt"
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 28 }
 
-			textbox = {
-				parentanchor = center
-				autoresize = yes
-				align = nobaseline
-				fontsize = 15
-				text = "nte_decree_enact"
+				background = {
+					color = { 0.0 0.0 0.0 1.0 }
+					alpha = 0.32
+					using = entry_bg_mask_top
+					texture = "gfx/interface/backgrounds/white.dds"
+				}
+
+				textbox = {
+					parentanchor = vcenter
+					margin_left = 6
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 15
+					elide = right
+					max_width = 220
+					raw_text = "#b [ScriptedButton.GetName]#!"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 6 0 }
+
+				textbox = {
+					visible = "[ScriptedButton.IsPossible]"
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 13
+					text = "nte_decree_ready"
+				}
+
+				textbox = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 13
+					text = "nte_decree_blocked"
+				}
+
+				expand = {}
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			button = {
+				size = { 224 30 }
+				using = default_button_action
+				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
+				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
+				tooltip = "nte_decree_card_tt"
+
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 15
+					text = "nte_decree_enact"
+				}
 			}
 		}
 	}
@@ -125,8 +190,11 @@ flowcontainer = {
 		blockoverride "flag_datacontext" {
 			datacontext = "[GetGlobalVariable('gnl_rank1_country').GetCountry]"
 		}
-		blockoverride "row_text" {
-			text = "[JournalEntry.GetCountry.GetCustom('nte_rank1_line')]"
+		blockoverride "row_label" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank1_label')]"
+		}
+		blockoverride "row_nums" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank1_nums')]"
 		}
 	}
 
@@ -140,8 +208,11 @@ flowcontainer = {
 		blockoverride "flag_datacontext" {
 			datacontext = "[GetGlobalVariable('gnl_rank2_country').GetCountry]"
 		}
-		blockoverride "row_text" {
-			text = "[JournalEntry.GetCountry.GetCustom('nte_rank2_line')]"
+		blockoverride "row_label" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank2_label')]"
+		}
+		blockoverride "row_nums" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank2_nums')]"
 		}
 	}
 
@@ -155,8 +226,11 @@ flowcontainer = {
 		blockoverride "flag_datacontext" {
 			datacontext = "[GetGlobalVariable('gnl_rank3_country').GetCountry]"
 		}
-		blockoverride "row_text" {
-			text = "[JournalEntry.GetCountry.GetCustom('nte_rank3_line')]"
+		blockoverride "row_label" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank3_label')]"
+		}
+		blockoverride "row_nums" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank3_nums')]"
 		}
 	}
 
@@ -170,8 +244,11 @@ flowcontainer = {
 		blockoverride "flag_datacontext" {
 			datacontext = "[GetGlobalVariable('gnl_rank4_country').GetCountry]"
 		}
-		blockoverride "row_text" {
-			text = "[JournalEntry.GetCountry.GetCustom('nte_rank4_line')]"
+		blockoverride "row_label" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank4_label')]"
+		}
+		blockoverride "row_nums" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank4_nums')]"
 		}
 	}
 
@@ -185,8 +262,31 @@ flowcontainer = {
 		blockoverride "flag_datacontext" {
 			datacontext = "[GetGlobalVariable('gnl_rank5_country').GetCountry]"
 		}
-		blockoverride "row_text" {
-			text = "[JournalEntry.GetCountry.GetCustom('nte_rank5_line')]"
+		blockoverride "row_label" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank5_label')]"
+		}
+		blockoverride "row_nums" {
+			text = "[JournalEntry.GetCountry.GetCustom('nte_rank5_nums')]"
+		}
+	}
+
+	# Dedicated row for Rank 6+ members so their exact seat & tonnage are always visible on the ladder.
+	nte_ladder_row = {
+		visible = "[GetScriptedGui('nte_gnl_rank_other_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		blockoverride "self_visible" {
+			visible = yes
+		}
+		blockoverride "flag_visible" {
+			visible = yes
+		}
+		blockoverride "flag_datacontext" {
+			datacontext = "[JournalEntry.GetCountry]"
+		}
+		blockoverride "row_label" {
+			text = "nte_rank_self_other_label"
+		}
+		blockoverride "row_nums" {
+			text = "nte_rank_self_other_nums"
 		}
 	}
 }
@@ -225,7 +325,7 @@ flowcontainer = {
 	}
 }
 
-# Portraits in the icon slot: our head of state and the conference chair's.
+# Portraits in the icon slot: single centered portrait when our ruler chairs the conference; dual portraits otherwise.
 widget = {
 	name = "widget_nte_gnl_portraits"
 	size = { 510 230 }
@@ -237,7 +337,30 @@ widget = {
 		texture = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
 	}
 
+	# Centered single portrait when the viewing country IS the Conference Chair
 	widget = {
+		visible = "[GetScriptedGui('nte_gnl_is_chair_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		size = { 220 222 }
+		parentanchor = top|hcenter
+		position = { 0 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+		textbox = {
+			parentanchor = bottom|hcenter
+			autoresize = yes
+			align = center|nobaseline
+			fontsize = 14
+			text = "nte_portrait_caption_self_chair"
+		}
+	}
+
+	# Dual portraits when another power chairs the conference
+	widget = {
+		visible = "[Not(GetScriptedGui('nte_gnl_is_chair_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
 		size = { 160 222 }
 		position = { 55 4 }
 
@@ -256,6 +379,7 @@ widget = {
 	}
 
 	widget = {
+		visible = "[Not(GetScriptedGui('nte_gnl_is_chair_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
 		size = { 160 222 }
 		position = { 295 4 }
 

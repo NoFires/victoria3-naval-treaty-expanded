@@ -172,7 +172,7 @@ nte_country_effective_tonnage = {
 	every_scope_ship = {
 		add = nte_single_ship_effective_tonnage
 	}
-	# Additive footprint reduction (capped at -28% max to prevent stacking exploits)
+	# Additive footprint reduction (capped at -30% max to prevent stacking exploits)
 	multiply = nte_tonnage_reduction_factor
 	round = yes
 }
@@ -191,7 +191,7 @@ nte_tonnage_reduction_factor = {
 		limit = { has_variable = nte_tonnage_falsification_active }
 		subtract = 0.12
 	}
-	min = 0.62
+	min = 0.70
 }
 
 # Era-scaled baseline tonnage bounds (evaluated in Chair / Rank 1 country scope)
