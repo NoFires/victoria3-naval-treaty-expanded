@@ -160,6 +160,10 @@
 			custom_tooltip_no_bullet = "nte_map_tt_escalator"
 		}
 		if = {
+			limit = { owner ?= { has_variable = nte_wartime_exemption_flag } }
+			custom_tooltip_no_bullet = "nte_map_tt_wartime_exempt"
+		}
+		if = {
 			limit = { owner ?= { has_variable = nte_bilateral_restricted_flag } }
 			custom_tooltip_no_bullet = "nte_map_tt_bilateral_stripe"
 		}
@@ -262,7 +266,7 @@
 						is_country_alive = yes
 						has_variable = gnl_participating_country
 					}
-					order_by = prestige
+					order_by = nte_country_cached_effective_tonnage
 					position = 0
 					set_global_variable = {
 						name = global_gnl_chair_country

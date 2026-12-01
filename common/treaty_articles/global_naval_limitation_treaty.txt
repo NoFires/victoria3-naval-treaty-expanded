@@ -18,6 +18,7 @@
 		country_rank >= rank_value:major_power
 		is_revolutionary = no
 		is_subject = no
+		any_scope_state = { is_coastal = yes }
 	}
 
 	possible = {
@@ -31,6 +32,21 @@
 				country_rank >= rank_value:great_power
 				scope:other_country = {
 					country_rank >= rank_value:great_power
+				}
+			}
+		}
+		custom_tooltip = {
+			text = GLOBAL_NAVAL_LIMITATION_TREATY_COASTAL_FLEET
+			any_scope_state = { is_coastal = yes }
+			OR = {
+				navy_size >= 10
+				nte_country_cached_effective_tonnage >= 20
+			}
+			scope:other_country = {
+				any_scope_state = { is_coastal = yes }
+				OR = {
+					navy_size >= 10
+					nte_country_cached_effective_tonnage >= 20
 				}
 			}
 		}

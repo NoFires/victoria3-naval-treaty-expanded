@@ -95,7 +95,7 @@ nte_monthly_global_chair_fallback = {
 							is_country_alive = yes
 							has_variable = gnl_participating_country
 						}
-						order_by = prestige
+						order_by = nte_country_cached_effective_tonnage
 						position = 0
 						set_global_variable = {
 							name = global_gnl_chair_country

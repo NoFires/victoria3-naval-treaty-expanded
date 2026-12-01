@@ -2,6 +2,23 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.1] - 2026-12-01
+
+### Added
+- Added wartime compliance protection: Global Naval Limitation signatories at war are exempt from tonnage breach escalation and receive a 6-month postwar demobilization grace period (intra-treaty wars apply a small stability strain). Bilateral treaties now automatically terminate if enforcer and target go to war and pause breach escalation during third-party wars.
+- Added a dedicated Bilateral Enforcer oversight journal entry and post-war create_treaty enforcement hook, plus three active directives for bilateral-restricted nations (Mothball Reserve Fleet, Covert Displacement Falsification, and Diplomatic Cap-Relief Petition) alongside passive bilateral intelligence audits.
+- Added a 15-year peaceful conclusion outcome for the Global Naval Limitation Treaty, a 30-day founding recalibration window, a 10-year cooldown on repeat accession invitations, and a world bulletin event informing non-member coastal players when a global treaty forms.
+- Added transparent quota and redline readouts across invitation, revision, falsification exposure, and Admiralty classification tooltips (showing current tonnage vs. prospective cap, personal revised cap, exposed culprit, peaceful/bilateral month progress, and dynamic hull rules).
+
+### Changed
+- Rebuilt Victorian journal widgets across all four linked treaty entries and bilateral journals: single-chair portrait with dark nameplate, Rank 6+ self highlight row and column-aligned Sea Power Ladder, inset Victorian decree cards with checkmark/lock badges, compact office banners, and bilateral face-off ruler portraits.
+- Rebalanced Global Naval Limitation prerequisites and pacing: unlocked at Ironclad technology with 100 treaty cost, coastal and minimum fleet gates (10 ships / 20 tons to sign; 15 ships / 40 tons for Great Power invites), Chair selection and succession by effective naval tonnage, >= 50 tonnage requirement for GP top-seat priority, Submarine technology gate on the Submarine Protocol, and tightened Escalator Clause trigger (after 6-month grace, non-member GP exceeding 85% of Seat 1 cap or 100% of Seat 2 cap).
+- Rebalanced treaty modifiers to remove trivial +1/-1 diplomatic reputation and tiny flat prestige numbers, replacing them with meaningful diplomatic reputation (+10 to +15 / -8), realistic attache influence cost (-50), and percentage-scaled prestige modifiers.
+
+### Fixed
+- Fixed cross-mod detection of Iron & Steam: Naval Overhaul in AI strategy weights by checking the global variable scope properly.
+- Fixed the bilateral attache inspection button so it refreshes tonnage immediately without advancing the bilateral compliance month counter, and fixed exposure events for non-GNL bilateral falsifiers.
+
 ## [v0.2.0] - 2026-11-21
 
 ### Added

@@ -118,5 +118,17 @@ nte_rank5_nums = {
 	}
 }
 
+nte_qualitative_rule_desc = {
+	type = country
+	text = {
+		trigger = { has_global_variable = nte_naval_overhaul_detected }
+		localization_key = nte_qualitative_rule_overhaul
+	}
+	text = {
+		trigger = { NOT = { has_global_variable = nte_naval_overhaul_detected } }
+		localization_key = nte_qualitative_rule_vanilla
+	}
+}
+
 
 

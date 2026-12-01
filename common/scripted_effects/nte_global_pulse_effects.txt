@@ -25,7 +25,13 @@ global_naval_limitation_on_start = {
 		set_global_variable = gnl_formed
 		if = {
 			limit = {
-				scope:article_options.second_country.prestige > scope:article_options.first_country.prestige
+				OR = {
+					scope:article_options.second_country.nte_country_effective_tonnage > scope:article_options.first_country.nte_country_effective_tonnage
+					AND = {
+						scope:article_options.second_country.nte_country_effective_tonnage = scope:article_options.first_country.nte_country_effective_tonnage
+						scope:article_options.second_country.prestige > scope:article_options.first_country.prestige
+					}
+				}
 			}
 			set_global_variable = {
 				name = global_gnl_chair_country
@@ -56,6 +62,7 @@ global_naval_limitation_on_start = {
 		limit = { has_global_variable = gnl_invitations_pending }
 		remove_global_variable = gnl_invitations_pending
 		nte_gnl_send_invitations = yes
+		nte_gnl_send_world_bulletin = yes
 	}
 }
 
@@ -177,6 +184,26 @@ nte_gnl_send_invitations = {
 	}
 }
 
+# Inform non-member coastal players when the Global Naval Limitation Conference forms
+nte_gnl_send_world_bulletin = {
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			is_ai = no
+			any_scope_state = { is_coastal = yes }
+			NOT = { has_variable = gnl_participating_country }
+			NOT = { has_variable = nte_gnl_invited }
+			NOT = { has_variable = nte_world_bulletin_sent }
+			OR = {
+				country_rank >= rank_value:minor_power
+				navy_size >= 10
+			}
+		}
+		set_variable = { name = nte_world_bulletin_sent years = 10 }
+		trigger_event = { id = nte_global.16 days = 7 popup = yes }
+	}
+}
+
 # Global Treaty Safe Withdrawal & Chair Handover Fix
 nte_global_on_withdrawal = {
 	if = {
@@ -275,6 +302,8 @@ nte_global_on_withdrawal = {
 			remove_variable = nte_submarine_protocol_active
 			remove_variable = nte_overhaul_flavor_received
 			remove_variable = nte_exposure_crisis_cooldown
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
 			remove_variable = overhaul_arms_race_paused_by_treaty
 			remove_variable = naval_arms_race_frozen_cd
 			nte_clear_all_global_modifiers = yes
@@ -328,7 +357,7 @@ nte_global_on_withdrawal = {
 						has_variable = gnl_participating_country
 						NOT = { this = scope:nte_leaving_country }
 					}
-					order_by = prestige
+					order_by = nte_country_cached_effective_tonnage
 					position = 0
 					set_global_variable = {
 						name = global_gnl_chair_country
@@ -448,6 +477,8 @@ nte_dissolve_global_treaty = {
 			remove_variable = nte_submarine_protocol_active
 			remove_variable = nte_overhaul_flavor_received
 			remove_variable = nte_exposure_crisis_cooldown
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
 			remove_variable = overhaul_arms_race_paused_by_treaty
 			remove_variable = naval_arms_race_frozen_cd
 			nte_clear_all_global_modifiers = yes
@@ -525,6 +556,8 @@ nte_conclude_peaceful_treaty = {
 			remove_variable = nte_submarine_protocol_active
 			remove_variable = nte_overhaul_flavor_received
 			remove_variable = nte_exposure_crisis_cooldown
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
 			remove_variable = overhaul_arms_race_paused_by_treaty
 			remove_variable = naval_arms_race_frozen_cd
 			nte_clear_all_global_modifiers = yes
@@ -537,6 +570,7 @@ nte_global_treaty_monthly_pulse = {
 	set_local_variable = { name = breach_count value = 0 }
 	set_local_variable = { name = qualitative_breach_count value = 0 }
 	set_local_variable = { name = member_count value = 0 }
+	set_local_variable = { name = intra_treaty_war value = 0 }
 
 	# 1. Update all members' tonnage, alerts, grace periods, and modifiers
 	every_country = {
@@ -545,6 +579,16 @@ nte_global_treaty_monthly_pulse = {
 			has_variable = gnl_participating_country
 		}
 		change_local_variable = { name = member_count add = 1 }
+		if = {
+			limit = {
+				is_at_war = yes
+				any_country = {
+					has_variable = gnl_participating_country
+					has_war_with = prev
+				}
+			}
+			set_local_variable = { name = intra_treaty_war value = 1 }
+		}
 		if = {
 			limit = {
 				is_at_war = yes
@@ -671,51 +715,87 @@ nte_global_treaty_monthly_pulse = {
 
 		if = {
 			limit = { var:nte_current_tonnage > var:nte_current_legal_limit }
-			set_variable = nte_global_over_limit_flag
-			remove_variable = nte_global_near_limit_flag
-			if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
-			if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
-
 			if = {
-				limit = { NOT = { has_variable = nte_grace_months } }
-				set_variable = { name = nte_grace_months value = 1 }
-			}
-			else = {
-				change_variable = { name = nte_grace_months add = 1 }
-			}
-
-			if = {
-				limit = { var:nte_grace_months <= 4 }
-				if = {
-					limit = {
-						NOR = {
-							has_modifier = global_naval_limitation_union_penalty
-							has_modifier = nte_isolated_sanction_modifier
-						}
-					}
-					add_modifier = { name = nte_grace_period_warning_modifier months = 2 }
-				}
-			}
-			else = {
-				change_local_variable = { name = breach_count add = 1 }
+				limit = { is_at_war = yes }
+				# Wartime Emergency Suspension (Washington/London Art. 22/24): suspend treaty sanctions while at war & grant 6-month postwar demob window
+				set_variable = nte_wartime_exemption_flag
+				set_variable = { name = nte_postwar_demob_window months = 6 }
+				remove_variable = nte_global_over_limit_flag
+				remove_variable = nte_global_near_limit_flag
+				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
+				if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
 				if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
 				if = {
-					limit = { NOT = { has_modifier = nte_isolated_sanction_modifier } }
-					add_modifier = { name = global_naval_limitation_union_penalty months = 2 }
-				}
-				# AI chronic over-limit compliance relief: trigger emergency decommissioning/scrapping if stuck >= 18 months
-				if = {
 					limit = {
-						is_ai = yes
-						is_at_war = no
-						var:nte_grace_months >= 18
-						NOT = { has_variable = nte_scrapping_program_active }
-						NOT = { has_variable = nte_scrap_cooldown }
+						NOT = { has_variable = nte_falsification_caught_penalty }
+						has_modifier = global_naval_limitation_union_penalty
 					}
-					set_variable = { name = nte_scrapping_program_active months = 24 }
-					set_variable = { name = nte_scrap_cooldown months = 48 }
-					add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
-					nte_update_country_tonnage_vars = yes
+					remove_modifier = global_naval_limitation_union_penalty
+				}
+			}
+			else = {
+				remove_variable = nte_wartime_exemption_flag
+				set_variable = nte_global_over_limit_flag
+				remove_variable = nte_global_near_limit_flag
+				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
+				if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
+
+				if = {
+					limit = { has_variable = nte_postwar_demob_window }
+					# Postwar 6-month demobilization grace: warning only, no full breach sanctions yet
+					if = {
+						limit = {
+							NOR = {
+								has_modifier = global_naval_limitation_union_penalty
+								has_modifier = nte_isolated_sanction_modifier
+							}
+						}
+						add_modifier = { name = nte_grace_period_warning_modifier months = 2 }
+					}
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_variable = nte_grace_months } }
+						set_variable = { name = nte_grace_months value = 1 }
+					}
+					else = {
+						change_variable = { name = nte_grace_months add = 1 }
+					}
+
+					if = {
+						limit = { var:nte_grace_months <= 4 }
+						if = {
+							limit = {
+								NOR = {
+									has_modifier = global_naval_limitation_union_penalty
+									has_modifier = nte_isolated_sanction_modifier
+								}
+							}
+							add_modifier = { name = nte_grace_period_warning_modifier months = 2 }
+						}
+					}
+					else = {
+						change_local_variable = { name = breach_count add = 1 }
+						if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
+						if = {
+							limit = { NOT = { has_modifier = nte_isolated_sanction_modifier } }
+							add_modifier = { name = global_naval_limitation_union_penalty months = 2 }
+						}
+						# AI chronic over-limit compliance relief: trigger emergency decommissioning/scrapping if stuck >= 18 months
+						if = {
+							limit = {
+								is_ai = yes
+								is_at_war = no
+								var:nte_grace_months >= 18
+								NOT = { has_variable = nte_scrapping_program_active }
+								NOT = { has_variable = nte_scrap_cooldown }
+							}
+							set_variable = { name = nte_scrapping_program_active months = 24 }
+							set_variable = { name = nte_scrap_cooldown months = 48 }
+							add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
+							nte_update_country_tonnage_vars = yes
+						}
+					}
 				}
 			}
 		}
@@ -728,6 +808,8 @@ nte_global_treaty_monthly_pulse = {
 			}
 			set_variable = nte_global_near_limit_flag
 			remove_variable = nte_global_over_limit_flag
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
 			remove_variable = nte_grace_months
 			if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
 			if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
@@ -751,6 +833,8 @@ nte_global_treaty_monthly_pulse = {
 		else = {
 			remove_variable = nte_global_near_limit_flag
 			remove_variable = nte_global_over_limit_flag
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
 			remove_variable = nte_grace_months
 			if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
 			if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
@@ -844,6 +928,10 @@ nte_global_treaty_monthly_pulse = {
 			if = {
 				limit = { has_global_variable = gnl_escalator_threat_active }
 				subtract = 3
+			}
+			if = {
+				limit = { local_var:intra_treaty_war > 0 }
+				subtract = 2
 			}
 			min = -15
 			max = 4

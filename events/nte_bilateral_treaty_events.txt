@@ -532,4 +532,92 @@ nte_bilateral.22 = {
 	}
 }
 
+# 23: Diplomatic Petition for Bilateral Cap Relief (Received by Enforcer)
+nte_bilateral.23 = {
+	type = country_event
+	placement = root
+	title = nte_bilateral.23.t
+	desc = nte_bilateral.23.d
+	flavor = nte_bilateral.23.f
+
+	event_image = {
+		video = "unspecific_diplomats_negotiating"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 2
+
+	trigger = {
+		exists = scope:nte_petitioner
+		scope:nte_petitioner = {
+			is_country_alive = yes
+			has_variable = nte_bilateral_restricted_flag
+			exists = var:nte_bilateral_enforcer
+			var:nte_bilateral_enforcer ?= root
+		}
+	}
+
+	option = {
+		name = nte_bilateral.23.a # Grant +15% cap relief (up to 75%)
+		default_option = yes
+		add_modifier = { name = nte_prestige_gain_modifier years = 1 }
+		change_relations = { country = scope:nte_petitioner value = 20 }
+		scope:nte_petitioner = {
+			set_variable = {
+				name = nte_bilateral_ratio_pct
+				value = {
+					value = var:nte_bilateral_ratio_pct
+					add = 15
+					max = 75
+				}
+			}
+			nte_refresh_bilateral_tonnage = yes
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					exists = scope:nte_petitioner
+					"relations(scope:nte_petitioner)" >= 20
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_petitioner
+					OR = {
+						has_treaty_alliance_with = { TARGET = scope:nte_petitioner }
+						has_treaty_defensive_pact_with = { TARGET = scope:nte_petitioner }
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_bilateral.23.b # Refuse and uphold current ratio
+		change_relations = { country = scope:nte_petitioner value = -15 }
+		scope:nte_petitioner = {
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					exists = scope:nte_petitioner
+					OR = {
+						any_rival_country = { this = scope:nte_petitioner }
+						"relations(scope:nte_petitioner)" < 0
+					}
+				}
+				add = 45
+			}
+		}
+	}
+}
+
 

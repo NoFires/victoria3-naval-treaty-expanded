@@ -34,6 +34,8 @@
 			}
 			scope:source_country = {
 				is_country_alive = yes
+				# War between enforcer and restricted party terminates peacetime naval limitations cleanly.
+				NOT = { has_war_with = scope:target_country }
 				# Peaceful lapse: clear the limitation state first, then let the engine break the article.
 				NOT = { has_variable = nte_bilateral_lapsed_flag }
 			}

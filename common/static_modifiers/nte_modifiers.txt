@@ -80,7 +80,7 @@ nte_naval_holiday_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
 	country_ship_group_capital_ships_construction_efficiency_add = -0.75
 	country_navy_goods_cost_mult = -0.15
-	country_prestige_add = 10
+	country_prestige_mult = 0.05
 	country_influence_mult = 0.10
 	country_infamy_decay_mult = 0.10
 }
@@ -94,10 +94,11 @@ nte_mothballed_fleet_modifier = {
 	country_ship_group_capital_ships_construction_efficiency_add = -0.35
 }
 
-# Global Treaty - Naval Transparency / Intelligence Exchange (audit & transparency cost instead of free influence)
+# Global Treaty - Naval Transparency / Intelligence Exchange (real treaty-table leverage at mild audit cost)
 nte_naval_intelligence_exchange_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_diplomatic_reputation_add = 1
+	country_diplomatic_reputation_add = 12
+	country_infamy_decay_mult = 0.08
 	country_bureaucracy_mult = -0.02
 }
 
@@ -130,17 +131,17 @@ nte_ig_peace_dividend_happy = {
 
 nte_prestige_loss_small_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_prestige_add = -15
+	country_prestige_mult = -0.05
 }
 
 nte_prestige_loss_major_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_prestige_add = -30
+	country_prestige_mult = -0.10
 }
 
 nte_prestige_gain_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_prestige_add = 20
+	country_prestige_mult = 0.05
 }
 
 # Scrap Dividend & Peaceful Demobilization (civilian shipyard conversion & fleet projection trade-off)
@@ -148,19 +149,19 @@ nte_scrap_dividend_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
 	state_trade_capacity_mult = 0.08
 	building_trade_center_throughput_add = 0.08
-	country_diplomatic_reputation_add = 1
+	country_diplomatic_reputation_add = 10
 	country_navy_goods_cost_mult = -0.05
 	building_naval_administration_throughput_add = -0.15
 	country_ship_group_capital_ships_construction_efficiency_add = -0.35
 	ship_power_projection_mult = -0.10
 }
 
-# London Submarine Protocol (Cruiser Rules: diplomatic & trade gains at cost of influence & submarine warfare)
+# London Submarine Protocol (Cruiser Rules: strong diplomatic & trade clout at cost of submarine warfare)
 nte_submarine_protocol_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_diplomatic_reputation_add = 1
-	country_infamy_decay_mult = 0.12
-	state_trade_capacity_mult = 0.05
+	country_diplomatic_reputation_add = 15
+	country_infamy_decay_mult = 0.15
+	state_trade_capacity_mult = 0.08
 	country_influence_add = -25
 	character_convoy_raiding_mult = -0.25
 	ship_ship_type_submarine_hull_damage_mult = -0.20
@@ -187,28 +188,28 @@ nte_dockyard_conversion_subsidy = {
 
 nte_bilateral_attache_friction = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
-	country_influence_add = -15
-	country_diplomatic_reputation_add = -1
+	country_influence_add = -50
+	country_diplomatic_reputation_add = -8
 }
 
 # Treaty climate: held on each member's GNL journal entry, so it disappears with the entry.
 nte_treaty_concord_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_influence_mult = 0.05
-	country_navy_goods_cost_mult = -0.03
+	country_influence_mult = 0.08
+	country_navy_goods_cost_mult = -0.05
 }
 
 nte_treaty_strain_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_influence_mult = -0.05
-	country_infamy_decay_mult = -0.05
+	country_influence_mult = -0.08
+	country_infamy_decay_mult = -0.10
 }
 
 # Honorable 15-Year Maritime Peace Legacy
 nte_maritime_peace_dividend_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
 	country_navy_goods_cost_mult = -0.10
-	country_influence_mult = 0.10
-	state_trade_capacity_mult = 0.05
-	country_prestige_add = 25
+	country_influence_mult = 0.12
+	state_trade_capacity_mult = 0.08
+	country_prestige_mult = 0.10
 }

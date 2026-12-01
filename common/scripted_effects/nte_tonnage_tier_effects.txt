@@ -55,18 +55,20 @@ nte_assign_locked_tiers = {
 		remove_variable = nte_tier_assigned_temp
 	}
 
-	# Rank 1 (ratio 1.67 — Great Powers prioritized)
+	# Rank 1 (ratio 1.67 — Sea-power Great Powers prioritized; prevents tiny-navy GPs taking Seat 1)
 	if = {
 		limit = {
 			any_country = {
 				has_variable = gnl_participating_country
 				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
 			}
 		}
 		ordered_country = {
 			limit = {
 				has_variable = gnl_participating_country
 				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
 			}
 			order_by = var:nte_current_tonnage
 			position = 0
@@ -114,13 +116,14 @@ nte_assign_locked_tiers = {
 		}
 	}
 
-	# Rank 2 (ratio 1.67 — Great Powers prioritized)
+	# Rank 2 (ratio 1.67 — Sea-power Great Powers prioritized; prevents tiny-navy GPs taking Seat 2)
 	if = {
 		limit = {
 			any_country = {
 				has_variable = gnl_participating_country
 				NOT = { has_variable = nte_tier_assigned_temp }
 				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
 			}
 		}
 		ordered_country = {
@@ -128,6 +131,7 @@ nte_assign_locked_tiers = {
 				has_variable = gnl_participating_country
 				NOT = { has_variable = nte_tier_assigned_temp }
 				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
 			}
 			order_by = var:nte_current_tonnage
 			position = 0

@@ -397,22 +397,43 @@ nte_global.6 = {
 			add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
 		}
 		if = {
-			limit = { NOT = { has_modifier = nte_isolated_sanction_modifier } }
+			limit = {
+				has_variable = gnl_participating_country
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+			}
 			add_modifier = { name = global_naval_limitation_union_penalty years = 1 }
 		}
 		if = {
-			limit = { has_global_variable = gnl_treaty_stability }
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			add_modifier = { name = nte_bilateral_breach_penalty years = 1 }
+			if = {
+				limit = { exists = var:nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -20 }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_treaty_stability
+			}
 			change_global_variable = { name = gnl_treaty_stability add = -3 }
 			nte_sync_global_stability_bars = yes
 		}
-		every_country = {
-			limit = {
-				has_variable = gnl_participating_country
-				NOT = { this = root }
+		if = {
+			limit = { has_variable = gnl_participating_country }
+			every_country = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+				}
+				change_relations = { country = root value = -15 }
 			}
-			change_relations = { country = root value = -15 }
+			nte_update_country_tonnage_vars = yes
 		}
-		nte_update_country_tonnage_vars = yes
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			nte_refresh_bilateral_tonnage = yes
+		}
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -428,25 +449,46 @@ nte_global.6 = {
 		set_variable = { name = nte_falsification_caught_penalty months = 24 }
 		add_modifier = { name = nte_prestige_loss_major_modifier years = 2 }
 		if = {
-			limit = { NOT = { has_modifier = nte_isolated_sanction_modifier } }
+			limit = {
+				has_variable = gnl_participating_country
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+			}
 			add_modifier = { name = global_naval_limitation_union_penalty years = 2 }
 		}
 		if = {
-			limit = { has_global_variable = gnl_treaty_stability }
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			add_modifier = { name = nte_bilateral_breach_penalty years = 2 }
+			if = {
+				limit = { exists = var:nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -35 }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_treaty_stability
+			}
 			change_global_variable = { name = gnl_treaty_stability add = -8 }
 			nte_sync_global_stability_bars = yes
 		}
 		ig:ig_armed_forces ?= {
 			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
 		}
-		every_country = {
-			limit = {
-				has_variable = gnl_participating_country
-				NOT = { this = root }
+		if = {
+			limit = { has_variable = gnl_participating_country }
+			every_country = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+				}
+				change_relations = { country = root value = -35 }
 			}
-			change_relations = { country = root value = -35 }
+			nte_update_country_tonnage_vars = yes
 		}
-		nte_update_country_tonnage_vars = yes
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			nte_refresh_bilateral_tonnage = yes
+		}
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -466,18 +508,32 @@ nte_global.6 = {
 		add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
 		set_variable = { name = nte_falsification_caught_penalty months = 12 }
 		if = {
-			limit = { has_global_variable = gnl_treaty_stability }
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_treaty_stability
+			}
 			change_global_variable = { name = gnl_treaty_stability add = -4 }
 			nte_sync_global_stability_bars = yes
 		}
-		every_country = {
-			limit = {
-				has_variable = gnl_participating_country
-				NOT = { this = root }
+		if = {
+			limit = { has_variable = gnl_participating_country }
+			every_country = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+				}
+				change_relations = { country = root value = -15 }
 			}
-			change_relations = { country = root value = -15 }
+			nte_update_country_tonnage_vars = yes
 		}
-		nte_update_country_tonnage_vars = yes
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			if = {
+				limit = { exists = var:nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -15 }
+			}
+			nte_refresh_bilateral_tonnage = yes
+		}
 		ai_chance = {
 			base = 35
 			modifier = {
@@ -953,6 +1009,31 @@ nte_global.15 = {
 
 	immediate = {
 		global_var:global_gnl_chair_country = { save_scope_as = nte_gnl_chair }
+		set_variable = {
+			name = nte_invite_my_tonnage
+			value = nte_country_effective_tonnage
+			months = 2
+		}
+		if = {
+			limit = { has_global_variable = gnl_tonnage_base_limit }
+			set_variable = {
+				name = nte_invite_expected_cap
+				value = {
+					value = global_var:gnl_tonnage_base_limit
+					multiply = nte_prospective_tier_ratio
+					min = 40
+					round = yes
+				}
+				months = 2
+			}
+		}
+		else = {
+			set_variable = {
+				name = nte_invite_expected_cap
+				value = 267
+				months = 2
+			}
+		}
 	}
 
 	option = {
@@ -1077,5 +1158,37 @@ nte_global.15 = {
 		name = nte_global.15.b # Decline politely
 		default_option = yes
 		ai_chance = { base = 50 }
+	}
+}
+
+# 16: World Bulletin — Global Naval Limitation Conference Convened (Non-member coastal players)
+nte_global.16 = {
+	type = country_event
+	placement = root
+	title = nte_global.16.t
+	desc = nte_global.16.d
+	flavor = nte_global.16.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_formed
+		exists = global_var:global_gnl_chair_country
+		NOT = { has_variable = gnl_participating_country }
+	}
+
+	immediate = {
+		global_var:global_gnl_chair_country = { save_scope_as = nte_gnl_chair }
+	}
+
+	option = {
+		name = nte_global.16.a # Note the conference and monitor developments
+		default_option = yes
 	}
 }

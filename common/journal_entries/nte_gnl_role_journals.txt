@@ -11,6 +11,11 @@ nte_gnl_treaty_council = {
 
 	widget = {
 		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		name = "widget_nte_office_council_banner"
+		container = "custom_widget_container_je_icon"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
@@ -61,6 +66,11 @@ nte_gnl_fleet_compliance = {
 
 	widget = {
 		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		name = "widget_nte_office_compliance_banner"
+		container = "custom_widget_container_je_icon"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
@@ -72,6 +82,17 @@ nte_gnl_fleet_compliance = {
 
 	status_desc = {
 		first_valid = {
+			triggered_desc = {
+				desc = nte_compliance_status_wartime
+				trigger = { has_variable = nte_wartime_exemption_flag }
+			}
+			triggered_desc = {
+				desc = nte_compliance_status_postwar_grace
+				trigger = {
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_postwar_demob_window
+				}
+			}
 			triggered_desc = {
 				desc = nte_compliance_status_over
 				trigger = { has_variable = nte_global_over_limit_flag }
@@ -108,6 +129,11 @@ nte_gnl_naval_diplomacy = {
 	scripted_button = nte_btn_submarine_protocol
 	scripted_button = nte_btn_naval_intelligence_exchange
 
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		name = "widget_nte_office_diplomacy_banner"
+		container = "custom_widget_container_je_icon"
+	}
 	widget = {
 		gui = "gui/journal_entry_widgets/nte_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
