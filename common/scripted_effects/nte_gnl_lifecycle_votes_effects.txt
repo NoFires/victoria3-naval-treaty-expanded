@@ -1,0 +1,376 @@
+﻿# Global Naval Treaty Lifecycle Conclusions & Council Vote Resolutions
+
+nte_dissolve_global_treaty = {
+	if = {
+		limit = { has_global_variable = gnl_formed }
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_DISSOLVED"
+		set_global_variable = { name = gnl_dissolved_flag months = 36 }
+		remove_global_variable = gnl_formed
+		remove_global_variable = gnl_tiers_initialized
+		remove_global_variable = global_gnl_chair_country
+		remove_global_variable = gnl_tonnage_base_limit
+		remove_global_variable = gnl_voting_active
+		remove_global_variable = gnl_voting_months_left
+		remove_global_variable = gnl_isolation_vote_active
+		remove_global_variable = gnl_isolation_months_left
+		remove_global_variable = gnl_vote_weighted_sum
+		remove_global_variable = gnl_vote_total_weight
+		remove_global_variable = gnl_iso_yes_weight
+		remove_global_variable = gnl_iso_total_weight
+		remove_global_variable = gnl_isolation_target
+		remove_global_variable = gnl_escalator_threat_active
+		remove_global_variable = gnl_conference_months
+		remove_global_variable = gnl_conference_pending
+		remove_global_variable = gnl_conf_reaffirm_weight
+		remove_global_variable = gnl_conf_expand_weight
+		remove_global_variable = gnl_revision_cooldown
+		remove_global_variable = gnl_isolation_cooldown
+		remove_global_variable = gnl_holiday_cooldown
+		remove_global_variable = gnl_naval_holiday_active
+		remove_global_variable = gnl_last_vote_pct_change
+		remove_global_variable = gnl_stability_drift
+		remove_global_variable = gnl_treaty_stability
+		remove_global_variable = gnl_rank1_country
+		remove_global_variable = gnl_rank2_country
+		remove_global_variable = gnl_rank3_country
+		remove_global_variable = gnl_rank4_country
+		remove_global_variable = gnl_rank5_country
+		remove_global_variable = gnl_months_active
+		remove_global_variable = gnl_peaceful_months
+		remove_global_variable = gnl_tier_regime
+		remove_global_variable = gnl_treaty_venue_state
+		remove_global_variable = gnl_treaty_venue_mode
+		remove_global_variable = gnl_venue_selected_flag
+		remove_global_variable = gnl_contained_target
+		remove_global_variable = gnl_base_anchor_mode
+		remove_global_variable = gnl_share_r1
+		remove_global_variable = gnl_share_r2
+		remove_global_variable = gnl_share_r3
+		remove_global_variable = gnl_share_r45
+		remove_global_variable = gnl_share_r6
+		remove_global_variable = gnl_inaugural_protocol
+		remove_global_variable = gnl_crisis_cooldown
+		remove_global_variable = gnl_reapportion_cooldown
+		nte_conference_reset_vars = yes
+		nte_crisis_reset_vars = yes
+		nte_reapportion_reset_vars = yes
+		every_country = {
+			if = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { has_global_variable = gnl_crisis_resolving_dissolve }
+				}
+				trigger_event = { id = nte_global.9 }
+			}
+			remove_variable = nte_gnl_invited
+			remove_variable = gnl_participating_country
+			remove_variable = nte_joined_notified
+			remove_variable = nte_grace_months
+			remove_variable = nte_global_near_limit_flag
+			remove_variable = nte_global_over_limit_flag
+			remove_variable = nte_locked_tier_ratio
+			remove_variable = nte_locked_tier_rank
+			remove_variable = nte_seat_share
+			remove_variable = nte_voted_reap_flag
+			remove_variable = nte_conf_voted_neg
+			remove_variable = nte_current_tonnage
+			remove_variable = nte_current_legal_limit
+			remove_variable = nte_tonnage_remaining
+			remove_variable = nte_quota_usage_pct
+			remove_variable = nte_qualitative_breach_flag
+			remove_variable = nte_qualitative_panic_sent
+			remove_variable = nte_tonnage_falsification_active
+			remove_variable = nte_falsification_caught_penalty
+			remove_variable = nte_scrapping_program_active
+			remove_variable = nte_voted_revision_flag
+			remove_variable = nte_iso_voted_flag
+			remove_variable = nte_iso_voted_yes
+			remove_variable = nte_mothball_cooldown
+			remove_variable = nte_intel_cooldown
+			remove_variable = nte_falsification_cooldown
+			remove_variable = nte_scrap_cooldown
+			remove_variable = nte_escalator_threat_country
+			remove_variable = nte_escalator_clause_active
+			remove_variable = nte_country_holiday_accepted
+			remove_variable = nte_submarine_protocol_active
+			remove_variable = nte_overhaul_flavor_received
+			remove_variable = nte_exposure_crisis_cooldown
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
+			remove_variable = overhaul_arms_race_paused_by_treaty
+			remove_variable = naval_arms_race_frozen_cd
+			if = {
+				limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
+				remove_variable = nte_capital_count
+				remove_variable = nte_capital_tonnage
+				remove_variable = nte_coastal_def_count
+				remove_variable = nte_coastal_def_tonnage
+				remove_variable = nte_cruiser_count
+				remove_variable = nte_cruiser_tonnage
+				remove_variable = nte_exempt_count
+				remove_variable = nte_heaviest_ship_tonnage
+				remove_variable = nte_raw_tonnage
+				remove_variable = nte_reduction_pct
+				remove_variable = nte_public_reduction_pct
+			}
+			nte_clear_all_global_modifiers = yes
+		}
+		remove_global_variable = gnl_crisis_resolving_dissolve
+	}
+}
+
+# Honorable peaceful conclusion after 15 years of high-stability compliance
+nte_conclude_peaceful_treaty = {
+	if = {
+		limit = { has_global_variable = gnl_formed }
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PEACE_ACHIEVED"
+		set_global_variable = { name = gnl_peace_achieved months = 12 }
+		remove_global_variable = gnl_formed
+		remove_global_variable = gnl_tiers_initialized
+		remove_global_variable = global_gnl_chair_country
+		remove_global_variable = gnl_tonnage_base_limit
+		remove_global_variable = gnl_voting_active
+		remove_global_variable = gnl_voting_months_left
+		remove_global_variable = gnl_isolation_vote_active
+		remove_global_variable = gnl_isolation_months_left
+		remove_global_variable = gnl_vote_weighted_sum
+		remove_global_variable = gnl_vote_total_weight
+		remove_global_variable = gnl_iso_yes_weight
+		remove_global_variable = gnl_iso_total_weight
+		remove_global_variable = gnl_isolation_target
+		remove_global_variable = gnl_escalator_threat_active
+		remove_global_variable = gnl_conference_months
+		remove_global_variable = gnl_conference_pending
+		remove_global_variable = gnl_conf_reaffirm_weight
+		remove_global_variable = gnl_conf_expand_weight
+		remove_global_variable = gnl_revision_cooldown
+		remove_global_variable = gnl_isolation_cooldown
+		remove_global_variable = gnl_holiday_cooldown
+		remove_global_variable = gnl_naval_holiday_active
+		remove_global_variable = gnl_last_vote_pct_change
+		remove_global_variable = gnl_stability_drift
+		remove_global_variable = gnl_treaty_stability
+		remove_global_variable = gnl_rank1_country
+		remove_global_variable = gnl_rank2_country
+		remove_global_variable = gnl_rank3_country
+		remove_global_variable = gnl_rank4_country
+		remove_global_variable = gnl_rank5_country
+		remove_global_variable = gnl_months_active
+		remove_global_variable = gnl_peaceful_months
+		remove_global_variable = gnl_tier_regime
+		remove_global_variable = gnl_treaty_venue_state
+		remove_global_variable = gnl_treaty_venue_mode
+		remove_global_variable = gnl_venue_selected_flag
+		remove_global_variable = gnl_contained_target
+		remove_global_variable = gnl_base_anchor_mode
+		remove_global_variable = gnl_share_r1
+		remove_global_variable = gnl_share_r2
+		remove_global_variable = gnl_share_r3
+		remove_global_variable = gnl_share_r45
+		remove_global_variable = gnl_share_r6
+		remove_global_variable = gnl_inaugural_protocol
+		remove_global_variable = gnl_crisis_cooldown
+		remove_global_variable = gnl_reapportion_cooldown
+		nte_conference_reset_vars = yes
+		nte_crisis_reset_vars = yes
+		nte_reapportion_reset_vars = yes
+		every_country = {
+			remove_variable = nte_gnl_invited
+			remove_variable = gnl_participating_country
+			remove_variable = nte_joined_notified
+			remove_variable = nte_grace_months
+			remove_variable = nte_global_near_limit_flag
+			remove_variable = nte_global_over_limit_flag
+			remove_variable = nte_locked_tier_ratio
+			remove_variable = nte_locked_tier_rank
+			remove_variable = nte_seat_share
+			remove_variable = nte_voted_reap_flag
+			remove_variable = nte_conf_voted_neg
+			remove_variable = nte_current_tonnage
+			remove_variable = nte_current_legal_limit
+			remove_variable = nte_tonnage_remaining
+			remove_variable = nte_quota_usage_pct
+			remove_variable = nte_qualitative_breach_flag
+			remove_variable = nte_qualitative_panic_sent
+			remove_variable = nte_tonnage_falsification_active
+			remove_variable = nte_falsification_caught_penalty
+			remove_variable = nte_scrapping_program_active
+			remove_variable = nte_voted_revision_flag
+			remove_variable = nte_iso_voted_flag
+			remove_variable = nte_iso_voted_yes
+			remove_variable = nte_mothball_cooldown
+			remove_variable = nte_intel_cooldown
+			remove_variable = nte_falsification_cooldown
+			remove_variable = nte_scrap_cooldown
+			remove_variable = nte_escalator_threat_country
+			remove_variable = nte_escalator_clause_active
+			remove_variable = nte_country_holiday_accepted
+			remove_variable = nte_submarine_protocol_active
+			remove_variable = nte_overhaul_flavor_received
+			remove_variable = nte_exposure_crisis_cooldown
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
+			remove_variable = overhaul_arms_race_paused_by_treaty
+			remove_variable = naval_arms_race_frozen_cd
+			if = {
+				limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
+				remove_variable = nte_capital_count
+				remove_variable = nte_capital_tonnage
+				remove_variable = nte_coastal_def_count
+				remove_variable = nte_coastal_def_tonnage
+				remove_variable = nte_cruiser_count
+				remove_variable = nte_cruiser_tonnage
+				remove_variable = nte_exempt_count
+				remove_variable = nte_heaviest_ship_tonnage
+				remove_variable = nte_raw_tonnage
+				remove_variable = nte_reduction_pct
+				remove_variable = nte_public_reduction_pct
+			}
+			nte_clear_all_global_modifiers = yes
+		}
+	}
+}
+
+# Resolve Quinquennial Conference Two-Stage Weighted Tally
+nte_resolve_quinquennial_conference = {
+	remove_global_variable = gnl_conference_pending
+	if = {
+		limit = {
+			exists = global_var:gnl_conf_expand_weight
+			exists = global_var:gnl_conf_reaffirm_weight
+			global_var:gnl_conf_expand_weight > global_var:gnl_conf_reaffirm_weight
+		}
+		if = {
+			limit = { has_global_variable = gnl_tonnage_base_limit }
+			change_global_variable = { name = gnl_tonnage_base_limit multiply = 1.05 }
+			set_global_variable = {
+				name = gnl_tonnage_base_limit
+				value = {
+					value = global_var:gnl_tonnage_base_limit
+					round = yes
+					max = nte_era_base_limit_max
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+			set_global_variable = { name = gnl_treaty_stability value = 75 }
+		}
+		change_global_variable = { name = gnl_treaty_stability add = -4 }
+		every_country = {
+			limit = { has_variable = gnl_participating_country }
+			nte_update_country_tonnage_vars = yes
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_conf_reaffirm_weight
+			global_var:gnl_conf_reaffirm_weight > 0
+		}
+		if = {
+			limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+			set_global_variable = { name = gnl_treaty_stability value = 75 }
+		}
+		change_global_variable = { name = gnl_treaty_stability add = 3 }
+	}
+	nte_sync_global_stability_bars = yes
+	remove_global_variable = gnl_conf_reaffirm_weight
+	remove_global_variable = gnl_conf_expand_weight
+}
+
+# Resolve Continuous Proportional Revision Vote (-15% to +15% weighted average)
+nte_resolve_revision_vote = {
+	remove_global_variable = gnl_voting_active
+	if = {
+		limit = {
+			exists = global_var:gnl_vote_total_weight
+			global_var:gnl_vote_total_weight > 0
+		}
+		set_local_variable = {
+			name = avg_pct_change
+			value = {
+				value = global_var:gnl_vote_weighted_sum
+				divide = global_var:gnl_vote_total_weight
+			}
+		}
+		set_global_variable = {
+			name = gnl_last_vote_pct_change
+			value = {
+				value = local_var:avg_pct_change
+				round = yes
+			}
+		}
+		set_global_variable = {
+			name = gnl_tonnage_base_limit
+			value = {
+				value = global_var:gnl_tonnage_base_limit
+				multiply = {
+					value = 1
+					add = {
+						value = local_var:avg_pct_change
+						divide = 100
+					}
+				}
+				min = nte_era_base_limit_min
+				max = nte_era_base_limit_max
+				round = yes
+			}
+		}
+	}
+	else = {
+		set_global_variable = { name = gnl_last_vote_pct_change value = 0 }
+	}
+	remove_global_variable = gnl_vote_weighted_sum
+	remove_global_variable = gnl_vote_total_weight
+	remove_global_variable = gnl_voting_months_left
+	nte_assign_locked_tiers = yes
+	every_country = {
+		limit = { has_variable = gnl_participating_country }
+		nte_update_country_tonnage_vars = yes
+		remove_variable = nte_voted_revision_flag
+		trigger_event = { id = nte_global.4 }
+	}
+}
+
+# Resolve Diplomatic Isolation Sanction Vote
+nte_resolve_isolation_vote = {
+	remove_global_variable = gnl_isolation_vote_active
+	remove_global_variable = gnl_isolation_months_left
+	if = {
+		limit = {
+			exists = global_var:gnl_isolation_target
+			global_var:gnl_isolation_target = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+			}
+			exists = global_var:gnl_iso_total_weight
+			global_var:gnl_iso_total_weight > 0
+		}
+		set_local_variable = {
+			name = iso_support_ratio
+			value = {
+				value = global_var:gnl_iso_yes_weight
+				divide = global_var:gnl_iso_total_weight
+			}
+		}
+		if = {
+			limit = { local_var:iso_support_ratio >= 0.75 }
+			global_var:gnl_isolation_target = {
+				add_modifier = { name = nte_isolated_sanction_modifier years = 3 }
+				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
+				if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+				every_country = {
+					limit = { has_variable = nte_iso_voted_yes }
+					change_relations = { country = prev value = -35 }
+				}
+			}
+		}
+	}
+	every_country = {
+		remove_variable = nte_iso_voted_yes
+		remove_variable = nte_iso_voted_flag
+	}
+	remove_global_variable = gnl_iso_yes_weight
+	remove_global_variable = gnl_iso_total_weight
+	remove_global_variable = gnl_isolation_target
+}

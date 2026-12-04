@@ -11,6 +11,7 @@
 	if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
 	if = { limit = { has_modifier = nte_scrap_dividend_modifier } remove_modifier = nte_scrap_dividend_modifier }
 	if = { limit = { has_modifier = nte_submarine_protocol_modifier } remove_modifier = nte_submarine_protocol_modifier }
+	if = { limit = { has_modifier = nte_conference_host_modifier } remove_modifier = nte_conference_host_modifier }
 }
 
 nte_clear_all_bilateral_modifiers = {

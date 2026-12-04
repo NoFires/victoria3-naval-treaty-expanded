@@ -44,17 +44,22 @@
 	scripted_button = nte_btn_bilateral_petition_revision
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_bilateral_widgets.gui"
 		name = "widget_nte_bilateral_portraits"
 		container = "custom_widget_container_je_icon"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
+		name = "widget_nte_tonnage_ledger"
+		container = "custom_widget_container_1"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_decree_grid"
 		container = "custom_widget_container_2"
 	}
@@ -160,17 +165,17 @@ je_nte_bilateral_enforcer = {
 	scripted_button = nte_btn_bilateral_ease_terms
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_bilateral_widgets.gui"
 		name = "widget_nte_bilateral_enforcer_portraits"
 		container = "custom_widget_container_je_icon"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_decree_grid"
 		container = "custom_widget_container_2"
 	}

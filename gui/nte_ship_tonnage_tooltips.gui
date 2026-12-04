@@ -1,0 +1,816 @@
+﻿types nte_ship_tonnage_tooltip_types
+{
+	# Live single-ship treated tonnage inline badge (expects ShipTemplate in datacontext)
+	type nte_ship_template_tonnage_inline = flowcontainer {
+		ignoreinvisible = yes
+
+		# Coastal Defense Ship (Base 14)
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_coastal"
+		}
+
+		# Capital Ships (excl. Coastal Defense)
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_monitor"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_ship_of_the_line"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_early_ironclad"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_modern_ironclad"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_pre_dreadnought"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_dreadnought"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_super_dreadnought"
+		}
+		textbox = {
+			visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought'))))))))))]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_cap_other"
+		}
+
+		# Cruisers - Standard (not triggering +8t heavy cruiser surcharge)
+		flowcontainer = {
+			ignoreinvisible = yes
+			visible = "[Not(Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1600'))))))]"
+
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_frigate"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_iron_frigate"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_protected_cruiser"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_armored_cruiser"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_light_cruiser"
+			}
+			textbox = {
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))))))))]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_cru_other"
+			}
+		}
+
+		# Cruisers - Heavy Treaty Cruiser Surcharge (+8t)
+		flowcontainer = {
+			ignoreinvisible = yes
+			visible = "[Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1600')))))]"
+
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_frigate_heavy"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_iron_frigate_heavy"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_protected_cruiser_heavy"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_armored_cruiser_heavy"
+			}
+			textbox = {
+				visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_light_cruiser_heavy"
+			}
+			textbox = {
+				visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))))))))]"
+				autoresize = yes
+				align = right|nobaseline
+				using = tooltip_font
+				text = "nte_ship_ton_inline_cru_other_heavy"
+			}
+		}
+
+		# Aviation Cruisers (no heavy cruiser surcharge)
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_seaplane_tender"
+		}
+		textbox = {
+			visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_aircraft_carrier"
+		}
+
+		# Exempt Ships
+		textbox = {
+			visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship'), EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship'))))]"
+			autoresize = yes
+			align = right|nobaseline
+			using = tooltip_font
+			text = "nte_ship_ton_inline_exempt"
+		}
+	}
+
+	# Unified Single-Ship Tonnage Breakdown Card (embedded in FancyTooltip_Ship & FancyTooltip_ShipTemplate)
+	type nte_ship_template_tonnage_card = flowcontainer {
+		visible = "[GetGlobalVariable('nte_mod_loaded').IsSet]"
+		direction = vertical
+		spacing = 4
+		margin_top = 4
+		ignoreinvisible = yes
+
+		tooltip_divider = {}
+
+		flowcontainer = {
+			direction = vertical
+			using = tooltip_segment_background
+			using = tooltip_segment_margin
+			spacing = 4
+			ignoreinvisible = yes
+
+			# Card Header Row
+			widget = {
+				size = { 496 24 }
+				hbox = {
+					spacing = 6
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						align = left|nobaseline
+						elide = right
+						using = tooltip_font
+						text = "nte_ship_card_header"
+					}
+					nte_ship_template_tonnage_inline = {}
+				}
+			}
+
+			# Exempt vessel single-line notice
+			custom_tooltip_textbox_fixed_width = {
+				visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship'), EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship'))))]"
+				text = "nte_ship_card_exempt_notice"
+			}
+
+			# Itemized Displacement Components (for counted vessels)
+			flowcontainer = {
+				direction = vertical
+				spacing = 2
+				ignoreinvisible = yes
+				visible = "[Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))]"
+
+				# 1. Class Base Tonnage
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_ship_card_base_l"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_10"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_12"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_14"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_18"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_24"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_30"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_40"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_55"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_monitor')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_ship_of_the_line')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_modern_ironclad')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_pre_dreadnought')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_dreadnought')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_super_dreadnought'))))))))))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_20"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_3"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_5"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_6"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_8"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_9"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_13"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_22"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_iron_frigate')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_protected_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_armored_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_light_cruiser')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')))))))))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_base_r_6"
+						}
+					}
+				}
+
+				# 2. Structural Durability (HP) Premium
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_ship_card_hp_l"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_hp_r_coastal"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_hp_r_capital"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_hp_r_cruiser"
+						}
+					}
+				}
+
+				# 3. Armor Belt Thickness Premium
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_ship_card_armor_l"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_armor_r_coastal"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_armor_r_capital"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_armor_r_cruiser"
+						}
+					}
+				}
+
+				# 4. Armament & Slipway Cost Premium
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_ship_card_cost_l"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_cost_r_coastal"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_cost_r_capital"
+						}
+						textbox = {
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_type_cruisers')]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_cost_r_cruiser"
+						}
+					}
+				}
+
+				# 5a. Treaty Heavy Cruiser Surcharge (+8t) when active
+				widget = {
+					size = { 496 22 }
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1600'))))))))] "
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_ship_card_surcharge_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_surcharge_r"
+						}
+					}
+				}
+
+				# 5b. Jeune Ecole note on compliant cruisers
+				custom_tooltip_textbox_fixed_width = {
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), Not(And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender')), Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1600')))))))))]"
+					text = "nte_ship_card_jeune_note"
+				}
+
+				divider_clean = {}
+
+				# 6. Main Gun Firepower Reference & Qualitative Redline Status
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ship_card_caliber_ref"
+				}
+
+				# Capital ship redline status (excl. Coastal Defense)
+				flowcontainer = {
+					direction = vertical
+					spacing = 2
+					ignoreinvisible = yes
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+
+					custom_tooltip_textbox_fixed_width = {
+						visible = "[Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)8000'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)430'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)7800')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)6800'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)410'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)4200')))))]"
+						text = "nte_ship_card_redline_cap_breach"
+					}
+					custom_tooltip_textbox_fixed_width = {
+						visible = "[Not(Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)8000'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)430'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)7800')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)6800'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)410'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)4200'))))))]"
+						text = "nte_ship_card_redline_cap_ok"
+					}
+					custom_tooltip_textbox_fixed_width = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHullDamage, '(CFixedPoint)450')]"
+						text = "nte_ship_card_caliber_cap_warn"
+					}
+				}
+
+				# Cruiser redline status (excl. Carriers & Tenders)
+				flowcontainer = {
+					direction = vertical
+					spacing = 2
+					ignoreinvisible = yes
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_aircraft_carrier')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_seaplane_tender'))))]"
+
+					custom_tooltip_textbox_fixed_width = {
+						visible = "[Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1600')))))]"
+						text = "nte_ship_card_redline_cru_breach"
+					}
+					custom_tooltip_textbox_fixed_width = {
+						visible = "[Not(Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)2400')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)300'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1600'))))))]"
+						text = "nte_ship_card_redline_cru_ok"
+					}
+					custom_tooltip_textbox_fixed_width = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHullDamage, '(CFixedPoint)320')]"
+						text = "nte_ship_card_caliber_cru_warn"
+					}
+				}
+			}
+		}
+	}
+
+	# Base Nested Country Ship-Category Drill-Down Tooltip (expects Country in datacontext)
+	type nte_fancy_tooltip_country_ship_group = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.56 0.45 0.24 1 }
+		}
+
+		blockoverride "icon_texture" {
+			block "ship_group_icon" {
+				texture = "gfx/interface/icons/ships/ship_category/ship_group_capital_ships.dds"
+			}
+		}
+
+		blockoverride "name" {
+			block "ship_group_title" {
+				text = "nte_ship_group_tt_capitals_title"
+			}
+		}
+
+		blockoverride "type" {
+			text = "nte_ship_group_tt_type"
+		}
+
+		blockoverride "tooltip_content_after" {
+			custom_tooltip_textbox_fixed_width = {
+				block "ship_group_summary" {
+					text = "nte_ship_group_tt_capitals_summary"
+				}
+			}
+
+			# Section 1: Active Ship Classes (Hover -> FancyTooltip_ShipTemplate -> nte_ship_template_tonnage_card)
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 3
+				ignoreinvisible = yes
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ship_group_tt_sec_classes"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					block "empty_state_visible" {
+						visible = no
+					}
+					text = "nte_ship_group_tt_empty"
+				}
+
+				flowcontainer = {
+					direction = vertical
+					spacing = 2
+					ignoreinvisible = yes
+					datamodel = "[Country.GetShipList.GetShipTemplates]"
+
+					item = {
+						widget = {
+							size = { 496 24 }
+							using = tooltip_se
+							block "template_filter" {}
+							tooltipwidget = {
+								FancyTooltip_ShipTemplate = {}
+							}
+
+							hbox = {
+								spacing = 6
+								icon = {
+									size = { 20 20 }
+									texture = "[ShipTemplate.GetType.GetProfileTexture]"
+								}
+								textbox = {
+									layoutpolicy_horizontal = expanding
+									size = { 0 22 }
+									align = left|nobaseline
+									elide = right
+									using = tooltip_font
+									text = "nte_ship_group_tt_class_row"
+								}
+								nte_ship_template_tonnage_inline = {}
+							}
+						}
+					}
+				}
+			}
+
+			# Section 2: Commissioned Warships Roster (Scrollable, Hover -> FancyTooltip_Ship -> nte_ship_template_tonnage_card)
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 3
+				ignoreinvisible = yes
+				margin_top = 4
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ship_group_tt_sec_ships"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					block "empty_state_visible" {
+						visible = no
+					}
+					text = "nte_ship_group_tt_empty"
+				}
+
+				scrollarea = {
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = preferred
+					maximumsize = { 496 210 }
+					scrollbarpolicy_horizontal = always_off
+
+					scrollbar_vertical = {
+						using = vertical_scrollbar
+					}
+
+					scrollwidget = {
+						flowcontainer = {
+							direction = vertical
+							spacing = 2
+							ignoreinvisible = yes
+							datamodel = "[Country.GetShipList.GetShips]"
+
+							item = {
+								widget = {
+									size = { 482 22 }
+									using = tooltip_se
+									block "ship_filter" {}
+									tooltipwidget = {
+										FancyTooltip_Ship = {}
+									}
+
+									hbox = {
+										spacing = 6
+										textbox = {
+											layoutpolicy_horizontal = expanding
+											size = { 0 20 }
+											align = left|nobaseline
+											elide = right
+											using = tooltip_font
+											text = "nte_ship_group_tt_ship_row"
+										}
+										nte_ship_template_tonnage_inline = {
+											datacontext = "[Ship.GetTemplate]"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
+			custom_tooltip_textbox_fixed_width = {
+				margin_top = 6
+				default_format = "#lore"
+				text = "nte_ship_group_tt_footer"
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_country_capitals = nte_fancy_tooltip_country_ship_group {
+		blockoverride "ship_group_icon" {
+			texture = "gfx/interface/icons/ships/ship_category/ship_group_capital_ships.dds"
+		}
+		blockoverride "ship_group_title" {
+			text = "nte_ship_group_tt_capitals_title"
+		}
+		blockoverride "ship_group_summary" {
+			text = "nte_ship_group_tt_capitals_summary"
+		}
+		blockoverride "empty_state_visible" {
+			visible = "[LessThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('nte_capital_count').GetValue, '(CFixedPoint)0')]"
+		}
+		blockoverride "template_filter" {
+			visible = "[And(GreaterThan_int32(Country.GetShipList.GetNumShipsOfTemplate(ShipTemplate.Self), '(int32)0'), And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship'))))]"
+		}
+		blockoverride "ship_filter" {
+			visible = "[And(EqualTo_string(Ship.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(EqualTo_string(Ship.GetType.GetIDString, 'ship_type_coastal_defense_ship')))]"
+		}
+	}
+
+	type nte_fancy_tooltip_country_coastal = nte_fancy_tooltip_country_ship_group {
+		blockoverride "ship_group_icon" {
+			texture = "gfx/interface/icons/ships/ship_category/ship_group_capital_ships.dds"
+		}
+		blockoverride "ship_group_title" {
+			text = "nte_ship_group_tt_coastal_title"
+		}
+		blockoverride "ship_group_summary" {
+			text = "nte_ship_group_tt_coastal_summary"
+		}
+		blockoverride "empty_state_visible" {
+			visible = "[LessThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('nte_coastal_def_count').GetValue, '(CFixedPoint)0')]"
+		}
+		blockoverride "template_filter" {
+			visible = "[And(GreaterThan_int32(Country.GetShipList.GetNumShipsOfTemplate(ShipTemplate.Self), '(int32)0'), EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_coastal_defense_ship'))]"
+		}
+		blockoverride "ship_filter" {
+			visible = "[EqualTo_string(Ship.GetType.GetIDString, 'ship_type_coastal_defense_ship')]"
+		}
+	}
+
+	type nte_fancy_tooltip_country_cruisers = nte_fancy_tooltip_country_ship_group {
+		blockoverride "ship_group_icon" {
+			texture = "gfx/interface/icons/ships/ship_category/ship_group_cruisers.dds"
+		}
+		blockoverride "ship_group_title" {
+			text = "nte_ship_group_tt_cruisers_title"
+		}
+		blockoverride "ship_group_summary" {
+			text = "nte_ship_group_tt_cruisers_summary"
+		}
+		blockoverride "empty_state_visible" {
+			visible = "[LessThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('nte_cruiser_count').GetValue, '(CFixedPoint)0')]"
+		}
+		blockoverride "template_filter" {
+			visible = "[And(GreaterThan_int32(Country.GetShipList.GetNumShipsOfTemplate(ShipTemplate.Self), '(int32)0'), And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))]"
+		}
+		blockoverride "ship_filter" {
+			visible = "[And(EqualTo_string(Ship.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(EqualTo_string(Ship.GetType.GetIDString, 'ship_type_early_troop_ship')), Not(EqualTo_string(Ship.GetType.GetIDString, 'ship_type_troop_ship'))))]"
+		}
+	}
+
+	type nte_fancy_tooltip_country_exempt = nte_fancy_tooltip_country_ship_group {
+		blockoverride "ship_group_icon" {
+			texture = "gfx/interface/icons/ships/ship_category/ship_group_torpedo_craft.dds"
+		}
+		blockoverride "ship_group_title" {
+			text = "nte_ship_group_tt_exempt_title"
+		}
+		blockoverride "ship_group_summary" {
+			text = "nte_ship_group_tt_exempt_summary"
+		}
+		blockoverride "empty_state_visible" {
+			visible = "[LessThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('nte_exempt_count').GetValue, '(CFixedPoint)0')]"
+		}
+		blockoverride "template_filter" {
+			visible = "[And(GreaterThan_int32(Country.GetShipList.GetNumShipsOfTemplate(ShipTemplate.Self), '(int32)0'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_early_troop_ship'), EqualTo_string(ShipTemplate.GetType.GetIDString, 'ship_type_troop_ship')))))]"
+		}
+		blockoverride "ship_filter" {
+			visible = "[Or(EqualTo_string(Ship.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Or(EqualTo_string(Ship.GetType.GetGroup.GetKey, 'ship_group_supply_ships'), Or(EqualTo_string(Ship.GetType.GetIDString, 'ship_type_early_troop_ship'), EqualTo_string(Ship.GetType.GetIDString, 'ship_type_troop_ship'))))]"
+		}
+	}
+}

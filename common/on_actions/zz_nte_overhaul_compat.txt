@@ -38,8 +38,9 @@ nte_overhaul_compat_pulse = {
 							ship_group = ship_group:ship_group_capital_ships
 							NOT = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
 							OR = {
-								hit_points >= 8000
-								power_projection >= 680
+								nte_ship_max_hp >= 8000
+								armor >= 430
+								nte_ship_build_cost >= 7800
 							}
 						}
 					}
@@ -54,6 +55,10 @@ nte_overhaul_compat_pulse = {
 nte_overhaul_startup_scan = {
 	effect = {
 		if = {
+			limit = { NOT = { has_global_variable = nte_mod_loaded } }
+			set_global_variable = nte_mod_loaded
+		}
+		if = {
 			limit = {
 				NOT = { has_global_variable = nte_naval_overhaul_detected }
 				# Overhaul sets this on game start; monthly scan covers load-order races.
@@ -66,6 +71,10 @@ nte_overhaul_startup_scan = {
 
 nte_overhaul_monthly_scan = {
 	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = nte_mod_loaded } }
+			set_global_variable = nte_mod_loaded
+		}
 		if = {
 			limit = {
 				NOT = { has_global_variable = nte_naval_overhaul_detected }
@@ -112,8 +121,9 @@ nte_overhaul_monthly_scan = {
 							ship_group = ship_group:ship_group_capital_ships
 							NOT = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
 							OR = {
-								hit_points >= 8000
-								power_projection >= 680
+								nte_ship_max_hp >= 8000
+								armor >= 430
+								nte_ship_build_cost >= 7800
 							}
 						}
 					}

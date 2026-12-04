@@ -1,0 +1,533 @@
+﻿# Naval Treaty Expanded - Rich FancyTooltip types (auto-loaded globally)
+
+types nte_tooltip_types
+{
+	type nte_fancy_tooltip_decree = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.56 0.45 0.24 1 }
+		}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/event_icons/event_scales.dds"
+		}
+
+		blockoverride "name" {
+			text = "[ScriptedButton.GetName]"
+		}
+
+		blockoverride "type" {
+			text = "nte_tt_type_admiralty_order"
+		}
+
+		blockoverride "tooltip_content_after" {
+			flowcontainer = {
+				spacing = 6
+				margin = { 10 4 }
+				margin_bottom = 8
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.36 0.36 0.36 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				icon = {
+					visible = "[ScriptedButton.IsPossible]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+				}
+
+				icon = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+				}
+
+				textbox = {
+					visible = "[ScriptedButton.IsPossible]"
+					autoresize = yes
+					align = nobaseline
+					using = tooltip_font
+					text = "nte_decree_ready"
+				}
+
+				textbox = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					autoresize = yes
+					align = nobaseline
+					using = tooltip_font
+					text = "nte_decree_blocked"
+				}
+			}
+
+			custom_tooltip_textbox_with_empty_line_fixed_width = {
+				visible = "[Not(StringIsEmpty(ScriptedButton.GetDesc))]"
+				text = "[ScriptedButton.GetDesc]"
+			}
+
+			flowcontainer = {
+				visible = "[Not(StringIsEmpty(ScriptedButton.GetPossibleDesc))]"
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_tt_sec_requirements"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "[ScriptedButton.GetPossibleDesc]"
+				}
+			}
+
+			tooltip_divider = {}
+
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_tt_sec_effects"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "[ScriptedButton.GetEffectDesc]"
+				}
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_signatory_seat = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = "[Country.GetMapColor]"
+		}
+
+		blockoverride "replace_icon" {
+			small_flag_no_interact = {
+				parentanchor = center
+			}
+		}
+
+		blockoverride "icon_background_texture" {}
+		blockoverride "icon_frame" {}
+
+		blockoverride "tooltip_icon_position" {
+			position = { 11 3 }
+		}
+
+		blockoverride "header_text_margin_left" {
+			margin_left = 72
+		}
+
+		blockoverride "name" {
+			text = "[Country.GetNameNoFormatting]"
+		}
+
+		blockoverride "type" {
+			text = "nte_seat_tt_standing_type"
+		}
+
+		blockoverride "go_to_button_visibility" {
+			visible = "[Country.IsValid]"
+		}
+
+		blockoverride "go_to_button_properties" {
+			onclick = "[InformationPanelBar.OpenCountryPanel(Country.Self)]"
+		}
+
+		blockoverride "tooltip_content_after" {
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin_first
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_seat_tt_summary"
+				}
+			}
+
+			tooltip_divider = {}
+
+			widget = {
+				size = { 500 26 }
+				using = tooltip_se
+				tooltipwidget = {
+					nte_fancy_tooltip_country_capitals = {}
+				}
+				background = {
+					using = dark_area
+					alpha = 0.28
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 10 0 }
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						align = left|nobaseline
+						elide = right
+						using = tooltip_font
+						text = "nte_seat_tt_cap_l"
+					}
+					textbox = {
+						autoresize = yes
+						align = right|nobaseline
+						using = tooltip_font
+						text = "nte_seat_tt_cap_r"
+					}
+				}
+			}
+
+			widget = {
+				size = { 500 26 }
+				using = tooltip_se
+				tooltipwidget = {
+					nte_fancy_tooltip_country_coastal = {}
+				}
+				background = {
+					using = dark_area
+					alpha = 0.14
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 10 0 }
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						align = left|nobaseline
+						elide = right
+						using = tooltip_font
+						text = "nte_seat_tt_coastal_l"
+					}
+					textbox = {
+						autoresize = yes
+						align = right|nobaseline
+						using = tooltip_font
+						text = "nte_seat_tt_coastal_r"
+					}
+				}
+			}
+
+			widget = {
+				size = { 500 26 }
+				using = tooltip_se
+				tooltipwidget = {
+					nte_fancy_tooltip_country_cruisers = {}
+				}
+				background = {
+					using = dark_area
+					alpha = 0.28
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 10 0 }
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						align = left|nobaseline
+						elide = right
+						using = tooltip_font
+						text = "nte_seat_tt_cru_l"
+					}
+					textbox = {
+						autoresize = yes
+						align = right|nobaseline
+						using = tooltip_font
+						text = "nte_seat_tt_cru_r"
+					}
+				}
+			}
+
+			widget = {
+				size = { 500 26 }
+				using = tooltip_se
+				tooltipwidget = {
+					nte_fancy_tooltip_country_exempt = {}
+				}
+				background = {
+					using = dark_area
+					alpha = 0.14
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 10 0 }
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						align = left|nobaseline
+						elide = right
+						using = tooltip_font
+						text = "nte_seat_tt_exempt_l"
+					}
+					textbox = {
+						autoresize = yes
+						align = right|nobaseline
+						using = tooltip_font
+						text = "nte_seat_tt_exempt_r"
+					}
+				}
+			}
+
+			tooltip_divider = {}
+
+			custom_tooltip_2_columns = {
+				blockoverride "left_column" {
+					custom_tooltip_textbox_column_width = {
+						text = "nte_seat_tt_heaviest"
+					}
+				}
+				blockoverride "right_column" {
+					custom_tooltip_textbox_column_width = {
+						text = "nte_seat_tt_public_red"
+					}
+				}
+			}
+
+			custom_tooltip_textbox_fixed_width = {
+				margin_top = 8
+				default_format = "#lore"
+				text = "nte_seat_tt_footer"
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_vacant_seat = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.45 0.42 0.36 1 }
+		}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/event_icons/event_scales.dds"
+		}
+
+		blockoverride "name" {
+			text = "nte_rank_tt_vacant_title"
+		}
+
+		blockoverride "type" {
+			text = "nte_tt_type_treaty_roll"
+		}
+
+		blockoverride "tooltip_content_after" {
+			custom_tooltip_textbox_fixed_width = {
+				text = "nte_rank_tt_vacant_body"
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_ledger = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.28 0.44 0.58 1 }
+		}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/generic_icons/flotillas.dds"
+		}
+
+		blockoverride "name" {
+			text = "nte_ledger_tt_title"
+		}
+
+		blockoverride "type" {
+			text = "nte_tt_type_admiralty_rules"
+		}
+
+		blockoverride "tooltip_content_after" {
+			flowcontainer = {
+				direction = vertical
+				datacontext = "[JournalEntry.GetCountry]"
+				using = tooltip_segment_background
+				using = tooltip_segment_margin_first
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ledger_tt_raw"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ledger_tt_red"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ledger_tt_final"
+				}
+			}
+
+			tooltip_divider = {}
+
+			# Interactive ship category drill-downs (reusing unified country fleet tooltips)
+			flowcontainer = {
+				direction = vertical
+				datacontext = "[JournalEntry.GetCountry]"
+				spacing = 2
+
+				widget = {
+					size = { 500 26 }
+					using = tooltip_se
+					tooltipwidget = {
+						nte_fancy_tooltip_country_capitals = {}
+					}
+					background = {
+						using = dark_area
+						alpha = 0.28
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 10 0 }
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 22 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_seat_tt_cap_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_cap_r"
+						}
+					}
+				}
+
+				widget = {
+					size = { 500 26 }
+					using = tooltip_se
+					tooltipwidget = {
+						nte_fancy_tooltip_country_coastal = {}
+					}
+					background = {
+						using = dark_area
+						alpha = 0.14
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 10 0 }
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 22 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_seat_tt_coastal_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_coastal_r"
+						}
+					}
+				}
+
+				widget = {
+					size = { 500 26 }
+					using = tooltip_se
+					tooltipwidget = {
+						nte_fancy_tooltip_country_cruisers = {}
+					}
+					background = {
+						using = dark_area
+						alpha = 0.28
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 10 0 }
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 22 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_seat_tt_cru_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_cru_r"
+						}
+					}
+				}
+
+				widget = {
+					size = { 500 26 }
+					using = tooltip_se
+					tooltipwidget = {
+						nte_fancy_tooltip_country_exempt = {}
+					}
+					background = {
+						using = dark_area
+						alpha = 0.14
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 10 0 }
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 22 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_seat_tt_exempt_l"
+						}
+						textbox = {
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_exempt_r"
+						}
+					}
+				}
+			}
+
+			tooltip_divider = {}
+
+			flowcontainer = {
+				direction = vertical
+				datacontext = "[JournalEntry.GetCountry]"
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 4
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ledger_tt_surcharges"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					default_format = "#lore"
+					text = "[Country.GetCustom('nte_qualitative_rule_desc')]"
+				}
+			}
+
+			custom_tooltip_textbox_fixed_width = {
+				margin_top = 6
+				default_format = "#lore"
+				text = "nte_ledger_tt_hover_tip"
+			}
+		}
+	}
+}

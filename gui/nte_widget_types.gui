@@ -1,0 +1,301 @@
+﻿# Naval Treaty Expanded - Shared Journal Entry widget templates (auto-loaded globally)
+@nte_ladder_width = 508
+
+types nte_widget_types
+{
+	type nte_ladder_header = widget {
+		size = { @nte_ladder_width 26 }
+
+		textbox = {
+			size = { 100% 100% }
+			align = nobaseline
+			fontsize = 16
+			default_format = "#title"
+			block "header_text" {}
+		}
+	}
+
+	type nte_ladder_row = widget {
+		size = { 496 31 }
+		parentanchor = hcenter
+		block "row_tooltip" {}
+
+		background = {
+			using = dark_area
+			block "row_bg_alpha" {
+				alpha = 0.24
+			}
+		}
+
+		# Warm antique brass left-gradient ribbon marks the viewing country's seat.
+		background = {
+			block "self_visible" {}
+			texture = "gfx/interface/backgrounds/white.dds"
+			color = { 0.78 0.62 0.28 1.0 }
+			alpha = 0.28
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = alphamultiply
+				texture = "gfx/interface/masks/fade_horizontal_left.dds"
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 14 0 }
+			spacing = 8
+
+			widget = {
+				size = { 27 18 }
+
+				tiny_flag = {
+					block "flag_visible" {}
+					block "flag_datacontext" {}
+					block "flag_tooltip_override" {}
+				}
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 24 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 15
+				block "row_label" {}
+			}
+
+			textbox = {
+				autoresize = yes
+				minimumsize = { 120 0 }
+				align = right|nobaseline
+				fontsize = 15
+				block "row_nums" {}
+			}
+		}
+	}
+
+	# Victorian Admiralty decree card (parchment-tinted dark frame, gradient header, inset status pill, action button).
+	type nte_decree_card = widget {
+		size = { 250 118 }
+		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
+		tooltipwidget = {
+			nte_fancy_tooltip_decree = {}
+		}
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.28
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			visible = "[ScriptedButton.HasIcon]"
+			alpha = 0.24
+			using = top_illu_properties
+			texture = "[ScriptedButton.GetIcon]"
+		}
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 6 6 }
+			spacing = 4
+
+			default_header_clean = {
+				blockoverride "size" {
+					layoutpolicy_horizontal = expanding
+					size = { 0 32 }
+				}
+				blockoverride "text_mod" {
+					max_width = 230
+				}
+				blockoverride "margin" {
+					margin = { 6 0 }
+				}
+				blockoverride "header_background" {
+					background = {
+						color = { 0.0 0.0 0.0 1.0 }
+						alpha = 0.34
+						using = entry_bg_mask_top
+						texture = "gfx/interface/backgrounds/white.dds"
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+							texture = "gfx/interface/masks/fade_vertical_top.dds"
+						}
+					}
+				}
+				blockoverride "text_size" {
+					fontsize = 15
+				}
+				blockoverride "text" {
+					raw_text = "#b [ScriptedButton.GetName]#!"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 4 2 }
+
+				expand = {}
+
+				flowcontainer = {
+					spacing = 5
+					margin = { 8 3 }
+
+					background = {
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.42 0.42 0.42 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					icon = {
+						visible = "[ScriptedButton.IsPossible]"
+						size = { 16 16 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+					}
+
+					icon = {
+						visible = "[Not(ScriptedButton.IsPossible)]"
+						size = { 16 16 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+					}
+
+					textbox = {
+						visible = "[ScriptedButton.IsPossible]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_decree_ready"
+					}
+
+					textbox = {
+						visible = "[Not(ScriptedButton.IsPossible)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_decree_blocked"
+					}
+				}
+
+				expand = {}
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			button = {
+				size = { 226 31 }
+				using = default_button_action
+				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
+				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
+				tooltipwidget = {
+					nte_fancy_tooltip_decree = {}
+				}
+
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 15
+					text = "nte_decree_enact"
+				}
+			}
+		}
+	}
+
+	# Compact Victorian illustrated header banner for linked treaty offices
+	type nte_office_banner = widget {
+		size = { 510 116 }
+
+		background = {
+			using = entry_bg_fancy_dark
+			margin = { 2 0 }
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.22
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			margin = { 4 2 }
+			alpha = 0.50
+			using = top_illu_properties
+			block "banner_texture" {
+				texture = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+			}
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 494 42 }
+			position = { 0 -6 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 16 0 }
+				spacing = 8
+
+				tiny_flag = {
+					block "banner_flag_datacontext" {
+						datacontext = "[JournalEntry.GetCountry]"
+					}
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 26 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 15
+					block "banner_left_text" {}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 15
+					block "banner_right_text" {}
+				}
+			}
+		}
+	}
+}

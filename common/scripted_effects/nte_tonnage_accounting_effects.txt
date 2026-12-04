@@ -1,0 +1,153 @@
+﻿# Ship Tonnage Ledger Breakdown & Quota Synchronization
+
+# Single-pass fleet tonnage breakdown (zeros extra ship loops)
+nte_compute_tonnage_breakdown = {
+	set_variable = { name = nte_capital_count value = 0 }
+	set_variable = { name = nte_capital_tonnage value = 0 }
+	set_variable = { name = nte_coastal_def_count value = 0 }
+	set_variable = { name = nte_coastal_def_tonnage value = 0 }
+	set_variable = { name = nte_cruiser_count value = 0 }
+	set_variable = { name = nte_cruiser_tonnage value = 0 }
+	set_variable = { name = nte_exempt_count value = 0 }
+	set_local_variable = { name = max_ship_tons value = 0 }
+
+	every_scope_ship = {
+		set_local_variable = {
+			name = ship_tons
+			value = nte_single_ship_effective_tonnage
+		}
+		if = {
+			limit = { local_var:ship_tons > local_var:max_ship_tons }
+			set_local_variable = { name = max_ship_tons value = local_var:ship_tons }
+		}
+		if = {
+			limit = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
+			prev = {
+				change_variable = { name = nte_coastal_def_count add = 1 }
+				change_variable = { name = nte_coastal_def_tonnage add = local_var:ship_tons }
+			}
+		}
+		else_if = {
+			limit = { ship_group = ship_group:ship_group_capital_ships }
+			prev = {
+				change_variable = { name = nte_capital_count add = 1 }
+				change_variable = { name = nte_capital_tonnage add = local_var:ship_tons }
+			}
+		}
+		else_if = {
+			limit = {
+				ship_group = ship_group:ship_group_cruisers
+				NOR = {
+					is_ship_type = ship_type:ship_type_early_troop_ship
+					is_ship_type = ship_type:ship_type_troop_ship
+				}
+			}
+			prev = {
+				change_variable = { name = nte_cruiser_count add = 1 }
+				change_variable = { name = nte_cruiser_tonnage add = local_var:ship_tons }
+			}
+		}
+		else = {
+			prev = {
+				change_variable = { name = nte_exempt_count add = 1 }
+			}
+		}
+	}
+
+	set_variable = {
+		name = nte_raw_tonnage
+		value = {
+			value = var:nte_capital_tonnage
+			add = var:nte_coastal_def_tonnage
+			add = var:nte_cruiser_tonnage
+		}
+	}
+	set_variable = {
+		name = nte_current_tonnage
+		value = {
+			value = var:nte_raw_tonnage
+			multiply = nte_tonnage_reduction_factor
+			round = yes
+		}
+	}
+	set_variable = {
+		name = nte_cached_tonnage
+		value = var:nte_current_tonnage
+		months = 2
+	}
+	set_variable = {
+		name = nte_reduction_pct
+		value = {
+			value = 1.0
+			subtract = nte_tonnage_reduction_factor
+			multiply = 100
+			round = yes
+		}
+	}
+	set_variable = { name = nte_public_reduction_pct value = 0 }
+	if = {
+		limit = { has_modifier = nte_mothballed_fleet_modifier }
+		change_variable = { name = nte_public_reduction_pct add = 18 }
+	}
+	if = {
+		limit = { has_variable = nte_scrapping_program_active }
+		change_variable = { name = nte_public_reduction_pct add = 12 }
+	}
+	set_variable = {
+		name = nte_public_reduction_pct
+		value = {
+			value = var:nte_public_reduction_pct
+			max = 30
+		}
+	}
+	set_variable = { name = nte_capital_tonnage value = { value = var:nte_capital_tonnage round = yes } }
+	set_variable = { name = nte_coastal_def_tonnage value = { value = var:nte_coastal_def_tonnage round = yes } }
+	set_variable = { name = nte_cruiser_tonnage value = { value = var:nte_cruiser_tonnage round = yes } }
+	set_variable = { name = nte_raw_tonnage value = { value = var:nte_raw_tonnage round = yes } }
+	set_variable = { name = nte_heaviest_ship_tonnage value = { value = local_var:max_ship_tons round = yes } }
+}
+
+nte_sync_quota_vars_only = {
+	if = {
+		limit = {
+			NOT = { has_variable = nte_seat_share }
+			has_variable = nte_locked_tier_ratio
+		}
+		set_variable = {
+			name = nte_seat_share
+			value = {
+				value = var:nte_locked_tier_ratio
+				multiply = 30
+				round = yes
+				divide = 10
+			}
+		}
+	}
+	set_variable = {
+		name = nte_current_legal_limit
+		value = nte_global_legal_limit
+	}
+	set_variable = {
+		name = nte_tonnage_remaining
+		value = {
+			value = var:nte_current_legal_limit
+			subtract = var:nte_current_tonnage
+		}
+	}
+	set_variable = {
+		name = nte_quota_usage_pct
+		value = nte_personal_quota_usage_pct
+	}
+	je:global_naval_limitation_union ?= {
+		set_bar_progress = {
+			value = prev.var:nte_quota_usage_pct
+			name = nte_personal_quota_bar
+		}
+	}
+}
+
+# Refresh O(1) tonnage cache and country quota vars
+nte_update_country_tonnage_vars = {
+	nte_compute_tonnage_breakdown = yes
+	nte_sync_quota_vars_only = yes
+}

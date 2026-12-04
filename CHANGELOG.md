@@ -2,6 +2,20 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.2] - 2026-12-04
+
+### Added
+- Multi-round Founding Naval Conference, Charter Re-apportionment Conference, and Emergency Crisis Council when top signatories withdraw, supporting Chair election weighted by effective naval tonnage, Chair-selected historical conference venue and dynamic treaty naming (London, coastal naval port, The Hague, or Geneva Naval Treaty), fast-track accords, and clause-by-clause yardstick and per-seat ratio negotiation (including Seat 1 containment caps).
+- Unified single-ship treaty displacement cards embedded cleanly inside both FancyTooltip_Ship and FancyTooltip_ShipTemplate (via minimal +6-line gui/custom_tooltip.gui override), plus nested country warship category drill-down tooltips (Capital Ships, Coastal Defense, Cruisers & Carriers, Exempt Craft) across the Signatory Seat tooltip, revamped Admiralty Ledger tooltip, and Journal Entry ledger rows.
+- Custom joint-mod main-menu DLC medallion (dlc_nte_overhaul) with dedicated Admiralty artwork when paired with Iron & Steam: Naval Overhaul.
+
+### Changed
+- Replaced naval power projection in treaty displacement accounting and single-ship qualitative redlines with Hull Class Base + Structural Durability (Max HP) + Armor Belt Thickness + Armament/Slipway Build Cost, plus live main-gun firepower caliber advisories (>16-inch capitals, >8-inch heavy cruisers).
+- Reorganized monolithic scripts, events, GUI widgets, and localization into modular domain-grouped files; rewrote all event prose, tooltip cards, and conference labels in historical Victorian register.
+
+### Fixed
+- Fixed missing Country datacontext error (nte_standing_tier1 rendering empty parentheses in ratification events) and resolved localization and GUI static warnings for clean error.log execution.
+
 ## [v0.2.1] - 2026-12-01
 
 ### Added

@@ -1,0 +1,441 @@
+﻿# Treaty Quota Utilization, Vote Weights & Fiscal Acceptance Values
+
+# Mixed voting weight: Base seat vote (20) + 0.5 * Effective Tonnage (min 20, max 400)
+nte_country_vote_weight = {
+	value = 20
+	if = {
+		limit = { has_variable = nte_current_tonnage }
+		add = {
+			value = var:nte_current_tonnage
+			multiply = 0.5
+		}
+	}
+	else = {
+		add = {
+			value = nte_country_effective_tonnage
+			multiply = 0.5
+		}
+	}
+	if = {
+		limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+		multiply = 1.15
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					exists = global_var:global_gnl_chair_country
+					this = global_var:global_gnl_chair_country
+				}
+				AND = {
+					exists = global_var:gnl_prep_chair
+					this = global_var:gnl_prep_chair
+				}
+			}
+		}
+		multiply = 1.15
+	}
+	min = 20
+	max = 400
+	round = yes
+}
+
+# Cached O(1) effective tonnage lookup for AI acceptance, treaty triggers, and non-member scans
+nte_country_cached_effective_tonnage = {
+	value = 0
+	if = {
+		limit = { has_variable = nte_cached_tonnage }
+		value = var:nte_cached_tonnage
+	}
+	else_if = {
+		limit = { has_variable = nte_current_tonnage }
+		value = var:nte_current_tonnage
+	}
+	else = {
+		value = nte_country_effective_tonnage
+	}
+}
+
+# Effective sea power metric for treaty acceptance (combines combat displacement + screen/flotilla hull presence)
+nte_diplomatic_naval_strength = {
+	value = nte_country_cached_effective_tonnage
+	add = {
+		value = navy_size
+		multiply = 3
+	}
+	min = 1
+}
+
+# Country legal tonnage cap under Global Naval Limitation Treaty
+nte_prospective_tier_ratio = {
+	value = 1.00
+	if = {
+		limit = { has_variable = nte_locked_tier_ratio }
+		value = var:nte_locked_tier_ratio
+	}
+	else_if = {
+		limit = {
+			OR = {
+				NOT = { has_global_variable = gnl_formed }
+				NOT = { has_global_variable = gnl_tiers_initialized }
+			}
+		}
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			value = 1.67
+		}
+		else = {
+			value = 1.00
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 5
+		}
+		# Regime 5: Custom Negotiated Charter
+		if = {
+			limit = { NOT = { exists = global_var:gnl_rank1_country } }
+			if = {
+				limit = { exists = global_var:gnl_share_r1 }
+				value = global_var:gnl_share_r1
+				multiply = 100
+				divide = 3
+				round = yes
+				divide = 100
+			}
+			else = { value = 1.67 }
+		}
+		else_if = {
+			limit = { NOT = { exists = global_var:gnl_rank2_country } }
+			if = {
+				limit = { exists = global_var:gnl_share_r2 }
+				value = global_var:gnl_share_r2
+				multiply = 100
+				divide = 3
+				round = yes
+				divide = 100
+			}
+			else = { value = 1.67 }
+		}
+		else_if = {
+			limit = { NOT = { exists = global_var:gnl_rank3_country } }
+			if = {
+				limit = { exists = global_var:gnl_share_r3 }
+				value = global_var:gnl_share_r3
+				multiply = 100
+				divide = 3
+				round = yes
+				divide = 100
+			}
+			else = { value = 1.00 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_rank4_country }
+					NOT = { exists = global_var:gnl_rank5_country }
+				}
+			}
+			if = {
+				limit = { exists = global_var:gnl_share_r45 }
+				value = global_var:gnl_share_r45
+				multiply = 100
+				divide = 3
+				round = yes
+				divide = 100
+			}
+			else = { value = 0.67 }
+		}
+		else = {
+			if = {
+				limit = { exists = global_var:gnl_share_r6 }
+				value = global_var:gnl_share_r6
+				multiply = 100
+				divide = 3
+				round = yes
+				divide = 100
+			}
+			else = { value = 0.33 }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 4
+		}
+		# Regime 4: Coalition Containment
+		if = {
+			limit = { NOT = { exists = global_var:gnl_rank2_country } }
+			value = 1.50
+		}
+		else_if = {
+			limit = { NOT = { exists = global_var:gnl_rank3_country } }
+			value = 1.33
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_rank4_country }
+					NOT = { exists = global_var:gnl_rank5_country }
+				}
+			}
+			value = 1.00
+		}
+		else = {
+			value = 0.67
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 3
+		}
+		# Regime 3: General Disarmament Accord
+		if = {
+			limit = {
+				country_rank >= rank_value:great_power
+				OR = {
+					NOT = { exists = global_var:gnl_rank1_country }
+					NOT = { exists = global_var:gnl_rank2_country }
+				}
+			}
+			value = 1.67
+		}
+		else_if = {
+			limit = { NOT = { exists = global_var:gnl_rank3_country } }
+			value = 0.83
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_rank4_country }
+					NOT = { exists = global_var:gnl_rank5_country }
+				}
+			}
+			value = 0.50
+		}
+		else = {
+			value = 0.33
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 2
+		}
+		# Regime 2: Concert of Maritime Equals
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_rank1_country }
+					NOT = { exists = global_var:gnl_rank2_country }
+					NOT = { exists = global_var:gnl_rank3_country }
+				}
+			}
+			value = 1.33
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_rank4_country }
+					NOT = { exists = global_var:gnl_rank5_country }
+				}
+			}
+			value = 1.00
+		}
+		else = {
+			value = 0.67
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 1
+		}
+		# Regime 1: Status-Quo Proportional Freeze (scale dynamically against Seat 1's effective fleet)
+		if = {
+			limit = {
+				exists = global_var:gnl_rank1_country
+				global_var:gnl_rank1_country = { nte_country_cached_effective_tonnage > 0 }
+			}
+			value = nte_country_cached_effective_tonnage
+			divide = {
+				value = global_var:gnl_rank1_country.nte_country_cached_effective_tonnage
+				min = 40
+			}
+			multiply = 1.67
+			min = 0.40
+			max = 1.67
+		}
+		else = {
+			value = 1.00
+		}
+	}
+	else = {
+		# Regime 0: Classic Two-Power Parity Accord
+		if = {
+			limit = {
+				country_rank >= rank_value:great_power
+				OR = {
+					NOT = { exists = global_var:gnl_rank1_country }
+					NOT = { exists = global_var:gnl_rank2_country }
+				}
+			}
+			value = 1.67
+		}
+		else_if = {
+			limit = { NOT = { exists = global_var:gnl_rank3_country } }
+			value = 1.00
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_rank4_country }
+					NOT = { exists = global_var:gnl_rank5_country }
+				}
+			}
+			value = 0.58
+		}
+		else = {
+			value = 0.45
+		}
+	}
+}
+
+nte_global_legal_limit = {
+	value = 100
+	if = {
+		limit = {
+			exists = global_var:gnl_tonnage_base_limit
+			has_variable = nte_locked_tier_ratio
+		}
+		value = global_var:gnl_tonnage_base_limit
+		multiply = var:nte_locked_tier_ratio
+	}
+	# Isolation sanction reduces allowed cap by 25%
+	if = {
+		limit = { has_modifier = nte_isolated_sanction_modifier }
+		multiply = 0.75
+	}
+	# Escalator clause adds +20% emergency allowance
+	if = {
+		limit = { has_modifier = nte_escalator_clause_modifier }
+		multiply = 1.20
+	}
+	min = 40
+	round = yes
+}
+
+# Personal quota usage percentage (0 - 120+)
+nte_personal_quota_usage_pct = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nte_current_tonnage
+			has_variable = nte_current_legal_limit
+			var:nte_current_legal_limit > 0
+		}
+		value = var:nte_current_tonnage
+		divide = var:nte_current_legal_limit
+		multiply = 100
+		min = 0
+		max = 120
+	}
+}
+
+# Estimated share of total fixed expenses spent specifically on the NAVY (0.0 - 1.0)
+# Weights each ship at 1.5x an army battalion to separate naval upkeep from land-heavy militaries
+nte_estimated_naval_budget_share = {
+	value = 0
+	if = {
+		limit = { navy_size > 0 }
+		value = military_expenses_share
+		multiply = {
+			value = navy_size
+			multiply = 1.5
+			divide = {
+				value = navy_size
+				multiply = 1.5
+				add = army_size
+				min = 1
+			}
+		}
+		min = 0
+		max = 1
+	}
+}
+
+# Unified fiscal distress factor (0.0 when healthy/high reserves; rises sharply with depleted reserves, deficit, and debt)
+nte_fiscal_distress_multiplier = {
+	value = 0
+
+	# Credit/debt strain (non-linear: mild at low debt, severe near default)
+	if = {
+		limit = { scaled_debt > 0 }
+		add = {
+			value = scaled_debt
+			multiply = scaled_debt
+			multiply = 2.5
+		}
+		add = {
+			value = scaled_debt
+			multiply = 0.8
+		}
+	}
+
+	# Ongoing fiscal deficit, cushioned by gold reserves (abundant reserves absorb temporary deficits)
+	if = {
+		limit = {
+			fixed_income > 0
+			net_fixed_income < 0
+		}
+		add = {
+			value = net_fixed_income
+			multiply = -1
+			divide = {
+				value = fixed_income
+				min = 1
+			}
+			min = 0
+			max = 0.50
+			multiply = 2.0
+			multiply = {
+				value = 1.0
+				subtract = {
+					value = scaled_gold_reserves
+					multiply = 1.5
+					min = 0
+					max = 1.0
+				}
+				min = 0
+				max = 1.0
+			}
+		}
+	}
+
+	min = 0
+	max = 2.5
+}
+
+# Effective naval fiscal pressure index P = estimated naval budget share * fiscal distress factor
+nte_naval_fiscal_pressure_index = {
+	value = nte_estimated_naval_budget_share
+	multiply = nte_fiscal_distress_multiplier
+}
+
+# Acceptance score from unified naval fiscal pressure (0 when healthy/cushioned, 2..45 under genuine fiscal strain)
+nte_naval_fiscal_acceptance_score = {
+	value = 0
+	if = {
+		limit = {
+			navy_size >= 5
+			nte_naval_fiscal_pressure_index >= 0.012
+		}
+		value = nte_naval_fiscal_pressure_index
+		multiply = 180
+		min = 2
+		max = 45
+		round = yes
+	}
+}

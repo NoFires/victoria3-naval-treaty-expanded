@@ -1,0 +1,600 @@
+﻿# Naval Treaty Expanded - Global Naval Limitation overview widgets (roster ladder, portraits, office directory)
+@nte_ladder_width = 508
+
+### WIDGETS
+flowcontainer = {
+	name = "widget_nte_gnl_ladder"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	margin = { 0 6 }
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin = { 6 6 }
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.24
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		default_header_clean = {
+			blockoverride "size" {
+				size = { 496 34 }
+			}
+			blockoverride "text_mod" {
+				max_width = 480
+			}
+			blockoverride "margin" {
+				margin = { 8 0 }
+			}
+			blockoverride "header_background" {
+				background = {
+					color = { 0.0 0.0 0.0 1.0 }
+					alpha = 0.34
+					using = entry_bg_mask_top
+					texture = "gfx/interface/backgrounds/white.dds"
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						blend_mode = alphamultiply
+						texture = "gfx/interface/masks/fade_vertical_top.dds"
+					}
+				}
+			}
+			blockoverride "text_size" {
+				fontsize = 16
+			}
+			blockoverride "text" {
+				text = "nte_ladder_header"
+			}
+		}
+
+		widget = {
+			size = { 496 22 }
+			parentanchor = hcenter
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 13
+					text = "nte_ladder_col_seat"
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 13
+					text = "nte_ladder_col_tonnage"
+				}
+			}
+		}
+
+		divider_clean = {
+			size = { 492 2 }
+			parentanchor = hcenter
+		}
+
+		# Seat 1 (Filled / Vacant paired so tooltip never dereferences null Country)
+		nte_ladder_row = {
+			visible = "[GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_signatory_seat = {
+						datacontext = "[GetGlobalVariable('gnl_rank1_country').GetCountry]"
+					}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.30 }
+			blockoverride "self_visible" {
+				visible = "[GetScriptedGui('nte_gnl_rank_self_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+			}
+			blockoverride "flag_datacontext" {
+				datacontext = "[GetGlobalVariable('gnl_rank1_country').GetCountry]"
+			}
+			blockoverride "flag_tooltip_override" {
+				blockoverride "tooltip" {
+					tooltipwidget = {
+						nte_fancy_tooltip_signatory_seat = {}
+					}
+				}
+			}
+			blockoverride "row_label" {
+				text = "nte_rank1_label_filled"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank1_nums_filled"
+			}
+		}
+
+		nte_ladder_row = {
+			visible = "[Not(GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)1' ) ).End ))]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_vacant_seat = {}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.30 }
+			blockoverride "self_visible" { visible = no }
+			blockoverride "flag_visible" { visible = no }
+			blockoverride "row_label" {
+				text = "nte_rank1_label_vacant"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank_nums_vacant"
+			}
+		}
+
+		# Seat 2 (Filled / Vacant paired)
+		nte_ladder_row = {
+			visible = "[GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_signatory_seat = {
+						datacontext = "[GetGlobalVariable('gnl_rank2_country').GetCountry]"
+					}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.16 }
+			blockoverride "self_visible" {
+				visible = "[GetScriptedGui('nte_gnl_rank_self_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+			}
+			blockoverride "flag_datacontext" {
+				datacontext = "[GetGlobalVariable('gnl_rank2_country').GetCountry]"
+			}
+			blockoverride "flag_tooltip_override" {
+				blockoverride "tooltip" {
+					tooltipwidget = {
+						nte_fancy_tooltip_signatory_seat = {}
+					}
+				}
+			}
+			blockoverride "row_label" {
+				text = "nte_rank2_label_filled"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank2_nums_filled"
+			}
+		}
+
+		nte_ladder_row = {
+			visible = "[Not(GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)2' ) ).End ))]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_vacant_seat = {}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.16 }
+			blockoverride "self_visible" { visible = no }
+			blockoverride "flag_visible" { visible = no }
+			blockoverride "row_label" {
+				text = "nte_rank2_label_vacant"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank_nums_vacant"
+			}
+		}
+
+		# Seat 3 (Filled / Vacant paired)
+		nte_ladder_row = {
+			visible = "[GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_signatory_seat = {
+						datacontext = "[GetGlobalVariable('gnl_rank3_country').GetCountry]"
+					}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.30 }
+			blockoverride "self_visible" {
+				visible = "[GetScriptedGui('nte_gnl_rank_self_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+			}
+			blockoverride "flag_datacontext" {
+				datacontext = "[GetGlobalVariable('gnl_rank3_country').GetCountry]"
+			}
+			blockoverride "flag_tooltip_override" {
+				blockoverride "tooltip" {
+					tooltipwidget = {
+						nte_fancy_tooltip_signatory_seat = {}
+					}
+				}
+			}
+			blockoverride "row_label" {
+				text = "nte_rank3_label_filled"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank3_nums_filled"
+			}
+		}
+
+		nte_ladder_row = {
+			visible = "[Not(GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)3' ) ).End ))]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_vacant_seat = {}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.30 }
+			blockoverride "self_visible" { visible = no }
+			blockoverride "flag_visible" { visible = no }
+			blockoverride "row_label" {
+				text = "nte_rank3_label_vacant"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank_nums_vacant"
+			}
+		}
+
+		# Seat 4 (Filled / Vacant paired)
+		nte_ladder_row = {
+			visible = "[GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_signatory_seat = {
+						datacontext = "[GetGlobalVariable('gnl_rank4_country').GetCountry]"
+					}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.16 }
+			blockoverride "self_visible" {
+				visible = "[GetScriptedGui('nte_gnl_rank_self_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+			}
+			blockoverride "flag_datacontext" {
+				datacontext = "[GetGlobalVariable('gnl_rank4_country').GetCountry]"
+			}
+			blockoverride "flag_tooltip_override" {
+				blockoverride "tooltip" {
+					tooltipwidget = {
+						nte_fancy_tooltip_signatory_seat = {}
+					}
+				}
+			}
+			blockoverride "row_label" {
+				text = "nte_rank4_label_filled"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank4_nums_filled"
+			}
+		}
+
+		nte_ladder_row = {
+			visible = "[Not(GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)4' ) ).End ))]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_vacant_seat = {}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.16 }
+			blockoverride "self_visible" { visible = no }
+			blockoverride "flag_visible" { visible = no }
+			blockoverride "row_label" {
+				text = "nte_rank4_label_vacant"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank_nums_vacant"
+			}
+		}
+
+		# Seat 5 (Filled / Vacant paired)
+		nte_ladder_row = {
+			visible = "[GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_signatory_seat = {
+						datacontext = "[GetGlobalVariable('gnl_rank5_country').GetCountry]"
+					}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.30 }
+			blockoverride "self_visible" {
+				visible = "[GetScriptedGui('nte_gnl_rank_self_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+			}
+			blockoverride "flag_datacontext" {
+				datacontext = "[GetGlobalVariable('gnl_rank5_country').GetCountry]"
+			}
+			blockoverride "flag_tooltip_override" {
+				blockoverride "tooltip" {
+					tooltipwidget = {
+						nte_fancy_tooltip_signatory_seat = {}
+					}
+				}
+			}
+			blockoverride "row_label" {
+				text = "nte_rank5_label_filled"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank5_nums_filled"
+			}
+		}
+
+		nte_ladder_row = {
+			visible = "[Not(GetScriptedGui('nte_gnl_rank_filled_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'rank', MakeScopeValue( '(CFixedPoint)5' ) ).End ))]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_vacant_seat = {}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.30 }
+			blockoverride "self_visible" { visible = no }
+			blockoverride "flag_visible" { visible = no }
+			blockoverride "row_label" {
+				text = "nte_rank5_label_vacant"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank_nums_vacant"
+			}
+		}
+
+		# Dedicated row for Lesser Signatories (Rank 6+)
+		nte_ladder_row = {
+			visible = "[GetScriptedGui('nte_gnl_rank_other_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			blockoverride "row_tooltip" {
+				tooltipwidget = {
+					nte_fancy_tooltip_signatory_seat = {
+						datacontext = "[JournalEntry.GetCountry]"
+					}
+				}
+			}
+			blockoverride "row_bg_alpha" { alpha = 0.22 }
+			blockoverride "self_visible" {
+				visible = yes
+			}
+			blockoverride "flag_visible" {
+				visible = yes
+			}
+			blockoverride "flag_datacontext" {
+				datacontext = "[JournalEntry.GetCountry]"
+			}
+			blockoverride "flag_tooltip_override" {
+				blockoverride "tooltip" {
+					tooltipwidget = {
+						nte_fancy_tooltip_signatory_seat = {}
+					}
+				}
+			}
+			blockoverride "row_label" {
+				text = "nte_rank_self_other_label"
+			}
+			blockoverride "row_nums" {
+				text = "nte_rank_self_other_nums"
+			}
+		}
+	}
+}
+
+# Portraits in the icon slot: single centered portrait when our ruler chairs the conference; dual portraits with dark nameplates otherwise.
+widget = {
+	name = "widget_nte_gnl_portraits"
+	size = { 510 232 }
+
+	background = {
+		margin = { 25 0 }
+		alpha = 0.34
+		using = top_illu_properties
+		texture = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+	}
+
+	# Centered single portrait when the viewing country IS the Conference Chair
+	widget = {
+		visible = "[GetScriptedGui('nte_gnl_is_chair_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		size = { 248 224 }
+		parentanchor = top|hcenter
+		position = { 0 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 244 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 186
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_portrait_caption_self_chair"
+				}
+			}
+		}
+	}
+
+	# Dual portraits when another power chairs the conference
+	widget = {
+		visible = "[Not(GetScriptedGui('nte_gnl_is_chair_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		size = { 216 224 }
+		position = { 20 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 210 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 156
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_portrait_caption_own"
+				}
+			}
+		}
+	}
+
+	widget = {
+		visible = "[Not(GetScriptedGui('nte_gnl_is_chair_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+		size = { 216 224 }
+		position = { 274 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[GetGlobalVariable('global_gnl_chair_country').GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 210 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[GetGlobalVariable('global_gnl_chair_country').GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 156
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_portrait_caption_chair"
+				}
+			}
+		}
+	}
+}
+
+# Directory of the treaty's other journal entries (offices, bilateral treaty).
+flowcontainer = {
+	name = "widget_nte_gnl_role_directory"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	spacing = 4
+	margin = { 0 5 }
+
+	nte_ladder_header = {
+		blockoverride "header_text" {
+			text = "nte_role_directory_header"
+		}
+	}
+	# Shown only while unpinned: pinning is local UI state, so this is multiplayer safe.
+	button = {
+		using = default_button_action
+		size = { @nte_ladder_width 32 }
+		parentanchor = hcenter
+		visible = "[Not(JournalEntry.IsPinnedInOutliner)]"
+		onclick = "[JournalEntry.TogglePinInOutliner]"
+		tooltip = "PIN_JOURNAL_ENTRY"
+		icon = {
+			size = { 24 24 }
+			position = { 8 0 }
+			parentanchor = vcenter
+			texture = "gfx/interface/outliner/unpinned_icon.dds"
+		}
+		textbox = {
+			parentanchor = center
+			autoresize = yes
+			align = nobaseline
+			fontsize = 15
+			text = "nte_pin_to_outliner"
+		}
+	}
+	# Same pattern as vanilla Emperor and Autocrat (tsarpoints_widgets.gui): the group's other active entries
+	# as vanilla journal cards (click opens, pin button included). AccessPlayer is display-only here.
+	flowcontainer = {
+		direction = vertical
+		parentanchor = hcenter
+		spacing = 4
+		ignoreinvisible = yes
+		datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+
+		item = {
+			flowcontainer = {
+				visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('global_naval_limitation_union_group').Self)]"
+				direction = vertical
+				spacing = 4
+				ignoreinvisible = yes
+				datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+
+				item = {
+					journal_entry = {
+						visible = "[Not(ObjectsEqual(JournalEntryType.Self, JournalEntryPanel.GetJournalEntryType.Self))]"
+						datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+					}
+				}
+			}
+		}
+	}
+}

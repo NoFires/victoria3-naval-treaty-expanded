@@ -1,0 +1,265 @@
+﻿# Naval Treaty Expanded - Bilateral Naval Treaty portrait comparison banners
+
+# Bilateral Treaty Face-Off Banner (Restricted Country Perspective)
+widget = {
+	name = "widget_nte_bilateral_portraits"
+	size = { 510 232 }
+
+	background = {
+		margin = { 25 0 }
+		alpha = 0.34
+		using = top_illu_properties
+		texture = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+	}
+
+	widget = {
+		size = { 208 224 }
+		position = { 14 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 202 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 152
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_bilateral_banner_restricted_self"
+				}
+			}
+		}
+	}
+
+	widget = {
+		size = { 62 54 }
+		parentanchor = center
+		position = { 0 -8 }
+
+		background = {
+			using = entry_bg_simple_solid
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				color = { 0.38 0.35 0.30 1.0 }
+				blend_mode = multiply
+				texture = "gfx/interface/backgrounds/white.dds"
+			}
+		}
+
+		textbox = {
+			parentanchor = center
+			autoresize = yes
+			align = center|nobaseline
+			fontsize = 16
+			text = "nte_bilateral_banner_ratio_self"
+		}
+	}
+
+	widget = {
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcer').GetCountry.IsValid]"
+		size = { 208 224 }
+		position = { 288 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcer').GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 202 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcer').GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 152
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_bilateral_banner_enforcer_other"
+				}
+			}
+		}
+	}
+}
+
+# Bilateral Treaty Face-Off Banner (Enforcer Perspective)
+widget = {
+	name = "widget_nte_bilateral_enforcer_portraits"
+	size = { 510 232 }
+
+	background = {
+		margin = { 25 0 }
+		alpha = 0.34
+		using = top_illu_properties
+		texture = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+	}
+
+	widget = {
+		size = { 208 224 }
+		position = { 14 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 202 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 152
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_bilateral_banner_enforcer_self"
+				}
+			}
+		}
+	}
+
+	widget = {
+		size = { 62 54 }
+		parentanchor = center
+		position = { 0 -8 }
+
+		background = {
+			using = entry_bg_simple_solid
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				color = { 0.38 0.35 0.30 1.0 }
+				blend_mode = multiply
+				texture = "gfx/interface/backgrounds/white.dds"
+			}
+		}
+
+		textbox = {
+			parentanchor = center
+			autoresize = yes
+			align = center|nobaseline
+			fontsize = 16
+			text = "nte_bilateral_banner_ratio_enforcer"
+		}
+	}
+
+	widget = {
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcing_target').GetCountry.IsValid]"
+		size = { 208 224 }
+		position = { 288 4 }
+
+		character_portrait_medium_torso = {
+			parentanchor = top|hcenter
+			datacontext = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcing_target').GetCountry.GetRuler]"
+			visible = "[Character.IsValid]"
+		}
+
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 202 38 }
+
+			background = {
+				using = dark_area
+				alpha = 0.74
+
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+			}
+
+			hbox = {
+				parentanchor = center
+				spacing = 6
+
+				tiny_flag = {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcing_target').GetCountry]"
+				}
+
+				textbox = {
+					autoresize = yes
+					max_width = 152
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					text = "nte_bilateral_banner_restricted_other"
+				}
+			}
+		}
+	}
+}

@@ -12,3 +12,20 @@ nte_gnl_invitation_eligible = {
 	NOT = { has_variable = gnl_participating_country }
 	NOT = { has_variable = nte_withdrawn_from_treaty }
 }
+
+# Coastal Great Powers and naval Major Powers eligible for the Founding Disarmament Conference.
+nte_gnl_conference_invite_eligible = {
+	is_country_alive = yes
+	country_rank >= rank_value:major_power
+	is_subject = no
+	is_revolutionary = no
+	any_scope_state = { is_coastal = yes }
+	OR = {
+		country_rank >= rank_value:great_power
+		navy_size >= 15
+		nte_country_cached_effective_tonnage >= 40
+	}
+	NOT = { has_variable = gnl_participating_country }
+	NOT = { has_variable = nte_withdrawn_from_treaty }
+	NOT = { has_variable = nte_conf_delegate }
+}

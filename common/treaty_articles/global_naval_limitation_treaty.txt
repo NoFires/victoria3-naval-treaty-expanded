@@ -56,6 +56,10 @@
 			NOT = { has_global_variable = gnl_peace_achieved }
 		}
 		custom_tooltip = {
+			text = GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE
+			NOT = { has_global_variable = gnl_prep_active }
+		}
+		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_FORMED
 			OR = {
 				NOT = { has_global_variable = gnl_formed }
@@ -78,6 +82,7 @@
 		trigger = {
 			NOT = { has_global_variable = gnl_dissolved_flag }
 			NOT = { has_global_variable = gnl_peace_achieved }
+			NOT = { has_global_variable = gnl_prep_failed_flag }
 			scope:first_country = {
 				country_rank >= rank_value:major_power
 				is_subject = no
@@ -99,6 +104,10 @@
 					has_war_with = scope:second_country
 				}
 			}
+		}
+		custom_tooltip = {
+			text = GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE
+			NOT = { has_global_variable = gnl_prep_active }
 		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_FORMED

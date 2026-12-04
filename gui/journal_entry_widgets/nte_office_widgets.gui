@@ -1,0 +1,379 @@
+﻿# Naval Treaty Expanded - Treaty Office banners, tonnage ledger & shared Admiralty decree card layout
+@nte_ladder_width = 508
+
+# Fleet Tonnage Breakdown Ledger (embedded in Fleet Inspectorate & Bilateral journals)
+flowcontainer = {
+	name = "widget_nte_tonnage_ledger"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	margin = { 0 6 }
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin = { 6 6 }
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.24
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		default_header_clean = {
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_ledger = {}
+			}
+			blockoverride "size" {
+				size = { 496 34 }
+			}
+			blockoverride "text_mod" {
+				max_width = 480
+			}
+			blockoverride "margin" {
+				margin = { 8 0 }
+			}
+			blockoverride "header_background" {
+				background = {
+					color = { 0.0 0.0 0.0 1.0 }
+					alpha = 0.34
+					using = entry_bg_mask_top
+					texture = "gfx/interface/backgrounds/white.dds"
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						blend_mode = alphamultiply
+						texture = "gfx/interface/masks/fade_vertical_top.dds"
+					}
+				}
+			}
+			blockoverride "text_size" {
+				fontsize = 16
+			}
+			blockoverride "text" {
+				text = "nte_ledger_header"
+			}
+		}
+
+		widget = {
+			size = { 496 22 }
+			parentanchor = hcenter
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_ledger = {}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 13
+					text = "nte_ledger_col_class"
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 13
+					text = "nte_ledger_col_tons"
+				}
+			}
+		}
+
+		divider_clean = {
+			size = { 492 2 }
+			parentanchor = hcenter
+		}
+
+		widget = {
+			size = { 496 28 }
+			parentanchor = hcenter
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_country_capitals = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+			}
+			background = {
+				using = dark_area
+				alpha = 0.28
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_ledger_cap_label"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 110 0 }
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_ledger_cap_val"
+				}
+			}
+		}
+
+		widget = {
+			size = { 496 28 }
+			parentanchor = hcenter
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_country_coastal = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+			}
+			background = {
+				using = dark_area
+				alpha = 0.14
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_ledger_coastal_label"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 110 0 }
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_ledger_coastal_val"
+				}
+			}
+		}
+
+		widget = {
+			size = { 496 28 }
+			parentanchor = hcenter
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_country_cruisers = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+			}
+			background = {
+				using = dark_area
+				alpha = 0.28
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_ledger_cru_label"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 110 0 }
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_ledger_cru_val"
+				}
+			}
+		}
+
+		widget = {
+			size = { 496 28 }
+			parentanchor = hcenter
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_country_exempt = {
+					datacontext = "[JournalEntry.GetCountry]"
+				}
+			}
+			background = {
+				using = dark_area
+				alpha = 0.14
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_ledger_exempt_label"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 110 0 }
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_ledger_exempt_val"
+				}
+			}
+		}
+
+		divider_clean = {
+			size = { 492 2 }
+			parentanchor = hcenter
+		}
+
+		widget = {
+			size = { 496 32 }
+			parentanchor = hcenter
+			using = tooltip_se
+			tooltipwidget = {
+				nte_fancy_tooltip_ledger = {}
+			}
+			background = {
+				using = dark_area
+				alpha = 0.34
+			}
+			background = {
+				texture = "gfx/interface/backgrounds/white.dds"
+				color = { 0.78 0.62 0.28 1.0 }
+				alpha = 0.26
+				modify_texture = {
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+					texture = "gfx/interface/masks/fade_horizontal_left.dds"
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 14 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 24 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_ledger_summary_left"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 110 0 }
+					align = right|nobaseline
+					fontsize = 15
+					text = "nte_ledger_summary_right"
+				}
+			}
+		}
+	}
+}
+
+# Hides the default button list; buttons are drawn as decree cards instead (vanilla tsarpoints trick).
+widget = {
+	name = "widget_nte_hide_default_buttons"
+	size = { 0 0 }
+}
+
+# Decree grid: this journal entry's own scripted buttons as two-column Victorian cards.
+flowcontainer = {
+	name = "widget_nte_decree_grid"
+	direction = vertical
+	parentanchor = hcenter
+	spacing = 4
+	margin = { 0 4 }
+	visible = "[GreaterThan_int32(GetDataModelSize(JournalEntry.GetScriptedButtons), '(int32)0')]"
+
+	nte_ladder_header = {
+		blockoverride "header_text" {
+			text = "nte_decree_header"
+		}
+	}
+
+	dynamicgridbox = {
+		datamodel = "[JournalEntry.GetScriptedButtons]"
+		datamodel_wrap = 2
+		flipdirection = yes
+
+		item = {
+			widget = {
+				size = { 254 122 }
+				visible = "[ScriptedButton.IsVisible]"
+
+				nte_decree_card = {
+					parentanchor = center
+				}
+			}
+		}
+	}
+}
+
+# Linked Office Banners (Treaty Council, Fleet Compliance, Naval Diplomacy)
+nte_office_banner = {
+	name = "widget_nte_office_council_banner"
+	blockoverride "banner_texture" {
+		texture = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+	}
+	blockoverride "banner_flag_datacontext" {
+		datacontext = "[GetGlobalVariable('global_gnl_chair_country').GetCountry]"
+	}
+	blockoverride "banner_left_text" {
+		text = "nte_office_council_banner_left"
+	}
+	blockoverride "banner_right_text" {
+		text = "nte_office_council_banner_right"
+	}
+}
+
+nte_office_banner = {
+	name = "widget_nte_office_compliance_banner"
+	blockoverride "banner_texture" {
+		texture = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+	}
+	blockoverride "banner_flag_datacontext" {
+		datacontext = "[JournalEntry.GetCountry]"
+	}
+	blockoverride "banner_left_text" {
+		text = "nte_office_compliance_banner_left"
+	}
+	blockoverride "banner_right_text" {
+		text = "nte_office_compliance_banner_right"
+	}
+}
+
+nte_office_banner = {
+	name = "widget_nte_office_diplomacy_banner"
+	blockoverride "banner_texture" {
+		texture = "gfx/interface/illustrations/journal/je_group_illu_great_game.dds"
+	}
+	blockoverride "banner_flag_datacontext" {
+		datacontext = "[JournalEntry.GetCountry]"
+	}
+	blockoverride "banner_left_text" {
+		text = "nte_office_diplomacy_banner_left"
+	}
+	blockoverride "banner_right_text" {
+		text = "nte_office_diplomacy_banner_right"
+	}
+}

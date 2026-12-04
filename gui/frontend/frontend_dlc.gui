@@ -20,8 +20,6 @@ types dlc_types {
 			item = {
 				container = {
 					parentanchor = vcenter
-					# Hide the Naval Treaty x Overhaul joint DLC badge unless Naval Overhaul mod is also loaded
-					visible = "[Or( Not( EqualTo_string( Dlc.GetName, Localize( 'dlc_nte_overhaul' ) ) ), Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ) )]"
 
 					widget = {
 						visible = "[Dlc.IsMajor]"
@@ -35,13 +33,86 @@ types dlc_types {
 						size = { 55 55 }
 						position = { 0 10 }
 
-						dlc_button = {
-							blockoverride "nte_dlc_tooltip" {
-								tooltip = "[SelectLocalization( EqualTo_string( Dlc.GetName, Localize( 'dlc_nte_overhaul' ) ), 'dlc_nte_overhaul_tooltip', 'DLC_BUTTON_TOOLTIP' )]"
-							}
-						}
+						dlc_button = {}
 					}
 				}
+			}
+		}
+
+		# Joint Naval Treaty x Naval Overhaul Compatibility Badge (shown whenever both mods are loaded)
+		widget = {
+			parentanchor = vcenter
+			size = { 62 62 }
+			visible = "[Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) )]"
+
+			button = {
+				size = { 100% 100% }
+				tooltipwidget = {
+					nte_fancy_tooltip_dlc = {}
+				}
+				using = tooltip_ne
+
+				icon = {
+					size = { 100% 100% }
+					alwaystransparent = yes
+					parentanchor = center
+					texture = "gfx/interface/icons/dlc_icons/dlc_nte_overhaul.png"
+				}
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_dlc = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.62 0.49 0.24 1 }
+		}
+
+		blockoverride "icon_background_texture" {}
+		blockoverride "icon_frame" {}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/dlc_icons/dlc_nte_overhaul.png"
+		}
+
+		blockoverride "icon_size" {
+			size = { 54 54 }
+		}
+
+		blockoverride "name" {
+			text = "dlc_nte_overhaul"
+		}
+
+		blockoverride "type" {
+			text = "dlc_nte_overhaul_badge_type"
+		}
+
+		blockoverride "tooltip_content_after" {
+			custom_tooltip_textbox_with_empty_line_fixed_width = {
+				text = "dlc_nte_overhaul_desc"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "dlc_nte_overhaul_feat_1"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					margin_top = 4
+					text = "dlc_nte_overhaul_feat_2"
+				}
+			}
+
+			tooltip_divider = {}
+
+			custom_tooltip_textbox_fixed_width = {
+				default_format = "#lore"
+				text = "dlc_nte_overhaul_footer"
 			}
 		}
 	}
@@ -50,9 +121,7 @@ types dlc_types {
 		size = { 100% 100% }
 		alpha = "[TransparentIfFalse( Dlc.IsEnabled )]"
 		onclick = "[Dlc.ShowInStore]"
-		block "nte_dlc_tooltip" {
-			tooltip = "DLC_BUTTON_TOOLTIP"
-		}
+		tooltip = "DLC_BUTTON_TOOLTIP"
 		using = tooltip_ne
 
 		button = {

@@ -1,5 +1,0 @@
-﻿# Deprecated: NTE scripted effects have been split into:
-# - nte_cleanup_effects.txt
-# - nte_tonnage_tier_effects.txt
-# - nte_global_pulse_effects.txt
-# - nte_bilateral_effects.txt

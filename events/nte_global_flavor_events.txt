@@ -1,0 +1,242 @@
+﻿namespace = nte_global
+# Global Naval Limitation Admiralty & Dockyard Flavor Events
+
+# 10: Naval Overhaul Compatibility Flavor - 10-Slot Super-Capital Ships & Naval Arms Race
+nte_global.10 = {
+	type = country_event
+	placement = root
+	title = nte_global.10.t
+	desc = nte_global.10.d
+	flavor = nte_global.10.f
+
+	event_image = {
+		video = "unspecific_naval_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+
+	option = {
+		name = nte_global.10.a # Chair accommodates modern hull designs (+10% global limit, -2 stability)
+		default_option = yes
+		trigger = {
+			exists = global_var:global_gnl_chair_country
+			this = global_var:global_gnl_chair_country
+			has_global_variable = gnl_tonnage_base_limit
+		}
+		custom_tooltip = nte_global.10.a.tt
+		hidden_effect = {
+			change_global_variable = {
+				name = gnl_tonnage_base_limit
+				multiply = 1.10
+			}
+			set_global_variable = {
+				name = gnl_tonnage_base_limit
+				value = {
+					value = global_var:gnl_tonnage_base_limit
+					round = yes
+					max = nte_era_base_limit_max
+				}
+			}
+			every_country = {
+				limit = { has_variable = gnl_participating_country }
+				nte_update_country_tonnage_vars = yes
+			}
+			if = {
+				limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+				set_global_variable = { name = gnl_treaty_stability value = 75 }
+			}
+			change_global_variable = { name = gnl_treaty_stability add = -2 }
+			nte_sync_global_stability_bars = yes
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.10.c # Non-chair presses Admiralty refit autonomy (race panic, Armed Forces happy, -2 stability)
+		default_option = yes
+		trigger = {
+			NOT = {
+				AND = {
+					exists = global_var:global_gnl_chair_country
+					this = global_var:global_gnl_chair_country
+					has_global_variable = gnl_tonnage_base_limit
+				}
+			}
+		}
+		add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		custom_tooltip = nte_global.10.c.tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+				set_global_variable = { name = gnl_treaty_stability value = 75 }
+			}
+			change_global_variable = { name = gnl_treaty_stability add = -2 }
+			nte_sync_global_stability_bars = yes
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.10.b # Freeze multi-slot escalation and reinforce treaty inspection (+6 stability)
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		custom_tooltip = nte_global.10.b.tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+				set_global_variable = { name = gnl_treaty_stability value = 75 }
+			}
+			change_global_variable = { name = gnl_treaty_stability add = 6 }
+			nte_sync_global_stability_bars = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 40
+			}
+		}
+	}
+}
+
+# 12: Dockyard Labor Friction During Naval Holiday / Scrapping
+nte_global.12 = {
+	type = country_event
+	placement = root
+	title = nte_global.12.t
+	desc = nte_global.12.d
+	flavor = nte_global.12.f
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.12.a # Subsidize civilian merchant-hull conversion
+		default_option = yes
+		add_modifier = { name = nte_dockyard_conversion_subsidy years = 2 }
+		ig:ig_industrialists ?= {
+			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = nte_global.12.b # Maintain strict austerity in state shipyards
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 13: Cruiser Gun-Caliber Diplomatic Dispute
+nte_global.13 = {
+	type = country_event
+	placement = root
+	title = nte_global.13.t
+	desc = nte_global.13.d
+	flavor = nte_global.13.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.13.a # Uphold strict 10,000t / 8-inch cruiser limits
+		default_option = yes
+		add_modifier = { name = nte_prestige_gain_modifier years = 1 }
+		custom_tooltip = nte_global.13.a.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = nte_global.13.b # Insist on Admiralty design autonomy
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		custom_tooltip = nte_global.13.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = -2 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 14: Admiralty Hawks Pressure for Treaty Withdrawal
+nte_global.14 = {
+	type = country_event
+	placement = root
+	title = nte_global.14.t
+	desc = nte_global.14.d
+	flavor = nte_global.14.f
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.14.a # Reaffirm civilian diplomatic control
+		default_option = yes
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+		}
+		ai_chance = { base = 70 }
+	}
+
+	option = {
+		name = nte_global.14.b # Placate the Admiralty with reserve readiness funds
+		add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		ai_chance = { base = 30 }
+	}
+}

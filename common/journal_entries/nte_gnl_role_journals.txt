@@ -6,21 +6,22 @@ nte_gnl_treaty_council = {
 	activation_description = { always = yes }
 
 	scripted_button = nte_btn_propose_revision_vote
+	scripted_button = nte_btn_propose_charter_reapportionment
 	scripted_button = nte_btn_propose_isolation_sanction
 	scripted_button = nte_btn_propose_naval_holiday
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_office_council_banner"
 		container = "custom_widget_container_je_icon"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_decree_grid"
 		container = "custom_widget_container_2"
 	}
@@ -30,6 +31,10 @@ nte_gnl_treaty_council = {
 			triggered_desc = {
 				desc = nte_je_status_isolation_crisis
 				trigger = { has_global_variable = gnl_isolation_vote_active }
+			}
+			triggered_desc = {
+				desc = nte_je_status_reapportion
+				trigger = { has_global_variable = gnl_reapportion_active }
 			}
 			triggered_desc = {
 				desc = nte_je_status_voting
@@ -65,17 +70,22 @@ nte_gnl_fleet_compliance = {
 	scripted_button = nte_btn_falsify_tonnage
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_office_compliance_banner"
 		container = "custom_widget_container_je_icon"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
+		name = "widget_nte_tonnage_ledger"
+		container = "custom_widget_container_1"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_decree_grid"
 		container = "custom_widget_container_2"
 	}
@@ -130,17 +140,17 @@ nte_gnl_naval_diplomacy = {
 	scripted_button = nte_btn_naval_intelligence_exchange
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_office_diplomacy_banner"
 		container = "custom_widget_container_je_icon"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_decree_grid"
 		container = "custom_widget_container_2"
 	}

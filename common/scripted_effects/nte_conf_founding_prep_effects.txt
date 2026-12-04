@@ -1,0 +1,1077 @@
+﻿# Founding International Naval Disarmament Conference & Shared Custom Charter Negotiation
+# Phases during founding prep:
+#   0 = Gathering delegates (waits out gnl_prep_gather_wait 12d + 14d human grace)
+#   1 = Round 1: Inaugural Chair Election (nte_conf.3)
+#  11 = Chair Decision: Treaty Signing Venue & Historic Title (nte_conf.19)
+#   2 = Round 2: Charter Framework Vote — Fast-Track Presets vs Custom (nte_conf.4)
+#   3 = Custom Round A: Reference Yardstick (nte_conf.14)
+#   4 = Custom Round B: First Sea Power Share (nte_conf.15)
+#   5 = Custom Round C: Second Sea Power Share (nte_conf.16)
+#   6 = Custom Round D: Third Sea Power Share (nte_conf.17)
+#   7 = Custom Round E: Secondary Signatory Shares 4-6+ (nte_conf.18)
+#   8 = Final Draft Preview, Inaugural Protocol & Ratify/Walkout (nte_conf.5)
+
+nte_neg_clear_vars = {
+	remove_global_variable = gnl_neg_cand1
+	remove_global_variable = gnl_neg_cand2
+	remove_global_variable = gnl_neg_cand3
+	remove_global_variable = gnl_neg_w0
+	remove_global_variable = gnl_neg_w1
+	remove_global_variable = gnl_neg_w2
+	remove_global_variable = gnl_neg_w3
+	remove_global_variable = gnl_neg_base_unit
+	remove_global_variable = gnl_neg_preview_r1_5
+	remove_global_variable = gnl_neg_preview_r2_5
+	remove_global_variable = gnl_neg_preview_std_5
+	remove_global_variable = gnl_neg_preview_min_5
+	remove_global_variable = gnl_neg_cap_a
+	remove_global_variable = gnl_neg_cap_b
+	remove_global_variable = gnl_neg_cap_c
+	remove_global_variable = gnl_neg_cap_d
+	remove_global_variable = gnl_neg_cap_a2
+	remove_global_variable = gnl_neg_cap_b2
+	remove_global_variable = gnl_neg_cap_c2
+	remove_global_variable = gnl_neg_cap_d2
+}
+
+nte_neg_reset_round_tallies = {
+	set_global_variable = { name = gnl_neg_w0 value = 0 }
+	set_global_variable = { name = gnl_neg_w1 value = 0 }
+	set_global_variable = { name = gnl_neg_w2 value = 0 }
+	set_global_variable = { name = gnl_neg_w3 value = 0 }
+	every_country = {
+		remove_variable = nte_conf_voted_neg
+	}
+}
+
+nte_neg_prepare_yardstick_previews = {
+	if = {
+		limit = { exists = global_var:gnl_neg_cand1 }
+		global_var:gnl_neg_cand1 = {
+			set_local_variable = { name = anchor_div value = 1.67 }
+			nte_compute_base_from_country = yes
+			set_global_variable = {
+				name = gnl_neg_preview_r1_5
+				value = {
+					value = local_var:computed_base_from_country
+					multiply = 1.67
+					min = 40
+					round = yes
+				}
+			}
+			set_global_variable = {
+				name = gnl_neg_preview_std_5
+				value = {
+					value = nte_era_base_limit_standard
+					multiply = 1.67
+					min = 40
+					round = yes
+				}
+			}
+			set_global_variable = {
+				name = gnl_neg_preview_min_5
+				value = {
+					value = nte_era_base_limit_min
+					multiply = 1.67
+					min = 40
+					round = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = global_var:gnl_neg_cand2 }
+		global_var:gnl_neg_cand2 = {
+			set_local_variable = { name = anchor_div value = 1.67 }
+			nte_compute_base_from_country = yes
+			set_global_variable = {
+				name = gnl_neg_preview_r2_5
+				value = {
+					value = local_var:computed_base_from_country
+					multiply = 1.67
+					min = 40
+					round = yes
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { exists = global_var:gnl_neg_preview_r1_5 }
+		set_global_variable = { name = gnl_neg_preview_r2_5 value = global_var:gnl_neg_preview_r1_5 }
+	}
+}
+
+nte_neg_compute_selected_base = {
+	if = {
+		limit = {
+			exists = global_var:gnl_base_anchor_mode
+			global_var:gnl_base_anchor_mode = 3
+			exists = global_var:gnl_neg_cand1
+		}
+		global_var:gnl_neg_cand1 = {
+			set_global_variable = { name = gnl_neg_base_unit value = nte_era_base_limit_min }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_base_anchor_mode
+			global_var:gnl_base_anchor_mode = 2
+			exists = global_var:gnl_neg_cand1
+		}
+		global_var:gnl_neg_cand1 = {
+			set_global_variable = { name = gnl_neg_base_unit value = nte_era_base_limit_standard }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_base_anchor_mode
+			global_var:gnl_base_anchor_mode = 1
+			exists = global_var:gnl_neg_cand2
+		}
+		global_var:gnl_neg_cand2 = {
+			set_local_variable = { name = anchor_div value = 1.67 }
+			nte_compute_base_from_country = yes
+			set_global_variable = { name = gnl_neg_base_unit value = local_var:computed_base_from_country }
+		}
+	}
+	else_if = {
+		limit = { exists = global_var:gnl_neg_cand1 }
+		global_var:gnl_neg_cand1 = {
+			set_local_variable = { name = anchor_div value = 1.67 }
+			nte_compute_base_from_country = yes
+			set_global_variable = { name = gnl_neg_base_unit value = local_var:computed_base_from_country }
+		}
+	}
+	else = {
+		set_global_variable = { name = gnl_neg_base_unit value = nte_era_base_limit_standard }
+	}
+}
+
+nte_neg_prepare_r1_caps = {
+	set_global_variable = { name = gnl_neg_cap_a value = { value = global_var:gnl_neg_base_unit multiply = 1.67 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_b value = { value = global_var:gnl_neg_base_unit multiply = 1.33 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_c value = { value = global_var:gnl_neg_base_unit multiply = 1.00 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_d value = { value = global_var:gnl_neg_base_unit multiply = 0.83 min = 40 round = yes } }
+}
+
+nte_neg_prepare_r2_caps = {
+	set_global_variable = { name = gnl_neg_cap_a value = { value = global_var:gnl_neg_base_unit multiply = 1.67 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_b value = { value = global_var:gnl_neg_base_unit multiply = 1.50 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_c value = { value = global_var:gnl_neg_base_unit multiply = 1.33 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_d value = { value = global_var:gnl_neg_base_unit multiply = 1.00 min = 40 round = yes } }
+}
+
+nte_neg_prepare_r3_caps = {
+	set_global_variable = { name = gnl_neg_cap_a value = { value = global_var:gnl_neg_base_unit multiply = 1.33 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_b value = { value = global_var:gnl_neg_base_unit multiply = 1.17 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_c value = { value = global_var:gnl_neg_base_unit multiply = 1.00 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_d value = { value = global_var:gnl_neg_base_unit multiply = 0.83 min = 40 round = yes } }
+}
+
+nte_neg_prepare_r456_caps = {
+	set_global_variable = { name = gnl_neg_cap_a value = { value = global_var:gnl_neg_base_unit multiply = 1.00 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_b value = { value = global_var:gnl_neg_base_unit multiply = 0.83 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_c value = { value = global_var:gnl_neg_base_unit multiply = 0.67 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_d value = { value = global_var:gnl_neg_base_unit multiply = 0.50 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_a2 value = { value = global_var:gnl_neg_base_unit multiply = 0.67 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_b2 value = { value = global_var:gnl_neg_base_unit multiply = 0.50 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_c2 value = { value = global_var:gnl_neg_base_unit multiply = 0.33 min = 40 round = yes } }
+	set_global_variable = { name = gnl_neg_cap_d2 value = { value = global_var:gnl_neg_base_unit multiply = 0.33 min = 40 round = yes } }
+}
+
+nte_neg_tally_yardstick = {
+	set_local_variable = { name = nw0 value = global_var:gnl_neg_w0 }
+	set_local_variable = { name = nw1 value = global_var:gnl_neg_w1 }
+	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
+	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
+	if = {
+		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
+		set_global_variable = { name = gnl_base_anchor_mode value = 3 }
+	}
+	else_if = {
+		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
+		set_global_variable = { name = gnl_base_anchor_mode value = 2 }
+	}
+	else_if = {
+		limit = { local_var:nw1 > local_var:nw0 exists = global_var:gnl_neg_cand2 }
+		set_global_variable = { name = gnl_base_anchor_mode value = 1 }
+	}
+	else = {
+		set_global_variable = { name = gnl_base_anchor_mode value = 0 }
+	}
+}
+
+nte_neg_tally_r1 = {
+	set_local_variable = { name = nw0 value = global_var:gnl_neg_w0 }
+	set_local_variable = { name = nw1 value = global_var:gnl_neg_w1 }
+	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
+	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
+	if = {
+		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 exists = global_var:gnl_neg_cand3 }
+		set_global_variable = { name = gnl_share_r1 value = 2.5 }
+	}
+	else_if = {
+		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
+		set_global_variable = { name = gnl_share_r1 value = 3.0 }
+	}
+	else_if = {
+		limit = { local_var:nw1 > local_var:nw0 }
+		set_global_variable = { name = gnl_share_r1 value = 4.0 }
+	}
+	else = {
+		set_global_variable = { name = gnl_share_r1 value = 5.0 }
+	}
+}
+
+nte_neg_tally_r2 = {
+	set_local_variable = { name = nw0 value = global_var:gnl_neg_w0 }
+	set_local_variable = { name = nw1 value = global_var:gnl_neg_w1 }
+	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
+	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
+	if = {
+		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
+		set_global_variable = { name = gnl_share_r2 value = 3.0 }
+	}
+	else_if = {
+		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
+		set_global_variable = { name = gnl_share_r2 value = 4.0 }
+	}
+	else_if = {
+		limit = { local_var:nw1 > local_var:nw0 }
+		set_global_variable = { name = gnl_share_r2 value = 4.5 }
+	}
+	else = {
+		set_global_variable = { name = gnl_share_r2 value = 5.0 }
+	}
+}
+
+nte_neg_tally_r3 = {
+	set_local_variable = { name = nw0 value = global_var:gnl_neg_w0 }
+	set_local_variable = { name = nw1 value = global_var:gnl_neg_w1 }
+	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
+	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
+	if = {
+		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
+		set_global_variable = { name = gnl_share_r3 value = 2.5 }
+	}
+	else_if = {
+		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
+		set_global_variable = { name = gnl_share_r3 value = 3.0 }
+	}
+	else_if = {
+		limit = { local_var:nw1 > local_var:nw0 }
+		set_global_variable = { name = gnl_share_r3 value = 3.5 }
+	}
+	else = {
+		set_global_variable = { name = gnl_share_r3 value = 4.0 }
+	}
+}
+
+nte_neg_tally_r456 = {
+	set_local_variable = { name = nw0 value = global_var:gnl_neg_w0 }
+	set_local_variable = { name = nw1 value = global_var:gnl_neg_w1 }
+	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
+	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
+	if = {
+		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
+		set_global_variable = { name = gnl_share_r45 value = 1.5 }
+		set_global_variable = { name = gnl_share_r6 value = 1.0 }
+	}
+	else_if = {
+		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
+		set_global_variable = { name = gnl_share_r45 value = 2.0 }
+		set_global_variable = { name = gnl_share_r6 value = 1.0 }
+	}
+	else_if = {
+		limit = { local_var:nw1 > local_var:nw0 }
+		set_global_variable = { name = gnl_share_r45 value = 2.5 }
+		set_global_variable = { name = gnl_share_r6 value = 1.5 }
+	}
+	else = {
+		set_global_variable = { name = gnl_share_r45 value = 3.0 }
+		set_global_variable = { name = gnl_share_r6 value = 2.0 }
+	}
+}
+
+nte_conference_reset_vars = {
+	remove_global_variable = gnl_prep_active
+	remove_global_variable = gnl_prep_phase
+	remove_global_variable = gnl_prep_gather_wait
+	remove_global_variable = gnl_prep_player_wait
+	remove_global_variable = gnl_prep_heartbeat
+	remove_global_variable = gnl_prep_host
+	remove_global_variable = gnl_prep_cand1
+	remove_global_variable = gnl_prep_cand2
+	remove_global_variable = gnl_prep_cand3
+	remove_global_variable = gnl_prep_cand1_dominant
+	remove_global_variable = gnl_prep_cand1_hegemon
+	remove_global_variable = gnl_prep_chair_vote_1
+	remove_global_variable = gnl_prep_chair_vote_2
+	remove_global_variable = gnl_prep_chair_vote_3
+	remove_global_variable = gnl_prep_chair
+	remove_global_variable = gnl_venue_selected_flag
+	remove_global_variable = gnl_prep_baseline_mult
+	remove_global_variable = gnl_prep_charter_w0
+	remove_global_variable = gnl_prep_charter_w1
+	remove_global_variable = gnl_prep_charter_w2
+	remove_global_variable = gnl_prep_charter_w3
+	remove_global_variable = gnl_prep_charter_w5
+	remove_global_variable = gnl_draft_base_limit
+	remove_global_variable = gnl_prep_proto_holiday_w
+	remove_global_variable = gnl_prep_proto_qualitative_w
+	remove_global_variable = gnl_prep_proto_standard_w
+	if = {
+		limit = { NOT = { has_global_variable = gnl_reapportion_active } }
+		nte_neg_clear_vars = yes
+	}
+
+	every_country = {
+		remove_variable = nte_conf_delegate
+		remove_variable = nte_conf_founder
+		remove_variable = nte_conf_invited
+		remove_variable = nte_conf_voted_r1
+		remove_variable = nte_conf_voted_r2
+		remove_variable = nte_conf_voted_r3
+		remove_variable = nte_conf_voted_neg
+		remove_variable = nte_conf_ratified
+		remove_variable = nte_conf_walked_out
+		remove_variable = nte_draft_tier
+		remove_variable = nte_draft_cap
+		remove_variable = nte_draft_excess_pct
+		remove_variable = nte_draft_assigned_temp
+	}
+}
+
+# Ensures global_var:gnl_prep_host always points to a living delegate.
+nte_pick_conference_prep_host = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = global_var:gnl_prep_host }
+				global_var:gnl_prep_host = {
+					OR = {
+						is_country_alive = no
+						NOT = { has_variable = nte_conf_delegate }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = global_var:gnl_prep_chair
+				global_var:gnl_prep_chair = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+				}
+			}
+			set_global_variable = { name = gnl_prep_host value = global_var:gnl_prep_chair }
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+				}
+			}
+			ordered_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+				}
+				order_by = nte_country_cached_effective_tonnage
+				position = 0
+				set_global_variable = { name = gnl_prep_host value = this }
+			}
+		}
+	}
+}
+
+# Schedules next 14-day Founding Conference progression event & 35-day watchdog heartbeat.
+nte_schedule_prep_tick = {
+	nte_pick_conference_prep_host = yes
+	if = {
+		limit = {
+			exists = global_var:gnl_prep_host
+			global_var:gnl_prep_host = { is_country_alive = yes }
+		}
+		set_global_variable = { name = gnl_prep_heartbeat days = 35 }
+		global_var:gnl_prep_host = {
+			trigger_event = { id = nte_conf.99 days = 14 }
+		}
+	}
+}
+
+# Called from global_naval_limitation_on_start when no treaty or conference exists yet.
+nte_start_founding_conference = {
+	nte_conference_reset_vars = yes
+	nte_crisis_reset_vars = yes
+	remove_global_variable = gnl_tier_regime
+	remove_global_variable = gnl_treaty_venue_state
+	remove_global_variable = gnl_treaty_venue_mode
+	remove_global_variable = gnl_venue_selected_flag
+	remove_global_variable = gnl_contained_target
+	remove_global_variable = gnl_base_anchor_mode
+	remove_global_variable = gnl_share_r1
+	remove_global_variable = gnl_share_r2
+	remove_global_variable = gnl_share_r3
+	remove_global_variable = gnl_share_r45
+	remove_global_variable = gnl_share_r6
+	remove_global_variable = gnl_inaugural_protocol
+	remove_global_variable = gnl_crisis_cooldown
+	remove_global_variable = gnl_crisis_outcome_reanchor
+	remove_global_variable = gnl_crisis_outcome_escalator
+	remove_global_variable = gnl_crisis_outcome_dissolve
+	remove_global_variable = gnl_crisis_resolving_dissolve
+
+	set_global_variable = gnl_prep_active
+	set_global_variable = { name = gnl_prep_phase value = 0 }
+	set_global_variable = { name = gnl_prep_gather_wait days = 12 }
+	set_global_variable = { name = gnl_tier_regime value = 0 }
+	nte_sync_preset_shares = yes
+	set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
+	set_global_variable = { name = gnl_inaugural_protocol value = 0 }
+
+	scope:article_options.first_country = {
+		set_variable = nte_conf_delegate
+		set_variable = nte_conf_founder
+		nte_update_country_tonnage_vars = yes
+	}
+	scope:article_options.second_country = {
+		set_variable = nte_conf_delegate
+		set_variable = nte_conf_founder
+		nte_update_country_tonnage_vars = yes
+	}
+
+	ordered_country = {
+		limit = {
+			is_country_alive = yes
+			has_variable = nte_conf_founder
+		}
+		order_by = var:nte_current_tonnage
+		position = 0
+		set_global_variable = { name = gnl_prep_host value = this }
+		set_global_variable = { name = gnl_prep_cand1 value = this }
+		set_global_variable = { name = gnl_treaty_venue_mode value = 0 }
+		capital = {
+			set_global_variable = { name = gnl_treaty_venue_state value = this }
+		}
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PREP_CONVENED|host=[THIS.GetCountry.GetNameNoFormatting]"
+	}
+
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			has_variable = nte_conf_founder
+		}
+		trigger_event = { id = nte_conf.1 days = 1 popup = yes }
+	}
+
+	every_country = {
+		limit = {
+			nte_gnl_conference_invite_eligible = yes
+			NOT = { has_variable = nte_conf_founder }
+		}
+		set_variable = { name = nte_conf_invited months = 6 }
+		nte_update_country_tonnage_vars = yes
+		trigger_event = { id = nte_conf.2 days = 1 popup = yes }
+	}
+
+	nte_schedule_prep_tick = yes
+}
+
+# 14-day conference progression driver (fired by nte_conf.99 on host; monthly on-action rescues dead hosts).
+nte_conference_advance_phase = {
+	every_country = {
+		limit = {
+			has_variable = nte_conf_delegate
+			is_country_alive = no
+		}
+		remove_variable = nte_conf_delegate
+	}
+
+	set_local_variable = { name = delegate_count value = 0 }
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			has_variable = nte_conf_delegate
+		}
+		change_local_variable = { name = delegate_count add = 1 }
+	}
+
+	if = {
+		limit = { local_var:delegate_count < 2 }
+		nte_conference_fail = yes
+	}
+	else_if = {
+		limit = { global_var:gnl_prep_phase = 0 }
+		if = {
+			limit = { has_global_variable = gnl_prep_gather_wait }
+			nte_schedule_prep_tick = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = gnl_prep_player_wait }
+				any_country = {
+					is_country_alive = yes
+					is_ai = no
+					has_variable = nte_conf_invited
+					NOT = { has_variable = nte_conf_delegate }
+				}
+			}
+			set_global_variable = { name = gnl_prep_player_wait value = 1 }
+			nte_schedule_prep_tick = yes
+		}
+		else = {
+			remove_global_variable = gnl_prep_player_wait
+			every_country = {
+				limit = { has_variable = nte_conf_invited }
+				remove_variable = nte_conf_invited
+			}
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+				}
+				nte_update_country_tonnage_vars = yes
+				remove_variable = nte_draft_assigned_temp
+				remove_variable = nte_conf_voted_r1
+			}
+			remove_global_variable = gnl_prep_cand1
+			remove_global_variable = gnl_prep_cand2
+			remove_global_variable = gnl_prep_cand3
+			set_global_variable = { name = gnl_prep_chair_vote_1 value = 0 }
+			set_global_variable = { name = gnl_prep_chair_vote_2 value = 0 }
+			set_global_variable = { name = gnl_prep_chair_vote_3 value = 0 }
+
+			ordered_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+					NOT = { has_variable = nte_draft_assigned_temp }
+				}
+				order_by = var:nte_current_tonnage
+				position = 0
+				set_global_variable = { name = gnl_prep_cand1 value = this }
+				set_variable = nte_draft_assigned_temp
+			}
+			if = {
+				limit = {
+					any_country = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+						NOT = { has_variable = nte_draft_assigned_temp }
+					}
+				}
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+						NOT = { has_variable = nte_draft_assigned_temp }
+					}
+					order_by = var:nte_current_tonnage
+					position = 0
+					set_global_variable = { name = gnl_prep_cand2 value = this }
+					set_variable = nte_draft_assigned_temp
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+						NOT = { has_variable = nte_draft_assigned_temp }
+					}
+				}
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+						NOT = { has_variable = nte_draft_assigned_temp }
+					}
+					order_by = var:nte_current_tonnage
+					position = 0
+					set_global_variable = { name = gnl_prep_cand3 value = this }
+					set_variable = nte_draft_assigned_temp
+				}
+			}
+			every_country = {
+				limit = { has_variable = nte_draft_assigned_temp }
+				remove_variable = nte_draft_assigned_temp
+			}
+
+			remove_global_variable = gnl_prep_cand1_dominant
+			remove_global_variable = gnl_prep_cand1_hegemon
+			if = {
+				limit = {
+					exists = global_var:gnl_prep_cand1
+					exists = global_var:gnl_prep_cand2
+				}
+				global_var:gnl_prep_cand1 = {
+					set_local_variable = { name = cand1_tons value = var:nte_current_tonnage }
+				}
+				global_var:gnl_prep_cand2 = {
+					set_local_variable = { name = cand2_tons value = var:nte_current_tonnage }
+				}
+				set_local_variable = {
+					name = cand1_dom_thresh
+					value = {
+						value = local_var:cand2_tons
+						multiply = 1.35
+					}
+				}
+				set_local_variable = {
+					name = cand1_heg_thresh
+					value = {
+						value = local_var:cand2_tons
+						multiply = 1.85
+					}
+				}
+				if = {
+					limit = { local_var:cand1_tons >= local_var:cand1_dom_thresh }
+					set_global_variable = gnl_prep_cand1_dominant
+				}
+				if = {
+					limit = { local_var:cand1_tons >= local_var:cand1_heg_thresh }
+					set_global_variable = gnl_prep_cand1_hegemon
+				}
+			}
+
+			set_global_variable = { name = gnl_prep_phase value = 1 }
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+				}
+				trigger_event = { id = nte_conf.3 days = 1 popup = yes }
+			}
+			nte_schedule_prep_tick = yes
+		}
+	}
+	else_if = {
+		limit = { global_var:gnl_prep_phase = 1 }
+		if = {
+			limit = {
+				NOT = { has_global_variable = gnl_prep_player_wait }
+				any_country = {
+					is_country_alive = yes
+					is_ai = no
+					has_variable = nte_conf_delegate
+					NOT = { has_variable = nte_conf_voted_r1 }
+				}
+			}
+			set_global_variable = { name = gnl_prep_player_wait value = 1 }
+			nte_schedule_prep_tick = yes
+		}
+		else = {
+			remove_global_variable = gnl_prep_player_wait
+			set_local_variable = { name = v1 value = global_var:gnl_prep_chair_vote_1 }
+			set_local_variable = { name = v2 value = global_var:gnl_prep_chair_vote_2 }
+			set_local_variable = { name = v3 value = global_var:gnl_prep_chair_vote_3 }
+
+			if = {
+				limit = {
+					exists = global_var:gnl_prep_cand3
+					global_var:gnl_prep_cand3 = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+					}
+					local_var:v3 > local_var:v1
+					local_var:v3 > local_var:v2
+				}
+				set_global_variable = { name = gnl_prep_chair value = global_var:gnl_prep_cand3 }
+			}
+			else_if = {
+				limit = {
+					exists = global_var:gnl_prep_cand2
+					global_var:gnl_prep_cand2 = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+					}
+					local_var:v2 > local_var:v1
+				}
+				set_global_variable = { name = gnl_prep_chair value = global_var:gnl_prep_cand2 }
+			}
+			else_if = {
+				limit = {
+					exists = global_var:gnl_prep_cand1
+					global_var:gnl_prep_cand1 = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+					}
+				}
+				set_global_variable = { name = gnl_prep_chair value = global_var:gnl_prep_cand1 }
+			}
+			else = {
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+					}
+					order_by = var:nte_current_tonnage
+					position = 0
+					set_global_variable = { name = gnl_prep_chair value = this }
+				}
+			}
+
+			global_var:gnl_prep_chair = {
+				set_global_variable = { name = gnl_prep_host value = this }
+				add_modifier = { name = nte_conference_host_modifier years = 5 }
+				set_global_variable = { name = gnl_treaty_venue_mode value = 0 }
+				capital = {
+					set_global_variable = { name = gnl_treaty_venue_state value = this }
+				}
+				remove_global_variable = gnl_venue_selected_flag
+				trigger_event = { id = nte_conf.19 days = 1 popup = yes }
+			}
+
+			set_global_variable = { name = gnl_prep_phase value = 11 }
+			nte_schedule_prep_tick = yes
+		}
+	}
+	else_if = {
+		limit = { global_var:gnl_prep_phase = 11 }
+		if = {
+			limit = {
+				NOT = { has_global_variable = gnl_prep_player_wait }
+				NOT = { has_global_variable = gnl_venue_selected_flag }
+				exists = global_var:gnl_prep_chair
+				global_var:gnl_prep_chair = {
+					is_country_alive = yes
+					is_ai = no
+				}
+			}
+			set_global_variable = { name = gnl_prep_player_wait value = 1 }
+			nte_schedule_prep_tick = yes
+		}
+		else = {
+			remove_global_variable = gnl_prep_player_wait
+			if = {
+				limit = {
+					NOT = { has_global_variable = gnl_venue_selected_flag }
+					exists = global_var:gnl_prep_chair
+				}
+				global_var:gnl_prep_chair = {
+					set_global_variable = { name = gnl_treaty_venue_mode value = 0 }
+					capital = {
+						set_global_variable = { name = gnl_treaty_venue_state value = this }
+					}
+					set_global_variable = gnl_venue_selected_flag
+				}
+			}
+
+			set_global_variable = { name = gnl_prep_charter_w0 value = 0 }
+			set_global_variable = { name = gnl_prep_charter_w1 value = 0 }
+			set_global_variable = { name = gnl_prep_charter_w2 value = 0 }
+			set_global_variable = { name = gnl_prep_charter_w3 value = 0 }
+			set_global_variable = { name = gnl_prep_charter_w5 value = 0 }
+			set_global_variable = { name = gnl_prep_phase value = 2 }
+
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+				}
+				remove_variable = nte_conf_voted_r2
+				nte_update_country_tonnage_vars = yes
+				trigger_event = { id = nte_conf.4 days = 1 popup = yes }
+			}
+			nte_schedule_prep_tick = yes
+		}
+	}
+	else_if = {
+		limit = { global_var:gnl_prep_phase = 2 }
+		if = {
+			limit = {
+				NOT = { has_global_variable = gnl_prep_player_wait }
+				any_country = {
+					is_country_alive = yes
+					is_ai = no
+					has_variable = nte_conf_delegate
+					NOT = { has_variable = nte_conf_voted_r2 }
+				}
+			}
+			set_global_variable = { name = gnl_prep_player_wait value = 1 }
+			nte_schedule_prep_tick = yes
+		}
+		else = {
+			remove_global_variable = gnl_prep_player_wait
+			set_local_variable = { name = w0 value = global_var:gnl_prep_charter_w0 }
+			set_local_variable = { name = w1 value = global_var:gnl_prep_charter_w1 }
+			set_local_variable = { name = w2 value = global_var:gnl_prep_charter_w2 }
+			set_local_variable = { name = w3 value = global_var:gnl_prep_charter_w3 }
+			set_local_variable = { name = w5 value = global_var:gnl_prep_charter_w5 }
+
+			remove_global_variable = gnl_contained_target
+			if = {
+				limit = {
+					local_var:w5 > local_var:w0
+					local_var:w5 > local_var:w1
+					local_var:w5 > local_var:w2
+					local_var:w5 > local_var:w3
+				}
+				# Enter Custom Clause-by-Clause Charter Negotiation (Phases 3..7 -> nte_conf.14..18)
+				set_global_variable = { name = gnl_tier_regime value = 5 }
+				set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
+				remove_global_variable = gnl_neg_cand1
+				remove_global_variable = gnl_neg_cand2
+				remove_global_variable = gnl_neg_cand3
+				if = {
+					limit = {
+						exists = global_var:gnl_prep_cand1
+						global_var:gnl_prep_cand1 = { is_country_alive = yes has_variable = nte_conf_delegate }
+					}
+					set_global_variable = { name = gnl_neg_cand1 value = global_var:gnl_prep_cand1 }
+				}
+				else = {
+					ordered_country = {
+						limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+						order_by = var:nte_current_tonnage
+						position = 0
+						set_global_variable = { name = gnl_neg_cand1 value = this }
+					}
+				}
+				if = {
+					limit = {
+						exists = global_var:gnl_prep_cand2
+						global_var:gnl_prep_cand2 = { is_country_alive = yes has_variable = nte_conf_delegate NOT = { global_var:gnl_neg_cand1 ?= this } }
+					}
+					set_global_variable = { name = gnl_neg_cand2 value = global_var:gnl_prep_cand2 }
+				}
+				else_if = {
+					limit = {
+						any_country = { is_country_alive = yes has_variable = nte_conf_delegate NOT = { global_var:gnl_neg_cand1 ?= this } }
+					}
+					ordered_country = {
+						limit = { is_country_alive = yes has_variable = nte_conf_delegate NOT = { global_var:gnl_neg_cand1 ?= this } }
+						order_by = var:nte_current_tonnage
+						position = 0
+						set_global_variable = { name = gnl_neg_cand2 value = this }
+					}
+				}
+				if = {
+					limit = {
+						exists = global_var:gnl_prep_cand3
+						global_var:gnl_prep_cand3 = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+							NOT = { global_var:gnl_neg_cand2 ?= this }
+						}
+					}
+					set_global_variable = { name = gnl_neg_cand3 value = global_var:gnl_prep_cand3 }
+				}
+				else_if = {
+					limit = {
+						any_country = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+							NOT = { global_var:gnl_neg_cand2 ?= this }
+						}
+					}
+					ordered_country = {
+						limit = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+							NOT = { global_var:gnl_neg_cand2 ?= this }
+						}
+						order_by = var:nte_current_tonnage
+						position = 0
+						set_global_variable = { name = gnl_neg_cand3 value = this }
+					}
+				}
+
+				nte_neg_prepare_yardstick_previews = yes
+				nte_neg_reset_round_tallies = yes
+				set_global_variable = { name = gnl_prep_phase value = 3 }
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+					}
+					trigger_event = { id = nte_conf.14 days = 1 popup = yes }
+				}
+				nte_schedule_prep_tick = yes
+			}
+			else = {
+				if = {
+					limit = {
+						local_var:w3 > local_var:w0
+						local_var:w3 > local_var:w1
+						local_var:w3 > local_var:w2
+					}
+					set_global_variable = { name = gnl_tier_regime value = 3 }
+					set_global_variable = { name = gnl_prep_baseline_mult value = 0.85 }
+				}
+				else_if = {
+					limit = {
+						local_var:w2 > local_var:w0
+						local_var:w2 > local_var:w1
+					}
+					set_global_variable = { name = gnl_tier_regime value = 2 }
+					set_global_variable = { name = gnl_prep_baseline_mult value = 0.90 }
+				}
+				else_if = {
+					limit = { local_var:w1 > local_var:w0 }
+					set_global_variable = { name = gnl_tier_regime value = 1 }
+					set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
+				}
+				else = {
+					set_global_variable = { name = gnl_tier_regime value = 0 }
+					set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
+				}
+
+				nte_sync_preset_shares = yes
+				nte_conference_compute_draft_caps = yes
+
+				set_global_variable = { name = gnl_prep_proto_holiday_w value = 0 }
+				set_global_variable = { name = gnl_prep_proto_qualitative_w value = 0 }
+				set_global_variable = { name = gnl_prep_proto_standard_w value = 0 }
+				set_global_variable = { name = gnl_prep_phase value = 8 }
+
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_conf_delegate
+					}
+					remove_variable = nte_conf_voted_r3
+					remove_variable = nte_conf_ratified
+					trigger_event = { id = nte_conf.5 days = 1 popup = yes }
+				}
+				nte_schedule_prep_tick = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:gnl_prep_phase >= 3
+			global_var:gnl_prep_phase <= 7
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = gnl_prep_player_wait }
+				any_country = {
+					is_country_alive = yes
+					is_ai = no
+					has_variable = nte_conf_delegate
+					NOT = { has_variable = nte_conf_voted_neg }
+				}
+			}
+			set_global_variable = { name = gnl_prep_player_wait value = 1 }
+			nte_schedule_prep_tick = yes
+		}
+		else = {
+			remove_global_variable = gnl_prep_player_wait
+			if = {
+				limit = { global_var:gnl_prep_phase = 3 }
+				nte_neg_tally_yardstick = yes
+				nte_neg_compute_selected_base = yes
+				nte_neg_prepare_r1_caps = yes
+				nte_neg_reset_round_tallies = yes
+				set_global_variable = { name = gnl_prep_phase value = 4 }
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+					trigger_event = { id = nte_conf.15 days = 1 popup = yes }
+				}
+			}
+			else_if = {
+				limit = { global_var:gnl_prep_phase = 4 }
+				nte_neg_tally_r1 = yes
+				nte_neg_prepare_r2_caps = yes
+				nte_neg_reset_round_tallies = yes
+				set_global_variable = { name = gnl_prep_phase value = 5 }
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+					trigger_event = { id = nte_conf.16 days = 1 popup = yes }
+				}
+			}
+			else_if = {
+				limit = { global_var:gnl_prep_phase = 5 }
+				nte_neg_tally_r2 = yes
+				nte_neg_prepare_r3_caps = yes
+				nte_neg_reset_round_tallies = yes
+				set_global_variable = { name = gnl_prep_phase value = 6 }
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+					trigger_event = { id = nte_conf.17 days = 1 popup = yes }
+				}
+			}
+			else_if = {
+				limit = { global_var:gnl_prep_phase = 6 }
+				nte_neg_tally_r3 = yes
+				nte_neg_prepare_r456_caps = yes
+				nte_neg_reset_round_tallies = yes
+				set_global_variable = { name = gnl_prep_phase value = 7 }
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+					trigger_event = { id = nte_conf.18 days = 1 popup = yes }
+				}
+			}
+			else = {
+				nte_neg_tally_r456 = yes
+				remove_global_variable = gnl_contained_target
+				if = {
+					limit = {
+						exists = global_var:gnl_neg_cand1
+						global_var:gnl_neg_cand1 = { is_country_alive = yes has_variable = nte_conf_delegate }
+						OR = {
+							global_var:gnl_share_r1 < global_var:gnl_share_r2
+							global_var:gnl_share_r1 <= 3.0
+						}
+					}
+					set_global_variable = { name = gnl_contained_target value = global_var:gnl_neg_cand1 }
+				}
+
+				nte_conference_compute_draft_caps = yes
+				set_global_variable = { name = gnl_prep_proto_holiday_w value = 0 }
+				set_global_variable = { name = gnl_prep_proto_qualitative_w value = 0 }
+				set_global_variable = { name = gnl_prep_proto_standard_w value = 0 }
+				set_global_variable = { name = gnl_prep_phase value = 8 }
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+					remove_variable = nte_conf_voted_r3
+					remove_variable = nte_conf_ratified
+					trigger_event = { id = nte_conf.5 days = 1 popup = yes }
+				}
+			}
+			nte_schedule_prep_tick = yes
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = gnl_prep_player_wait }
+				any_country = {
+					is_country_alive = yes
+					is_ai = no
+					has_variable = nte_conf_delegate
+					NOT = { has_variable = nte_conf_voted_r3 }
+					NOT = { has_variable = nte_conf_walked_out }
+				}
+			}
+			set_global_variable = { name = gnl_prep_player_wait value = 1 }
+			nte_schedule_prep_tick = yes
+		}
+		else = {
+			remove_global_variable = gnl_prep_player_wait
+			set_local_variable = { name = ratifier_count value = 0 }
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_conf_delegate
+					has_variable = nte_conf_ratified
+				}
+				change_local_variable = { name = ratifier_count add = 1 }
+			}
+
+			if = {
+				limit = { local_var:ratifier_count >= 2 }
+				nte_conference_ratify_and_launch = yes
+			}
+			else = {
+				nte_conference_fail = yes
+			}
+		}
+	}
+}

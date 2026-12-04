@@ -24,6 +24,12 @@
 				}
 			}
 			triggered_desc = {
+				desc = nte_je_status_reapportion
+				trigger = {
+					has_global_variable = gnl_reapportion_active
+				}
+			}
+			triggered_desc = {
 				desc = nte_je_status_voting
 				trigger = {
 					has_global_variable = gnl_voting_active
@@ -174,28 +180,28 @@
 	scripted_button = nte_btn_peaceful_withdrawal
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_hide_default_buttons"
 		container = "custom_widget_container_buttons"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
 		name = "widget_nte_decree_grid"
 		container = "custom_widget_container_2"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_gnl_widgets.gui"
 		name = "widget_nte_gnl_portraits"
 		container = "custom_widget_container_je_icon"
 	}
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_gnl_widgets.gui"
 		name = "widget_nte_gnl_role_directory"
 		container = "custom_widget_container_3"
 	}
 
 	widget = {
-		gui = "gui/journal_entry_widgets/nte_widgets.gui"
+		gui = "gui/journal_entry_widgets/nte_gnl_widgets.gui"
 		name = "widget_nte_gnl_ladder"
 		container = "custom_widget_container_4"
 	}

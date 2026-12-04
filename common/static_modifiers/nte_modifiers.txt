@@ -213,3 +213,10 @@ nte_maritime_peace_dividend_modifier = {
 	state_trade_capacity_mult = 0.08
 	country_prestige_mult = 0.10
 }
+
+# Inaugural Founding Conference Host Privilege (5 years)
+nte_conference_host_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_prestige_mult = 0.05
+	country_diplomatic_reputation_add = 10
+}

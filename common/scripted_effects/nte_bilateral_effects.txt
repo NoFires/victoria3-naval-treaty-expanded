@@ -7,14 +7,10 @@ nte_refresh_bilateral_tonnage = {
 			var:nte_bilateral_enforcer = { is_country_alive = yes }
 			has_variable = nte_bilateral_ratio_pct
 		}
+		nte_compute_tonnage_breakdown = yes
 		set_local_variable = {
 			name = ref_tonnage
-			value = nte_country_effective_tonnage
-		}
-		set_variable = {
-			name = nte_cached_tonnage
-			value = local_var:ref_tonnage
-			months = 2
+			value = var:nte_current_tonnage
 		}
 		var:nte_bilateral_enforcer = {
 			set_local_variable = {
@@ -146,9 +142,10 @@ nte_bilateral_on_start = {
 			name = nte_bilateral_ratio_pct
 			value = 60
 		}
+		nte_compute_tonnage_breakdown = yes
 		set_variable = {
 			name = nte_bilateral_tonnage
-			value = nte_country_effective_tonnage
+			value = var:nte_current_tonnage
 		}
 		set_variable = {
 			name = nte_bilateral_cap
@@ -225,6 +222,20 @@ nte_bilateral_on_end_clean = {
 		remove_variable = nte_bilateral_wartime_flag
 		remove_variable = nte_bilateral_petition_cd
 		if = { limit = { has_variable = overhaul_arms_race_paused_by_treaty } remove_variable = overhaul_arms_race_paused_by_treaty }
+		if = {
+			limit = { NOT = { has_variable = gnl_participating_country } }
+			remove_variable = nte_capital_count
+			remove_variable = nte_capital_tonnage
+			remove_variable = nte_coastal_def_count
+			remove_variable = nte_coastal_def_tonnage
+			remove_variable = nte_cruiser_count
+			remove_variable = nte_cruiser_tonnage
+			remove_variable = nte_exempt_count
+			remove_variable = nte_heaviest_ship_tonnage
+			remove_variable = nte_raw_tonnage
+			remove_variable = nte_reduction_pct
+			remove_variable = nte_public_reduction_pct
+		}
 		nte_clear_all_bilateral_modifiers = yes
 	}
 }
@@ -298,6 +309,20 @@ nte_bilateral_monthly_check = {
 			remove_variable = nte_bilateral_renegotiation_cd
 			remove_variable = nte_bilateral_wartime_flag
 			remove_variable = nte_bilateral_petition_cd
+			if = {
+				limit = { NOT = { has_variable = gnl_participating_country } }
+				remove_variable = nte_capital_count
+				remove_variable = nte_capital_tonnage
+				remove_variable = nte_coastal_def_count
+				remove_variable = nte_coastal_def_tonnage
+				remove_variable = nte_cruiser_count
+				remove_variable = nte_cruiser_tonnage
+				remove_variable = nte_exempt_count
+				remove_variable = nte_heaviest_ship_tonnage
+				remove_variable = nte_raw_tonnage
+				remove_variable = nte_reduction_pct
+				remove_variable = nte_public_reduction_pct
+			}
 			nte_clear_all_bilateral_modifiers = yes
 		}
 		else = {
@@ -309,14 +334,10 @@ nte_bilateral_monthly_check = {
 				remove_modifier = nte_mothballed_fleet_modifier
 				set_variable = { name = nte_mothball_cooldown months = 6 }
 			}
+			nte_compute_tonnage_breakdown = yes
 			set_local_variable = {
 				name = my_tonnage
-				value = nte_country_effective_tonnage
-			}
-			set_variable = {
-				name = nte_cached_tonnage
-				value = local_var:my_tonnage
-				months = 2
+				value = var:nte_current_tonnage
 			}
 			var:nte_bilateral_enforcer = {
 				set_local_variable = {

@@ -1,0 +1,1056 @@
+﻿namespace = nte_conf
+# International Naval Limitation Founding Conference Events
+
+# ==============================================================================
+# 1: Founding Initiators — International Naval Conference Convened
+# ==============================================================================
+nte_conf.1 = {
+	type = country_event
+	placement = root
+	title = nte_conf.1.t
+	desc = nte_conf.1.d
+	flavor = nte_conf.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		has_variable = nte_conf_founder
+	}
+
+	immediate = {
+		global_var:gnl_prep_host ?= { save_scope_as = nte_conf_host }
+	}
+
+	option = {
+		name = nte_conf.1.a
+		default_option = yes
+		custom_tooltip = nte_conf.1.a.tt
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 2: Conference Invitation — Coastal Great Powers & Eligible Major Powers
+# ==============================================================================
+nte_conf.2 = {
+	type = country_event
+	placement = root
+	title = nte_conf.2.t
+	desc = nte_conf.2.d
+	flavor = nte_conf.2.f
+
+	event_image = {
+		video = "africa_diplomats_negotiating"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		NOT = { has_global_variable = gnl_formed }
+		NOT = { has_variable = nte_conf_delegate }
+	}
+
+	immediate = {
+		global_var:gnl_prep_host ?= { save_scope_as = nte_conf_host }
+	}
+
+	option = {
+		name = nte_conf.2.a # Accept seat at the Disarmament Conference
+		custom_tooltip = nte_conf.2.a.tt
+		hidden_effect = {
+			remove_variable = nte_conf_invited
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					NOT = { has_global_variable = gnl_formed }
+				}
+				set_variable = nte_conf_delegate
+				nte_update_country_tonnage_vars = yes
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						nte_naval_fiscal_acceptance_score > 10
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_conf_host
+					OR = {
+						has_attitude = { who = scope:nte_conf_host attitude = cooperative }
+						has_attitude = { who = scope:nte_conf_host attitude = genial }
+						has_attitude = { who = scope:nte_conf_host attitude = conciliatory }
+						"relations(scope:nte_conf_host)" >= 20
+					}
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 10
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_conf_host
+					OR = {
+						has_attitude = { who = scope:nte_conf_host attitude = antagonistic }
+						has_attitude = { who = scope:nte_conf_host attitude = belligerent }
+						has_attitude = { who = scope:nte_conf_host attitude = domineering }
+						any_rival_country = { this = scope:nte_conf_host }
+					}
+				}
+				factor = 0.25
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_strategy = ai_strategy_territorial_expansion
+						is_at_war = yes
+					}
+				}
+				factor = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.2.b # Decline the conference invitation
+		default_option = yes
+		hidden_effect = {
+			remove_variable = nte_conf_invited
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 15
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 3: Round 1 — Election of the Inaugural Conference Chair
+# ==============================================================================
+nte_conf.3 = {
+	type = country_event
+	placement = root
+	title = nte_conf.3.t
+	desc = nte_conf.3.d
+	flavor = nte_conf.3.f
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		has_variable = nte_conf_delegate
+		NOT = { has_global_variable = gnl_formed }
+	}
+
+	immediate = {
+		global_var:gnl_prep_cand1 ?= { save_scope_as = nte_cand1 }
+		global_var:gnl_prep_cand2 ?= { save_scope_as = nte_cand2 }
+		global_var:gnl_prep_cand3 ?= { save_scope_as = nte_cand3 }
+	}
+
+	option = {
+		name = nte_conf.3.a # Vote for Candidate 1
+		default_option = yes
+		trigger = { exists = global_var:gnl_prep_cand1 }
+		custom_tooltip = nte_conf.3.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 1
+					NOT = { has_variable = nte_conf_voted_r1 }
+				}
+				set_variable = nte_conf_voted_r1
+				change_global_variable = {
+					name = gnl_prep_chair_vote_1
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					this = scope:nte_cand1
+				}
+				add = 200
+			}
+			modifier = {
+				trigger = { has_global_variable = gnl_prep_cand1_dominant }
+				add = 45
+			}
+			modifier = {
+				trigger = { has_global_variable = gnl_prep_cand1_hegemon }
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					scope:nte_cand1 = { has_variable = nte_conf_founder }
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					OR = {
+						has_attitude = { who = scope:nte_cand1 attitude = cooperative }
+						has_attitude = { who = scope:nte_cand1 attitude = genial }
+						has_treaty_alliance_with = { TARGET = scope:nte_cand1 }
+						has_treaty_defensive_pact_with = { TARGET = scope:nte_cand1 }
+						"relations(scope:nte_cand1)" >= 20
+					}
+				}
+				add = 45
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					OR = {
+						any_rival_country = { this = scope:nte_cand1 }
+						has_attitude = { who = scope:nte_cand1 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand1 attitude = belligerent }
+					}
+				}
+				factor = 0.25
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					"relations(scope:nte_cand1)" < -20
+					NOR = {
+						any_rival_country = { this = scope:nte_cand1 }
+						has_attitude = { who = scope:nte_cand1 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand1 attitude = belligerent }
+					}
+				}
+				factor = 0.55
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.3.b # Vote for Candidate 2
+		trigger = { exists = global_var:gnl_prep_cand2 }
+		custom_tooltip = nte_conf.3.b.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 1
+					NOT = { has_variable = nte_conf_voted_r1 }
+				}
+				set_variable = nte_conf_voted_r1
+				change_global_variable = {
+					name = gnl_prep_chair_vote_2
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand2
+					this = scope:nte_cand2
+				}
+				add = 200
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand2
+					OR = {
+						has_attitude = { who = scope:nte_cand2 attitude = cooperative }
+						has_attitude = { who = scope:nte_cand2 attitude = genial }
+						has_treaty_alliance_with = { TARGET = scope:nte_cand2 }
+						has_treaty_defensive_pact_with = { TARGET = scope:nte_cand2 }
+						"relations(scope:nte_cand2)" >= 20
+					}
+				}
+				add = 45
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand2
+					OR = {
+						any_rival_country = { this = scope:nte_cand2 }
+						has_attitude = { who = scope:nte_cand2 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand2 attitude = belligerent }
+					}
+				}
+				factor = 0.20
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand2
+					"relations(scope:nte_cand2)" < -20
+					NOR = {
+						any_rival_country = { this = scope:nte_cand2 }
+						has_attitude = { who = scope:nte_cand2 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand2 attitude = belligerent }
+					}
+				}
+				factor = 0.45
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.3.c # Vote for Candidate 3 (if present)
+		trigger = { exists = global_var:gnl_prep_cand3 }
+		custom_tooltip = nte_conf.3.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 1
+					NOT = { has_variable = nte_conf_voted_r1 }
+				}
+				set_variable = nte_conf_voted_r1
+				change_global_variable = {
+					name = gnl_prep_chair_vote_3
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand3
+					this = scope:nte_cand3
+				}
+				add = 200
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand3
+					OR = {
+						has_attitude = { who = scope:nte_cand3 attitude = cooperative }
+						has_attitude = { who = scope:nte_cand3 attitude = genial }
+						has_treaty_alliance_with = { TARGET = scope:nte_cand3 }
+						has_treaty_defensive_pact_with = { TARGET = scope:nte_cand3 }
+						"relations(scope:nte_cand3)" >= 20
+					}
+				}
+				add = 45
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand3
+					OR = {
+						any_rival_country = { this = scope:nte_cand3 }
+						has_attitude = { who = scope:nte_cand3 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand3 attitude = belligerent }
+					}
+				}
+				factor = 0.20
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand3
+					"relations(scope:nte_cand3)" < -20
+					NOR = {
+						any_rival_country = { this = scope:nte_cand3 }
+						has_attitude = { who = scope:nte_cand3 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand3 attitude = belligerent }
+					}
+				}
+				factor = 0.45
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 4: Round 2 — Charter Tier Regime & Baseline Disarmament Vote
+# ==============================================================================
+nte_conf.4 = {
+	type = country_event
+	placement = root
+	title = nte_conf.4.t
+	desc = nte_conf.4.d
+	flavor = nte_conf.4.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		has_variable = nte_conf_delegate
+		NOT = { has_global_variable = gnl_formed }
+	}
+
+	immediate = {
+		global_var:gnl_prep_chair ?= { save_scope_as = nte_conf_chair }
+		global_var:gnl_prep_cand1 ?= { save_scope_as = nte_cand1 }
+	}
+
+	option = {
+		name = nte_conf.4.a # Two-Power Parity Accord (5 : 5 : 3 : 1.75 : 1.75 : 1.35)
+		default_option = yes
+		custom_tooltip = nte_conf.4.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 2
+					NOT = { has_variable = nte_conf_voted_r2 }
+				}
+				set_variable = nte_conf_voted_r2
+				change_global_variable = {
+					name = gnl_prep_charter_w0
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.4.b # Status-Quo Proportional Freeze (dynamic share per fleet)
+		custom_tooltip = nte_conf.4.b.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 2
+					NOT = { has_variable = nte_conf_voted_r2 }
+				}
+				set_variable = nte_conf_voted_r2
+				change_global_variable = {
+					name = gnl_prep_charter_w1
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					has_variable = nte_current_tonnage
+					var:nte_current_tonnage >= 250
+				}
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.4.c # Concert of Maritime Equals (4 : 4 : 4 : 3 : 3 : 2, Baseline -10%)
+		custom_tooltip = nte_conf.4.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 2
+					NOT = { has_variable = nte_conf_voted_r2 }
+				}
+				set_variable = nte_conf_voted_r2
+				change_global_variable = {
+					name = gnl_prep_charter_w2
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					NOR = {
+						global_var:gnl_prep_cand1 ?= this
+						global_var:gnl_prep_cand2 ?= this
+					}
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = { has_strategy = ai_strategy_maintain_power_balance }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.4.opt_d # General Disarmament Accord (5 : 5 : 2.5 : 1.5 : 1.5 : 1.0, Baseline -15%)
+		custom_tooltip = nte_conf.4.opt_d.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 2
+					NOT = { has_variable = nte_conf_voted_r2 }
+				}
+				set_variable = nte_conf_voted_r2
+				change_global_variable = {
+					name = gnl_prep_charter_w3
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						nte_naval_fiscal_acceptance_score > 15
+					}
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.4.e # Negotiate Yardstick & Seat-by-Seat Ratio Clause by Clause
+		custom_tooltip = nte_conf.4.e.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 2
+					NOT = { has_variable = nte_conf_voted_r2 }
+				}
+				set_variable = nte_conf_voted_r2
+				change_global_variable = {
+					name = gnl_prep_charter_w5
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 22
+			modifier = {
+				trigger = { has_global_variable = gnl_prep_cand1_dominant }
+				add = 20
+			}
+			modifier = {
+				trigger = { has_global_variable = gnl_prep_cand1_hegemon }
+				add = 18
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					NOT = { scope:nte_cand1 = this }
+					OR = {
+						any_rival_country = { this = scope:nte_cand1 }
+						has_attitude = { who = scope:nte_cand1 attitude = antagonistic }
+						has_attitude = { who = scope:nte_cand1 attitude = belligerent }
+						scope:nte_cand1 = { infamy >= 25 }
+					}
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						global_var:gnl_prep_cand2 ?= this
+						global_var:gnl_prep_cand3 ?= this
+					}
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_cand1
+					scope:nte_cand1 = this
+					exists = global_var:gnl_prep_cand2
+					"relations(global_var:gnl_prep_cand2)" >= 25
+				}
+				factor = 0.40
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 5: Round 3 — Draft Quota Preview, Inaugural Protocol & Final Ratification
+# ==============================================================================
+nte_conf.5 = {
+	type = country_event
+	placement = root
+	title = nte_conf.5.t
+	desc = nte_conf.5.d
+	flavor = nte_conf.5.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		has_variable = nte_conf_delegate
+		NOT = { has_global_variable = gnl_formed }
+	}
+
+	immediate = {
+		global_var:gnl_prep_chair ?= { save_scope_as = nte_conf_chair }
+	}
+
+	option = {
+		name = nte_conf.5.a # Ratify Treaty & Propose 3-Year Inaugural Naval Holiday
+		custom_tooltip = nte_conf.5.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 8
+					NOT = { has_variable = nte_conf_voted_r3 }
+				}
+				set_variable = nte_conf_voted_r3
+				set_variable = nte_conf_ratified
+				change_global_variable = {
+					name = gnl_prep_proto_holiday_w
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						nte_naval_fiscal_acceptance_score > 10
+						has_law_or_variant = law_type:law_diplomatic_navy
+					}
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				factor = 0.2
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.5.b # Ratify Treaty & Demand Strict Qualitative Safeguards
+		custom_tooltip = nte_conf.5.b.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 8
+					NOT = { has_variable = nte_conf_voted_r3 }
+				}
+				set_variable = nte_conf_voted_r3
+				set_variable = nte_conf_ratified
+				change_global_variable = {
+					name = gnl_prep_proto_qualitative_w
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.5.c # Ratify Standard Charter (No Extra Binding Protocol)
+		default_option = yes
+		custom_tooltip = nte_conf.5.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 8
+					NOT = { has_variable = nte_conf_voted_r3 }
+				}
+				set_variable = nte_conf_voted_r3
+				set_variable = nte_conf_ratified
+				change_global_variable = {
+					name = gnl_prep_proto_standard_w
+					add = nte_country_vote_weight
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { has_variable = nte_conf_founder }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.5.e # Walk Out of the Conference! (Reject Draft Quotas)
+		custom_tooltip = nte_conf.5.e.tt
+		if = {
+			limit = {
+				has_global_variable = gnl_prep_active
+				exists = global_var:gnl_prep_phase
+				global_var:gnl_prep_phase = 8
+				NOT = { has_variable = nte_conf_voted_r3 }
+			}
+			hidden_effect = {
+				set_variable = nte_conf_voted_r3
+				remove_variable = nte_conf_delegate
+				remove_variable = nte_conf_ratified
+				set_variable = { name = nte_conf_walked_out months = 6 }
+				set_variable = { name = nte_withdrawn_from_treaty months = 12 }
+			}
+			change_infamy = 2
+			add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					has_variable = nte_draft_excess_pct
+					var:nte_draft_excess_pct >= 135
+				}
+				add = 55
+			}
+			modifier = {
+				trigger = {
+					has_variable = nte_draft_tier
+					var:nte_draft_tier >= 3
+					has_variable = nte_draft_excess_pct
+					var:nte_draft_excess_pct >= 120
+				}
+				add = 10
+			}
+			modifier = {
+				trigger = {
+					has_variable = nte_draft_excess_pct
+					var:nte_draft_excess_pct >= 120
+					OR = {
+						has_strategy = ai_strategy_territorial_expansion
+						has_law_or_variant = law_type:law_professional_navy
+						is_at_war = yes
+					}
+				}
+				add = 45
+			}
+			modifier = {
+				trigger = {
+					has_variable = nte_draft_excess_pct
+					var:nte_draft_excess_pct <= 105
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = { has_variable = nte_conf_founder }
+				factor = 0.25
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 6: Founding Conference Collapsed (< 2 Ratifying Powers)
+# ==============================================================================
+nte_conf.6 = {
+	type = country_event
+	placement = root
+	title = nte_conf.6.t
+	desc = nte_conf.6.d
+	flavor = nte_conf.6.f
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+
+	option = {
+		name = nte_conf.6.a
+		default_option = yes
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 7: Global Naval Limitation Treaty Signed & Proclaimed!
+# ==============================================================================
+nte_conf.7 = {
+	type = country_event
+	placement = root
+	title = nte_conf.7.t
+	desc = nte_conf.7.d
+	flavor = nte_conf.7.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	trigger = {
+		has_global_variable = gnl_formed
+		has_variable = gnl_participating_country
+	}
+
+	immediate = {
+		global_var:global_gnl_chair_country ?= { save_scope_as = nte_conf_chair }
+	}
+
+	option = {
+		name = nte_conf.7.a
+		default_option = yes
+		custom_tooltip = nte_conf.7.a.tt
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 19: Chair Decision — Conference Signing Venue & Historical Treaty Title (Phase 11)
+# ==============================================================================
+nte_conf.19 = {
+	type = country_event
+	placement = root
+	title = nte_conf.19.t
+	desc = nte_conf.19.d
+	flavor = nte_conf.19.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		NOT = { has_global_variable = gnl_formed }
+		exists = global_var:gnl_prep_chair
+		global_var:gnl_prep_chair = this
+	}
+
+	immediate = {
+		capital = {
+			save_scope_as = nte_venue_capital_state
+		}
+		if = {
+			limit = {
+				any_scope_state = {
+					is_coastal = yes
+					is_capital = no
+					has_building = building_naval_administration
+				}
+			}
+			ordered_scope_state = {
+				limit = {
+					is_coastal = yes
+					is_capital = no
+					has_building = building_naval_administration
+				}
+				order_by = b:building_naval_administration.level
+				position = 0
+				save_scope_as = nte_venue_port_state
+			}
+		}
+		else_if = {
+			limit = {
+				any_scope_state = {
+					is_coastal = yes
+					is_capital = no
+				}
+			}
+			ordered_scope_state = {
+				limit = {
+					is_coastal = yes
+					is_capital = no
+				}
+				order_by = state_population
+				position = 0
+				save_scope_as = nte_venue_port_state
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.19.a # Host Capital City (London -> London Naval Treaty, etc.)
+		default_option = yes
+		custom_tooltip = nte_conf.19.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 11
+					NOT = { has_global_variable = gnl_venue_selected_flag }
+				}
+				set_global_variable = gnl_venue_selected_flag
+				set_global_variable = { name = gnl_treaty_venue_mode value = 0 }
+				scope:nte_venue_capital_state ?= {
+					set_global_variable = { name = gnl_treaty_venue_state value = this }
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+
+	option = {
+		name = nte_conf.19.b # Principal Naval Port (Portsmouth, Toulon, Kiel, Norfolk, etc.)
+		trigger = { exists = scope:nte_venue_port_state }
+		custom_tooltip = nte_conf.19.b.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 11
+					NOT = { has_global_variable = gnl_venue_selected_flag }
+				}
+				set_global_variable = gnl_venue_selected_flag
+				set_global_variable = { name = gnl_treaty_venue_mode value = 1 }
+				scope:nte_venue_port_state ?= {
+					set_global_variable = { name = gnl_treaty_venue_state value = this }
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = nte_conf.19.c # The Hague (Classic European Conference Seat)
+		custom_tooltip = nte_conf.19.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 11
+					NOT = { has_global_variable = gnl_venue_selected_flag }
+				}
+				set_global_variable = gnl_venue_selected_flag
+				set_global_variable = { name = gnl_treaty_venue_mode value = 2 }
+				remove_global_variable = gnl_treaty_venue_state
+			}
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = nte_conf.19.opt_d # Geneva (Neutral Disarmament Seat)
+		custom_tooltip = nte_conf.19.opt_d.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_prep_active
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 11
+					NOT = { has_global_variable = gnl_venue_selected_flag }
+				}
+				set_global_variable = gnl_venue_selected_flag
+				set_global_variable = { name = gnl_treaty_venue_mode value = 3 }
+				remove_global_variable = gnl_treaty_venue_state
+			}
+		}
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { has_strategy = ai_strategy_maintain_power_balance }
+				add = 15
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 99: Hidden 14-Day Founding Conference Driver
+# ==============================================================================
+nte_conf.99 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_global_variable = gnl_prep_active
+		NOT = { has_global_variable = gnl_formed }
+	}
+
+	immediate = {
+		nte_conference_advance_phase = yes
+	}
+}

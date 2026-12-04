@@ -1,0 +1,291 @@
+﻿# Global Naval Limitation Fleet Compliance & Maritime Diplomacy Directives
+
+nte_btn_toggle_mothball_fleet = {
+	name = "nte_btn_toggle_mothball_fleet_name"
+	desc = "nte_btn_toggle_mothball_fleet_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+		}
+		OR = {
+			has_modifier = nte_mothballed_fleet_modifier
+			is_at_war = no
+		}
+		nte_country_effective_tonnage > 0
+		custom_tooltip = {
+			text = nte_btn_mothball_cooldown_tt
+			NOT = { has_variable = nte_mothball_cooldown }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { has_modifier = nte_mothballed_fleet_modifier }
+			remove_modifier = nte_mothballed_fleet_modifier
+		}
+		else = {
+			add_modifier = { name = nte_mothballed_fleet_modifier }
+		}
+		custom_tooltip = nte_btn_mothball_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_mothball_cooldown months = 12 }
+			nte_update_country_tonnage_vars = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_modifier = nte_mothballed_fleet_modifier }
+				has_variable = nte_global_over_limit_flag
+			}
+			add = 80
+		}
+		if = {
+			limit = {
+				has_modifier = nte_mothballed_fleet_modifier
+				NOR = {
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_global_near_limit_flag
+				}
+			}
+			add = 60
+		}
+	}
+}
+
+nte_btn_scrap_obsolete_hulls = {
+	name = "nte_btn_scrap_obsolete_hulls_name"
+	desc = "nte_btn_scrap_obsolete_hulls_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_technology.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = nte_btn_not_scrapping_tt
+			NOT = { has_variable = nte_scrapping_program_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_scrap_cooldown_tt
+			NOT = { has_variable = nte_scrap_cooldown }
+		}
+		nte_country_effective_tonnage > 0
+	}
+
+	effect = {
+		add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+		}
+		custom_tooltip = nte_btn_scrap_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_scrapping_program_active months = 24 }
+			set_variable = { name = nte_scrap_cooldown months = 48 }
+			nte_update_country_tonnage_vars = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { has_variable = nte_global_over_limit_flag }
+			add = 60
+		}
+		if = {
+			limit = { scaled_debt > 0.15 }
+			add = 30
+		}
+	}
+}
+
+nte_btn_falsify_tonnage = {
+	name = "nte_btn_falsify_tonnage_name"
+	desc = "nte_btn_falsify_tonnage_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_historical_content.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+			NOT = { has_variable = nte_submarine_protocol_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_not_falsifying_tt
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_falsify_cooldown_tt
+			NOT = { has_variable = nte_falsification_cooldown }
+		}
+		NOT = { has_modifier = nte_isolated_sanction_modifier }
+		NOT = { has_modifier = nte_submarine_protocol_modifier }
+		influence >= 50
+	}
+
+	effect = {
+		add_modifier = { name = nte_falsification_cost_modifier months = 24 }
+		custom_tooltip = nte_btn_falsify_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_tonnage_falsification_active months = 24 }
+			set_variable = { name = nte_falsification_cooldown months = 48 }
+			nte_update_country_tonnage_vars = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_variable = nte_global_over_limit_flag
+				infamy < 30
+			}
+			add = 15
+		}
+	}
+}
+
+nte_btn_submarine_protocol = {
+	name = "nte_btn_submarine_protocol_name"
+	desc = "nte_btn_submarine_protocol_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+		}
+		custom_tooltip = {
+			text = nte_btn_submarine_tech_tt
+			OR = {
+				has_technology_researched = submarine
+				any_country = {
+					has_technology_researched = submarine
+				}
+			}
+		}
+		NOT = { has_modifier = nte_submarine_protocol_modifier }
+		NOT = { has_modifier = nte_isolated_sanction_modifier }
+		custom_tooltip = {
+			text = nte_btn_not_falsifying_tt
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		influence >= 25
+	}
+
+	effect = {
+		add_modifier = { name = nte_submarine_protocol_modifier years = 5 }
+		custom_tooltip = nte_btn_submarine_protocol_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_submarine_protocol_active years = 5 }
+			if = {
+				limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+				set_global_variable = { name = gnl_treaty_stability value = 75 }
+			}
+			change_global_variable = { name = gnl_treaty_stability add = 3 }
+			nte_sync_global_stability_bars = yes
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=SUBMARINE_PROTOCOL|country=[THIS.GetCountry.GetNameNoFormatting]"
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				is_at_war = no
+				influence >= 100
+			}
+			add = 12
+			if = {
+				limit = { infamy > 15 }
+				add = 25
+			}
+			if = {
+				limit = { has_law_or_variant = law_type:law_merchant_navy }
+				add = 30
+			}
+			if = {
+				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 20
+			}
+			if = {
+				limit = { has_law_or_variant = law_type:law_jeune_ecole }
+				add = -40
+			}
+			if = {
+				limit = {
+					infamy <= 25
+					any_scope_ship = {
+						is_ship_type = ship_type:ship_type_submarine
+					}
+				}
+				add = -35
+			}
+		}
+		# A submarine-heavy raider gutting its own arm is self-defeating: the protocol cuts convoy raiding and submarine damage
+		if = {
+			limit = {
+				any_scope_ship = {
+					count >= 5
+					is_ship_type = ship_type:ship_type_submarine
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+nte_btn_naval_intelligence_exchange = {
+	name = "nte_btn_naval_intelligence_exchange_name"
+	desc = "nte_btn_naval_intelligence_exchange_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_great_game.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+		}
+		custom_tooltip = {
+			text = nte_btn_intel_cooldown_tt
+			NOT = { has_variable = nte_intel_cooldown }
+		}
+	}
+
+	effect = {
+		add_modifier = { name = nte_naval_intelligence_exchange_modifier months = 12 }
+		custom_tooltip = nte_btn_intel_exchange_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_intel_cooldown months = 24 }
+			if = {
+				limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+				set_global_variable = { name = gnl_treaty_stability value = 75 }
+			}
+			change_global_variable = { name = gnl_treaty_stability add = 1 }
+			nte_sync_global_stability_bars = yes
+			every_country = {
+				limit = { has_variable = gnl_participating_country }
+				nte_update_country_tonnage_vars = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				influence >= 150
+				bureaucracy >= 50
+			}
+			add = 12
+			if = {
+				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 15
+			}
+		}
+	}
+}

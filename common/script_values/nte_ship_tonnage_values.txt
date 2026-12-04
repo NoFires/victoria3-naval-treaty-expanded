@@ -1,0 +1,330 @@
+﻿# Individual Ship Effective Tonnage & Era Baseline Limits
+
+# Naval Treaty Expanded - 1.15 Real Tonnage (Ship Era + Hit Points Complexity) & Voting Weights
+
+# Single ship tonnage value evaluated in `ship` scope
+# Capital ships count full tonnage (10-55 base + uncapped 10-slot mods); Coastal Defense / Pocket Battleships have a dedicated light-capital tier; Combat Cruisers are scaled ~35% with 10,000t Treaty Cruiser surcharge; Troop Transports, Destroyers/Submarines & Supply Ships count 0
+nte_ship_max_hp = {
+	value = hit_points
+	if = {
+		limit = {
+			hit_points_percent > 0.05
+			hit_points_percent < 0.999
+		}
+		divide = hit_points_percent
+	}
+	round = yes
+}
+
+nte_ship_build_cost = {
+	value = ai_ship_value
+	divide = 150
+	round = yes
+}
+
+nte_single_ship_effective_tonnage = {
+	value = 0
+	if = {
+		limit = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
+		add = 14
+		if = {
+			limit = { nte_ship_max_hp > 1400 }
+			add = {
+				value = nte_ship_max_hp
+				subtract = 1400
+				divide = 250
+				floor = yes
+				min = 0
+				max = 12
+			}
+		}
+		if = {
+			limit = { armor > 40 }
+			add = {
+				value = armor
+				subtract = 40
+				divide = 20
+				floor = yes
+				min = 0
+				max = 8
+			}
+		}
+		if = {
+			limit = { nte_ship_build_cost > 600 }
+			add = {
+				value = nte_ship_build_cost
+				subtract = 600
+				divide = 200
+				floor = yes
+				min = 0
+				max = 8
+			}
+		}
+	}
+	else_if = {
+		limit = { ship_group = ship_group:ship_group_capital_ships }
+		if = {
+			limit = { is_ship_type = ship_type:ship_type_monitor }
+			add = 10
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_ship_of_the_line }
+			add = 12
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_early_ironclad }
+			add = 18
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_modern_ironclad }
+			add = 24
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_pre_dreadnought }
+			add = 30
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_dreadnought }
+			add = 40
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_super_dreadnought }
+			add = 55
+		}
+		else = {
+			add = 20
+		}
+		# Structural durability premium
+		if = {
+			limit = { nte_ship_max_hp > 2000 }
+			add = {
+				value = nte_ship_max_hp
+				subtract = 2000
+				divide = 200
+				floor = yes
+				min = 0
+				max = 40
+			}
+		}
+		# Armor belt thickness premium
+		if = {
+			limit = { armor > 60 }
+			add = {
+				value = armor
+				subtract = 60
+				divide = 15
+				floor = yes
+				min = 0
+				max = 30
+			}
+		}
+		# Armament & dockyard specification premium via unscaled build cost
+		if = {
+			limit = { nte_ship_build_cost > 1000 }
+			add = {
+				value = nte_ship_build_cost
+				subtract = 1000
+				divide = 300
+				floor = yes
+				min = 0
+				max = 35
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ship_group = ship_group:ship_group_cruisers
+			NOR = {
+				is_ship_type = ship_type:ship_type_early_troop_ship
+				is_ship_type = ship_type:ship_type_troop_ship
+			}
+		}
+		if = {
+			limit = { is_ship_type = ship_type:ship_type_frigate }
+			add = 3
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_iron_frigate }
+			add = 5
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_protected_cruiser }
+			add = 6
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_armored_cruiser }
+			add = 8
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_light_cruiser }
+			add = 9
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_seaplane_tender }
+			add = 13
+		}
+		else_if = {
+			limit = { is_ship_type = ship_type:ship_type_aircraft_carrier }
+			add = 22
+		}
+		else = {
+			add = 6
+		}
+		if = {
+			limit = { nte_ship_max_hp > 1200 }
+			add = {
+				value = nte_ship_max_hp
+				subtract = 1200
+				divide = 200
+				floor = yes
+				min = 0
+				max = 16
+			}
+		}
+		if = {
+			limit = { armor > 50 }
+			add = {
+				value = armor
+				subtract = 50
+				divide = 20
+				floor = yes
+				min = 0
+				max = 14
+			}
+		}
+		if = {
+			limit = { nte_ship_build_cost > 600 }
+			add = {
+				value = nte_ship_build_cost
+				subtract = 600
+				divide = 200
+				floor = yes
+				min = 0
+				max = 14
+			}
+		}
+		# 10,000t Treaty Cruiser qualitative surcharge: super-cruisers lose Jeune Ecole discount and pay capital-grade penalty
+		if = {
+			limit = {
+				NOR = {
+					is_ship_type = ship_type:ship_type_aircraft_carrier
+					is_ship_type = ship_type:ship_type_seaplane_tender
+				}
+				OR = {
+					AND = {
+						has_global_variable = nte_naval_overhaul_detected
+						OR = {
+							nte_ship_max_hp >= 3900
+							armor >= 300
+							nte_ship_build_cost >= 2400
+						}
+					}
+					AND = {
+						NOT = { has_global_variable = nte_naval_overhaul_detected }
+						OR = {
+							nte_ship_max_hp >= 3400
+							armor >= 300
+							nte_ship_build_cost >= 1600
+						}
+					}
+				}
+			}
+			add = 8
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_law_or_variant = law_type:law_jeune_ecole }
+			}
+			multiply = 0.72
+		}
+	}
+}
+
+# Total effective treaty tonnage of a country (evaluated in `country` scope)
+nte_country_effective_tonnage = {
+	value = 0
+	every_scope_ship = {
+		add = nte_single_ship_effective_tonnage
+	}
+	# Additive footprint reduction (capped at -30% max to prevent stacking exploits)
+	multiply = nte_tonnage_reduction_factor
+	round = yes
+}
+
+nte_tonnage_reduction_factor = {
+	value = 1.0
+	if = {
+		limit = { has_modifier = nte_mothballed_fleet_modifier }
+		subtract = 0.18
+	}
+	if = {
+		limit = { has_variable = nte_scrapping_program_active }
+		subtract = 0.12
+	}
+	if = {
+		limit = { has_variable = nte_tonnage_falsification_active }
+		subtract = 0.12
+	}
+	min = 0.70
+}
+
+# Era-scaled baseline tonnage bounds (evaluated in Chair / Rank 1 country scope)
+nte_era_base_limit_min = {
+	value = 160
+	if = {
+		limit = { has_technology_researched = ironclad_tech }
+		add = 40
+	}
+	if = {
+		limit = { has_technology_researched = pre_dreadnought_tech }
+		add = 60
+	}
+	if = {
+		limit = { has_technology_researched = dreadnought_tech }
+		add = 100
+	}
+	if = {
+		limit = { has_technology_researched = carrier_tech }
+		add = 120
+	}
+}
+
+nte_era_base_limit_standard = {
+	value = 260
+	if = {
+		limit = { has_technology_researched = ironclad_tech }
+		add = 90
+	}
+	if = {
+		limit = { has_technology_researched = pre_dreadnought_tech }
+		add = 130
+	}
+	if = {
+		limit = { has_technology_researched = dreadnought_tech }
+		add = 200
+	}
+	if = {
+		limit = { has_technology_researched = carrier_tech }
+		add = 240
+	}
+}
+
+nte_era_base_limit_max = {
+	value = 900
+	if = {
+		limit = { has_technology_researched = ironclad_tech }
+		add = 400
+	}
+	if = {
+		limit = { has_technology_researched = pre_dreadnought_tech }
+		add = 500
+	}
+	if = {
+		limit = { has_technology_researched = dreadnought_tech }
+		add = 700
+	}
+	if = {
+		limit = { has_technology_researched = carrier_tech }
+		add = 700
+	}
+}

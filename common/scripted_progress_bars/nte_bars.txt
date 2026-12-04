@@ -3,7 +3,6 @@
 nte_treaty_stability_bar = {
 	name = "nte_treaty_stability_bar_name"
 	desc = "nte_treaty_stability_bar_desc"
-	second_desc = "nte_treaty_stability_bar_second_desc"
 
 	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
 	background_texture = "gfx/interface/progressbar/progressbar_bad.dds"

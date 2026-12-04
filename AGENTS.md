@@ -28,4 +28,4 @@
 - 每次修改脚本或本地化文件后，必须校验：
   1. 修改的 `.txt` 与 `.yml` 文件保留 **UTF-8 with BOM**（`.metadata/metadata.json` 保持有效 JSON）；
   2. 所有脚本文件大括号 `{}` 配对平衡；
-  3. `localization/simp_chinese/nte_l_simp_chinese.yml` 与 `localization/english/nte_l_english.yml` 键名 100% 对等（`ZH_ONLY=0`、`EN_ONLY=0`）。
+  3. `localization/simp_chinese/*.yml` 与 `localization/english/*.yml` 键名 100% 对等（`ZH_ONLY=0`、`EN_ONLY=0`）。

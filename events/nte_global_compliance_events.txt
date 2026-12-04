@@ -1,0 +1,356 @@
+﻿namespace = nte_global
+# Global Naval Limitation Holidays, Violations, Panic & Collapse Events
+
+# 5: Naval Holiday Initiative (3-Year Capital Construction Pause & Peace Dividend)
+nte_global.5 = {
+	type = country_event
+	placement = root
+	title = nte_global.5.t
+	desc = nte_global.5.d
+	flavor = nte_global.5.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.5.a # Join the Naval Holiday
+		default_option = yes
+		add_modifier = { name = nte_naval_holiday_modifier years = 3 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+		}
+		hidden_effect = {
+			set_variable = { name = nte_country_holiday_accepted years = 3 }
+		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { scaled_debt > 0.1 }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.5.b # Decline the Naval Holiday
+		change_infamy = 3
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 100
+			}
+			modifier = {
+				trigger = {
+					has_variable = nte_quota_usage_pct
+					var:nte_quota_usage_pct < 50
+				}
+				add = 30
+			}
+		}
+	}
+}
+
+# 6: Secret Tonnage Falsification Exposed!
+nte_global.6 = {
+	type = country_event
+	placement = root
+	title = nte_global.6.t
+	desc = nte_global.6.d
+	flavor = nte_global.6.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.6.a # Admit fault & launch emergency hull scrapping
+		default_option = yes
+		change_infamy = 8
+		set_variable = { name = nte_falsification_caught_penalty months = 18 }
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		if = {
+			limit = { NOT = { has_variable = nte_scrapping_program_active } }
+			set_variable = { name = nte_scrapping_program_active months = 24 }
+			add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
+		}
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+			}
+			add_modifier = { name = global_naval_limitation_union_penalty years = 1 }
+		}
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			add_modifier = { name = nte_bilateral_breach_penalty years = 1 }
+			if = {
+				limit = { exists = var:nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -20 }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_treaty_stability
+			}
+			change_global_variable = { name = gnl_treaty_stability add = -3 }
+			nte_sync_global_stability_bars = yes
+		}
+		if = {
+			limit = { has_variable = gnl_participating_country }
+			every_country = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+				}
+				change_relations = { country = root value = -15 }
+			}
+			nte_update_country_tonnage_vars = yes
+		}
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			nte_refresh_bilateral_tonnage = yes
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.6.b # Defy the inspection & stonewall
+		change_infamy = 18
+		set_variable = { name = nte_falsification_caught_penalty months = 24 }
+		add_modifier = { name = nte_prestige_loss_major_modifier years = 2 }
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+			}
+			add_modifier = { name = global_naval_limitation_union_penalty years = 2 }
+		}
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			add_modifier = { name = nte_bilateral_breach_penalty years = 2 }
+			if = {
+				limit = { exists = var:nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -35 }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_treaty_stability
+			}
+			change_global_variable = { name = gnl_treaty_stability add = -8 }
+			nte_sync_global_stability_bars = yes
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		if = {
+			limit = { has_variable = gnl_participating_country }
+			every_country = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+				}
+				change_relations = { country = root value = -35 }
+			}
+			nte_update_country_tonnage_vars = yes
+		}
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			nte_refresh_bilateral_tonnage = yes
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.6.c # Backchannel diplomatic settlement
+		trigger = {
+			influence >= 100
+		}
+		change_infamy = 10
+		add_modifier = { name = nte_withdrawal_cost_modifier months = 12 }
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+		set_variable = { name = nte_falsification_caught_penalty months = 12 }
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_treaty_stability
+			}
+			change_global_variable = { name = gnl_treaty_stability add = -4 }
+			nte_sync_global_stability_bars = yes
+		}
+		if = {
+			limit = { has_variable = gnl_participating_country }
+			every_country = {
+				limit = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+				}
+				change_relations = { country = root value = -15 }
+			}
+			nte_update_country_tonnage_vars = yes
+		}
+		if = {
+			limit = { has_variable = nte_bilateral_restricted_flag }
+			if = {
+				limit = { exists = var:nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -15 }
+			}
+			nte_refresh_bilateral_tonnage = yes
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { influence >= 200 }
+				add = 20
+			}
+		}
+	}
+}
+
+# 8: Super-Heavy Capital Ship Qualitative Panic
+nte_global.8 = {
+	type = country_event
+	placement = root
+	title = nte_global.8.t
+	desc = nte_global.8.d
+	flavor = nte_global.8.f
+
+	event_image = {
+		video = "unspecific_naval_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.8.a # Condemn Qualitative Escalation
+		default_option = yes
+		add_modifier = { name = nte_prestige_gain_modifier years = 1 }
+		custom_tooltip = nte_global.8.a.tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+				set_global_variable = { name = gnl_treaty_stability value = 75 }
+			}
+			change_global_variable = { name = gnl_treaty_stability add = -1 }
+			nte_sync_global_stability_bars = yes
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.8.b # Respond with Emergency Naval Budget
+		add_modifier = { name = nte_naval_race_panic_modifier years = 3 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 45
+			}
+			modifier = {
+				trigger = { scaled_debt > 0.20 }
+				add = -20
+			}
+		}
+	}
+}
+
+# 9: Treaty Collapse - Return of the Unfettered Naval Arms Race
+nte_global.9 = {
+	type = country_event
+	placement = root
+	title = nte_global.9.t
+	desc = nte_global.9.d
+	flavor = nte_global.9.f
+
+	event_image = {
+		video = "unspecific_naval_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+
+	option = {
+		name = nte_global.9.a
+		default_option = yes
+		add_modifier = { name = nte_naval_race_panic_modifier years = 5 }
+	}
+}
+
+# 11: Falsified Tonnage Uncovered! (Notification to discovering signatory)
+nte_global.11 = {
+	type = country_event
+	placement = root
+	title = nte_global.11.t
+	desc = nte_global.11.d
+	flavor = nte_global.11.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 2
+
+	option = {
+		name = nte_global.11.a # Publish the Admiralty dossier
+		default_option = yes
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		if = {
+			limit = { exists = scope:nte_cheater }
+			change_relations = { country = scope:nte_cheater value = -25 }
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = {
+		name = nte_global.11.b # Use evidence for quiet diplomatic leverage
+		add_modifier = { name = nte_naval_intelligence_exchange_modifier months = 12 }
+		ai_chance = { base = 25 }
+	}
+}

@@ -1,0 +1,283 @@
+﻿# Bilateral Naval Treaty Enforcer & Restricted Signatory Directives
+
+# Bilateral Enforcer Oversight Directives
+nte_btn_bilateral_attache_inspection = {
+	name = "nte_btn_bilateral_attache_inspection_name"
+	desc = "nte_btn_bilateral_attache_inspection_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_great_game.dds"
+
+	possible = {
+		hidden_trigger = {
+			exists = var:nte_bilateral_enforcing_target
+			var:nte_bilateral_enforcing_target = {
+				is_country_alive = yes
+				has_variable = nte_bilateral_restricted_flag
+			}
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_inspection_cd_tt
+			NOT = { has_variable = nte_bilateral_inspection_cd }
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_bilateral_attache_inspection_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_bilateral_inspection_cd months = 24 }
+			save_scope_as = nte_discoverer
+			var:nte_bilateral_enforcing_target = {
+				if = {
+					limit = { has_variable = nte_tonnage_falsification_active }
+					save_scope_as = nte_cheater
+					remove_variable = nte_tonnage_falsification_active
+					if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+					trigger_event = { id = nte_global.6 days = 2 }
+					scope:nte_discoverer = {
+						trigger_event = { id = nte_global.11 days = 1 }
+					}
+				}
+				else = {
+					add_modifier = { name = nte_bilateral_attache_friction months = 12 }
+					change_relations = { country = root value = -10 }
+				}
+				nte_refresh_bilateral_tonnage = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				exists = var:nte_bilateral_enforcing_target
+				var:nte_bilateral_enforcing_target = {
+					OR = {
+						has_variable = nte_bilateral_near_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+					}
+				}
+			}
+			add = 25
+		}
+	}
+}
+
+nte_btn_bilateral_ease_terms = {
+	name = "nte_btn_bilateral_ease_terms_name"
+	desc = "nte_btn_bilateral_ease_terms_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+
+	possible = {
+		hidden_trigger = {
+			exists = var:nte_bilateral_enforcing_target
+			var:nte_bilateral_enforcing_target = {
+				is_country_alive = yes
+				has_variable = nte_bilateral_restricted_flag
+			}
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_below_75_tt
+			var:nte_bilateral_enforcing_target = {
+				has_variable = nte_bilateral_ratio_pct
+				var:nte_bilateral_ratio_pct < 75
+			}
+		}
+	}
+
+	effect = {
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		var:nte_bilateral_enforcing_target = {
+			change_relations = { country = root value = 20 }
+		}
+		custom_tooltip = nte_btn_bilateral_ease_terms_effect_tt
+		hidden_effect = {
+			var:nte_bilateral_enforcing_target = {
+				set_variable = { name = nte_bilateral_ratio_pct value = 75 }
+				set_variable = {
+					name = nte_bilateral_cap
+					value = {
+						value = root.nte_country_effective_tonnage
+						multiply = 75
+						divide = 100
+						min = 20
+						round = yes
+					}
+				}
+				nte_sync_bilateral_enforcer_je = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				exists = var:nte_bilateral_enforcing_target
+				"relations(var:nte_bilateral_enforcing_target)" >= 35
+			}
+			add = 15
+		}
+	}
+}
+
+# Bilateral Restricted Party Directives
+nte_btn_bilateral_mothball_fleet = {
+	name = "nte_btn_bilateral_mothball_fleet_name"
+	desc = "nte_btn_bilateral_mothball_fleet_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = nte_bilateral_restricted_flag
+		}
+		OR = {
+			has_modifier = nte_mothballed_fleet_modifier
+			is_at_war = no
+		}
+		nte_country_effective_tonnage > 0
+		custom_tooltip = {
+			text = nte_btn_mothball_cooldown_tt
+			NOT = { has_variable = nte_mothball_cooldown }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { has_modifier = nte_mothballed_fleet_modifier }
+			remove_modifier = nte_mothballed_fleet_modifier
+		}
+		else = {
+			add_modifier = { name = nte_mothballed_fleet_modifier }
+		}
+		custom_tooltip = nte_btn_mothball_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_mothball_cooldown months = 12 }
+			nte_refresh_bilateral_tonnage = yes
+			if = {
+				limit = { has_variable = gnl_participating_country }
+				nte_update_country_tonnage_vars = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_modifier = nte_mothballed_fleet_modifier }
+				has_variable = nte_bilateral_over_limit_flag
+			}
+			add = 75
+		}
+		if = {
+			limit = {
+				has_modifier = nte_mothballed_fleet_modifier
+				NOR = {
+					has_variable = nte_bilateral_over_limit_flag
+					has_variable = nte_bilateral_near_limit_flag
+				}
+			}
+			add = 50
+		}
+	}
+}
+
+nte_btn_bilateral_falsify_tonnage = {
+	name = "nte_btn_bilateral_falsify_tonnage_name"
+	desc = "nte_btn_bilateral_falsify_tonnage_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_historical_content.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = nte_bilateral_restricted_flag
+		}
+		custom_tooltip = {
+			text = nte_btn_not_falsifying_tt
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_falsify_cooldown_tt
+			NOT = { has_variable = nte_falsification_cooldown }
+		}
+		NOT = { has_modifier = nte_bilateral_breach_penalty }
+		NOT = { has_modifier = nte_isolated_sanction_modifier }
+		NOT = { has_modifier = nte_submarine_protocol_modifier }
+		influence >= 50
+	}
+
+	effect = {
+		add_modifier = { name = nte_falsification_cost_modifier months = 24 }
+		custom_tooltip = nte_btn_falsify_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_tonnage_falsification_active months = 24 }
+			set_variable = { name = nte_falsification_cooldown months = 48 }
+			nte_refresh_bilateral_tonnage = yes
+			if = {
+				limit = { has_variable = gnl_participating_country }
+				nte_update_country_tonnage_vars = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_variable = nte_bilateral_over_limit_flag
+				infamy < 30
+			}
+			add = 18
+		}
+	}
+}
+
+nte_btn_bilateral_petition_revision = {
+	name = "nte_btn_bilateral_petition_revision_name"
+	desc = "nte_btn_bilateral_petition_revision_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = nte_bilateral_restricted_flag
+			exists = var:nte_bilateral_enforcer
+			var:nte_bilateral_enforcer = { is_country_alive = yes }
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_self_below_75_tt
+			has_variable = nte_bilateral_ratio_pct
+			var:nte_bilateral_ratio_pct < 75
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_compliant_tt
+			NOT = { has_variable = nte_bilateral_over_limit_flag }
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_petition_cd_tt
+			NOT = { has_variable = nte_bilateral_petition_cd }
+		}
+		influence >= 50
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_bilateral_petition_effect_tt
+		hidden_effect = {
+			set_variable = { name = nte_bilateral_petition_cd months = 48 }
+			save_scope_as = nte_petitioner
+			var:nte_bilateral_enforcer = {
+				trigger_event = { id = nte_bilateral.23 days = 5 }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				exists = var:nte_bilateral_enforcer
+				"relations(var:nte_bilateral_enforcer)" >= 10
+				has_variable = nte_bilateral_near_limit_flag
+			}
+			add = 15
+		}
+	}
+}

@@ -1,124 +1,4 @@
-﻿nte_rank1_label = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank1_country }
-		localization_key = nte_rank1_label_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank1_country } }
-		localization_key = nte_rank1_label_vacant
-	}
-}
-
-nte_rank1_nums = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank1_country }
-		localization_key = nte_rank1_nums_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank1_country } }
-		localization_key = nte_rank_nums_vacant
-	}
-}
-
-nte_rank2_label = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank2_country }
-		localization_key = nte_rank2_label_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank2_country } }
-		localization_key = nte_rank2_label_vacant
-	}
-}
-
-nte_rank2_nums = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank2_country }
-		localization_key = nte_rank2_nums_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank2_country } }
-		localization_key = nte_rank_nums_vacant
-	}
-}
-
-nte_rank3_label = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank3_country }
-		localization_key = nte_rank3_label_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank3_country } }
-		localization_key = nte_rank3_label_vacant
-	}
-}
-
-nte_rank3_nums = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank3_country }
-		localization_key = nte_rank3_nums_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank3_country } }
-		localization_key = nte_rank_nums_vacant
-	}
-}
-
-nte_rank4_label = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank4_country }
-		localization_key = nte_rank4_label_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank4_country } }
-		localization_key = nte_rank4_label_vacant
-	}
-}
-
-nte_rank4_nums = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank4_country }
-		localization_key = nte_rank4_nums_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank4_country } }
-		localization_key = nte_rank_nums_vacant
-	}
-}
-
-nte_rank5_label = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank5_country }
-		localization_key = nte_rank5_label_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank5_country } }
-		localization_key = nte_rank5_label_vacant
-	}
-}
-
-nte_rank5_nums = {
-	type = country
-	text = {
-		trigger = { exists = global_var:gnl_rank5_country }
-		localization_key = nte_rank5_nums_filled
-	}
-	text = {
-		trigger = { NOT = { exists = global_var:gnl_rank5_country } }
-		localization_key = nte_rank_nums_vacant
-	}
-}
-
-nte_qualitative_rule_desc = {
+﻿nte_qualitative_rule_desc = {
 	type = country
 	text = {
 		trigger = { has_global_variable = nte_naval_overhaul_detected }
@@ -127,6 +7,533 @@ nte_qualitative_rule_desc = {
 	text = {
 		trigger = { NOT = { has_global_variable = nte_naval_overhaul_detected } }
 		localization_key = nte_qualitative_rule_vanilla
+	}
+}
+
+nte_cruiser_doctrine_note = {
+	type = country
+	text = {
+		trigger = { has_law_or_variant = law_type:law_jeune_ecole }
+		localization_key = nte_cruiser_doctrine_jeune_ecole
+	}
+	text = {
+		trigger = { NOT = { has_law_or_variant = law_type:law_jeune_ecole } }
+		localization_key = nte_cruiser_doctrine_standard
+	}
+}
+
+nte_own_reduction_sources = {
+	type = country
+	text = {
+		trigger = {
+			has_modifier = nte_mothballed_fleet_modifier
+			has_variable = nte_scrapping_program_active
+			has_variable = nte_tonnage_falsification_active
+		}
+		localization_key = nte_red_mothball_scrap_falsify
+	}
+	text = {
+		trigger = {
+			has_modifier = nte_mothballed_fleet_modifier
+			has_variable = nte_scrapping_program_active
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		localization_key = nte_red_mothball_scrap
+	}
+	text = {
+		trigger = {
+			has_modifier = nte_mothballed_fleet_modifier
+			NOT = { has_variable = nte_scrapping_program_active }
+			has_variable = nte_tonnage_falsification_active
+		}
+		localization_key = nte_red_mothball_falsify
+	}
+	text = {
+		trigger = {
+			NOT = { has_modifier = nte_mothballed_fleet_modifier }
+			has_variable = nte_scrapping_program_active
+			has_variable = nte_tonnage_falsification_active
+		}
+		localization_key = nte_red_scrap_falsify
+	}
+	text = {
+		trigger = {
+			has_modifier = nte_mothballed_fleet_modifier
+			NOT = { has_variable = nte_scrapping_program_active }
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		localization_key = nte_red_mothball
+	}
+	text = {
+		trigger = {
+			NOT = { has_modifier = nte_mothballed_fleet_modifier }
+			has_variable = nte_scrapping_program_active
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		localization_key = nte_red_scrap
+	}
+	text = {
+		trigger = {
+			NOT = { has_modifier = nte_mothballed_fleet_modifier }
+			NOT = { has_variable = nte_scrapping_program_active }
+			has_variable = nte_tonnage_falsification_active
+		}
+		localization_key = nte_red_falsify
+	}
+	text = {
+		trigger = {
+			NOT = { has_modifier = nte_mothballed_fleet_modifier }
+			NOT = { has_variable = nte_scrapping_program_active }
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+		localization_key = nte_reduction_none
+	}
+}
+
+nte_rank3_ratio_label = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 2
+		}
+		localization_key = nte_ratio_4_0
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 3
+		}
+		localization_key = nte_ratio_2_5
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 4
+		}
+		localization_key = nte_ratio_4_0
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_tier_regime }
+				NOR = {
+					global_var:gnl_tier_regime = 2
+					global_var:gnl_tier_regime = 3
+					global_var:gnl_tier_regime = 4
+				}
+			}
+		}
+		localization_key = nte_ratio_3_0
+	}
+}
+
+nte_rank45_ratio_label = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			OR = {
+				global_var:gnl_tier_regime = 2
+				global_var:gnl_tier_regime = 4
+			}
+		}
+		localization_key = nte_ratio_3_0
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 3
+		}
+		localization_key = nte_ratio_1_5
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_tier_regime }
+				NOR = {
+					global_var:gnl_tier_regime = 2
+					global_var:gnl_tier_regime = 3
+					global_var:gnl_tier_regime = 4
+				}
+			}
+		}
+		localization_key = nte_ratio_1_75
+	}
+}
+
+nte_rank6_ratio_label = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			OR = {
+				global_var:gnl_tier_regime = 2
+				global_var:gnl_tier_regime = 4
+			}
+		}
+		localization_key = nte_ratio_2_0
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 3
+		}
+		localization_key = nte_ratio_1_0
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_tier_regime }
+				NOR = {
+					global_var:gnl_tier_regime = 2
+					global_var:gnl_tier_regime = 3
+					global_var:gnl_tier_regime = 4
+				}
+			}
+		}
+		localization_key = nte_ratio_1_35
+	}
+}
+
+nte_seat_standing_badge = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			OR = {
+				global_var:gnl_tier_regime = 4
+				global_var:gnl_tier_regime = 5
+			}
+			exists = global_var:gnl_contained_target
+			global_var:gnl_contained_target = this
+		}
+		localization_key = nte_standing_contained
+	}
+	text = {
+		trigger = {
+			has_variable = nte_locked_tier_ratio
+			var:nte_locked_tier_ratio >= 1.49
+		}
+		localization_key = nte_standing_tier1
+	}
+	text = {
+		trigger = {
+			has_variable = nte_locked_tier_ratio
+			var:nte_locked_tier_ratio >= 0.99
+		}
+		localization_key = nte_standing_tier2
+	}
+	text = {
+		trigger = {
+			has_variable = nte_locked_tier_ratio
+			OR = {
+				var:nte_locked_tier_ratio = 0.58
+				AND = {
+					has_variable = nte_locked_tier_rank
+					var:nte_locked_tier_rank <= 5
+				}
+				AND = {
+					has_variable = nte_draft_tier
+					var:nte_draft_tier <= 5
+				}
+			}
+		}
+		localization_key = nte_standing_tier3
+	}
+	text = {
+		trigger = { has_variable = nte_locked_tier_ratio }
+		localization_key = nte_standing_tier4
+	}
+	text = {
+		trigger = {
+			has_variable = nte_locked_tier_rank
+			var:nte_locked_tier_rank <= 2
+		}
+		localization_key = nte_standing_tier1
+	}
+	text = {
+		trigger = {
+			has_variable = nte_locked_tier_rank
+			var:nte_locked_tier_rank = 3
+		}
+		localization_key = nte_standing_tier2
+	}
+	text = {
+		trigger = {
+			has_variable = nte_locked_tier_rank
+			var:nte_locked_tier_rank <= 5
+		}
+		localization_key = nte_standing_tier3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_standing_tier4
+	}
+}
+
+nte_charter_regime_name = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 5
+		}
+		localization_key = nte_regime_custom_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 4
+		}
+		localization_key = nte_regime_contain_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 3
+		}
+		localization_key = nte_regime_strict_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 2
+		}
+		localization_key = nte_regime_equals_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 1
+		}
+		localization_key = nte_regime_proportional_name
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_tier_regime }
+				NOR = {
+					global_var:gnl_tier_regime = 1
+					global_var:gnl_tier_regime = 2
+					global_var:gnl_tier_regime = 3
+					global_var:gnl_tier_regime = 4
+					global_var:gnl_tier_regime = 5
+				}
+			}
+		}
+		localization_key = nte_regime_classic_name
+	}
+}
+
+nte_anchor_mode_name = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_base_anchor_mode
+			global_var:gnl_base_anchor_mode = 1
+		}
+		localization_key = nte_anchor_mode_r2_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_base_anchor_mode
+			global_var:gnl_base_anchor_mode = 2
+		}
+		localization_key = nte_anchor_mode_std_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_base_anchor_mode
+			global_var:gnl_base_anchor_mode = 3
+		}
+		localization_key = nte_anchor_mode_min_name
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_base_anchor_mode }
+				NOR = {
+					global_var:gnl_base_anchor_mode = 1
+					global_var:gnl_base_anchor_mode = 2
+					global_var:gnl_base_anchor_mode = 3
+				}
+			}
+		}
+		localization_key = nte_anchor_mode_r1_name
+	}
+}
+
+nte_reap_phase_label = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_reap_phase
+			global_var:gnl_reap_phase = 3
+		}
+		localization_key = nte_reap_phase_anchor_loc
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_reap_phase
+			global_var:gnl_reap_phase = 4
+		}
+		localization_key = nte_reap_phase_r1_loc
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_reap_phase
+			global_var:gnl_reap_phase = 5
+		}
+		localization_key = nte_reap_phase_r2_loc
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_reap_phase
+			global_var:gnl_reap_phase = 6
+		}
+		localization_key = nte_reap_phase_r3_loc
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_reap_phase
+			global_var:gnl_reap_phase = 7
+		}
+		localization_key = nte_reap_phase_r456_loc
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_reap_phase }
+				NOR = {
+					global_var:gnl_reap_phase = 3
+					global_var:gnl_reap_phase = 4
+					global_var:gnl_reap_phase = 5
+					global_var:gnl_reap_phase = 6
+					global_var:gnl_reap_phase = 7
+				}
+			}
+		}
+		localization_key = nte_reap_phase_framework_loc
+	}
+}
+
+nte_inaugural_protocol_name = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_inaugural_protocol
+			global_var:gnl_inaugural_protocol = 1
+		}
+		localization_key = nte_proto_holiday_name
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_inaugural_protocol
+			global_var:gnl_inaugural_protocol = 2
+		}
+		localization_key = nte_proto_qualitative_name
+	}
+	text = {
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:gnl_inaugural_protocol }
+				NOR = {
+					global_var:gnl_inaugural_protocol = 1
+					global_var:gnl_inaugural_protocol = 2
+				}
+			}
+		}
+		localization_key = nte_proto_standard_name
+	}
+}
+
+nte_crisis_outcome_desc = {
+	type = country
+	text = {
+		trigger = { has_global_variable = gnl_crisis_outcome_reanchor }
+		localization_key = nte_crisis_outcome_reanchor_loc
+	}
+	text = {
+		trigger = { has_global_variable = gnl_crisis_outcome_escalator }
+		localization_key = nte_crisis_outcome_escalator_loc
+	}
+	text = {
+		trigger = {
+			NOR = {
+				has_global_variable = gnl_crisis_outcome_reanchor
+				has_global_variable = gnl_crisis_outcome_escalator
+			}
+		}
+		localization_key = nte_crisis_outcome_dissolve_loc
+	}
+}
+
+nte_treaty_name = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_treaty_venue_mode
+			global_var:gnl_treaty_venue_mode = 2
+		}
+		localization_key = nte_treaty_name_hague
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_treaty_venue_mode
+			global_var:gnl_treaty_venue_mode = 3
+		}
+		localization_key = nte_treaty_name_geneva
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_treaty_venue_mode
+			global_var:gnl_treaty_venue_mode = 1
+			exists = global_var:gnl_treaty_venue_state
+		}
+		localization_key = nte_treaty_name_port
+	}
+	text = {
+		trigger = { exists = global_var:gnl_treaty_venue_state }
+		localization_key = nte_treaty_name_city
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_treaty_name_generic
+	}
+}
+
+nte_conference_name = {
+	type = country
+	text = {
+		trigger = {
+			exists = global_var:gnl_treaty_venue_mode
+			global_var:gnl_treaty_venue_mode = 2
+		}
+		localization_key = nte_conference_name_hague
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_treaty_venue_mode
+			global_var:gnl_treaty_venue_mode = 3
+		}
+		localization_key = nte_conference_name_geneva
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_treaty_venue_mode
+			global_var:gnl_treaty_venue_mode = 1
+			exists = global_var:gnl_treaty_venue_state
+		}
+		localization_key = nte_conference_name_port
+	}
+	text = {
+		trigger = { exists = global_var:gnl_treaty_venue_state }
+		localization_key = nte_conference_name_city
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_conference_name_generic
 	}
 }
 
