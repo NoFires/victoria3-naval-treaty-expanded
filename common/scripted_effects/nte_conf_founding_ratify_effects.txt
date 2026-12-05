@@ -373,6 +373,7 @@ nte_conference_fail = {
 	remove_global_variable = gnl_share_r6
 	remove_global_variable = gnl_inaugural_protocol
 	nte_conference_reset_vars = yes
+	nte_hall_close_session = yes
 	debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PREP_FAILED"
 }
 
@@ -629,6 +630,10 @@ nte_conference_ratify_and_launch = {
 		limit = { exists = scope:rat_seat1 }
 		scope:rat_seat1 = {
 			if = {
+				limit = { exists = global_var:gnl_tier_regime global_var:gnl_tier_regime = 6 }
+				set_local_variable = { name = anchor_div value = 2.50 }
+			}
+			else_if = {
 				limit = { exists = global_var:gnl_tier_regime global_var:gnl_tier_regime = 2 }
 				set_local_variable = { name = anchor_div value = 1.33 }
 			}
@@ -711,4 +716,5 @@ nte_conference_ratify_and_launch = {
 	}
 
 	nte_conference_reset_vars = yes
+	nte_hall_close_session = yes
 }

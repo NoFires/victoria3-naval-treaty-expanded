@@ -30,6 +30,12 @@
 				}
 			}
 			triggered_desc = {
+				desc = nte_bilateral_je_status_mothballed
+				trigger = {
+					has_modifier = nte_mothballed_fleet_modifier
+				}
+			}
+			triggered_desc = {
 				desc = nte_bilateral_je_status_compliant
 				trigger = {
 					always = yes
@@ -40,6 +46,7 @@
 
 	scripted_progress_bar = nte_bilateral_quota_bar
 	scripted_button = nte_btn_bilateral_mothball_fleet
+	scripted_button = nte_btn_bilateral_recommission_fleet
 	scripted_button = nte_btn_bilateral_falsify_tonnage
 	scripted_button = nte_btn_bilateral_petition_revision
 

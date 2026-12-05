@@ -1,0 +1,816 @@
+﻿# Context-Aware Conference Hall Ballot Scripted Buttons (1..5)
+# Dynamically display the current plenary's proposals across all 6 conference types & allow switching votes until gavel drop.
+
+nte_btn_hall_opt_1 = {
+	name = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt1_chair_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt1_venue_name }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt1_fw_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt1_yard_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt1_r1_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt1_r2_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt1_r3_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt1_r456_name
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt1_ratify_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt1_rev_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } desc = nte_hall_opt1_iso_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } desc = nte_hall_opt1_crisis_name }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt1_quinq_name }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt1_chair_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt1_venue_desc }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt1_fw_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt1_yard_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt1_r1_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt1_r2_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt1_r3_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt1_r456_desc
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt1_ratify_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt1_rev_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } desc = nte_hall_opt1_iso_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } desc = nte_hall_opt1_crisis_desc }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt1_quinq_desc }
+		}
+	}
+	icon = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+
+	visible = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+			exists = global_var:gnl_prep_cand1
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+	}
+
+	selected = {
+		has_variable = nte_conf_choice
+		var:nte_conf_choice = 1
+	}
+
+	possible = {
+		hidden_trigger = { has_variable = nte_hall_participant }
+		custom_tooltip = {
+			text = nte_hall_not_already_chosen_tt
+			NOT = { var:nte_conf_choice ?= 1 }
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+			custom_tooltip = {
+				text = nte_hall_not_iso_target_tt
+				NOT = { global_var:gnl_isolation_target ?= this }
+			}
+		}
+		trigger_else_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_hall_cast_ballot_tt
+		hidden_effect = {
+			nte_hall_cast_vote_1 = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}
+
+nte_btn_hall_opt_2 = {
+	name = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt2_chair_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt2_venue_name }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt2_fw_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt2_yard_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt2_r1_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt2_r2_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt2_r3_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt2_r456_name
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt2_ratify_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt2_rev_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } desc = nte_hall_opt2_iso_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } desc = nte_hall_opt2_crisis_name }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt2_quinq_name }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt2_chair_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt2_venue_desc }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt2_fw_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt2_yard_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt2_r1_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt2_r2_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt2_r3_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt2_r456_desc
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt2_ratify_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt2_rev_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } desc = nte_hall_opt2_iso_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } desc = nte_hall_opt2_crisis_desc }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt2_quinq_desc }
+		}
+	}
+	icon = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+
+	visible = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+			exists = global_var:gnl_prep_cand2
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+			exists = global_var:gnl_venue_port_state
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+				}
+			}
+			exists = global_var:gnl_neg_cand2
+		}
+	}
+
+	selected = {
+		has_variable = nte_conf_choice
+		var:nte_conf_choice = 2
+	}
+
+	possible = {
+		hidden_trigger = { has_variable = nte_hall_participant }
+		custom_tooltip = {
+			text = nte_hall_not_already_chosen_tt
+			NOT = { var:nte_conf_choice ?= 2 }
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+			custom_tooltip = {
+				text = nte_hall_not_iso_target_tt
+				NOT = { global_var:gnl_isolation_target ?= this }
+			}
+		}
+		trigger_else_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_hall_cast_ballot_tt
+		hidden_effect = {
+			nte_hall_cast_vote_2 = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}
+
+nte_btn_hall_opt_3 = {
+	name = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt3_chair_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt3_venue_name }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt3_fw_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt3_yard_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt3_r1_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt3_r2_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt3_r3_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt3_r456_name
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt3_ratify_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt3_rev_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } desc = nte_hall_opt3_crisis_name }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt3_quinq_name }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt3_chair_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt3_venue_desc }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt3_fw_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt3_yard_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt3_r1_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt3_r2_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt3_r3_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt3_r456_desc
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt3_ratify_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt3_rev_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } desc = nte_hall_opt3_crisis_desc }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt3_quinq_desc }
+		}
+	}
+	icon = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+
+	visible = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 4 }
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+			exists = global_var:gnl_prep_cand3
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+	}
+
+	selected = {
+		has_variable = nte_conf_choice
+		var:nte_conf_choice = 3
+	}
+
+	possible = {
+		hidden_trigger = { has_variable = nte_hall_participant }
+		custom_tooltip = {
+			text = nte_hall_not_already_chosen_tt
+			NOT = { var:nte_conf_choice ?= 3 }
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_hall_cast_ballot_tt
+		hidden_effect = {
+			nte_hall_cast_vote_3 = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}
+
+nte_btn_hall_opt_4 = {
+	name = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt4_venue_name }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt4_fw_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt4_yard_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt4_r1_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt4_r2_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt4_r3_name
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt4_r456_name
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt4_ratify_name }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt4_rev_name }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt4_crisis_name }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt4_venue_desc }
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt4_fw_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_hall_opt4_yard_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				desc = nte_hall_opt4_r1_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 5 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 5 }
+					}
+				}
+				desc = nte_hall_opt4_r2_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 6 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 6 }
+					}
+				}
+				desc = nte_hall_opt4_r3_desc
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 7 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 7 }
+					}
+				}
+				desc = nte_hall_opt4_r456_desc
+			}
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } desc = nte_hall_opt4_ratify_desc }
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } desc = nte_hall_opt4_rev_desc }
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt4_crisis_desc }
+		}
+	}
+	icon = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+
+	visible = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+		NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 6 }
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			OR = {
+				global_var:gnl_prep_phase = 0
+				global_var:gnl_prep_phase = 1
+			}
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+		trigger_if = {
+			limit = {
+				OR = {
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+				}
+			}
+			exists = global_var:gnl_neg_cand3
+		}
+	}
+
+	selected = {
+		has_variable = nte_conf_choice
+		var:nte_conf_choice = 4
+	}
+
+	possible = {
+		hidden_trigger = { has_variable = nte_hall_participant }
+		custom_tooltip = {
+			text = nte_hall_not_already_chosen_tt
+			NOT = { var:nte_conf_choice ?= 4 }
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+		}
+		trigger_else_if = {
+			limit = {
+				OR = {
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+				}
+			}
+			custom_tooltip = {
+				text = nte_hall_not_seat1_target_tt
+				NOT = { global_var:gnl_neg_cand1 ?= this }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_hall_cast_ballot_tt
+		hidden_effect = {
+			nte_hall_cast_vote_4 = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}
+
+nte_btn_hall_opt_5 = {
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt5_fw_name
+			}
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt5_rev_name }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+					}
+				}
+				desc = nte_hall_opt5_fw_desc
+			}
+			triggered_desc = { trigger = { always = yes } desc = nte_hall_opt5_rev_desc }
+		}
+	}
+	icon = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+
+	visible = {
+		has_global_variable = gnl_conf_hall_active
+		OR = {
+			AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+			AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+			AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
+		}
+	}
+
+	selected = {
+		has_variable = nte_conf_choice
+		var:nte_conf_choice = 5
+	}
+
+	possible = {
+		hidden_trigger = { has_variable = nte_hall_participant }
+		custom_tooltip = {
+			text = nte_hall_not_already_chosen_tt
+			NOT = { var:nte_conf_choice ?= 5 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_hall_cast_ballot_tt
+		hidden_effect = {
+			nte_hall_cast_vote_5 = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}

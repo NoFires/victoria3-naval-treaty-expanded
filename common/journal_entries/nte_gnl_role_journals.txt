@@ -29,6 +29,10 @@ nte_gnl_treaty_council = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = nte_je_status_crisis
+				trigger = { has_global_variable = gnl_crisis_active }
+			}
+			triggered_desc = {
 				desc = nte_je_status_isolation_crisis
 				trigger = { has_global_variable = gnl_isolation_vote_active }
 			}
@@ -39,6 +43,10 @@ nte_gnl_treaty_council = {
 			triggered_desc = {
 				desc = nte_je_status_voting
 				trigger = { has_global_variable = gnl_voting_active }
+			}
+			triggered_desc = {
+				desc = nte_je_status_quinquennial
+				trigger = { has_global_variable = gnl_conference_pending }
 			}
 			triggered_desc = {
 				desc = nte_je_status_holiday
@@ -66,6 +74,7 @@ nte_gnl_fleet_compliance = {
 	activation_description = { always = yes }
 
 	scripted_button = nte_btn_toggle_mothball_fleet
+	scripted_button = nte_btn_recommission_fleet
 	scripted_button = nte_btn_scrap_obsolete_hulls
 	scripted_button = nte_btn_falsify_tonnage
 

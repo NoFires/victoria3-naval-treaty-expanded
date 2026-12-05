@@ -38,6 +38,7 @@
  nte_rank_self_other_nums: "#v [JournalEntry.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! / [JournalEntry.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
 
  nte_standing_contained: "#r 受限首强#!"
+ nte_standing_hegemon: "头等霸权"
  nte_standing_tier1: "头等海权"
  nte_standing_tier2: "次等海权"
  nte_standing_tier3: "三等海权"
@@ -46,15 +47,17 @@
 
  # Status Descs
  nte_je_status_stable: "大洋均势维系中 — 缔约诸国尚能恪守吨位限额"
- nte_je_status_voting: "吨位限额复议大会进行中（尚余 #v [GetGlobalVariable('gnl_voting_months_left').GetValue|0]#! 月定议）"
+ nte_je_status_crisis: "#r 退约危机紧急大会进行中#! — 请前往「海事全权会议厅」实时察看诸国动向并表决"
+ nte_je_status_voting: "吨位限额复议正于「海事全权会议厅」进行（尚余 #v [GetGlobalVariable('nte_hall_days_left').GetValue|0]#! 日）"
  nte_je_status_reapportion: "[GetGlobalVariable('global_gnl_chair_country').GetCountry.GetCustom('nte_reap_phase_label')]"
- nte_reap_phase_framework_loc: "理事院比制改订全会进行中（正在议定章程总纲）"
- nte_reap_phase_anchor_loc: "理事院逐项议约中（首轮：核定全洋计吨准绳）"
- nte_reap_phase_r1_loc: "理事院逐项议约中（次轮：议定第一海强比额）"
- nte_reap_phase_r2_loc: "理事院逐项议约中（三轮：议定第二海强比额）"
- nte_reap_phase_r3_loc: "理事院逐项议约中（四轮：议定第三海强比额）"
- nte_reap_phase_r456_loc: "理事院逐项议约中（末轮：议定后列诸国比额）"
- nte_je_status_isolation_crisis: "外交危机：理事院正就孤立制裁 #r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#! 举行表决"
+ nte_reap_phase_framework_loc: "配额比制改订正于「海事全权会议厅」公议（正在议定章程总纲）"
+ nte_reap_phase_anchor_loc: "逐项议约正于「海事全权会议厅」进行（首轮：计吨准绳）"
+ nte_reap_phase_r1_loc: "逐项议约正于「海事全权会议厅」进行（次轮：第一海强比额）"
+ nte_reap_phase_r2_loc: "逐项议约正于「海事全权会议厅」进行（三轮：第二海强比额）"
+ nte_reap_phase_r3_loc: "逐项议约正于「海事全权会议厅」进行（四轮：第三海强比额）"
+ nte_reap_phase_r456_loc: "逐项议约正于「海事全权会议厅」进行（末轮：后列诸国比额）"
+ nte_je_status_quinquennial: "五年一度海军大会正于「海事全权会议厅」召开（尚余 #v [GetGlobalVariable('nte_hall_days_left').GetValue|0]#! 日）"
+ nte_je_status_isolation_crisis: "外交危机：针对 #r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#! 之孤立听证正于「海事全权会议厅」行票"
  nte_je_status_escalator: "#n 安全升级条款已援引#!：公约外强国之舰队规模已动摇大洋均势"
  nte_je_status_holiday: "#p 海军假日生效中#! — 缔约诸国暂停铺设主力舰龙骨并共享财政节余"
 
@@ -102,6 +105,14 @@
  alert_nte_tonnage_exceeded_alert_hint: "我国核定[concept_fleet]吨位已越出法定限额，宽限期届满后将遭列强严厉制裁与[concept_infamy]惩处。请整编冗舰，或于日志「海军部履约监理司」行封存与除籍转产之令！"
  alert_nte_tonnage_exceeded_alert_action: "日志"
  nte_tonnage_exceeded_alert_setting_name: "海军公约逾限警报"
+ nte_conf_vote_pending_alert_name: "海事会议厅待我方落票"
+ nte_conf_vote_pending_alert_desc: "「海事全权会议厅」正就新一程议题公开唱票（尚余 [GetGlobalVariable('nte_hall_days_left').GetValue|0] 日），我国全权代表团尚未投下立场一票。"
+ alert_nte_conf_vote_pending_alert_name: "海事会议厅待我方落票！"
+ alert_nte_conf_vote_pending_alert_hint: "「海事全权会议厅」正在展开新一程列强表决，尚余 [GetGlobalVariable('nte_hall_days_left').GetValue|0] 日结票，请点击前往日志或右侧概览投出我国一票！"
+ alert_nte_conf_vote_pending_alert_action: "会议厅"
+ nte_conf_vote_pending_alert_setting_name: "海事会议厅待表决提醒"
+ nte_hall_round_timer_bar_name: "本轮表决尚余天数"
+ nte_hall_round_timer_bar_desc: "当前会议厅议程尚余 #v [GetGlobalVariable('nte_hall_days_left').GetValue|0] / [GetGlobalVariable('nte_hall_round_total_days').GetValue|0]#! 日（已表态 #v [GetGlobalVariable('nte_hall_votes_cast').GetValue|0] / [GetGlobalVariable('nte_hall_delegate_count').GetValue|0]#! 国）。"
 
  # Modifiers
  global_naval_limitation_union_bonus: "国际海军裁军公约协和之利"

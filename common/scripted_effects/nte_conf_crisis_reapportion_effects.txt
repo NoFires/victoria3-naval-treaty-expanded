@@ -25,6 +25,7 @@ nte_crisis_reset_vars = {
 # local_var:old_base_limit intact on global_var:gnl_tonnage_base_limit.
 # ==============================================================================
 nte_start_crisis_conference = {
+	nte_hall_preempt_for_crisis = yes
 	set_global_variable = gnl_crisis_active
 	set_global_variable = { name = gnl_crisis_cooldown months = 12 }
 	set_global_variable = { name = gnl_crisis_months_left value = 2 }
@@ -116,12 +117,16 @@ nte_start_crisis_conference = {
 		set_global_variable = { name = gnl_crisis_reanchor_base value = global_var:gnl_crisis_pre_withdraw_base }
 	}
 
+	set_global_variable = gnl_conf_hall_active
+	set_global_variable = { name = gnl_conf_hall_type value = 5 }
+	set_global_variable = { name = nte_hall_last_summary_code value = 0 }
 	every_country = {
 		limit = {
 			is_country_alive = yes
 			has_variable = gnl_participating_country
 		}
 		remove_variable = nte_crisis_voted
+		set_variable = nte_hall_participant
 		set_variable = {
 			name = nte_crisis_projected_cap
 			value = {
@@ -148,7 +153,15 @@ nte_start_crisis_conference = {
 				round = yes
 			}
 		}
-		trigger_event = { id = nte_conf.10 days = 2 popup = yes }
+	}
+	set_global_variable = gnl_hall_opening_event_sent
+	nte_hall_open_round = yes
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			has_variable = nte_hall_participant
+		}
+		trigger_event = { id = nte_conf.20 days = 1 popup = yes }
 	}
 }
 
@@ -339,6 +352,7 @@ nte_reapportion_reset_vars = {
 	remove_global_variable = gnl_reap_w2
 	remove_global_variable = gnl_reap_w3
 	remove_global_variable = gnl_reap_w5
+	remove_global_variable = gnl_reap_w6
 	if = {
 		limit = { NOT = { has_global_variable = gnl_prep_active } }
 		nte_neg_clear_vars = yes
@@ -466,6 +480,7 @@ nte_start_charter_reapportionment = {
 	set_global_variable = { name = gnl_reap_phase value = 2 }
 	remove_global_variable = gnl_reap_player_wait
 	set_global_variable = { name = gnl_reapportion_cooldown months = 120 }
+	set_global_variable = { name = gnl_reap_w6 value = 0 }
 	set_global_variable = { name = gnl_reap_w0 value = 0 }
 	set_global_variable = { name = gnl_reap_w1 value = 0 }
 	set_global_variable = { name = gnl_reap_w2 value = 0 }
@@ -477,17 +492,22 @@ nte_start_charter_reapportionment = {
 		nte_update_country_tonnage_vars = yes
 		remove_variable = nte_voted_reap_flag
 		remove_variable = nte_conf_voted_neg
+		set_variable = nte_hall_participant
 	}
 	nte_reap_refresh_candidates = yes
 	if = {
 		limit = { exists = global_var:gnl_neg_cand1 }
 		set_global_variable = { name = gnl_reap_target value = global_var:gnl_neg_cand1 }
 	}
+	set_global_variable = gnl_conf_hall_active
+	set_global_variable = { name = gnl_conf_hall_type value = 2 }
+	set_global_variable = { name = nte_hall_last_summary_code value = 0 }
+	set_global_variable = gnl_hall_opening_event_sent
+	nte_hall_open_round = yes
 	every_country = {
-		limit = { is_country_alive = yes has_variable = gnl_participating_country }
-		trigger_event = { id = nte_conf.12 days = 1 }
+		limit = { is_country_alive = yes has_variable = nte_hall_participant }
+		trigger_event = { id = nte_conf.20 days = 1 popup = yes }
 	}
-	nte_schedule_reap_tick = yes
 }
 
 # Advance 14-day Council Charter Re-apportionment Vote (Presets 0..3 or Custom Phases 3..7).
@@ -524,6 +544,8 @@ nte_reapportion_advance_phase = {
 		}
 		else = {
 			remove_global_variable = gnl_reap_player_wait
+			set_local_variable = { name = w6 value = 0 }
+			if = { limit = { exists = global_var:gnl_reap_w6 } set_local_variable = { name = w6 value = global_var:gnl_reap_w6 } }
 			set_local_variable = { name = w0 value = global_var:gnl_reap_w0 }
 			set_local_variable = { name = w1 value = global_var:gnl_reap_w1 }
 			set_local_variable = { name = w2 value = global_var:gnl_reap_w2 }
@@ -532,6 +554,7 @@ nte_reapportion_advance_phase = {
 
 			if = {
 				limit = {
+					local_var:w5 > local_var:w6
 					local_var:w5 > local_var:w0
 					local_var:w5 > local_var:w1
 					local_var:w5 > local_var:w2
@@ -545,15 +568,22 @@ nte_reapportion_advance_phase = {
 				nte_neg_prepare_yardstick_previews = yes
 				nte_neg_reset_round_tallies = yes
 				set_global_variable = { name = gnl_reap_phase value = 3 }
-				every_country = {
-					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					trigger_event = { id = nte_conf.14 days = 1 popup = yes }
-				}
-				nte_schedule_reap_tick = yes
+				set_global_variable = { name = nte_hall_last_summary_code value = 2 }
+				nte_hall_open_round = yes
 			}
 			else = {
 				remove_global_variable = gnl_contained_target
 				if = {
+					limit = {
+						local_var:w6 > local_var:w0
+						local_var:w6 > local_var:w1
+						local_var:w6 > local_var:w2
+						local_var:w6 > local_var:w3
+					}
+					set_global_variable = { name = gnl_tier_regime value = 6 }
+					remove_global_variable = gnl_tonnage_base_limit
+				}
+				else_if = {
 					limit = {
 						local_var:w3 > local_var:w0
 						local_var:w3 > local_var:w1
@@ -601,6 +631,7 @@ nte_reapportion_advance_phase = {
 				}
 				nte_sync_global_stability_bars = yes
 				nte_reapportion_reset_vars = yes
+				nte_hall_close_session = yes
 			}
 		}
 	}
@@ -627,11 +658,8 @@ nte_reapportion_advance_phase = {
 				nte_neg_prepare_r1_caps = yes
 				nte_neg_reset_round_tallies = yes
 				set_global_variable = { name = gnl_reap_phase value = 4 }
-				every_country = {
-					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					trigger_event = { id = nte_conf.15 days = 1 popup = yes }
-				}
-				nte_schedule_reap_tick = yes
+				set_global_variable = { name = nte_hall_last_summary_code value = 3 }
+				nte_hall_open_round = yes
 			}
 			else_if = {
 				limit = { global_var:gnl_reap_phase = 4 }
@@ -639,11 +667,8 @@ nte_reapportion_advance_phase = {
 				nte_neg_prepare_r2_caps = yes
 				nte_neg_reset_round_tallies = yes
 				set_global_variable = { name = gnl_reap_phase value = 5 }
-				every_country = {
-					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					trigger_event = { id = nte_conf.16 days = 1 popup = yes }
-				}
-				nte_schedule_reap_tick = yes
+				set_global_variable = { name = nte_hall_last_summary_code value = 4 }
+				nte_hall_open_round = yes
 			}
 			else_if = {
 				limit = { global_var:gnl_reap_phase = 5 }
@@ -651,11 +676,8 @@ nte_reapportion_advance_phase = {
 				nte_neg_prepare_r3_caps = yes
 				nte_neg_reset_round_tallies = yes
 				set_global_variable = { name = gnl_reap_phase value = 6 }
-				every_country = {
-					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					trigger_event = { id = nte_conf.17 days = 1 popup = yes }
-				}
-				nte_schedule_reap_tick = yes
+				set_global_variable = { name = nte_hall_last_summary_code value = 5 }
+				nte_hall_open_round = yes
 			}
 			else_if = {
 				limit = { global_var:gnl_reap_phase = 6 }
@@ -663,11 +685,8 @@ nte_reapportion_advance_phase = {
 				nte_neg_prepare_r456_caps = yes
 				nte_neg_reset_round_tallies = yes
 				set_global_variable = { name = gnl_reap_phase value = 7 }
-				every_country = {
-					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					trigger_event = { id = nte_conf.18 days = 1 popup = yes }
-				}
-				nte_schedule_reap_tick = yes
+				set_global_variable = { name = nte_hall_last_summary_code value = 6 }
+				nte_hall_open_round = yes
 			}
 			else = {
 				nte_neg_tally_r456 = yes
@@ -679,7 +698,7 @@ nte_reapportion_advance_phase = {
 						global_var:gnl_neg_cand1 = { is_country_alive = yes has_variable = gnl_participating_country }
 						OR = {
 							global_var:gnl_share_r1 < global_var:gnl_share_r2
-							global_var:gnl_share_r1 <= 3.0
+							global_var:gnl_share_r1 <= 2.5
 						}
 					}
 					set_global_variable = { name = gnl_contained_target value = global_var:gnl_neg_cand1 }
@@ -706,6 +725,7 @@ nte_reapportion_advance_phase = {
 				}
 				nte_sync_global_stability_bars = yes
 				nte_reapportion_reset_vars = yes
+				nte_hall_close_session = yes
 			}
 		}
 	}

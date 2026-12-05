@@ -38,6 +38,7 @@
  nte_rank_self_other_nums: "#v [JournalEntry.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! / [JournalEntry.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
 
  nte_standing_contained: "#r Contained Power#!"
+ nte_standing_hegemon: "Paramount Sea Power"
  nte_standing_tier1: "First-Class"
  nte_standing_tier2: "Second-Class"
  nte_standing_tier3: "Third-Class"
@@ -46,15 +47,17 @@
 
  # Status Descs
  nte_je_status_stable: "Naval Equilibrium Maintained — Signatories Generally Compliant"
- nte_je_status_voting: "Tonnage Ceiling Revision Deliberation (#v [GetGlobalVariable('gnl_voting_months_left').GetValue|0]#! months remaining)"
+ nte_je_status_crisis: "#r Emergency Withdrawal Crisis Council#! — Open 'International Naval Conference Hall' to view live stances and vote"
+ nte_je_status_voting: "Tonnage Standard Revision in 'International Naval Conference Hall' (#v [GetGlobalVariable('nte_hall_days_left').GetValue|0]#! d left)"
  nte_je_status_reapportion: "[GetGlobalVariable('global_gnl_chair_country').GetCountry.GetCustom('nte_reap_phase_label')]"
- nte_reap_phase_framework_loc: "Council Charter Re-apportionment (Debating General Framework)"
- nte_reap_phase_anchor_loc: "Clause-by-Clause Charter Session (Round I: Tonnage Yardstick)"
- nte_reap_phase_r1_loc: "Clause-by-Clause Charter Session (Round II: First Sea Power Share)"
- nte_reap_phase_r2_loc: "Clause-by-Clause Charter Session (Round III: Second Sea Power Share)"
- nte_reap_phase_r3_loc: "Clause-by-Clause Charter Session (Round IV: Third Sea Power Share)"
- nte_reap_phase_r456_loc: "Clause-by-Clause Charter Session (Round V: Lesser Signatory Shares)"
- nte_je_status_isolation_crisis: "Diplomatic Crisis: Isolation Vote on #r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#!"
+ nte_reap_phase_framework_loc: "Charter Re-apportionment in Conference Hall (Debating World Naval Order)"
+ nte_reap_phase_anchor_loc: "Clause-by-Clause in Conference Hall (Clause I: Reference Yardstick)"
+ nte_reap_phase_r1_loc: "Clause-by-Clause in Conference Hall (Clause II: Seat 1 Share)"
+ nte_reap_phase_r2_loc: "Clause-by-Clause in Conference Hall (Clause III: Seat 2 Share)"
+ nte_reap_phase_r3_loc: "Clause-by-Clause in Conference Hall (Clause IV: Seat 3 Share)"
+ nte_reap_phase_r456_loc: "Clause-by-Clause in Conference Hall (Clause V: Lesser Shares)"
+ nte_je_status_quinquennial: "Quinquennial Review in 'International Naval Conference Hall' (#v [GetGlobalVariable('nte_hall_days_left').GetValue|0]#! d left)"
+ nte_je_status_isolation_crisis: "Sanction Hearing on #r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#! Live in Conference Hall"
  nte_je_status_escalator: "#n Escalator Clause Invoked#!: Non-Signatory Fleet Threatens Maritime Balance"
  nte_je_status_holiday: "#p Naval Holiday in Effect#! — Powers Suspend Capital Keels & Share Economies"
 
@@ -102,6 +105,14 @@
  alert_nte_tonnage_exceeded_alert_hint: "Our [concept_fleet] surpasses its legal cap; once grace ends, harsh sanctions and [concept_infamy] follow. Trim surplus capital ships or use Mothballing / Decommissioning in the Admiralty Treaty Inspectorate!"
  alert_nte_tonnage_exceeded_alert_action: "Journal"
  nte_tonnage_exceeded_alert_setting_name: "Naval Treaty Breach Alert"
+ nte_conf_vote_pending_alert_name: "Conference Hall Ballot Awaited"
+ nte_conf_vote_pending_alert_desc: "Delegations are casting live ballots in the International Naval Conference Hall ([GetGlobalVariable('nte_hall_days_left').GetValue|0] days left), and our delegation has not yet voted."
+ alert_nte_conf_vote_pending_alert_name: "Conference Hall Ballot Awaited!"
+ alert_nte_conf_vote_pending_alert_hint: "A plenary ballot is underway in the International Naval Conference Hall ([GetGlobalVariable('nte_hall_days_left').GetValue|0] days left until gavel drop). Click to open the Conference Hall!"
+ alert_nte_conf_vote_pending_alert_action: "Conference Hall"
+ nte_conf_vote_pending_alert_setting_name: "Naval Conference Ballot Reminder"
+ nte_hall_round_timer_bar_name: "Plenary Round Countdown"
+ nte_hall_round_timer_bar_desc: "Remaining days in the active session: #v [GetGlobalVariable('nte_hall_days_left').GetValue|0] / [GetGlobalVariable('nte_hall_round_total_days').GetValue|0]#! d (#v [GetGlobalVariable('nte_hall_votes_cast').GetValue|0] / [GetGlobalVariable('nte_hall_delegate_count').GetValue|0]#! voted)."
 
  # Modifiers
  global_naval_limitation_union_bonus: "Naval Treaty Concord Economies"

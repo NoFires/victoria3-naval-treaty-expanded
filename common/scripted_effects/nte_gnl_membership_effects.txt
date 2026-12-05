@@ -316,6 +316,32 @@ nte_global_on_withdrawal = {
 			remove_variable = overhaul_arms_race_paused_by_treaty
 			remove_variable = naval_arms_race_frozen_cd
 			if = {
+				limit = { has_variable = nte_hall_participant }
+				if = {
+					limit = {
+						has_global_variable = gnl_conf_hall_active
+						has_variable = nte_conf_choice
+						var:nte_conf_choice > 0
+						has_variable = nte_conf_cast_weight
+					}
+					set_local_variable = { name = t_slot value = var:nte_conf_choice }
+					set_local_variable = {
+						name = t_delta
+						value = {
+							value = var:nte_conf_cast_weight
+							multiply = -1
+						}
+					}
+					nte_hall_add_tally_helper = yes
+					change_global_variable = { name = nte_hall_votes_cast add = -1 }
+					change_global_variable = { name = nte_hall_total_weight subtract = var:nte_conf_cast_weight }
+				}
+				remove_variable = nte_hall_participant
+				remove_variable = nte_conf_choice
+				remove_variable = nte_conf_vote_weight
+				remove_variable = nte_conf_cast_weight
+			}
+			if = {
 				limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
 				remove_variable = nte_capital_count
 				remove_variable = nte_capital_tonnage
@@ -457,6 +483,10 @@ nte_global_on_withdrawal = {
 			}
 			else = {
 				nte_assign_locked_tiers = yes
+			}
+			if = {
+				limit = { has_global_variable = gnl_conf_hall_active }
+				nte_hall_sync_participants = yes
 			}
 		}
 		else_if = {

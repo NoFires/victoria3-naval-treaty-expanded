@@ -5,6 +5,18 @@ nte_sync_preset_shares = {
 	if = {
 		limit = {
 			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 6
+		}
+		set_global_variable = { name = gnl_base_anchor_mode value = 0 }
+		set_global_variable = { name = gnl_share_r1 value = 7.5 }
+		set_global_variable = { name = gnl_share_r2 value = 3.5 }
+		set_global_variable = { name = gnl_share_r3 value = 3.0 }
+		set_global_variable = { name = gnl_share_r45 value = 1.75 }
+		set_global_variable = { name = gnl_share_r6 value = 1.0 }
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
 			global_var:gnl_tier_regime = 5
 		}
 		if = { limit = { NOT = { has_global_variable = gnl_base_anchor_mode } } set_global_variable = { name = gnl_base_anchor_mode value = 0 } }
@@ -92,6 +104,42 @@ nte_compute_base_from_country = {
 # Requires `local_var:r1_ref_tons` when gnl_tier_regime = 1 (Status-Quo Proportional Freeze).
 nte_apply_regime_slot_ratio = {
 	if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 6
+		}
+		# Regime 6: Unipolar Hegemony / Two-Power Standard (7.5 : 3.5 : 3.0 : 1.75 : 1.75 : 1.0)
+		if = {
+			limit = { local_var:tier_slot = 1 }
+			set_variable = { name = nte_locked_tier_ratio value = 2.50 }
+			set_variable = { name = nte_seat_share value = 7.5 }
+		}
+		else_if = {
+			limit = { local_var:tier_slot = 2 }
+			set_variable = { name = nte_locked_tier_ratio value = 1.17 }
+			set_variable = { name = nte_seat_share value = 3.5 }
+		}
+		else_if = {
+			limit = { local_var:tier_slot = 3 }
+			set_variable = { name = nte_locked_tier_ratio value = 1.00 }
+			set_variable = { name = nte_seat_share value = 3.0 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					local_var:tier_slot = 4
+					local_var:tier_slot = 5
+				}
+			}
+			set_variable = { name = nte_locked_tier_ratio value = 0.58 }
+			set_variable = { name = nte_seat_share value = 1.75 }
+		}
+		else = {
+			set_variable = { name = nte_locked_tier_ratio value = 0.33 }
+			set_variable = { name = nte_seat_share value = 1.0 }
+		}
+	}
+	else_if = {
 		limit = {
 			exists = global_var:gnl_tier_regime
 			global_var:gnl_tier_regime = 5
@@ -277,7 +325,7 @@ nte_apply_regime_slot_ratio = {
 					multiply = 167
 					round = yes
 					divide = 100
-					min = 0.40
+					min = 0.25
 					max = 1.67
 				}
 			}

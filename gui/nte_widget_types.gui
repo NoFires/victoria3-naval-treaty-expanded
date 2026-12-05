@@ -1,6 +1,54 @@
 ﻿# Naval Treaty Expanded - Shared Journal Entry widget templates (auto-loaded globally)
 @nte_ladder_width = 508
 
+template nte_tooltip_row_hover
+{
+	alwaystransparent = no
+	onmousehierarchyenter = "[PdxGuiWidget.FindChild('nte_row_hover_glow').InterruptThenTriggerAnimation('hide_hover','show_hover')]"
+	onmousehierarchyleave = "[PdxGuiWidget.FindChild('nte_row_hover_glow').InterruptThenTriggerAnimation('show_hover','hide_hover')]"
+
+	widget = {
+		name = "nte_row_hover_glow"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		alpha = 0
+
+		state = {
+			name = show_hover
+			alpha = 1
+			duration = 0.08
+			using = Animation_Curve_Default
+		}
+
+		state = {
+			name = hide_hover
+			alpha = 0
+			duration = 0.10
+			using = Animation_Curve_Default
+		}
+
+		background = {
+			texture = "gfx/interface/backgrounds/white.dds"
+			color = { 0.86 0.70 0.36 1.0 }
+			alpha = 0.24
+		}
+
+		background = {
+			using = simple_frame
+			alpha = 0.55
+		}
+
+		icon = {
+			size = { 3 100% }
+			parentanchor = left|vcenter
+			texture = "gfx/interface/backgrounds/white.dds"
+			color = { 0.96 0.82 0.44 1.0 }
+			alpha = 0.92
+			alwaystransparent = yes
+		}
+	}
+}
+
 types nte_widget_types
 {
 	type nte_ladder_header = widget {
@@ -42,6 +90,8 @@ types nte_widget_types
 			}
 		}
 
+		using = nte_tooltip_row_hover
+
 		hbox = {
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
@@ -80,7 +130,7 @@ types nte_widget_types
 	# Victorian Admiralty decree card (parchment-tinted dark frame, gradient header, inset status pill, action button).
 	type nte_decree_card = widget {
 		size = { 250 118 }
-		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
+		alpha = "[TransparentIfFalse(Or(IsValid( ScriptedButton.ExecuteEffect ), ScriptedButton.IsSelected))]"
 		tooltipwidget = {
 			nte_fancy_tooltip_decree = {}
 		}
@@ -154,12 +204,26 @@ types nte_widget_types
 					margin = { 8 3 }
 
 					background = {
+						visible = "[Not(ScriptedButton.IsSelected)]"
 						using = entry_bg_simple_solid
 
 						modify_texture = {
 							spriteType = Corneredstretched
 							spriteborder = { 0 0 }
 							color = { 0.42 0.42 0.42 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					background = {
+						visible = "[ScriptedButton.IsSelected]"
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.56 0.44 0.22 1.0 }
 							blend_mode = multiply
 							texture = "gfx/interface/backgrounds/white.dds"
 						}
@@ -180,7 +244,7 @@ types nte_widget_types
 					}
 
 					textbox = {
-						visible = "[ScriptedButton.IsPossible]"
+						visible = "[And(Not(ScriptedButton.IsSelected), ScriptedButton.IsPossible)]"
 						parentanchor = vcenter
 						autoresize = yes
 						align = nobaseline
@@ -189,12 +253,30 @@ types nte_widget_types
 					}
 
 					textbox = {
-						visible = "[Not(ScriptedButton.IsPossible)]"
+						visible = "[And(Not(ScriptedButton.IsSelected), Not(ScriptedButton.IsPossible))]"
 						parentanchor = vcenter
 						autoresize = yes
 						align = nobaseline
 						fontsize = 13
 						text = "nte_decree_blocked"
+					}
+
+					textbox = {
+						visible = "[And(ScriptedButton.IsSelected, ScriptedButton.IsPossible)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_decree_active_ready"
+					}
+
+					textbox = {
+						visible = "[And(ScriptedButton.IsSelected, Not(ScriptedButton.IsPossible))]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_decree_active_locked"
 					}
 				}
 
@@ -215,11 +297,21 @@ types nte_widget_types
 				}
 
 				textbox = {
+					visible = "[Not(ScriptedButton.IsSelected)]"
 					parentanchor = center
 					autoresize = yes
 					align = center|nobaseline
 					fontsize = 15
 					text = "nte_decree_enact"
+				}
+
+				textbox = {
+					visible = "[ScriptedButton.IsSelected]"
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 15
+					text = "nte_decree_revoke"
 				}
 			}
 		}
@@ -294,6 +386,221 @@ types nte_widget_types
 					align = right|nobaseline
 					fontsize = 15
 					block "banner_right_text" {}
+				}
+			}
+		}
+	}
+
+	# Victorian Conference Hall ballot card (highlights selected choice in warm brass; enables live vote switching)
+	type nte_conference_card = widget {
+		size = { 250 124 }
+		alpha = "[TransparentIfFalse(Or(IsValid( ScriptedButton.ExecuteEffect ), ScriptedButton.IsSelected))]"
+		tooltipwidget = {
+			nte_fancy_tooltip_conference_vote = {}
+		}
+
+		background = {
+			visible = "[Not(ScriptedButton.IsSelected)]"
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.24
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			visible = "[ScriptedButton.IsSelected]"
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				color = { 0.74 0.58 0.28 1.0 }
+				blend_mode = add
+				alpha = 0.28
+				texture = "gfx/interface/backgrounds/white.dds"
+			}
+		}
+
+		background = {
+			visible = "[ScriptedButton.HasIcon]"
+			alpha = 0.26
+			using = top_illu_properties
+			texture = "[ScriptedButton.GetIcon]"
+		}
+
+		widget = {
+			visible = "[ScriptedButton.IsSelected]"
+			size = { 242 2 }
+			parentanchor = top|hcenter
+			position = { 0 3 }
+			background = {
+				texture = "gfx/interface/backgrounds/white.dds"
+				color = { 0.90 0.76 0.42 0.95 }
+			}
+		}
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 6 6 }
+			spacing = 4
+
+			default_header_clean = {
+				blockoverride "size" {
+					layoutpolicy_horizontal = expanding
+					size = { 0 34 }
+				}
+				blockoverride "text_mod" {
+					max_width = 230
+				}
+				blockoverride "margin" {
+					margin = { 6 0 }
+				}
+				blockoverride "header_background" {
+					background = {
+						color = { 0.0 0.0 0.0 1.0 }
+						alpha = 0.36
+						using = entry_bg_mask_top
+						texture = "gfx/interface/backgrounds/white.dds"
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+							texture = "gfx/interface/masks/fade_vertical_top.dds"
+						}
+					}
+				}
+				blockoverride "text_size" {
+					fontsize = 15
+					fontsize_min = 12
+				}
+				blockoverride "text" {
+					raw_text = "#b [ScriptedButton.GetName]#!"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 4 2 }
+
+				expand = {}
+
+				flowcontainer = {
+					spacing = 5
+					margin = { 8 3 }
+
+					background = {
+						visible = "[Not(ScriptedButton.IsSelected)]"
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.40 0.42 0.42 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					background = {
+						visible = "[ScriptedButton.IsSelected]"
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.58 0.46 0.22 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					icon = {
+						visible = "[ScriptedButton.IsSelected]"
+						size = { 17 17 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+					}
+
+					icon = {
+						visible = "[And(Not(ScriptedButton.IsSelected), ScriptedButton.IsPossible)]"
+						size = { 16 16 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+					}
+
+					icon = {
+						visible = "[And(Not(ScriptedButton.IsSelected), Not(ScriptedButton.IsPossible))]"
+						size = { 16 16 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+					}
+
+					textbox = {
+						visible = "[ScriptedButton.IsSelected]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_conf_vote_chosen"
+					}
+
+					textbox = {
+						visible = "[And(Not(ScriptedButton.IsSelected), ScriptedButton.IsPossible)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_conf_vote_open"
+					}
+
+					textbox = {
+						visible = "[And(Not(ScriptedButton.IsSelected), Not(ScriptedButton.IsPossible))]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "nte_conf_vote_locked"
+					}
+				}
+
+				expand = {}
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			button = {
+				size = { 226 32 }
+				using = default_button_action
+				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
+				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
+				tooltipwidget = {
+					nte_fancy_tooltip_conference_vote = {}
+				}
+
+				textbox = {
+					visible = "[Not(ScriptedButton.IsSelected)]"
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 15
+					text = "nte_conf_btn_vote"
+				}
+
+				textbox = {
+					visible = "[ScriptedButton.IsSelected]"
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 15
+					text = "nte_conf_btn_selected"
 				}
 			}
 		}

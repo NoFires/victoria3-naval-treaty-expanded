@@ -5,16 +5,16 @@
  nte_crisis_outcome_dissolve_loc: "mutual confidence collapsed amidst the shock, and delegates voted to #r dissolve the [ROOT.GetCountry.GetCustom('nte_treaty_name')]#! forthwith."
 
  nte_conf.1.t: "[ROOT.GetCountry.GetCustom('nte_conference_name')] Convened"
- nte_conf.1.d: "Following our joint diplomatic overture, plenipotentiary invitations have gone forth to every coastal Great Power and principal naval state under #b [SCOPE.sCountry('nte_conf_host').GetName]#!'s provisional stewardship.\n\nNo fleet ceilings have been fixed in advance. Once delegations gather in the conference hall, successive plenaries will elect an inaugural Chair, debate the #b fleet apportionment charter#!, and lay draft ledgers before every admiralty prior to final ratification."
+ nte_conf.1.d: "Following our joint diplomatic overture, plenipotentiary invitations have gone forth to every coastal Great Power and principal naval state under #b [SCOPE.sCountry('nte_conf_host').GetName]#!'s provisional stewardship, opening the #b International Naval Conference Hall#! journal entry.\n\nNo fleet ceilings have been fixed in advance. Once delegations gather in the hall, successive plenaries will elect an inaugural Chair, pick the signing city, and negotiate the #b fleet apportionment charter#!—displaying every power's live stance and vote weight on the floor before final ratification."
  nte_conf.1.f: "Ink must win over the great admiralties before steel claims the slipways."
- nte_conf.1.a: "Assemble Our Naval Plenipotentiaries"
- nte_conf.1.a.tt: "Invitations are en route to eligible maritime powers; Round 1 (Election of the Chair) opens once delegations gather in roughly two weeks."
+ nte_conf.1.a: "Enter the Conference Hall"
+ nte_conf.1.a.tt: "Invitations are en route to eligible maritime powers; Round 1 opens in the International Naval Conference Hall once delegations gather in roughly two weeks."
 
  nte_conf.2.t: "Invitation to the [ROOT.GetCountry.GetCustom('nte_conference_name')]"
  nte_conf.2.d: "Couriers bearing the wax seals of the initiating powers have reached our foreign ministry, inviting our plenipotentiaries to the [ROOT.GetCountry.GetCustom('nte_conference_name')] hosted provisionally by #b [SCOPE.sCountry('nte_conf_host').GetName]#!. Rather than presenting a fait accompli, the convocation invites our voice from the opening gavel in choosing the Chair and framing the #b fleet apportionment charter#!.\n\nOur Admiralty ledger presently records #v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! counted tons."
  nte_conf.2.f: "A chair beside the drafting lamp costs less than an arms race in the dark."
  nte_conf.2.a: "Accept & Dispatch Naval Plenipotentiaries"
- nte_conf.2.a.tt: "Grants full voting rights across every plenary session — with liberty to walk out before final ratification."
+ nte_conf.2.a.tt: "Enters the #b International Naval Conference Hall#! journal immediately, giving full live floor visibility and voting rights across every plenary session."
  nte_conf.2.b: "Decline and Stand Aloof"
 
  nte_conf.3.t: "[ROOT.GetCountry.GetCustom('nte_conference_name')] I: Election of the Chair"

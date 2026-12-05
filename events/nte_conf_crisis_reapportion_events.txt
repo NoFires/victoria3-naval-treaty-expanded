@@ -476,6 +476,7 @@ nte_conf.98 = {
 	trigger = {
 		has_global_variable = gnl_formed
 		has_global_variable = gnl_reapportion_active
+		NOT = { has_global_variable = gnl_conf_hall_active }
 	}
 
 	immediate = {

@@ -37,6 +37,25 @@ on_wargoal_enforced = {
 
 nte_monthly_tonnage_cache_action = {
 	effect = {
+		# Self-healing guard: clear orphaned or wartime mothballed reserve fleet modifier
+		if = {
+			limit = { has_modifier = nte_mothballed_fleet_modifier }
+			if = {
+				limit = {
+					NOR = {
+						has_variable = gnl_participating_country
+						has_variable = nte_bilateral_restricted_flag
+					}
+				}
+				remove_modifier = nte_mothballed_fleet_modifier
+				remove_variable = nte_mothball_cooldown
+			}
+			else_if = {
+				limit = { is_at_war = yes }
+				remove_modifier = nte_mothballed_fleet_modifier
+				set_variable = { name = nte_mothball_cooldown months = 6 }
+			}
+		}
 		if = {
 			limit = {
 				OR = {
@@ -91,8 +110,19 @@ nte_monthly_conference_prep_action = {
 			}
 			else = {
 				nte_pick_conference_prep_host = yes
+				nte_hall_pick_host = yes
 				if = {
 					limit = {
+						has_global_variable = gnl_conf_hall_active
+						exists = global_var:gnl_hall_host
+						global_var:gnl_hall_host = this
+						NOT = { has_global_variable = gnl_hall_heartbeat }
+					}
+					nte_hall_weekly_tick = yes
+				}
+				else_if = {
+					limit = {
+						NOT = { has_global_variable = gnl_conf_hall_active }
 						exists = global_var:gnl_prep_host
 						global_var:gnl_prep_host = this
 						NOT = { has_global_variable = gnl_prep_heartbeat }

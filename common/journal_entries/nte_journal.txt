@@ -12,6 +12,12 @@
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = nte_je_status_crisis
+				trigger = {
+					has_global_variable = gnl_crisis_active
+				}
+			}
+			triggered_desc = {
 				desc = nte_je_status_escalator
 				trigger = {
 					has_global_variable = gnl_escalator_threat_active
@@ -33,6 +39,12 @@
 				desc = nte_je_status_voting
 				trigger = {
 					has_global_variable = gnl_voting_active
+				}
+			}
+			triggered_desc = {
+				desc = nte_je_status_quinquennial
+				trigger = {
+					has_global_variable = gnl_conference_pending
 				}
 			}
 			triggered_desc = {

@@ -75,7 +75,12 @@ nte_conf.2 = {
 					NOT = { has_global_variable = gnl_formed }
 				}
 				set_variable = nte_conf_delegate
+				set_variable = nte_hall_participant
 				nte_update_country_tonnage_vars = yes
+				if = {
+					limit = { has_global_variable = gnl_conf_hall_active }
+					nte_hall_sync_participants = yes
+				}
 			}
 		}
 		ai_chance = {
@@ -1048,6 +1053,7 @@ nte_conf.99 = {
 	trigger = {
 		has_global_variable = gnl_prep_active
 		NOT = { has_global_variable = gnl_formed }
+		NOT = { has_global_variable = gnl_conf_hall_active }
 	}
 
 	immediate = {

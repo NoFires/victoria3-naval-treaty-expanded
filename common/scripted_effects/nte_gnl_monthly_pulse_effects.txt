@@ -46,17 +46,17 @@ nte_global_treaty_monthly_pulse = {
 								AND = {
 									has_global_variable = nte_naval_overhaul_detected
 									OR = {
-										nte_ship_max_hp >= 8000
-										armor >= 430
-										nte_ship_build_cost >= 7800
+										nte_ship_max_hp >= 7200
+										armor >= 420
+										nte_ship_build_cost >= 13500
 									}
 								}
 								AND = {
 									NOT = { has_global_variable = nte_naval_overhaul_detected }
 									OR = {
-										nte_ship_max_hp >= 6800
+										nte_ship_max_hp >= 6500
 										armor >= 410
-										nte_ship_build_cost >= 4200
+										nte_ship_build_cost >= 5800
 									}
 								}
 							}
@@ -74,16 +74,16 @@ nte_global_treaty_monthly_pulse = {
 									has_global_variable = nte_naval_overhaul_detected
 									OR = {
 										nte_ship_max_hp >= 3900
-										armor >= 300
-										nte_ship_build_cost >= 2400
+										armor >= 315
+										nte_ship_build_cost >= 3600
 									}
 								}
 								AND = {
 									NOT = { has_global_variable = nte_naval_overhaul_detected }
 									OR = {
 										nte_ship_max_hp >= 3400
-										armor >= 300
-										nte_ship_build_cost >= 1600
+										armor >= 310
+										nte_ship_build_cost >= 1500
 									}
 								}
 							}
@@ -444,9 +444,12 @@ nte_global_treaty_monthly_pulse = {
 	}
 	nte_sync_global_stability_bars = yes
 
-	# 4. Continuous Proportional Revision Vote countdown
+	# 4. Continuous Proportional Revision Vote countdown (fallback when Conference Hall inactive)
 	if = {
-		limit = { has_global_variable = gnl_voting_active }
+		limit = {
+			has_global_variable = gnl_voting_active
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
 		change_global_variable = { name = gnl_voting_months_left subtract = 1 }
 		if = {
 			limit = { global_var:gnl_voting_months_left <= 0 }
@@ -454,16 +457,26 @@ nte_global_treaty_monthly_pulse = {
 		}
 	}
 
-	# 4b. Council Charter Re-apportionment Watchdog (14-day ticks run via nte_conf.98)
+	# 4b. Council Charter Re-apportionment Watchdog (fallback when Conference Hall inactive)
 	if = {
 		limit = {
 			has_global_variable = gnl_reapportion_active
 			NOT = { has_global_variable = gnl_reap_heartbeat }
+			NOT = { has_global_variable = gnl_conf_hall_active }
 		}
 		nte_reapportion_advance_phase = yes
 	}
 
-	# 5. Quinquennial International Naval Conference (Every 60 months, two-stage tally)
+	# 4c. Unified Conference Hall Monthly Watchdog (rescues dead hosts/missed ticks)
+	if = {
+		limit = {
+			has_global_variable = gnl_conf_hall_active
+			NOT = { has_global_variable = gnl_hall_heartbeat }
+		}
+		nte_hall_weekly_tick = yes
+	}
+
+	# 5. Quinquennial International Naval Conference (Every 60 months)
 	if = {
 		limit = { NOT = { has_global_variable = gnl_conference_months } }
 		set_global_variable = { name = gnl_conference_months value = 1 }
@@ -472,18 +485,33 @@ nte_global_treaty_monthly_pulse = {
 		change_global_variable = { name = gnl_conference_months add = 1 }
 	}
 	if = {
-		limit = { global_var:gnl_conference_months >= 60 }
+		limit = {
+			global_var:gnl_conference_months >= 60
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
 		set_global_variable = { name = gnl_conference_months value = 0 }
 		set_global_variable = { name = gnl_conference_pending value = 2 }
 		set_global_variable = { name = gnl_conf_reaffirm_weight value = 0 }
 		set_global_variable = { name = gnl_conf_expand_weight value = 0 }
+		set_global_variable = gnl_conf_hall_active
+		set_global_variable = { name = gnl_conf_hall_type value = 6 }
+		set_global_variable = { name = nte_hall_last_summary_code value = 0 }
 		every_country = {
-			limit = { has_variable = gnl_participating_country }
-			trigger_event = { id = nte_global.7 days = 3 }
+			limit = { is_country_alive = yes has_variable = gnl_participating_country }
+			set_variable = nte_hall_participant
+		}
+		set_global_variable = gnl_hall_opening_event_sent
+		nte_hall_open_round = yes
+		every_country = {
+			limit = { is_country_alive = yes has_variable = nte_hall_participant }
+			trigger_event = { id = nte_conf.20 days = 1 popup = yes }
 		}
 	}
 	else_if = {
-		limit = { has_global_variable = gnl_conference_pending }
+		limit = {
+			has_global_variable = gnl_conference_pending
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
 		change_global_variable = { name = gnl_conference_pending subtract = 1 }
 		if = {
 			limit = { global_var:gnl_conference_pending <= 0 }
@@ -491,9 +519,12 @@ nte_global_treaty_monthly_pulse = {
 		}
 	}
 
-	# 6. Diplomatic Isolation Vote countdown
+	# 6. Diplomatic Isolation Vote countdown (fallback when Conference Hall inactive)
 	if = {
-		limit = { has_global_variable = gnl_isolation_vote_active }
+		limit = {
+			has_global_variable = gnl_isolation_vote_active
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
 		change_global_variable = { name = gnl_isolation_months_left subtract = 1 }
 		if = {
 			limit = { global_var:gnl_isolation_months_left <= 0 }
@@ -501,9 +532,12 @@ nte_global_treaty_monthly_pulse = {
 		}
 	}
 
-	# 6b. Emergency Withdrawal Crisis Conference countdown
+	# 6b. Emergency Withdrawal Crisis Conference countdown (fallback when Conference Hall inactive)
 	if = {
-		limit = { has_global_variable = gnl_crisis_active }
+		limit = {
+			has_global_variable = gnl_crisis_active
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
 		change_global_variable = { name = gnl_crisis_months_left subtract = 1 }
 		if = {
 			limit = { global_var:gnl_crisis_months_left <= 0 }

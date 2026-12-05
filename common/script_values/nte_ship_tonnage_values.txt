@@ -124,7 +124,7 @@ nte_single_ship_effective_tonnage = {
 			add = {
 				value = nte_ship_build_cost
 				subtract = 1000
-				divide = 300
+				divide = 400
 				floor = yes
 				min = 0
 				max = 35
@@ -215,16 +215,16 @@ nte_single_ship_effective_tonnage = {
 						has_global_variable = nte_naval_overhaul_detected
 						OR = {
 							nte_ship_max_hp >= 3900
-							armor >= 300
-							nte_ship_build_cost >= 2400
+							armor >= 315
+							nte_ship_build_cost >= 3600
 						}
 					}
 					AND = {
 						NOT = { has_global_variable = nte_naval_overhaul_detected }
 						OR = {
 							nte_ship_max_hp >= 3400
-							armor >= 300
-							nte_ship_build_cost >= 1600
+							armor >= 310
+							nte_ship_build_cost >= 1500
 						}
 					}
 				}

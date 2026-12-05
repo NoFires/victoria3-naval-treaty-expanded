@@ -2,6 +2,20 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.3] - 2026-12-06
+
+### Added
+- Added a dedicated multi-round International Naval Conference Hall sub-journal accessible directly from the Treaty Overview and automatically pinned to the Outliner during active conferences, featuring bespoke Victorian conference dome & gavel artwork, live round countdown progress bar, multi-wave AI roll calls with motion tally percentages, live plenipotentiary stance roster, daily countdown clock, next-round and 7-day deadline event dispatches, a top-bar pending ballot alert, and automatic cleanup upon adjournment.
+- Expanded multilateral naval order frameworks and situational early gavel advancement: added historical unipolar Two-Power Standard (7.5:3.5:3:1.75:1.0), classic Two-Power Parity (5:5:3:1.75:1.35), Tripartite Equals, Status-Quo Fleet Freeze, and five-round clause-by-clause drafting, with distinct early-gavel eligibility rules across chair venue designation, full-roll motions, and majority-decided ballots.
+
+### Changed
+- Redesigned the Ship Group Registry and Signatory Seat / Admiralty Ledger tooltips into structured Victorian tables displaying hull subtypes, active blueprint designs, scrollable long rosters, quota utilization progress bars, native ship-category icons, and dimmed zero-count rows, replacing missing glyph characters and adding bottom padding clear of tooltip lock badges.
+- Recalibrated single-ship qualitative redlines and capital build-cost tonnage scaling steps across standalone and Iron & Steam: Naval Overhaul synergy modes (Overhaul-paired capitals calibrated to 7200 HP / 420 Armor / 13500 Cost, heavy cruisers to 3900 HP / 315 Armor / 3600 Cost, with clear >16-inch and >8-inch main-gun caliber advisories).
+
+### Fixed
+- Resolved duplicate daily countdown event ID conflicts (assigning an unused clock partner ID) and removed legacy orphaned stub events.
+- Fixed Conference Hall AI random_list weight modifier syntax, null host custom-localization calls outside active conferences, ShipTemplate type comparisons (.Self), early-advance scripted GUI bindings, card minimum font sizes, and GUI hbox layout anchor errors.
+
 ## [v0.2.2] - 2026-12-04
 
 ### Added

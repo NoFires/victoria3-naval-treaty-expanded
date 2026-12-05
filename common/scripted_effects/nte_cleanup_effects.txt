@@ -6,7 +6,13 @@
 	if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
 	if = { limit = { has_modifier = nte_escalator_clause_modifier } remove_modifier = nte_escalator_clause_modifier }
 	if = { limit = { has_modifier = nte_naval_holiday_modifier } remove_modifier = nte_naval_holiday_modifier }
-	if = { limit = { has_modifier = nte_mothballed_fleet_modifier } remove_modifier = nte_mothballed_fleet_modifier }
+	if = {
+		limit = {
+			has_modifier = nte_mothballed_fleet_modifier
+			NOT = { has_variable = nte_bilateral_restricted_flag }
+		}
+		remove_modifier = nte_mothballed_fleet_modifier
+	}
 	if = { limit = { has_modifier = nte_naval_intelligence_exchange_modifier } remove_modifier = nte_naval_intelligence_exchange_modifier }
 	if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
 	if = { limit = { has_modifier = nte_scrap_dividend_modifier } remove_modifier = nte_scrap_dividend_modifier }
@@ -19,6 +25,11 @@ nte_clear_all_bilateral_modifiers = {
 	if = { limit = { has_modifier = nte_bilateral_breach_penalty } remove_modifier = nte_bilateral_breach_penalty }
 	if = { limit = { has_modifier = nte_bilateral_pressure_cost_modifier } remove_modifier = nte_bilateral_pressure_cost_modifier }
 	if = { limit = { has_modifier = nte_bilateral_attache_friction } remove_modifier = nte_bilateral_attache_friction }
+	if = {
+		limit = { NOT = { has_variable = gnl_participating_country } }
+		if = { limit = { has_modifier = nte_mothballed_fleet_modifier } remove_modifier = nte_mothballed_fleet_modifier }
+		remove_variable = nte_mothball_cooldown
+	}
 }
 
 # Single Source of Truth for Global Treaty Stability (0..100)

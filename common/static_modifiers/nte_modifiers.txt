@@ -87,7 +87,7 @@ nte_naval_holiday_modifier = {
 
 # Global Treaty - Mothballed Reserve Fleet (Reduces treaty tonnage footprint by 18% at readiness & dockyard cost)
 nte_mothballed_fleet_modifier = {
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds"
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 	ship_power_projection_mult = -0.25
 	country_prestige_from_navy_power_projection_mult = -0.20
 	country_navy_goods_cost_mult = -0.20

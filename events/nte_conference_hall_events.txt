@@ -1,0 +1,360 @@
+﻿namespace = nte_conf
+# Conference Hall Engine Heartbeats, Opening Dispatches & Closing Proclamations
+
+# ==============================================================================
+# 97 & 95: Hidden 1-Day Ping-Pong Conference Hall Countdown Clock
+# ==============================================================================
+nte_conf.97 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_global_variable = gnl_conf_hall_active
+	}
+
+	immediate = {
+		nte_hall_daily_tick = yes
+		if = {
+			limit = { has_global_variable = gnl_conf_hall_active }
+			nte_hall_pick_host = yes
+			global_var:gnl_hall_host ?= {
+				trigger_event = { id = nte_conf.95 days = 1 }
+			}
+		}
+	}
+}
+
+nte_conf.95 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_global_variable = gnl_conf_hall_active
+	}
+
+	immediate = {
+		nte_hall_daily_tick = yes
+		if = {
+			limit = { has_global_variable = gnl_conf_hall_active }
+			nte_hall_pick_host = yes
+			global_var:gnl_hall_host ?= {
+				trigger_event = { id = nte_conf.97 days = 1 }
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 20: Atmospheric Opening Dispatch (Directs Plenipotentiaries to the Conference Hall)
+# ==============================================================================
+nte_conf.20 = {
+	type = country_event
+	placement = root
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 5 }
+				desc = nte_conf.20.t_crisis
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 4 }
+				desc = nte_conf.20.t_isolation
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 3 }
+				desc = nte_conf.20.t_revision
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 6 }
+				desc = nte_conf.20.t_quinq
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.20.t_reap
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 5 }
+				desc = nte_conf.20.d_crisis
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 4 }
+				desc = nte_conf.20.d_isolation
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 3 }
+				desc = nte_conf.20.d_revision
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 6 }
+				desc = nte_conf.20.d_quinq
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.20.d_reap
+			}
+		}
+	}
+	flavor = nte_conf.20.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_conf_hall_active
+		has_variable = nte_hall_participant
+	}
+
+	immediate = {
+		global_var:global_gnl_chair_country ?= { save_scope_as = nte_conf_chair }
+		global_var:gnl_crisis_leaver ?= { save_scope_as = nte_crisis_leaver }
+		global_var:gnl_isolation_target ?= { save_scope_as = nte_iso_target }
+	}
+
+	option = {
+		name = nte_conf.20.a
+		default_option = yes
+		custom_tooltip = nte_conf.20.a.tt
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 21: Diplomatic Isolation Hearing Verdict
+# ==============================================================================
+nte_conf.21 = {
+	type = country_event
+	placement = root
+	title = nte_conf.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_last_iso_passed  global_var:gnl_last_iso_passed = 1 }
+				desc = nte_conf.21.d_passed
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.21.d_failed
+			}
+		}
+	}
+	flavor = nte_conf.21.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 3
+
+	immediate = {
+		global_var:gnl_last_iso_target ?= { save_scope_as = nte_iso_target }
+	}
+
+	option = {
+		name = nte_conf.21.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 22: Quinquennial Naval Review Conclusion
+# ==============================================================================
+nte_conf.22 = {
+	type = country_event
+	placement = root
+	title = nte_conf.22.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_last_quinq_expanded  global_var:gnl_last_quinq_expanded = 1 }
+				desc = nte_conf.22.d_expanded
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.22.d_reaffirmed
+			}
+		}
+	}
+	flavor = nte_conf.22.f
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 3
+
+	option = {
+		name = nte_conf.22.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 23: Conference Hall Plenary Round Opened Notification
+# ==============================================================================
+nte_conf.23 = {
+	type = country_event
+	placement = root
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 2
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+				desc = nte_conf.23.t_chair
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+				desc = nte_conf.23.t_venue
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+				desc = nte_conf.23.t_fw
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_conf.23.t_clauses
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 }
+				desc = nte_conf.23.t_ratify
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.23.t_next
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+				desc = nte_conf.23.d_chair
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+				desc = nte_conf.23.d_venue
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+				desc = nte_conf.23.d_fw
+			}
+			triggered_desc = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				desc = nte_conf.23.d_clauses
+			}
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 }
+				desc = nte_conf.23.d_ratify
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.23.d_next
+			}
+		}
+	}
+	flavor = nte_conf.23.f
+
+	trigger = {
+		has_global_variable = gnl_conf_hall_active
+		has_variable = nte_hall_participant
+	}
+
+	immediate = {
+		global_var:gnl_hall_host ?= { save_scope_as = nte_hall_host_scope }
+		global_var:gnl_prep_chair ?= { save_scope_as = nte_conf_chair }
+	}
+
+	option = {
+		name = nte_conf.23.a
+		default_option = yes
+		custom_tooltip = nte_conf.23.a.tt
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 24: Urgent 7-Day Gavel Deadline Warning Event (Undecided Human Participants)
+# ==============================================================================
+nte_conf.24 = {
+	type = country_event
+	placement = root
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+				desc = nte_conf.24.t_venue
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.24.t_ballot
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+				desc = nte_conf.24.d_venue
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nte_conf.24.d_ballot
+			}
+		}
+	}
+	flavor = nte_conf.24.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_conf_hall_active
+		has_variable = nte_hall_participant
+	}
+
+	immediate = {
+		global_var:gnl_hall_host ?= { save_scope_as = nte_hall_host_scope }
+	}
+
+	option = {
+		name = nte_conf.24.a
+		default_option = yes
+		custom_tooltip = nte_conf.24.a.tt
+		ai_chance = { base = 100 }
+	}
+}

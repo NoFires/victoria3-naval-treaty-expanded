@@ -66,6 +66,7 @@
  je_nte_bilateral_treaty_desc: "我国[concept_fleet]受制于双边吨位限制成约（已履约 #v [Country.MakeScope.Var('nte_bilateral_months_active').GetValue|0] / 120#! 月）。现核定有效吨位：#v [SCOPE.ScriptValue('nte_country_cached_effective_tonnage')|0]#! / #v [Country.MakeScope.Var('nte_bilateral_cap').GetValue|0]#! 吨（约定成数 [Country.MakeScope.Var('nte_bilateral_ratio_pct').GetValue|0]%）。"
  je_nte_bilateral_treaty_reason: "城下之盟墨迹犹湿。如今 [ROOT.GetCountry.GetName] 舰队之盛衰，竟须任他邦海军武官持尺丈量；稍一逾矩，最后通牒便将拍上外交部案头。倘能蛰伏守约十年，这纸辱约或尚有体面画押解套之日。"
  je_nte_bilateral_treaty_activation_tt: "受制于双边海军限武条约时开启。"
+ nte_bilateral_je_status_mothballed: "#v 预备舰队封存生效中#! — 预备舰只暂泊军港，核定吨位折减 18%；满一年或开战时可于下方「解除港口舰队封存」复航。"
  nte_bilateral_je_status_compliant: "我国舰队吨位谨守双边限武法定上限之内。"
  nte_bilateral_je_status_near: "我国舰队吨位已逼近双边上限（九成以上）。"
  nte_bilateral_je_status_over: "我国舰队吨位已逾越双边上限！监督国随时可能颁下最后通牒。"

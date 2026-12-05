@@ -1,0 +1,127 @@
+﻿# Unified International Naval Conference Hall Sub-Journal Entry (Founding, Re-apportionment, Revision, Isolation, Crisis & Quinquennial)
+
+nte_gnl_conference_hall = {
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	group = global_naval_limitation_union_group
+
+	activation_description = { always = yes }
+	weight = 6000
+	highlight = yes
+	should_be_pinned_by_default_involved = yes
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+
+	scripted_progress_bar = nte_hall_round_timer_bar
+
+	scripted_button = nte_btn_hall_opt_1
+	scripted_button = nte_btn_hall_opt_2
+	scripted_button = nte_btn_hall_opt_3
+	scripted_button = nte_btn_hall_opt_4
+	scripted_button = nte_btn_hall_opt_5
+
+	on_weekly_pulse = {
+		effect = {
+			if = {
+				limit = { has_global_variable = gnl_conf_hall_active }
+				nte_hall_pick_host = yes
+				if = {
+					limit = { global_var:gnl_hall_host ?= this }
+					if = {
+						limit = { NOT = { has_global_variable = gnl_hall_clock_running } }
+						nte_hall_ensure_clock = yes
+						nte_hall_daily_tick = yes
+					}
+					else = {
+						nte_hall_sync_timer_bars = yes
+					}
+				}
+			}
+		}
+	}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_conference_widgets.gui"
+		name = "widget_nte_conference_banner"
+		container = "custom_widget_container_je_icon"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_conference_widgets.gui"
+		name = "widget_nte_conference_floor"
+		container = "custom_widget_container_1"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
+		name = "widget_nte_hide_default_buttons"
+		container = "custom_widget_container_buttons"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_conference_widgets.gui"
+		name = "widget_nte_conference_grid"
+		container = "custom_widget_container_2"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_conference_widgets.gui"
+		name = "widget_nte_conference_delegates"
+		container = "custom_widget_container_3"
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = nte_hall_status_gathering
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 1
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 0
+				}
+			}
+			triggered_desc = {
+				desc = nte_hall_status_venue
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 1
+					exists = global_var:gnl_prep_phase
+					global_var:gnl_prep_phase = 11
+				}
+			}
+			triggered_desc = {
+				desc = nte_hall_status_voting_open
+				trigger = {
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice = 0
+					}
+					NAND = {
+						exists = global_var:gnl_conf_hall_type
+						global_var:gnl_conf_hall_type = 4
+						global_var:gnl_isolation_target ?= this
+					}
+				}
+			}
+			triggered_desc = {
+				desc = nte_hall_status_iso_observer
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 4
+					global_var:gnl_isolation_target ?= this
+				}
+			}
+			triggered_desc = {
+				desc = nte_hall_status_voted
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { has_global_variable = gnl_conf_hall_active }
+				NOT = { has_variable = nte_hall_participant }
+			}
+		}
+	}
+}

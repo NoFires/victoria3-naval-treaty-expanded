@@ -38,9 +38,9 @@ nte_overhaul_compat_pulse = {
 							ship_group = ship_group:ship_group_capital_ships
 							NOT = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
 							OR = {
-								nte_ship_max_hp >= 8000
-								armor >= 430
-								nte_ship_build_cost >= 7800
+								nte_ship_max_hp >= 7200
+								armor >= 420
+								nte_ship_build_cost >= 13500
 							}
 						}
 					}
@@ -121,9 +121,9 @@ nte_overhaul_monthly_scan = {
 							ship_group = ship_group:ship_group_capital_ships
 							NOT = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
 							OR = {
-								nte_ship_max_hp >= 8000
-								armor >= 430
-								nte_ship_build_cost >= 7800
+								nte_ship_max_hp >= 7200
+								armor >= 420
+								nte_ship_build_cost >= 13500
 							}
 						}
 					}

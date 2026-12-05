@@ -60,3 +60,370 @@ nte_gnl_rank_other_sgui = {
 		var:nte_locked_tier_rank >= 6
 	}
 }
+
+# Conference Hall Scripted GUIs
+nte_hall_show_floor_tallies_sgui = {
+	scope = country
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			OR = {
+				global_var:gnl_prep_phase = 0
+				global_var:gnl_prep_phase = 11
+			}
+		}
+	}
+}
+
+nte_hall_is_revision_sgui = {
+	scope = country
+
+	is_valid = {
+		exists = global_var:gnl_conf_hall_type
+		global_var:gnl_conf_hall_type = 3
+	}
+}
+
+nte_hall_is_isolation_sgui = {
+	scope = country
+
+	is_valid = {
+		exists = global_var:gnl_conf_hall_type
+		global_var:gnl_conf_hall_type = 4
+	}
+}
+
+nte_hall_opt_visible_sgui = {
+	scope = country
+	saved_scopes = { opt }
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			OR = {
+				global_var:gnl_prep_phase = 0
+				global_var:gnl_prep_phase = 11
+			}
+		}
+		trigger_if = {
+			limit = { scope:opt = 1 }
+			always = yes
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 2 }
+			trigger_if = {
+				limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+				exists = global_var:gnl_prep_cand2
+			}
+			trigger_else_if = {
+				limit = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 3 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 3 }
+					}
+				}
+				exists = global_var:gnl_neg_cand2
+			}
+			trigger_else = { always = yes }
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 3 }
+			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+			trigger_if = {
+				limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+				exists = global_var:gnl_prep_cand3
+			}
+			trigger_else = { always = yes }
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 4 }
+			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 6 }
+			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+			trigger_if = {
+				limit = {
+					OR = {
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }
+						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 4 }
+					}
+				}
+				exists = global_var:gnl_neg_cand3
+			}
+			trigger_else = { always = yes }
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 5 }
+			OR = {
+				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
+				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }
+				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
+			}
+		}
+		trigger_else = { always = no }
+	}
+}
+
+nte_hall_opt_leading_sgui = {
+	scope = country
+	saved_scopes = { opt }
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
+		exists = global_var:nte_hall_tally_1
+		exists = global_var:nte_hall_tally_2
+		exists = global_var:nte_hall_tally_3
+		exists = global_var:nte_hall_tally_4
+		exists = global_var:nte_hall_tally_5
+		trigger_if = {
+			limit = { scope:opt = 1 }
+			global_var:nte_hall_tally_1 > 0
+			global_var:nte_hall_tally_1 >= global_var:nte_hall_tally_2
+			global_var:nte_hall_tally_1 >= global_var:nte_hall_tally_3
+			global_var:nte_hall_tally_1 >= global_var:nte_hall_tally_4
+			global_var:nte_hall_tally_1 >= global_var:nte_hall_tally_5
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 2 }
+			global_var:nte_hall_tally_2 > 0
+			global_var:nte_hall_tally_2 > global_var:nte_hall_tally_1
+			global_var:nte_hall_tally_2 >= global_var:nte_hall_tally_3
+			global_var:nte_hall_tally_2 >= global_var:nte_hall_tally_4
+			global_var:nte_hall_tally_2 >= global_var:nte_hall_tally_5
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 3 }
+			global_var:nte_hall_tally_3 > 0
+			global_var:nte_hall_tally_3 > global_var:nte_hall_tally_1
+			global_var:nte_hall_tally_3 > global_var:nte_hall_tally_2
+			global_var:nte_hall_tally_3 >= global_var:nte_hall_tally_4
+			global_var:nte_hall_tally_3 >= global_var:nte_hall_tally_5
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 4 }
+			global_var:nte_hall_tally_4 > 0
+			global_var:nte_hall_tally_4 > global_var:nte_hall_tally_1
+			global_var:nte_hall_tally_4 > global_var:nte_hall_tally_2
+			global_var:nte_hall_tally_4 > global_var:nte_hall_tally_3
+			global_var:nte_hall_tally_4 >= global_var:nte_hall_tally_5
+		}
+		trigger_else_if = {
+			limit = { scope:opt = 5 }
+			global_var:nte_hall_tally_5 > 0
+			global_var:nte_hall_tally_5 > global_var:nte_hall_tally_1
+			global_var:nte_hall_tally_5 > global_var:nte_hall_tally_2
+			global_var:nte_hall_tally_5 > global_var:nte_hall_tally_3
+			global_var:nte_hall_tally_5 > global_var:nte_hall_tally_4
+		}
+		trigger_else = { always = no }
+	}
+}
+
+nte_hall_advance_sgui = {
+	scope = country
+
+	is_shown = {
+		has_global_variable = gnl_conf_hall_active
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+	}
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		# Case 2: Solo Chair Venue & Title Selection -> Immediate once Chair picks
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }
+			global_var:gnl_prep_chair ?= this
+			has_global_variable = gnl_venue_selected_flag
+		}
+		# Case 4: Every-Nation-Matters Votes (Phase 8 Ratification, Type 3 Revision, Type 4 Isolation Hearing) -> Require full AI + human roll
+		trigger_else_if = {
+			limit = {
+				OR = {
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 }
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+				}
+			}
+			has_global_variable = gnl_hall_ai_wave2_done
+			NOT = {
+				any_country = {
+					is_country_alive = yes
+					has_variable = nte_hall_participant
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice = 0
+					}
+					NAND = {
+						exists = global_var:gnl_conf_hall_type
+						global_var:gnl_conf_hall_type = 4
+						global_var:gnl_isolation_target ?= this
+					}
+				}
+			}
+		}
+		# Case 3: Plurality Motions -> All humans voted AND (all AI voted OR >50% majority already locked after Wave 2)
+		trigger_else = {
+			NOT = {
+				any_country = {
+					is_country_alive = yes
+					is_ai = no
+					has_variable = nte_hall_participant
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice = 0
+					}
+				}
+			}
+			OR = {
+				AND = {
+					has_global_variable = gnl_hall_ai_wave2_done
+					NOT = {
+						any_country = {
+							is_country_alive = yes
+							is_ai = yes
+							has_variable = nte_hall_participant
+							OR = {
+								NOT = { has_variable = nte_conf_choice }
+								var:nte_conf_choice = 0
+							}
+						}
+					}
+				}
+				AND = {
+					has_global_variable = gnl_hall_ai_wave1b_done
+					exists = global_var:nte_hall_has_majority
+					global_var:nte_hall_has_majority = 1
+				}
+			}
+		}
+	}
+
+	effect = {
+		nte_hall_resolve_current_round = yes
+	}
+}
+
+nte_hall_player_pending_sgui = {
+	scope = country
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		has_variable = nte_hall_participant
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 4
+			global_var:gnl_isolation_target ?= this
+		}
+		trigger_if = {
+			limit = {
+				exists = global_var:gnl_conf_hall_type
+				global_var:gnl_conf_hall_type = 1
+				exists = global_var:gnl_prep_phase
+				global_var:gnl_prep_phase = 11
+			}
+			global_var:gnl_prep_chair ?= this
+			NOT = { has_global_variable = gnl_venue_selected_flag }
+		}
+		trigger_else = {
+			OR = {
+				NOT = { has_variable = nte_conf_choice }
+				var:nte_conf_choice = 0
+			}
+		}
+	}
+}
+
+nte_hall_player_voted_sgui = {
+	scope = country
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		has_variable = nte_hall_participant
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 4
+			global_var:gnl_isolation_target ?= this
+		}
+		trigger_if = {
+			limit = {
+				exists = global_var:gnl_conf_hall_type
+				global_var:gnl_conf_hall_type = 1
+				exists = global_var:gnl_prep_phase
+				global_var:gnl_prep_phase = 11
+			}
+			global_var:gnl_prep_chair ?= this
+			has_global_variable = gnl_venue_selected_flag
+		}
+		trigger_else = {
+			has_variable = nte_conf_choice
+			var:nte_conf_choice > 0
+		}
+	}
+}
+
+nte_hall_urgent_clock_sgui = {
+	scope = country
+
+	is_valid = {
+		has_global_variable = gnl_conf_hall_active
+		exists = global_var:nte_hall_days_left
+		global_var:nte_hall_days_left <= 7
+	}
+}
+
+nte_hall_delegate_is_chair_sgui = {
+	scope = country
+
+	is_valid = {
+		OR = {
+			AND = {
+				exists = global_var:gnl_prep_chair
+				global_var:gnl_prep_chair ?= this
+			}
+			AND = {
+				exists = global_var:global_gnl_chair_country
+				global_var:global_gnl_chair_country ?= this
+			}
+			AND = {
+				NOT = { exists = global_var:gnl_prep_chair }
+				NOT = { exists = global_var:global_gnl_chair_country }
+				exists = global_var:gnl_hall_host
+				global_var:gnl_hall_host ?= this
+			}
+		}
+	}
+}
+
+nte_hall_delegate_is_self_sgui = {
+	scope = country
+	saved_scopes = { viewer }
+
+	is_valid = {
+		exists = scope:viewer
+		this = scope:viewer
+	}
+}

@@ -1,0 +1,997 @@
+﻿# Naval Treaty Expanded - International Naval Conference Hall Widgets (Victorian Admiralty Chamber)
+
+# Grand Illustrated Admiralty Conference Hall Header (panorama, Chair medallion, live countdown bar & ballot status pill)
+widget = {
+	name = "widget_nte_conference_banner"
+	size = { 510 178 }
+
+	background = {
+		using = entry_bg_fancy_dark
+		margin = { 2 0 }
+
+		modify_texture = {
+			spriteType = Corneredstretched
+			spriteborder = { 0 0 }
+			blend_mode = add
+			alpha = 0.18
+			texture = "gfx/interface/backgrounds/paper_texture.dds"
+		}
+	}
+
+	background = {
+		margin = { 4 2 }
+		alpha = 0.92
+		using = top_illu_properties
+		texture = "gfx/interface/illustrations/journal/nte_conference_hall_banner.png"
+	}
+
+	# Top Ribbon: Admiralty Gavel Crest + Host/Chair Flag + Interactive Ballot Status Pill
+	widget = {
+		parentanchor = top|hcenter
+		size = { 496 36 }
+		position = { 0 6 }
+
+		background = {
+			using = dark_area
+			alpha = 0.72
+
+			modify_texture = {
+				texture = "gfx/interface/masks/fade_horizontal_center.dds"
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = alphamultiply
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 10 0 }
+			spacing = 8
+
+			icon = {
+				size = { 28 28 }
+				texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+			}
+
+			tiny_flag = {
+				datacontext = "[GetGlobalVariable('gnl_hall_host').GetCountry]"
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 24 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 14
+				text = "nte_hall_chair_ribbon"
+			}
+
+			# Status Pill: Awaiting Our Ballot
+			flowcontainer = {
+				visible = "[GetScriptedGui('nte_hall_player_pending_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+				spacing = 5
+				margin = { 8 3 }
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.68 0.48 0.16 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				icon = {
+					size = { 14 14 }
+					parentanchor = vcenter
+					texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+				}
+
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = nobaseline
+					fontsize = 13
+					text = "nte_hall_pill_pending"
+				}
+			}
+
+			# Status Pill: Ballot Registered
+			flowcontainer = {
+				visible = "[GetScriptedGui('nte_hall_player_voted_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+				spacing = 5
+				margin = { 8 3 }
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.24 0.48 0.34 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				icon = {
+					size = { 14 14 }
+					parentanchor = vcenter
+					texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+				}
+
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = nobaseline
+					fontsize = 13
+					text = "nte_hall_pill_voted"
+				}
+			}
+		}
+	}
+
+	# Bottom Chamber Title & Live Daily Countdown Progress Bar
+	widget = {
+		parentanchor = bottom|hcenter
+		size = { 498 66 }
+		position = { 0 -6 }
+
+		background = {
+			using = dark_area
+			alpha = 0.84
+		}
+
+		widget = {
+			parentanchor = top|hcenter
+			size = { 496 1 }
+			background = {
+				texture = "gfx/interface/backgrounds/white.dds"
+				color = { 0.70 0.56 0.30 0.68 }
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 12 6 }
+			spacing = 5
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 24 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 16
+					text = "nte_conference_banner_left"
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_conference_banner_right"
+				}
+			}
+
+			# Live Daily Timer Progress Bar (gold normal; shifts urgent crimson inside final 7 days)
+			widget = {
+				size = { 474 11 }
+
+				gold_progressbar_horizontal = {
+					visible = "[Not(GetScriptedGui('nte_hall_urgent_clock_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End ))]"
+					size = { 100% 100% }
+					blockoverride "values" {
+						min = 0
+						max = 100
+						value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_time_pct').GetValue )]"
+					}
+				}
+
+				bad_progressbar_horizontal = {
+					visible = "[GetScriptedGui('nte_hall_urgent_clock_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+					size = { 100% 100% }
+					blockoverride "values" {
+						min = 0
+						max = 100
+						value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_time_pct').GetValue )]"
+					}
+				}
+			}
+		}
+	}
+}
+
+# Conference Hall Floor Ledger: Chamber Green-Baize Summary + Live Proportional Vote-Weight Bars
+flowcontainer = {
+	name = "widget_nte_conference_floor"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	margin = { 0 4 }
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		margin = { 6 6 }
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.16
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			margin = { 4 4 }
+			alpha = 0.22
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+		}
+
+		default_header_clean = {
+			blockoverride "size" {
+				size = { 496 34 }
+			}
+			blockoverride "text_mod" {
+				max_width = 480
+			}
+			blockoverride "margin" {
+				margin = { 8 0 }
+			}
+			blockoverride "header_background" {
+				background = {
+					color = { 0.0 0.0 0.0 1.0 }
+					alpha = 0.38
+					using = entry_bg_mask_top
+					texture = "gfx/interface/backgrounds/white.dds"
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						blend_mode = alphamultiply
+						texture = "gfx/interface/masks/fade_vertical_top.dds"
+					}
+				}
+			}
+			blockoverride "text_size" {
+				fontsize = 15
+			}
+			blockoverride "text" {
+				text = "nte_hall_floor_header"
+			}
+		}
+
+		# Agenda / Draft Preview Summary Box
+		flowcontainer = {
+			direction = vertical
+			parentanchor = hcenter
+			margin = { 12 8 }
+
+			background = {
+				using = dark_area
+				alpha = 0.44
+			}
+
+			textbox = {
+				autoresize = yes
+				minimumsize = { 472 0 }
+				maximumsize = { 472 -1 }
+				multiline = yes
+				align = left|nobaseline
+				fontsize = 14
+				text = "nte_hall_floor_summary_txt"
+			}
+		}
+
+		# Revision Vote weighted average highlight (Type 3 only)
+		widget = {
+			visible = "[GetScriptedGui('nte_hall_is_revision_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			size = { 496 30 }
+			parentanchor = hcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.34
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					fontsize = 14
+					text = "nte_hall_rev_avg_label"
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_hall_rev_avg_num"
+				}
+			}
+		}
+
+		# Isolation Hearing 75% threshold tracker (Type 4 only)
+		flowcontainer = {
+			visible = "[GetScriptedGui('nte_hall_is_isolation_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			direction = vertical
+			parentanchor = hcenter
+			spacing = 4
+			margin = { 12 6 }
+
+			background = {
+				using = dark_area
+				alpha = 0.34
+			}
+
+			widget = {
+				size = { 472 22 }
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 20 }
+						align = left|nobaseline
+						fontsize = 14
+						text = "nte_hall_iso_pct_label"
+					}
+
+					textbox = {
+						autoresize = yes
+						align = right|nobaseline
+						fontsize = 14
+						text = "nte_hall_iso_pct_num"
+					}
+				}
+			}
+
+			widget = {
+				size = { 472 10 }
+				parentanchor = hcenter
+
+				bad_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "values" {
+						min = 0
+						max = 100
+						value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_iso_yes_pct').GetValue )]"
+					}
+				}
+
+				# 75% supermajority threshold hairline benchmark
+				widget = {
+					size = { 2 14 }
+					parentanchor = vcenter
+					position = { 354 0 }
+					background = {
+						texture = "gfx/interface/backgrounds/white.dds"
+						color = { 0.94 0.82 0.48 0.92 }
+					}
+				}
+			}
+		}
+
+		# Live Option Tally Rows + Proportional Progress Bars (visible for voting rounds only)
+		flowcontainer = {
+			visible = "[GetScriptedGui('nte_hall_show_floor_tallies_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			direction = vertical
+			parentanchor = hcenter
+			spacing = 3
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 496 22 }
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 12 0 }
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 20 }
+						align = left|nobaseline
+						fontsize = 13
+						text = "nte_hall_tally_col_l"
+					}
+					textbox = {
+						autoresize = yes
+						align = right|nobaseline
+						fontsize = 13
+						text = "nte_hall_tally_col_r"
+					}
+				}
+			}
+
+			divider_clean = {
+				size = { 492 2 }
+				parentanchor = hcenter
+			}
+
+			# Option 1 Tally Row
+			widget = {
+				visible = "[GetScriptedGui('nte_hall_opt_visible_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				size = { 496 42 }
+				background = { using = dark_area alpha = 0.34 }
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 12 5 }
+					spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							fontsize = 14
+							text = "nte_hall_tally_1_l"
+						}
+						textbox = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							autoresize = yes
+							align = right|nobaseline
+							fontsize = 13
+							text = "nte_hall_leading_tag"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 108 0 }
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_tally_1_r"
+						}
+					}
+					widget = {
+						size = { 472 7 }
+						green_progressbar_horizontal = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							size = { 100% 100% }
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_1').GetValue )]"
+							}
+						}
+						gold_progressbar_horizontal = {
+							visible = "[Not(GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)1' ) ).End ))]"
+							size = { 100% 100% }
+							alpha = 0.85
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_1').GetValue )]"
+							}
+						}
+					}
+				}
+			}
+
+			# Option 2 Tally Row
+			widget = {
+				visible = "[GetScriptedGui('nte_hall_opt_visible_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				size = { 496 42 }
+				background = { using = dark_area alpha = 0.22 }
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 12 5 }
+					spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							fontsize = 14
+							text = "nte_hall_tally_2_l"
+						}
+						textbox = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							autoresize = yes
+							align = right|nobaseline
+							fontsize = 13
+							text = "nte_hall_leading_tag"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 108 0 }
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_tally_2_r"
+						}
+					}
+					widget = {
+						size = { 472 7 }
+						green_progressbar_horizontal = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							size = { 100% 100% }
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_2').GetValue )]"
+							}
+						}
+						gold_progressbar_horizontal = {
+							visible = "[Not(GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)2' ) ).End ))]"
+							size = { 100% 100% }
+							alpha = 0.85
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_2').GetValue )]"
+							}
+						}
+					}
+				}
+			}
+
+			# Option 3 Tally Row
+			widget = {
+				visible = "[GetScriptedGui('nte_hall_opt_visible_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				size = { 496 42 }
+				background = { using = dark_area alpha = 0.34 }
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 12 5 }
+					spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							fontsize = 14
+							text = "nte_hall_tally_3_l"
+						}
+						textbox = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							autoresize = yes
+							align = right|nobaseline
+							fontsize = 13
+							text = "nte_hall_leading_tag"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 108 0 }
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_tally_3_r"
+						}
+					}
+					widget = {
+						size = { 472 7 }
+						green_progressbar_horizontal = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							size = { 100% 100% }
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_3').GetValue )]"
+							}
+						}
+						gold_progressbar_horizontal = {
+							visible = "[Not(GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)3' ) ).End ))]"
+							size = { 100% 100% }
+							alpha = 0.85
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_3').GetValue )]"
+							}
+						}
+					}
+				}
+			}
+
+			# Option 4 Tally Row
+			widget = {
+				visible = "[GetScriptedGui('nte_hall_opt_visible_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				size = { 496 42 }
+				background = { using = dark_area alpha = 0.22 }
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 12 5 }
+					spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							fontsize = 14
+							text = "nte_hall_tally_4_l"
+						}
+						textbox = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							autoresize = yes
+							align = right|nobaseline
+							fontsize = 13
+							text = "nte_hall_leading_tag"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 108 0 }
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_tally_4_r"
+						}
+					}
+					widget = {
+						size = { 472 7 }
+						green_progressbar_horizontal = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							size = { 100% 100% }
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_4').GetValue )]"
+							}
+						}
+						gold_progressbar_horizontal = {
+							visible = "[Not(GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)4' ) ).End ))]"
+							size = { 100% 100% }
+							alpha = 0.85
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_4').GetValue )]"
+							}
+						}
+					}
+				}
+			}
+
+			# Option 5 Tally Row
+			widget = {
+				visible = "[GetScriptedGui('nte_hall_opt_visible_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				size = { 496 42 }
+				background = { using = dark_area alpha = 0.34 }
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					margin = { 12 5 }
+					spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							fontsize = 14
+							text = "nte_hall_tally_5_l"
+						}
+						textbox = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+							autoresize = yes
+							align = right|nobaseline
+							fontsize = 13
+							text = "nte_hall_leading_tag"
+						}
+						textbox = {
+							autoresize = yes
+							minimumsize = { 108 0 }
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_tally_5_r"
+						}
+					}
+					widget = {
+						size = { 472 7 }
+						green_progressbar_horizontal = {
+							visible = "[GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+							size = { 100% 100% }
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_5').GetValue )]"
+							}
+						}
+						gold_progressbar_horizontal = {
+							visible = "[Not(GetScriptedGui('nte_hall_opt_leading_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'opt', MakeScopeValue( '(CFixedPoint)5' ) ).End ))]"
+							size = { 100% 100% }
+							alpha = 0.85
+							blockoverride "values" {
+								min = 0
+								max = 100
+								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_5').GetValue )]"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Conference Hall Proposal Cards + Admiralty Gavel Advance Action Bar
+flowcontainer = {
+	name = "widget_nte_conference_grid"
+	direction = vertical
+	parentanchor = hcenter
+	spacing = 6
+	margin = { 0 4 }
+	ignoreinvisible = yes
+
+	nte_ladder_header = {
+		visible = "[GreaterThan_int32(GetDataModelSize(JournalEntry.GetScriptedButtons), '(int32)0')]"
+		blockoverride "header_text" {
+			text = "nte_conference_proposals_header"
+		}
+	}
+
+	dynamicgridbox = {
+		visible = "[GreaterThan_int32(GetDataModelSize(JournalEntry.GetScriptedButtons), '(int32)0')]"
+		datamodel = "[JournalEntry.GetScriptedButtons]"
+		datamodel_wrap = 2
+		flipdirection = yes
+		parentanchor = hcenter
+
+		item = {
+			widget = {
+				size = { 254 128 }
+				visible = "[ScriptedButton.IsVisible]"
+
+				nte_conference_card = {
+					parentanchor = center
+				}
+			}
+		}
+	}
+
+	# Gavel / Advance to Next Round Button
+	button = {
+		visible = "[GetScriptedGui('nte_hall_advance_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		enabled = "[GetScriptedGui('nte_hall_advance_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		onclick = "[GetScriptedGui('nte_hall_advance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+		tooltip = "nte_hall_advance_tt_dyn"
+		using = default_button_action
+		size = { 508 38 }
+		parentanchor = hcenter
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 8
+
+			expand = {}
+
+			icon = {
+				size = { 22 22 }
+				texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+			}
+
+			textbox = {
+				autoresize = yes
+				align = center|nobaseline
+				fontsize = 15
+				text = "nte_hall_advance_btn_dyn"
+			}
+
+			expand = {}
+		}
+	}
+}
+
+# Plenipotentiary Delegation Seating Chamber & Declared Stances Roll
+flowcontainer = {
+	name = "widget_nte_conference_delegates"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[Not(IsDataModelEmpty(JournalEntry.GetInvolvedCountries))]"
+	margin = { 0 6 }
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin = { 6 6 }
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.16
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			margin = { 4 4 }
+			alpha = 0.18
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/nte_conference_chamber_bg.png"
+		}
+
+		default_header_clean = {
+			blockoverride "size" {
+				size = { 496 34 }
+			}
+			blockoverride "text_mod" {
+				max_width = 480
+			}
+			blockoverride "margin" {
+				margin = { 8 0 }
+			}
+			blockoverride "header_background" {
+				background = {
+					color = { 0.0 0.0 0.0 1.0 }
+					alpha = 0.38
+					using = entry_bg_mask_top
+					texture = "gfx/interface/backgrounds/white.dds"
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						blend_mode = alphamultiply
+						texture = "gfx/interface/masks/fade_vertical_top.dds"
+					}
+				}
+			}
+			blockoverride "text_size" {
+				fontsize = 15
+			}
+			blockoverride "text" {
+				text = "nte_hall_delegates_header"
+			}
+		}
+
+		widget = {
+			size = { 496 22 }
+			parentanchor = hcenter
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				spacing = 8
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 13
+					text = "nte_hall_del_col_country"
+				}
+
+				textbox = {
+					autoresize = yes
+					minimumsize = { 184 0 }
+					align = right|nobaseline
+					fontsize = 13
+					text = "nte_hall_del_col_stance"
+				}
+
+				textbox = {
+					autoresize = yes
+					minimumsize = { 52 0 }
+					align = right|nobaseline
+					fontsize = 13
+					text = "nte_hall_del_col_weight"
+				}
+			}
+		}
+
+		divider_clean = {
+			size = { 492 2 }
+			parentanchor = hcenter
+		}
+
+		flowcontainer = {
+			direction = vertical
+			parentanchor = hcenter
+			spacing = 2
+			datamodel = "[JournalEntry.GetInvolvedCountries]"
+
+			item = {
+				widget = {
+					size = { 496 34 }
+					tooltip = "nte_conf_delegate_row_tt"
+
+					background = {
+						using = dark_area
+						alpha = 0.30
+					}
+
+					background = {
+						visible = "[GetScriptedGui('nte_hall_delegate_is_self_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'viewer', JournalEntry.GetCountry.MakeScope ).End )]"
+						texture = "gfx/interface/backgrounds/white.dds"
+						color = { 0.62 0.49 0.24 1.0 }
+						alpha = 0.20
+					}
+
+					using = nte_tooltip_row_hover
+
+					# Antique gold left accent bar marking player's own seat
+					widget = {
+						visible = "[GetScriptedGui('nte_hall_delegate_is_self_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'viewer', JournalEntry.GetCountry.MakeScope ).End )]"
+						size = { 3 28 }
+						parentanchor = left|vcenter
+						position = { 2 0 }
+						background = {
+							texture = "gfx/interface/backgrounds/white.dds"
+							color = { 0.90 0.74 0.38 0.95 }
+						}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 12 0 }
+						spacing = 7
+
+						tiny_flag = {}
+
+						icon = {
+							visible = "[GetScriptedGui('nte_hall_delegate_is_chair_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							size = { 16 16 }
+							texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+						}
+
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 24 }
+							align = left|nobaseline
+							elide = right
+							fontsize = 14
+							default_format = "#tooltippable_name;underline"
+							text = "nte_hall_del_row_name"
+						}
+
+						textbox = {
+							autoresize = yes
+							max_width = 198
+							elide = right
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_del_row_stance"
+						}
+
+						textbox = {
+							autoresize = yes
+							minimumsize = { 52 0 }
+							align = right|nobaseline
+							fontsize = 14
+							text = "nte_hall_del_row_weight"
+						}
+					}
+				}
+			}
+		}
+	}
+}

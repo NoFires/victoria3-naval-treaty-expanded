@@ -112,6 +112,7 @@ flowcontainer = {
 				using = dark_area
 				alpha = 0.28
 			}
+			using = nte_tooltip_row_hover
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
@@ -122,6 +123,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
+					default_format = "#tooltippable_name;underline"
 					text = "nte_ledger_cap_label"
 				}
 				textbox = {
@@ -147,6 +149,7 @@ flowcontainer = {
 				using = dark_area
 				alpha = 0.14
 			}
+			using = nte_tooltip_row_hover
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
@@ -157,6 +160,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
+					default_format = "#tooltippable_name;underline"
 					text = "nte_ledger_coastal_label"
 				}
 				textbox = {
@@ -182,6 +186,7 @@ flowcontainer = {
 				using = dark_area
 				alpha = 0.28
 			}
+			using = nte_tooltip_row_hover
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
@@ -192,6 +197,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
+					default_format = "#tooltippable_name;underline"
 					text = "nte_ledger_cru_label"
 				}
 				textbox = {
@@ -217,6 +223,7 @@ flowcontainer = {
 				using = dark_area
 				alpha = 0.14
 			}
+			using = nte_tooltip_row_hover
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
@@ -227,6 +234,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
+					default_format = "#tooltippable_name;underline"
 					text = "nte_ledger_exempt_label"
 				}
 				textbox = {
@@ -266,6 +274,7 @@ flowcontainer = {
 					texture = "gfx/interface/masks/fade_horizontal_left.dds"
 				}
 			}
+			using = nte_tooltip_row_hover
 			hbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
@@ -276,6 +285,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
+					default_format = "#tooltippable_name"
 					text = "nte_ledger_summary_left"
 				}
 				textbox = {

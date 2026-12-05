@@ -66,6 +66,7 @@
  je_nte_bilateral_treaty_desc: "Our [concept_fleet] operates under a bilateral tonnage ceiling (#v [Country.MakeScope.Var('nte_bilateral_months_active').GetValue|0] / 120#! months elapsed). Counted tonnage: #v [SCOPE.ScriptValue('nte_country_cached_effective_tonnage')|0]#! / #v [Country.MakeScope.Var('nte_bilateral_cap').GetValue|0]#! tons ([Country.MakeScope.Var('nte_bilateral_ratio_pct').GetValue|0]% cap)."
  je_nte_bilateral_treaty_reason: "The ink on a dictated peace still glistens. Foreign naval attachés now measure [ROOT.GetCountry.GetName]'s battlefleet, and any breach sends an ultimatum to our chancellery. Ten steady years of compliance may yet close this chapter in peace."
  je_nte_bilateral_treaty_activation_tt: "Activated when bound by a Bilateral Naval Limitation Treaty."
+ nte_bilateral_je_status_mothballed: "#v Reserve Fleet Mothballed#! — Reserve hulls rest cold in port (-18% counted tonnage); use 'Recommission Reserve Fleet' below after 12 months or upon war."
  nte_bilateral_je_status_compliant: "Fleet tonnage stands inside its bilateral ceiling."
  nte_bilateral_je_status_near: "Fleet tonnage approaches its bilateral ceiling (90%+)."
  nte_bilateral_je_status_over: "Fleet tonnage exceeds its bilateral ceiling! Supervising ultimatum imminent."

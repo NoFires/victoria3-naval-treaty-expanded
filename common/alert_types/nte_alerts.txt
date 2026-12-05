@@ -41,3 +41,44 @@ nte_tonnage_exceeded_alert = {
 		}
 	}
 }
+
+nte_conf_vote_pending_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	open_panel = journal
+	type = alert
+	color = green
+
+	valid = {
+		has_global_variable = gnl_conf_hall_active
+		has_journal_entry = nte_gnl_conference_hall
+		has_variable = nte_hall_participant
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			exists = global_var:gnl_prep_phase
+			global_var:gnl_prep_phase = 0
+		}
+		NAND = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 4
+			global_var:gnl_isolation_target ?= this
+		}
+		trigger_if = {
+			limit = {
+				exists = global_var:gnl_conf_hall_type
+				global_var:gnl_conf_hall_type = 1
+				exists = global_var:gnl_prep_phase
+				global_var:gnl_prep_phase = 11
+			}
+			global_var:gnl_prep_chair ?= this
+			NOT = { has_global_variable = gnl_venue_selected_flag }
+		}
+		trigger_else = {
+			OR = {
+				NOT = { has_variable = nte_conf_choice }
+				var:nte_conf_choice = 0
+			}
+		}
+	}
+}

@@ -26,6 +26,10 @@ nte_btn_propose_revision_vote = {
 			NOT = { has_global_variable = gnl_voting_active }
 		}
 		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
+		custom_tooltip = {
 			text = nte_btn_revision_cooldown_tt
 			NOT = { has_global_variable = gnl_revision_cooldown }
 		}
@@ -39,10 +43,19 @@ nte_btn_propose_revision_vote = {
 			set_global_variable = { name = gnl_vote_weighted_sum value = 0 }
 			set_global_variable = { name = gnl_vote_total_weight value = 0 }
 			set_global_variable = { name = gnl_revision_cooldown months = 24 }
+			set_global_variable = gnl_conf_hall_active
+			set_global_variable = { name = gnl_conf_hall_type value = 3 }
+			set_global_variable = { name = nte_hall_last_summary_code value = 0 }
 			every_country = {
-				limit = { has_variable = gnl_participating_country }
+				limit = { is_country_alive = yes has_variable = gnl_participating_country }
 				remove_variable = nte_voted_revision_flag
-				trigger_event = { id = nte_global.2 days = 1 }
+				set_variable = nte_hall_participant
+			}
+			set_global_variable = gnl_hall_opening_event_sent
+			nte_hall_open_round = yes
+			every_country = {
+				limit = { is_country_alive = yes has_variable = nte_hall_participant }
+				trigger_event = { id = nte_conf.20 days = 1 popup = yes }
 			}
 		}
 	}
@@ -100,6 +113,10 @@ nte_btn_propose_charter_reapportionment = {
 			NOT = { has_global_variable = gnl_crisis_active }
 		}
 		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
+		custom_tooltip = {
 			text = nte_btn_reap_cooldown_tt
 			NOT = { has_global_variable = gnl_reapportion_cooldown }
 		}
@@ -145,6 +162,10 @@ nte_btn_propose_isolation_sanction = {
 		custom_tooltip = {
 			text = nte_btn_no_active_iso_tt
 			NOT = { has_global_variable = gnl_isolation_vote_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
 		}
 		custom_tooltip = {
 			text = nte_btn_iso_cooldown_tt
@@ -199,14 +220,23 @@ nte_btn_propose_isolation_sanction = {
 			set_global_variable = { name = gnl_isolation_cooldown months = 24 }
 			set_global_variable = { name = gnl_iso_yes_weight value = 0 }
 			set_global_variable = { name = gnl_iso_total_weight value = 0 }
+			set_global_variable = gnl_conf_hall_active
+			set_global_variable = { name = gnl_conf_hall_type value = 4 }
+			set_global_variable = { name = nte_hall_last_summary_code value = 0 }
 			every_country = {
 				limit = {
+					is_country_alive = yes
 					has_variable = gnl_participating_country
-					NOT = { global_var:gnl_isolation_target ?= this }
 				}
 				remove_variable = nte_iso_voted_yes
 				remove_variable = nte_iso_voted_flag
-				trigger_event = { id = nte_global.3 days = 1 }
+				set_variable = nte_hall_participant
+			}
+			set_global_variable = gnl_hall_opening_event_sent
+			nte_hall_open_round = yes
+			every_country = {
+				limit = { is_country_alive = yes has_variable = nte_hall_participant }
+				trigger_event = { id = nte_conf.20 days = 1 popup = yes }
 			}
 		}
 	}
