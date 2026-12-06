@@ -563,10 +563,11 @@ nte_hall_ai_decide_single = {
 			exists = global_var:gnl_prep_phase
 			global_var:gnl_prep_phase = 1
 		}
-		# Founding Round 1: Chair Election (Cand 1..3)
+		# Founding Round 1: Chair Election (Cand 1..3 + optional Convening Host Cand 4)
 		global_var:gnl_prep_cand1 ?= { save_scope_as = nte_cand1 }
 		global_var:gnl_prep_cand2 ?= { save_scope_as = nte_cand2 }
 		global_var:gnl_prep_cand3 ?= { save_scope_as = nte_cand3 }
+		global_var:gnl_prep_cand4 ?= { save_scope_as = nte_cand4 }
 		random_list = {
 			75 = {
 				modifier = {
@@ -621,6 +622,10 @@ nte_hall_ai_decide_single = {
 						add = 200
 					}
 					if = {
+						limit = { exists = scope:nte_cand2 scope:nte_cand2 = { has_variable = nte_conf_founder } }
+						add = 20
+					}
+					if = {
 						limit = {
 							exists = scope:nte_cand2
 							OR = {
@@ -655,6 +660,10 @@ nte_hall_ai_decide_single = {
 						add = 200
 					}
 					if = {
+						limit = { exists = scope:nte_cand3 scope:nte_cand3 = { has_variable = nte_conf_founder } }
+						add = 20
+					}
+					if = {
 						limit = {
 							exists = scope:nte_cand3
 							OR = {
@@ -678,6 +687,56 @@ nte_hall_ai_decide_single = {
 					}
 				}
 				nte_hall_cast_vote_3 = yes
+			}
+			24 = {
+				trigger = { exists = global_var:gnl_prep_cand4 }
+				modifier = {
+					if = {
+						limit = { scope:nte_cand4 ?= this }
+						add = 200
+					}
+					if = {
+						limit = { exists = scope:nte_cand4 scope:nte_cand4 = { has_variable = nte_conf_founder } }
+						add = 18
+					}
+					if = {
+						limit = { exists = scope:nte_cand4 scope:nte_cand4 = { has_law_or_variant = law_type:law_diplomatic_navy } }
+						add = 15
+					}
+					if = {
+						limit = {
+							exists = scope:nte_cand4
+							OR = {
+								has_attitude = { who = scope:nte_cand4 attitude = cooperative }
+								has_attitude = { who = scope:nte_cand4 attitude = genial }
+								has_treaty_alliance_with = { TARGET = scope:nte_cand4 }
+								has_treaty_defensive_pact_with = { TARGET = scope:nte_cand4 }
+								"relations(scope:nte_cand4)" >= 20
+							}
+						}
+						add = 45
+					}
+					if = {
+						limit = {
+							exists = scope:nte_cand4
+							OR = {
+								any_rival_country = { this = scope:nte_cand4 }
+								has_attitude = { who = scope:nte_cand4 attitude = antagonistic }
+								has_attitude = { who = scope:nte_cand4 attitude = belligerent }
+							}
+						}
+						multiply = 0.25
+					}
+					if = {
+						limit = {
+							exists = scope:nte_cand4
+							scope:nte_cand4 = { infamy >= 25 }
+							NOT = { scope:nte_cand4 ?= this }
+						}
+						multiply = 0.35
+					}
+				}
+				nte_hall_cast_vote_4 = yes
 			}
 		}
 	}
@@ -1717,6 +1776,7 @@ nte_hall_open_round = {
 						global_var:gnl_prep_cand1 ?= this
 						global_var:gnl_prep_cand2 ?= this
 						global_var:gnl_prep_cand3 ?= this
+						global_var:gnl_prep_cand4 ?= this
 						global_var:gnl_neg_cand1 ?= this
 						global_var:gnl_neg_cand2 ?= this
 						global_var:gnl_neg_cand3 ?= this
@@ -1991,6 +2051,7 @@ nte_hall_resolve_current_round = {
 				set_global_variable = { name = gnl_prep_chair_vote_1 value = global_var:nte_hall_tally_1 }
 				set_global_variable = { name = gnl_prep_chair_vote_2 value = global_var:nte_hall_tally_2 }
 				set_global_variable = { name = gnl_prep_chair_vote_3 value = global_var:nte_hall_tally_3 }
+				set_global_variable = { name = gnl_prep_chair_vote_4 value = global_var:nte_hall_tally_4 }
 			}
 			else_if = {
 				limit = { global_var:gnl_prep_phase = 2 }

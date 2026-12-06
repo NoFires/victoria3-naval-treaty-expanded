@@ -168,7 +168,7 @@
  GLOBAL_NAVAL_LIMITATION_TREATY_COASTAL_FLEET: "Both states must hold coastal territory and a standing [concept_fleet] (at least 10 vessels or 20 counted tons)."
  GLOBAL_NAVAL_LIMITATION_TREATY_AT_WAR: "Neither party may be at [concept_war]."
  GLOBAL_NAVAL_LIMITATION_TREATY_COLLAPSED: "A new International Naval Treaty cannot be concluded during the 3-year aftermath of a treaty collapse."
-  GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE: "A Founding Naval Conference is already in session; separate bilateral pacts cannot preempt its deliberations."
+ GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE: "An International Naval Conference is currently in session; separate Naval Limitation Treaties cannot be signed until it adjourns."
  GLOBAL_NAVAL_LIMITATION_TREATY_FORMED: "The International Naval Treaty is already in force; new aspirants must propose accession via this [concept_article] to an active signatory."
  GLOBAL_NAVAL_LIMITATION_TREATY_ALREADY_BOTH_MEMBERS: "Both countries cannot already be signatories to the International Naval Limitation Treaty."
  GLOBAL_NAVAL_LIMITATION_TREATY_WITHDRAW_VIA_JOURNAL: "Signatories may withdraw only through the treaty journal entry via #b $nte_btn_peaceful_withdrawal_name$#!, or by walking out of a plenary conference."
@@ -194,3 +194,4 @@
  NTE_ACCEPTANCE_STRATEGY_BALANCE_PEACE: "From [SCOPE.sCountry('target').GetName] balance-of-power or isolationist diplomacy"
  NTE_ACCEPTANCE_DREADNOUGHT_RACE: "From [SCOPE.sCountry('target').GetName] dreadnought-race fiscal anxiety"
  NTE_ACCEPTANCE_FOUNDING_CONFERENCE: "From [SCOPE.sCountry('target').GetName] prestige of convening an international naval conference"
+ NTE_ACCEPTANCE_CONFERENCE_ACTIVE: "From an active International Naval Conference currently in session"

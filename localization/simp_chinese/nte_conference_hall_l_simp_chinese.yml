@@ -123,6 +123,7 @@
  nte_hall_short_cand1: "推举 [GetGlobalVariable('gnl_prep_cand1').GetCountry.GetName]"
  nte_hall_short_cand2: "推举 [GetGlobalVariable('gnl_prep_cand2').GetCountry.GetName]"
  nte_hall_short_cand3: "推举 [GetGlobalVariable('gnl_prep_cand3').GetCountry.GetName]"
+ nte_hall_short_cand4: "推举东道主 [GetGlobalVariable('gnl_prep_cand4').GetCountry.GetName]"
 
  nte_hall_short_fw1: "一超多强·两强标准 (7.5:3.5:3:1.75:1.0)"
  nte_hall_short_fw2: "两强并峙·经典五五三 (5:5:3:1.75:1.35)"
@@ -185,6 +186,8 @@
  nte_hall_opt2_chair_desc: "投票推举#b [GetGlobalVariable('gnl_prep_cand2').GetCountry.GetName]#!出任首任大会主席，择定缔约名城并享 #g +5% 威望#!、#g +10 外交声誉#!与 #g +15% 理事院票权#!。"
  nte_hall_opt3_chair_name: "举荐 [GetGlobalVariable('gnl_prep_cand3').GetCountry.GetName]"
  nte_hall_opt3_chair_desc: "投票推举#b [GetGlobalVariable('gnl_prep_cand3').GetCountry.GetName]#!出任首任大会主席，择定缔约名城并享 #g +5% 威望#!、#g +10 外交声誉#!与 #g +15% 理事院票权#!。"
+ nte_hall_opt4_chair_name: "举荐东道发起国 [GetGlobalVariable('gnl_prep_cand4').GetCountry.GetName]"
+ nte_hall_opt4_chair_desc: "礼敬本届海事大会之东道发起国，推举#b [GetGlobalVariable('gnl_prep_cand4').GetCountry.GetName]#!出任首任大会主席，择定缔约名城并享 #g +5% 威望#!、#g +10 外交声誉#!与 #g +15% 理事院票权#!。"
 
  nte_hall_opt1_venue_name: "定于首都 [GetGlobalVariable('gnl_venue_cap_state').GetState.GetCityHubName]"
  nte_hall_opt1_venue_desc: "在本国首府召开全权签押大会，将来成约永名为#b 《[GetGlobalVariable('gnl_venue_cap_state').GetState.GetCityHubName]海军条约》#!。"

@@ -146,8 +146,11 @@ nte_hall_opt_visible_sgui = {
 			limit = { scope:opt = 4 }
 			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
 			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 6 }
-			NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
 			trigger_if = {
+				limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+				exists = global_var:gnl_prep_cand4
+			}
+			trigger_else_if = {
 				limit = {
 					OR = {
 						AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 4 }

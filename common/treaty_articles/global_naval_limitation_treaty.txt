@@ -57,7 +57,22 @@
 		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE
-			NOT = { has_global_variable = gnl_prep_active }
+			NOR = {
+				has_global_variable = gnl_prep_active
+				has_global_variable = gnl_conf_hall_active
+				has_global_variable = gnl_reapportion_active
+				has_global_variable = gnl_voting_active
+				has_global_variable = gnl_isolation_vote_active
+				has_global_variable = gnl_crisis_active
+				has_variable = nte_hall_participant
+				has_variable = nte_conf_delegate
+			}
+			scope:other_country = {
+				NOR = {
+					has_variable = nte_hall_participant
+					has_variable = nte_conf_delegate
+				}
+			}
 		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_FORMED
@@ -107,7 +122,24 @@
 		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE
-			NOT = { has_global_variable = gnl_prep_active }
+			scope:first_country = {
+				NOR = {
+					has_global_variable = gnl_prep_active
+					has_global_variable = gnl_conf_hall_active
+					has_global_variable = gnl_reapportion_active
+					has_global_variable = gnl_voting_active
+					has_global_variable = gnl_isolation_vote_active
+					has_global_variable = gnl_crisis_active
+					has_variable = nte_hall_participant
+					has_variable = nte_conf_delegate
+				}
+			}
+			scope:second_country = {
+				NOR = {
+					has_variable = nte_hall_participant
+					has_variable = nte_conf_delegate
+				}
+			}
 		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_FORMED
@@ -159,6 +191,21 @@
 
 		evaluation_chance = {
 			value = 0.2
+			if = {
+				limit = {
+					OR = {
+						has_global_variable = gnl_prep_active
+						has_global_variable = gnl_conf_hall_active
+						has_global_variable = gnl_reapportion_active
+						has_global_variable = gnl_voting_active
+						has_global_variable = gnl_isolation_vote_active
+						has_global_variable = gnl_crisis_active
+						has_variable = nte_hall_participant
+						has_variable = nte_conf_delegate
+					}
+				}
+				value = 0
+			}
 		}
 
 		article_ai_usage = {
@@ -421,6 +468,24 @@
 				add = {
 					desc = "NTE_ACCEPTANCE_UNSTABLE_TREATY"
 					value = -15
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_variable = gnl_prep_active
+						has_global_variable = gnl_conf_hall_active
+						has_global_variable = gnl_reapportion_active
+						has_global_variable = gnl_voting_active
+						has_global_variable = gnl_isolation_vote_active
+						has_global_variable = gnl_crisis_active
+						has_variable = nte_hall_participant
+						has_variable = nte_conf_delegate
+					}
+				}
+				add = {
+					desc = "NTE_ACCEPTANCE_CONFERENCE_ACTIVE"
+					value = -1000
 				}
 			}
 		}

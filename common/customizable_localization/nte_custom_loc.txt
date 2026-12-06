@@ -838,6 +838,14 @@ nte_hall_opt4_short = {
 	type = country
 	text = {
 		trigger = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 1
+			global_var:gnl_prep_phase ?= 1
+		}
+		localization_key = nte_hall_short_cand4
+	}
+	text = {
+		trigger = {
 			OR = {
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 2 }
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 global_var:gnl_reap_phase ?= 2 }

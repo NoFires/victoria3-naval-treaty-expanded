@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Naval Treaty Expanded `[Early Demo v0.2.3]`
+# Naval Treaty Expanded `[Early Demo v0.2.4]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3838936983-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **⚠️ Early Demo Notice (`v0.2.3`):** Early playable demo stage. Core real tonnage, the dedicated live International Naval Conference Hall sub-journal, war-enforceable bilateral disarmament, and hierarchical fleet roster tooltips are functional; 1836–1936 AI balance and flavor events remain in active tuning. Feedback and collaboration welcome!
+> **⚠️ Early Demo Notice (`v0.2.4`):** Early playable demo stage. Core real tonnage, the dedicated live International Naval Conference Hall sub-journal, war-enforceable bilateral disarmament, and hierarchical fleet roster tooltips are functional; 1836–1936 AI balance and flavor events remain in active tuning. Feedback and collaboration welcome!
 
 **Naval Treaty Expanded** is a naval arms limitation and maritime diplomacy expansion for **Victoria 3 (`1.15.*`)**. Inspired by the Washington and London Naval Treaties, it adds a real tonnage engine, a locked-tier global treaty, and coercive bilateral disarmament.
 
@@ -32,7 +32,7 @@ Uses additive injection (`INJECT:`), isolated namespaces (`nte_*` / `gnl_*`), an
 
 ---
 
-## Current Features (`v0.2.3 Demo`)
+## Current Features (`v0.2.4 Demo`)
 
 ### Real Tonnage, Qualitative Redlines & Ship Breakdown Tooltips
 - Measures **real treaty tonnage** from hull class base, structural durability (`HP`), armor belt thickness, and armament/slipway build cost (with main-gun caliber advisories), replacing abstract ship counts or power projection.
@@ -65,7 +65,7 @@ Uses additive injection (`INJECT:`), isolated namespaces (`nte_*` / `gnl_*`), an
 
 ## Version Info
 
-- **Current Version**: `v0.2.3` (Early Demo)
+- **Current Version**: `v0.2.4` (Early Demo)
 - **Supported Languages**: English, 简体中文 (Full bilingual localization)
 - **Multiplayer**: Fully `multiplayer_synchronized = true`
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)

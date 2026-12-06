@@ -461,6 +461,14 @@ nte_global.15 = {
 	trigger = {
 		has_global_variable = gnl_formed
 		exists = global_var:global_gnl_chair_country
+		NOR = {
+			has_global_variable = gnl_prep_active
+			has_global_variable = gnl_conf_hall_active
+			has_global_variable = gnl_reapportion_active
+			has_global_variable = gnl_voting_active
+			has_global_variable = gnl_isolation_vote_active
+			has_global_variable = gnl_crisis_active
+		}
 		nte_gnl_invitation_eligible = yes
 	}
 

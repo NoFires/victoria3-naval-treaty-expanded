@@ -561,6 +561,7 @@ nte_btn_hall_opt_3 = {
 nte_btn_hall_opt_4 = {
 	name = {
 		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt4_chair_name }
 			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt4_venue_name }
 			triggered_desc = {
 				trigger = {
@@ -623,6 +624,7 @@ nte_btn_hall_opt_4 = {
 	}
 	desc = {
 		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } desc = nte_hall_opt4_chair_desc }
 			triggered_desc = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 } desc = nte_hall_opt4_venue_desc }
 			triggered_desc = {
 				trigger = {
@@ -693,10 +695,11 @@ nte_btn_hall_opt_4 = {
 			exists = global_var:gnl_conf_hall_type
 			global_var:gnl_conf_hall_type = 1
 			exists = global_var:gnl_prep_phase
-			OR = {
-				global_var:gnl_prep_phase = 0
-				global_var:gnl_prep_phase = 1
-			}
+			global_var:gnl_prep_phase = 0
+		}
+		trigger_if = {
+			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 }
+			exists = global_var:gnl_prep_cand4
 		}
 		trigger_if = {
 			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }

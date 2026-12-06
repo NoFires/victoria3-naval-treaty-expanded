@@ -123,6 +123,7 @@
  nte_hall_short_cand1: "Back [GetGlobalVariable('gnl_prep_cand1').GetCountry.GetName]"
  nte_hall_short_cand2: "Back [GetGlobalVariable('gnl_prep_cand2').GetCountry.GetName]"
  nte_hall_short_cand3: "Back [GetGlobalVariable('gnl_prep_cand3').GetCountry.GetName]"
+ nte_hall_short_cand4: "Back Host [GetGlobalVariable('gnl_prep_cand4').GetCountry.GetName]"
 
  nte_hall_short_fw1: "Unipolar Two-Power (7.5:3.5:3:1.75:1)"
  nte_hall_short_fw2: "Two-Power Parity (5:5:3:1.75:1.35)"
@@ -185,6 +186,8 @@
  nte_hall_opt2_chair_desc: "Vote to elect #b [GetGlobalVariable('gnl_prep_cand2').GetCountry.GetName]#! inaugural Chair, granting authority to pick the signing city along with #g +5% Prestige#!, #g +10 Diplomatic Reputation#!, and #g +15% Council Weight#!."
  nte_hall_opt3_chair_name: "Back [GetGlobalVariable('gnl_prep_cand3').GetCountry.GetName]"
  nte_hall_opt3_chair_desc: "Vote to elect #b [GetGlobalVariable('gnl_prep_cand3').GetCountry.GetName]#! inaugural Chair, granting authority to pick the signing city along with #g +5% Prestige#!, #g +10 Diplomatic Reputation#!, and #g +15% Council Weight#!."
+ nte_hall_opt4_chair_name: "Back Convening Host [GetGlobalVariable('gnl_prep_cand4').GetCountry.GetName]"
+ nte_hall_opt4_chair_desc: "Honor the conference's convening power and elect #b [GetGlobalVariable('gnl_prep_cand4').GetCountry.GetName]#! inaugural Chair, granting authority to pick the signing city along with #g +5% Prestige#!, #g +10 Diplomatic Reputation#!, and #g +15% Council Weight#!."
 
  nte_hall_opt1_venue_name: "Meet in [GetGlobalVariable('gnl_venue_cap_state').GetState.GetCityHubName]"
  nte_hall_opt1_venue_desc: "Convene the treaty assembly in our capital city, styling the compact the #b [GetGlobalVariable('gnl_venue_cap_state').GetState.GetCityHubName] Naval Treaty#!."

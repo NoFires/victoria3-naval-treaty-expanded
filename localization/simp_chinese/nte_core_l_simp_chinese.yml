@@ -168,7 +168,7 @@
  GLOBAL_NAVAL_LIMITATION_TREATY_COASTAL_FLEET: "缔约双方均须保有海港省区及一定规模之常备[concept_fleet]（不少于 10 艘舰只或 20 吨核定吨位）。"
  GLOBAL_NAVAL_LIMITATION_TREATY_AT_WAR: "缔约双方当前不得处于[concept_war]状态。"
  GLOBAL_NAVAL_LIMITATION_TREATY_COLLAPSED: "前次海约瓦解未满三载，尚难重召新会。"
- GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE: "列强制宪海军会议正在议事中，会期内不得绕席另签双边入约协定。"
+ GLOBAL_NAVAL_LIMITATION_TREATY_PREP_ACTIVE: "国际海事全权会议正在议事中，会期内不得绕席另签或新签《列强海军裁军条约》。"
  GLOBAL_NAVAL_LIMITATION_TREATY_FORMED: "多边海军条约业已成约，欲行加盟者须向任一现行缔约国递交此[concept_article]。"
  GLOBAL_NAVAL_LIMITATION_TREATY_ALREADY_BOTH_MEMBERS: "缔约双方不得均已身为本条约正式成员。"
  GLOBAL_NAVAL_LIMITATION_TREATY_WITHDRAW_VIA_JOURNAL: "缔约国仅得经由日志界面正式照会退出条约：可行#b $nte_btn_peaceful_withdrawal_name$#!之令，或于大会激辩间愤然退席。"
@@ -194,3 +194,4 @@
  NTE_ACCEPTANCE_STRATEGY_BALANCE_PEACE: "来自[SCOPE.sCountry('target').GetName]尚均势或孤立慎战之国策"
  NTE_ACCEPTANCE_DREADNOUGHT_RACE: "来自[SCOPE.sCountry('target').GetName]对无畏巨舰竞赛拖垮国库之深忧"
  NTE_ACCEPTANCE_FOUNDING_CONFERENCE: "来自[SCOPE.sCountry('target').GetName]筹开列强海军裁军会议之威望考量"
+ NTE_ACCEPTANCE_CONFERENCE_ACTIVE: "来自国际海事全权会议正在议事之中"

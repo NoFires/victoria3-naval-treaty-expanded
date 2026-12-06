@@ -2,6 +2,12 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.4] - 2026-12-06
+
+### Fixed
+- Fixed an issue where the convening host who initiated the Founding Naval Conference could not stand for inaugural Chair if its active fleet ranked outside the top three: the initiating power now retains convening-host standing and automatically receives a dedicated fourth ballot ticket (complete with motion card, live tally row, diplomatic AI voting weights, and full cleanup) whenever outside the top three fleets, alongside founder goodwill parity for second and third candidates.
+- Fixed an issue allowing players or AI powers to draft, ratify, or renegotiate separate International Naval Limitation Treaties while any plenary conference (Founding, Charter Re-apportionment, Tonnage Revision, Isolation Hearing, Withdrawal Crisis, or Quinquennial Review) was already in session, and paused ad-hoc accession invitation events during active conferences.
+
 ## [v0.2.3] - 2026-12-06
 
 ### Added
