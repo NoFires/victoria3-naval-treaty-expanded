@@ -61,6 +61,7 @@
  nte_btn_falsify_effect_tt: "于 #v 两年#! 内暗中掩藏 #g 12%#! 有效吨位（四年内不可再用；东窗事发必受重罚）。"
  nte_btn_scrap_effect_tt: "获享 #g -12%#! 老舰除籍折抵配额并更新名册，为期 #v 两年#!（四年内不可重办）。"
  nte_btn_submarine_protocol_effect_tt: "在 #v 五年#! 内恪守潜艇作战规范，并抬升公约公信（#g +3 稳固度#!）。"
+ nte_btn_submarine_protocol_msv_tt: "议定书生效期间，我方巡防舰队蓝水制海权提升 #p +6%#!，主权航道通航规费收入提升 #p +10%#!。"
  nte_btn_bilateral_attache_inspection_name: "派遣海军武官核验船坞"
  nte_btn_bilateral_attache_inspection_desc: "派遣驻外海军武官赴受约国干船坞核对造舰账簿，即时复核其真实吨位；若对方秘行瞒报，将当场揭破其违约欺罔。"
  nte_btn_bilateral_inspection_cd_tt: "距前次武官核验已逾两年间隔"
@@ -108,6 +109,8 @@
  nte_bilateral_banner_enforcer_self: "#b 监督国#! · [JournalEntry.GetCountry.GetName]"
  nte_bilateral_banner_restricted_other: "#b 受约国#! · [JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcing_target').GetCountry.GetName]"
  nte_bilateral_banner_ratio_enforcer: "#v [JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforced_ratio_pct').GetValue|0]%#!"
+ nte_bilateral_banner_msv_restricted_pill: "#n 海外制海权受限：蓝水投射 -15% · 主权海区软上限 -1#!"
+ nte_bilateral_banner_msv_enforcer_pill: "#g 受约国海权受抑：蓝水投射 -15% · 主权海区软上限 -1#!"
 
  nte_gnl_treaty_council: "列强海事理事院"
  nte_gnl_treaty_council_reason: "诸国全权代表分坐于议事长桌两侧。复议全洋总吨额、改订配额比制、孤立背约者、共议海军假日——凡属海约大事，皆在此按各邦海权分量公议定夺，主席国之计票常能定音。"

@@ -61,6 +61,7 @@
  nte_btn_falsify_effect_tt: "Secretly conceals #g 12%#! of counted tonnage for #v 2 years#! (4-year interval before reuse; severe sanctions if caught)."
  nte_btn_scrap_effect_tt: "Grants a #g -12%#! certified decommissioning credit for #v 2 years#! and updates our Admiralty ledger (4-year interval before reuse)."
  nte_btn_submarine_protocol_effect_tt: "Binds our submarines to cruiser warfare rules for #v 5 years#! and bolsters treaty stability (#g +3#!)."
+ nte_btn_submarine_protocol_msv_tt: "Peaceful cruiser-rule patrol boosts our sovereign fleet sea control by #p +6%#! and Maritime Charter Dues by #p +10%#! while active."
  nte_btn_bilateral_attache_inspection_name: "Dispatch Naval Attaché Audit"
  nte_btn_bilateral_attache_inspection_desc: "Send naval attachés to inspect the restricted power's slipway ledgers, immediately refreshing their tonnage and exposing any covert falsification."
  nte_btn_bilateral_inspection_cd_tt: "Two years have passed since the last attaché audit"
@@ -108,6 +109,8 @@
  nte_bilateral_banner_enforcer_self: "#b Supervisor#! · [JournalEntry.GetCountry.GetName]"
  nte_bilateral_banner_restricted_other: "#b Restricted#! · [JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcing_target').GetCountry.GetName]"
  nte_bilateral_banner_ratio_enforcer: "#v [JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforced_ratio_pct').GetValue|0]%#!"
+ nte_bilateral_banner_msv_restricted_pill: "#n Sea Sovereignty Curtailed: -15% Blue-Water Control · -1 Zone Capacity#!"
+ nte_bilateral_banner_msv_enforcer_pill: "#g Target Sea Sovereignty Curtailed: -15% Blue-Water Control · -1 Zone Capacity#!"
 
  nte_gnl_treaty_council: "Permanent Naval Council"
  nte_gnl_treaty_council_reason: "Plenipotentiaries face one another across the council chamber. Tonnage ceiling revisions, charter re-apportionment, collective sanctions, or a Naval Holiday all pass by council vote—where the Chair's gavel sets the tally."

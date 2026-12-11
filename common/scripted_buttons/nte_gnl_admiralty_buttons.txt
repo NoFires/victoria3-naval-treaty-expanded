@@ -232,6 +232,10 @@ nte_btn_submarine_protocol = {
 	effect = {
 		add_modifier = { name = nte_submarine_protocol_modifier years = 5 }
 		custom_tooltip = nte_btn_submarine_protocol_effect_tt
+		if = {
+			limit = { has_global_variable = msv_active }
+			custom_tooltip = nte_btn_submarine_protocol_msv_tt
+		}
 		hidden_effect = {
 			set_variable = { name = nte_submarine_protocol_active years = 5 }
 			if = {

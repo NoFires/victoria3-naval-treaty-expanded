@@ -61,6 +61,20 @@ INJECT:ai_strategy_default = {
 				}
 				multiply = 1.12
 			}
+			# 3-Mod Synergy (Iron & Steam): Actively expand battlefleet during an unfrozen Naval Arms Race
+			if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = naval_arms_race_rival
+					NOR = {
+						has_variable = nte_global_over_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+						has_modifier = nte_naval_holiday_modifier
+						in_default = yes
+					}
+				}
+				multiply = 1.12
+			}
 		}
 	}
 
@@ -103,6 +117,15 @@ INJECT:ai_strategy_default = {
 				}
 			}
 			min = 5
+
+			# 3-Mod Synergy (Iron & Steam): Battle-line priority surges during active Naval Arms Race
+			if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = naval_arms_race_rival
+				}
+				add = 10
+			}
 
 			if = {
 				limit = { is_at_war = no }
@@ -148,6 +171,16 @@ INJECT:ai_strategy_default = {
 					limit = { has_law_or_variant = law_type:law_jeune_ecole }
 					add = 10
 				}
+			}
+			# 3-Mod Synergy (Mare Nostrum): Blue-water sea powers avoid building 0-sovereignty coastal monitors
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				subtract = 10
+				min = 0
 			}
 		}
 		ai_ship_category_screens = {
