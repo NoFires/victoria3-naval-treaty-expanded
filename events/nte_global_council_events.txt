@@ -10,7 +10,7 @@ nte_global.1 = {
 	flavor = nte_global.1.f
 
 	event_image = {
-		video = "unspecific_military_parade"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -33,7 +33,7 @@ nte_global.4 = {
 	flavor = nte_global.4.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -55,7 +55,7 @@ nte_global.15 = {
 	flavor = nte_global.15.f
 
 	event_image = {
-		video = "africa_diplomats_negotiating"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -239,7 +239,7 @@ nte_global.16 = {
 	flavor = nte_global.16.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

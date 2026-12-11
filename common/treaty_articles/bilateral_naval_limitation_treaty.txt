@@ -377,6 +377,44 @@
 				add = 1
 			}
 
+			# 3-Mod Synergy: AI strongly targets active Naval Arms Race rivals and aggressive sea-lane monopolists for bilateral disarmament
+			if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = naval_arms_race_rival
+					var:naval_arms_race_rival ?= scope:source_country
+				}
+				add = 1.25
+			}
+
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_last_fonop_rival
+					var:msv_last_fonop_rival ?= scope:source_country
+				}
+				add = 1.25
+			}
+
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					scope:source_country = {
+						OR = {
+							AND = {
+								has_variable = msv_posture
+								var:msv_posture = 3
+							}
+							AND = {
+								has_variable = msv_owned_zone_count
+								var:msv_owned_zone_count >= 3
+							}
+						}
+					}
+				}
+				add = 0.75
+			}
+
 			if = {
 				limit = {
 					scope:source_country.navy_size < 5
