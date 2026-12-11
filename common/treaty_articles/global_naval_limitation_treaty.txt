@@ -19,9 +19,22 @@
 		is_revolutionary = no
 		is_subject = no
 		any_scope_state = { is_coastal = yes }
+		OR = {
+			has_technology_researched = ironclad_tech
+			has_global_variable = gnl_formed
+		}
 	}
 
 	possible = {
+		custom_tooltip = {
+			text = GLOBAL_NAVAL_LIMITATION_TREATY_TECH
+			OR = {
+				has_technology_researched = ironclad_tech
+				scope:other_country = {
+					has_technology_researched = ironclad_tech
+				}
+			}
+		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_POSSIBLE
 			country_rank >= rank_value:major_power
@@ -47,6 +60,17 @@
 				OR = {
 					navy_size >= 10
 					nte_country_cached_effective_tonnage >= 20
+				}
+			}
+			OR = {
+				has_global_variable = gnl_formed
+				navy_size >= 25
+				nte_country_cached_effective_tonnage >= 180
+				scope:other_country = {
+					OR = {
+						navy_size >= 25
+						nte_country_cached_effective_tonnage >= 180
+					}
 				}
 			}
 		}
@@ -112,6 +136,13 @@
 	}
 
 	can_ratify = {
+		custom_tooltip = {
+			text = GLOBAL_NAVAL_LIMITATION_TREATY_TECH
+			OR = {
+				scope:first_country = { has_technology_researched = ironclad_tech }
+				scope:second_country = { has_technology_researched = ironclad_tech }
+			}
+		}
 		custom_tooltip = {
 			text = GLOBAL_NAVAL_LIMITATION_TREATY_AT_WAR
 			NOT = {
@@ -428,6 +459,45 @@
 				add = {
 					desc = "NTE_ACCEPTANCE_FOUNDING_CONFERENCE"
 					value = 10
+				}
+			}
+			# 3-Mod Synergy Acceptance Factors (Mare Nostrum & Iron & Steam)
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					OR = {
+						AND = {
+							has_variable = msv_overextension
+							var:msv_overextension >= 1
+						}
+						has_variable = msv_fonop_alert_flag
+					}
+				}
+				add = {
+					desc = "NTE_ACCEPTANCE_MSV_OVEREXTENSION"
+					value = 15
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_posture
+					var:msv_posture = 3
+				}
+				add = {
+					desc = "NTE_ACCEPTANCE_MSV_ARMED_INSPECTION"
+					value = -25
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = naval_arms_race_rival
+					scaled_debt >= 0.15
+				}
+				add = {
+					desc = "NTE_ACCEPTANCE_ARMS_RACE_FATIGUE"
+					value = 18
 				}
 			}
 

@@ -48,6 +48,19 @@ INJECT:ai_strategy_default = {
 				}
 				multiply = 0.85
 			}
+			# 3-Mod Synergy (Mare Nostrum): Defend contested sovereign sea lanes if within treaty allowance
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_fonop_alert_flag
+					NOR = {
+						has_variable = nte_global_over_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+						in_default = yes
+					}
+				}
+				multiply = 1.12
+			}
 		}
 	}
 

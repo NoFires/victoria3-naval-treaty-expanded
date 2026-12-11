@@ -268,6 +268,15 @@ nte_btn_submarine_protocol = {
 				limit = { has_law_or_variant = law_type:law_jeune_ecole }
 				add = -40
 			}
+			# 3-Mod Synergy: Sea-lane hegemons strongly support curbing submarine commerce raiding
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				add = 25
+			}
 			if = {
 				limit = {
 					infamy <= 25
