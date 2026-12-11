@@ -185,6 +185,12 @@
  nte_seat_tt_public_red_l: "#low Declared Reductions#!"
  nte_seat_tt_public_red_r: "#g -[Country.MakeScope.Var('nte_public_reduction_pct').GetValue|0]%#!"
  nte_seat_tt_footer: "Audited from Admiralty fleet registries; hover any warship category above to inspect active designs, commissioned ships, and single-hull qualitative limits."
+ nte_seat_tt_msv_mandate_l: "Maritime Corridors: #v [Country.MakeScope.Var('msv_owned_zone_count').GetValue|0]#! · Sovereignty #v [Country.MakeScope.Var('msv_effective_score').GetValue|0]#!"
+ nte_seat_tt_msv_censure: "#n -20 Conference Vote (Censure)#!"
+ nte_seat_tt_msv_tier3: "#p +35 Conference Vote (Oceanic Hegemon)#!"
+ nte_seat_tt_msv_tier2: "#p +20 Conference Vote (Maritime Mandate)#!"
+ nte_seat_tt_msv_tier1: "#p +10 Conference Vote (Regional Patrol)#!"
+ nte_seat_tt_msv_none: "#low +0 Conference Vote#!"
  nte_rank_tt_vacant_title: "Seat Vacant"
  nte_rank_tt_vacant_body: "No signatory power currently occupies this standing tier; it will fill upon new accessions or charter re-apportionment."
 
