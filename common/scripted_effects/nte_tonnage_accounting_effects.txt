@@ -87,7 +87,12 @@ nte_compute_tonnage_breakdown = {
 	set_variable = { name = nte_public_reduction_pct value = 0 }
 	if = {
 		limit = { has_modifier = nte_mothballed_fleet_modifier }
+		set_variable = nte_mothballed_fleet_flag
 		change_variable = { name = nte_public_reduction_pct add = 18 }
+	}
+	else_if = {
+		limit = { has_variable = nte_mothballed_fleet_flag }
+		remove_variable = nte_mothballed_fleet_flag
 	}
 	if = {
 		limit = { has_variable = nte_scrapping_program_active }

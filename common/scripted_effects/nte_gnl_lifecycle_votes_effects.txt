@@ -72,8 +72,6 @@ nte_dissolve_global_treaty = {
 			remove_variable = nte_locked_tier_ratio
 			remove_variable = nte_locked_tier_rank
 			remove_variable = nte_seat_share
-			remove_variable = nte_voted_reap_flag
-			remove_variable = nte_conf_voted_neg
 			remove_variable = nte_current_tonnage
 			remove_variable = nte_current_legal_limit
 			remove_variable = nte_tonnage_remaining
@@ -83,9 +81,7 @@ nte_dissolve_global_treaty = {
 			remove_variable = nte_tonnage_falsification_active
 			remove_variable = nte_falsification_caught_penalty
 			remove_variable = nte_scrapping_program_active
-			remove_variable = nte_voted_revision_flag
-			remove_variable = nte_iso_voted_flag
-			remove_variable = nte_iso_voted_yes
+					remove_variable = nte_iso_voted_yes
 			remove_variable = nte_mothball_cooldown
 			remove_variable = nte_intel_cooldown
 			remove_variable = nte_falsification_cooldown
@@ -186,8 +182,6 @@ nte_conclude_peaceful_treaty = {
 			remove_variable = nte_locked_tier_ratio
 			remove_variable = nte_locked_tier_rank
 			remove_variable = nte_seat_share
-			remove_variable = nte_voted_reap_flag
-			remove_variable = nte_conf_voted_neg
 			remove_variable = nte_current_tonnage
 			remove_variable = nte_current_legal_limit
 			remove_variable = nte_tonnage_remaining
@@ -197,9 +191,7 @@ nte_conclude_peaceful_treaty = {
 			remove_variable = nte_tonnage_falsification_active
 			remove_variable = nte_falsification_caught_penalty
 			remove_variable = nte_scrapping_program_active
-			remove_variable = nte_voted_revision_flag
-			remove_variable = nte_iso_voted_flag
-			remove_variable = nte_iso_voted_yes
+					remove_variable = nte_iso_voted_yes
 			remove_variable = nte_mothball_cooldown
 			remove_variable = nte_intel_cooldown
 			remove_variable = nte_falsification_cooldown
@@ -329,7 +321,6 @@ nte_resolve_revision_vote = {
 	every_country = {
 		limit = { has_variable = gnl_participating_country }
 		nte_update_country_tonnage_vars = yes
-		remove_variable = nte_voted_revision_flag
 		trigger_event = { id = nte_global.4 }
 	}
 }
@@ -370,7 +361,6 @@ nte_resolve_isolation_vote = {
 	}
 	every_country = {
 		remove_variable = nte_iso_voted_yes
-		remove_variable = nte_iso_voted_flag
 	}
 	remove_global_variable = gnl_iso_yes_weight
 	remove_global_variable = gnl_iso_total_weight

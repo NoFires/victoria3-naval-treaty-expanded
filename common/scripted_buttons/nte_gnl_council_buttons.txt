@@ -48,7 +48,6 @@ nte_btn_propose_revision_vote = {
 			set_global_variable = { name = nte_hall_last_summary_code value = 0 }
 			every_country = {
 				limit = { is_country_alive = yes has_variable = gnl_participating_country }
-				remove_variable = nte_voted_revision_flag
 				set_variable = nte_hall_participant
 			}
 			set_global_variable = gnl_hall_opening_event_sent
@@ -143,6 +142,13 @@ nte_btn_propose_charter_reapportionment = {
 						any_rival_country = { this = global_var:gnl_rank1_country }
 						global_var:gnl_rank1_country = { infamy >= 25 }
 					}
+					AND = {
+						has_global_variable = msv_active
+						global_var:gnl_rank1_country = {
+							has_variable = msv_overextension
+							var:msv_overextension >= 2
+						}
+					}
 				}
 			}
 			add = 8
@@ -190,6 +196,13 @@ nte_btn_propose_isolation_sanction = {
 				OR = {
 					has_modifier = global_naval_limitation_union_penalty
 					infamy >= 50
+					AND = {
+						has_global_variable = msv_active
+						has_variable = msv_posture
+						var:msv_posture = 3
+						has_variable = msv_overextension
+						var:msv_overextension >= 2
+					}
 				}
 			}
 		}
@@ -209,6 +222,13 @@ nte_btn_propose_isolation_sanction = {
 					OR = {
 						has_modifier = global_naval_limitation_union_penalty
 						infamy >= 50
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_posture
+							var:msv_posture = 3
+							has_variable = msv_overextension
+							var:msv_overextension >= 2
+						}
 					}
 				}
 				order_by = nte_country_effective_tonnage
@@ -229,7 +249,6 @@ nte_btn_propose_isolation_sanction = {
 					has_variable = gnl_participating_country
 				}
 				remove_variable = nte_iso_voted_yes
-				remove_variable = nte_iso_voted_flag
 				set_variable = nte_hall_participant
 			}
 			set_global_variable = gnl_hall_opening_event_sent
@@ -260,6 +279,13 @@ nte_btn_propose_isolation_sanction = {
 					OR = {
 						has_modifier = global_naval_limitation_union_penalty
 						infamy >= 50
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_posture
+							var:msv_posture = 3
+							has_variable = msv_overextension
+							var:msv_overextension >= 2
+						}
 					}
 					OR = {
 						any_rival_country = { this = root }

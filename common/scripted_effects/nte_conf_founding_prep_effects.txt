@@ -40,7 +40,6 @@ nte_neg_reset_round_tallies = {
 	set_global_variable = { name = gnl_neg_w2 value = 0 }
 	set_global_variable = { name = gnl_neg_w3 value = 0 }
 	every_country = {
-		remove_variable = nte_conf_voted_neg
 	}
 }
 
@@ -333,10 +332,7 @@ nte_conference_reset_vars = {
 		remove_variable = nte_conf_founder
 		remove_variable = nte_conf_initiator
 		remove_variable = nte_conf_invited
-		remove_variable = nte_conf_voted_r1
-		remove_variable = nte_conf_voted_r2
 		remove_variable = nte_conf_voted_r3
-		remove_variable = nte_conf_voted_neg
 		remove_variable = nte_conf_ratified
 		remove_variable = nte_conf_walked_out
 		remove_variable = nte_draft_tier
@@ -563,7 +559,6 @@ nte_conference_advance_phase = {
 				}
 				nte_update_country_tonnage_vars = yes
 				remove_variable = nte_draft_assigned_temp
-				remove_variable = nte_conf_voted_r1
 			}
 			remove_global_variable = gnl_prep_cand1
 			remove_global_variable = gnl_prep_cand2
@@ -725,7 +720,10 @@ nte_conference_advance_phase = {
 					is_country_alive = yes
 					is_ai = no
 					has_variable = nte_conf_delegate
-					NOT = { has_variable = nte_conf_voted_r1 }
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice <= 0
+					}
 				}
 			}
 			set_global_variable = { name = gnl_prep_player_wait value = 1 }
@@ -910,7 +908,10 @@ nte_conference_advance_phase = {
 					is_country_alive = yes
 					is_ai = no
 					has_variable = nte_conf_delegate
-					NOT = { has_variable = nte_conf_voted_r2 }
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice <= 0
+					}
 				}
 			}
 			set_global_variable = { name = gnl_prep_player_wait value = 1 }
@@ -1076,7 +1077,10 @@ nte_conference_advance_phase = {
 					is_country_alive = yes
 					is_ai = no
 					has_variable = nte_conf_delegate
-					NOT = { has_variable = nte_conf_voted_neg }
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice <= 0
+					}
 				}
 			}
 			set_global_variable = { name = gnl_prep_player_wait value = 1 }

@@ -240,3 +240,176 @@ nte_global.14 = {
 		ai_chance = { base = 30 }
 	}
 }
+
+# 17: The Treaty Cruiser Design Loophole Race
+nte_global.17 = {
+	type = country_event
+	placement = root
+	title = nte_global.17.t
+	desc = nte_global.17.d
+	flavor = nte_global.17.f
+
+	event_image = {
+		video = "unspecific_gears_pistons"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+
+	option = {
+		name = nte_global.17.a # Endorse high-spec Treaty Cruiser blueprints
+		default_option = yes
+		add_modifier = { name = nte_treaty_cruiser_school_modifier years = 3 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		custom_tooltip = nte_global.17.a.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = -2 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_jeune_ecole
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.17.b # Propose stricter cruiser tonnage transparency
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		custom_tooltip = nte_global.17.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = 4 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 25
+			}
+		}
+	}
+}
+
+# 18: Freedom of the Seas Protocol (3-Mod Synergy with Mare Nostrum: Maritime Sovereignty)
+nte_global.18 = {
+	type = country_event
+	placement = root
+	title = nte_global.18.t
+	desc = nte_global.18.d
+	flavor = nte_global.18.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	option = {
+		name = nte_global.18.a # Champion the Freedom of the Seas Protocol
+		default_option = yes
+		add_modifier = { name = nte_freedom_of_seas_protocol_modifier years = 3 }
+		custom_tooltip = nte_global.18.a.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = 5 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_free_trade
+						has_law_or_variant = law_type:law_diplomatic_navy
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.18.b # Reserve Admiralty sea-lane sovereignty outside tonnage talks
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		custom_tooltip = nte_global.18.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 25
+			}
+		}
+	}
+}
+
+# 19: Naval Attache Blueprint Espionage at the Dockyard
+nte_global.19 = {
+	type = country_event
+	placement = root
+	title = nte_global.19.t
+	desc = nte_global.19.d
+	flavor = nte_global.19.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 3
+
+	option = {
+		name = nte_global.19.a # Expel the attaches and lock down shipyard blueprints
+		default_option = yes
+		add_modifier = { name = nte_blueprint_secrecy_modifier years = 3 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		}
+		ai_chance = { base = 55 }
+	}
+
+	option = {
+		name = nte_global.19.b # Propose reciprocal treaty dockyard verification instead
+		add_modifier = { name = nte_naval_intelligence_exchange_modifier years = 2 }
+		custom_tooltip = nte_global.19.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = 3 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}

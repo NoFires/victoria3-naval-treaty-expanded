@@ -257,6 +257,36 @@ nte_yearly_flavor_pulse = {
 			else_if = {
 				limit = {
 					has_variable = gnl_participating_country
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+				random = {
+					chance = 16
+					set_variable = { name = nte_flavor_event_cd years = 5 }
+					trigger_event = { id = nte_global.18 days = 15 }
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = gnl_participating_country
+					any_scope_ship = {
+						ship_group = ship_group:ship_group_cruisers
+					}
+					has_technology_researched = ironclad_tech
+				}
+				random = {
+					chance = 14
+					set_variable = { name = nte_flavor_event_cd years = 5 }
+					random_list = {
+						50 = { trigger_event = { id = nte_global.17 days = 15 } }
+						50 = { trigger_event = { id = nte_global.19 days = 15 } }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = gnl_participating_country
 					has_technology_researched = dreadnought_tech
 				}
 				random = {

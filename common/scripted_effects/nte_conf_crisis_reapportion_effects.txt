@@ -13,7 +13,6 @@ nte_crisis_reset_vars = {
 	every_country = {
 		remove_variable = nte_crisis_projected_cap
 		remove_variable = nte_crisis_excess_pct
-		remove_variable = nte_crisis_voted
 	}
 }
 
@@ -125,7 +124,6 @@ nte_start_crisis_conference = {
 			is_country_alive = yes
 			has_variable = gnl_participating_country
 		}
-		remove_variable = nte_crisis_voted
 		set_variable = nte_hall_participant
 		set_variable = {
 			name = nte_crisis_projected_cap
@@ -358,8 +356,6 @@ nte_reapportion_reset_vars = {
 		nte_neg_clear_vars = yes
 	}
 	every_country = {
-		remove_variable = nte_voted_reap_flag
-		remove_variable = nte_conf_voted_neg
 	}
 }
 
@@ -490,8 +486,6 @@ nte_start_charter_reapportionment = {
 	every_country = {
 		limit = { is_country_alive = yes has_variable = gnl_participating_country }
 		nte_update_country_tonnage_vars = yes
-		remove_variable = nte_voted_reap_flag
-		remove_variable = nte_conf_voted_neg
 		set_variable = nte_hall_participant
 	}
 	nte_reap_refresh_candidates = yes
@@ -536,7 +530,10 @@ nte_reapportion_advance_phase = {
 					is_country_alive = yes
 					is_ai = no
 					has_variable = gnl_participating_country
-					NOT = { has_variable = nte_voted_reap_flag }
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice <= 0
+					}
 				}
 			}
 			set_global_variable = { name = gnl_reap_player_wait value = 1 }
@@ -643,7 +640,10 @@ nte_reapportion_advance_phase = {
 					is_country_alive = yes
 					is_ai = no
 					has_variable = gnl_participating_country
-					NOT = { has_variable = nte_conf_voted_neg }
+					OR = {
+						NOT = { has_variable = nte_conf_choice }
+						var:nte_conf_choice <= 0
+					}
 				}
 			}
 			set_global_variable = { name = gnl_reap_player_wait value = 1 }

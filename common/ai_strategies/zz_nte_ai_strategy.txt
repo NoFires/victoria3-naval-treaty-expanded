@@ -166,6 +166,25 @@ INJECT:ai_strategy_default = {
 				add = 10
 			}
 
+			# Maritime Sovereignty 3-Mod Synergy: Cruisers deliver peak blue-water sea control per treaty ton
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+				add = 8
+				if = {
+					limit = {
+						OR = {
+							has_variable = gnl_participating_country
+							has_variable = nte_bilateral_restricted_flag
+						}
+					}
+					add = 6
+				}
+			}
+
 			if = {
 				limit = {
 					is_at_war = no

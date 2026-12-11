@@ -479,7 +479,7 @@
 							text = "nte_ship_card_cost_r_capital"
 						}
 						textbox = {
-							visible = "[EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_type_cruisers')]"
+							visible = "[EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers')]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -491,7 +491,7 @@
 				# 5a. Treaty Heavy Cruiser Surcharge (+8t) when active
 				widget = {
 					size = { 496 22 }
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500'))))))))] "
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500'))))))))]"
 					hbox = {
 						spacing = 6
 						textbox = {
