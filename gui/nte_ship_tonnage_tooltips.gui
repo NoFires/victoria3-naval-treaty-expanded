@@ -566,6 +566,60 @@
 					}
 				}
 			}
+
+			# 3-Mod Soft-Compat: Mare Nostrum Blue-Water Sea-Control Rating Strip (only visible when MSV is loaded)
+			flowcontainer = {
+				visible = "[GetGlobalVariable('msv_active').IsSet]"
+				direction = vertical
+				spacing = 2
+				margin_top = 4
+				ignoreinvisible = yes
+
+				tooltip_divider = {}
+
+				widget = {
+					size = { 496 22 }
+					hbox = {
+						spacing = 6
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 20 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_ship_card_msv_l"
+						}
+						textbox = {
+							visible = "[Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_supply_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self), Or(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self), ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self))))))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_msv_r_exempt"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_monitor').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self))))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_msv_r_capital"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_early_troop_ship').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_troop_ship').Self))))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_msv_r_cruiser"
+						}
+						textbox = {
+							visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_torpedo_craft'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_submarine').Self)))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_ship_card_msv_r_screen"
+						}
+					}
+				}
+			}
 		}
 	}
 

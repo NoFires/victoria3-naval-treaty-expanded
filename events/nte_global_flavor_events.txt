@@ -250,7 +250,7 @@ nte_global.17 = {
 	flavor = nte_global.17.f
 
 	event_image = {
-		video = "unspecific_gears_pistons"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -411,5 +411,102 @@ nte_global.19 = {
 			}
 		}
 		ai_chance = { base = 45 }
+	}
+}
+
+# 20: Admiralty Design Council — Capital vs. Cruiser Doctrine (3-Mod Convergence Event)
+nte_global.20 = {
+	type = country_event
+	placement = root
+	title = nte_global.20.t
+	desc = nte_global.20.d
+	flavor = nte_global.20.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 3
+
+	option = {
+		name = nte_global.20.a # Standardize high-endurance Treaty Cruisers for blue-water sea lanes
+		default_option = yes
+		add_modifier = { name = nte_treaty_cruiser_school_modifier years = 4 }
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_jeune_ecole
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 2
+				}
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.20.b # Concentrate tonnage quota into heavily armored battleline capitals
+		add_modifier = { name = nte_capital_concentration_doctrine_modifier years = 4 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_expansion_happy years = 3 }
+		}
+		custom_tooltip = nte_global.20.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = -2 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = nte_global.20.c # Expand treaty-exempt destroyer screens and submarine flotillas
+		add_modifier = { name = nte_flotilla_asw_doctrine_modifier years = 4 }
+		custom_tooltip = nte_global.20.c.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = 3 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_jeune_ecole
+						scaled_debt > 0.20
+					}
+				}
+				add = 25
+			}
+		}
 	}
 }

@@ -241,3 +241,18 @@ nte_blueprint_secrecy_modifier = {
 	building_shipyard_throughput_add = 0.08
 	country_diplomatic_reputation_add = -6
 }
+
+nte_capital_concentration_doctrine_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	ship_readiness_gain_mult = 0.10
+	country_prestige_from_navy_power_projection_mult = 0.12
+	country_navy_goods_cost_mult = 0.08
+}
+
+nte_flotilla_asw_doctrine_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	building_shipyard_throughput_add = 0.10
+	ship_detection_add = 8
+	country_navy_goods_cost_mult = -0.06
+	country_prestige_from_navy_power_projection_mult = -0.05
+}
