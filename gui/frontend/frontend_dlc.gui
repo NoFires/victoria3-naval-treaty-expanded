@@ -39,11 +39,11 @@ types dlc_types {
 			}
 		}
 
-		# Joint Naval Treaty x Naval Overhaul Compatibility Badge (shown whenever both mods are loaded)
+		# Joint Naval Treaty x Naval Overhaul Compatibility Badge (2-Mod: NTE + Overhaul without Mare Nostrum)
 		widget = {
 			parentanchor = vcenter
 			size = { 62 62 }
-			visible = "[Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) )]"
+			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), EqualTo_string( Localize( 'je_msv_maritime_sovereignty' ), 'je_msv_maritime_sovereignty' ) )]"
 
 			button = {
 				size = { 100% 100% }
@@ -57,6 +57,50 @@ types dlc_types {
 					alwaystransparent = yes
 					parentanchor = center
 					texture = "gfx/interface/icons/dlc_icons/dlc_nte_overhaul.png"
+				}
+			}
+		}
+
+		# Grand Maritime Trinity Medallion (3-Mod: Naval Treaty + Iron & Steam Overhaul + Mare Nostrum)
+		widget = {
+			parentanchor = vcenter
+			size = { 68 68 }
+			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), Not( EqualTo_string( Localize( 'je_msv_maritime_sovereignty' ), 'je_msv_maritime_sovereignty' ) ) )]"
+
+			button = {
+				size = { 100% 100% }
+				tooltipwidget = {
+					nte_fancy_tooltip_trinity = {}
+				}
+				using = tooltip_ne
+
+				icon = {
+					size = { 100% 100% }
+					alwaystransparent = yes
+					parentanchor = center
+					texture = "gfx/interface/icons/dlc_icons/dlc_trinity_naval.png"
+				}
+			}
+		}
+
+		# Joint Naval Treaty x Mare Nostrum Medallion (2-Mod: NTE + Mare Nostrum without Overhaul)
+		widget = {
+			parentanchor = vcenter
+			size = { 62 62 }
+			visible = "[And( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ), Not( EqualTo_string( Localize( 'je_msv_maritime_sovereignty' ), 'je_msv_maritime_sovereignty' ) ) )]"
+
+			button = {
+				size = { 100% 100% }
+				tooltipwidget = {
+					nte_fancy_tooltip_nte_msv = {}
+				}
+				using = tooltip_ne
+
+				icon = {
+					size = { 100% 100% }
+					alwaystransparent = yes
+					parentanchor = center
+					texture = "gfx/interface/icons/dlc_icons/dlc_trinity_naval.png"
 				}
 			}
 		}
@@ -113,6 +157,120 @@ types dlc_types {
 			custom_tooltip_textbox_fixed_width = {
 				default_format = "#lore"
 				text = "dlc_nte_overhaul_footer"
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_trinity = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.66 0.52 0.25 1 }
+		}
+
+		blockoverride "icon_background_texture" {}
+		blockoverride "icon_frame" {}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/dlc_icons/dlc_trinity_naval.png"
+		}
+
+		blockoverride "icon_size" {
+			size = { 56 56 }
+		}
+
+		blockoverride "name" {
+			text = "dlc_trinity_naval"
+		}
+
+		blockoverride "type" {
+			text = "dlc_trinity_naval_badge_type"
+		}
+
+		blockoverride "tooltip_content_after" {
+			custom_tooltip_textbox_with_empty_line_fixed_width = {
+				text = "dlc_trinity_naval_desc"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 4
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "dlc_trinity_naval_feat_1"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "dlc_trinity_naval_feat_2"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "dlc_trinity_naval_feat_3"
+				}
+			}
+
+			tooltip_divider = {}
+
+			custom_tooltip_textbox_fixed_width = {
+				default_format = "#lore"
+				text = "dlc_trinity_naval_footer"
+			}
+		}
+	}
+
+	type nte_fancy_tooltip_nte_msv = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.30 0.50 0.56 1 }
+		}
+
+		blockoverride "icon_background_texture" {}
+		blockoverride "icon_frame" {}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/dlc_icons/dlc_trinity_naval.png"
+		}
+
+		blockoverride "icon_size" {
+			size = { 54 54 }
+		}
+
+		blockoverride "name" {
+			text = "dlc_nte_msv"
+		}
+
+		blockoverride "type" {
+			text = "dlc_nte_msv_badge_type"
+		}
+
+		blockoverride "tooltip_content_after" {
+			custom_tooltip_textbox_with_empty_line_fixed_width = {
+				text = "dlc_nte_msv_desc"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 4
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "dlc_trinity_naval_feat_2"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "dlc_trinity_naval_feat_3"
+				}
+			}
+
+			tooltip_divider = {}
+
+			custom_tooltip_textbox_fixed_width = {
+				default_format = "#lore"
+				text = "dlc_nte_msv_footer"
 			}
 		}
 	}

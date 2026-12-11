@@ -201,6 +201,17 @@
  dlc_nte_overhaul_feat_1: "• @ship_hp! #b Refit Ceilings Harmonized:#! Deep capital-hull refit tolerances stand at #v 7200#! durability, #v 420#! armor belt, and #v 13500#! ordnance/build cost, with strict scrutiny of #v ≥ 460#! firepower (#v >16-inch#! main battery)."
  dlc_nte_overhaul_feat_2: "• @ships! #b Rivalry & Law in Concert:#! Pauses the Naval Arms Race during loyal treaty service and opens council deliberations on heavy-capital refits."
  dlc_nte_overhaul_footer: "This gilded admiralty medallion shines whenever both maritime chronicles sail together."
+ dlc_trinity_naval: "Grand Maritime Trinity: Iron, Accord & Sovereignty"
+ dlc_trinity_naval_badge_type: "Tri-Mod Admiralty Medallion"
+ dlc_trinity_naval_desc: "Iron & Steam: Naval Overhaul, Naval Treaty Expanded, and Mare Nostrum: Maritime Sovereignty sail as one unified Victorian oceanic grand strategy system."
+ dlc_trinity_naval_feat_1: "• @ship_hp! #b Refits × Treaty Ceilings:#! Ten-slot dockyard refits tie directly into displacement ledgers and qualitative redlines, rewarding precision treaty cruisers and balanced fleets."
+ dlc_trinity_naval_feat_2: "• @ships! #b Sea Lanes × Council Clout:#! Secured trade arteries grant Naval Conference voting weight; mothballed fleets lose sea-control projection, while peacetime patrols expose falsified tonnage."
+ dlc_trinity_naval_feat_3: "• @trade! #b Flashpoints × Arms Races:#! Maritime standoffs can ignite ironclad-era naval arms races early, while seizing sea zones during a Naval Holiday doubles infamy and shakes treaty stability."
+ dlc_trinity_naval_footer: "This antique bronze medallion gleams whenever all three Victorian naval chronicles unite."
+ dlc_nte_msv: "Accord & Sovereignty: Oceanic Sea-Lane Order"
+ dlc_nte_msv_badge_type: "Maritime Accord & Sovereignty Medallion"
+ dlc_nte_msv_desc: "Naval Treaty Expanded and Mare Nostrum: Maritime Sovereignty sail in concert, weaving blue-water sea-lane control into multilateral naval diplomacy."
+ dlc_nte_msv_footer: "This gilded medallion shines whenever Multilateral Naval Treaties and Maritime Sovereignty sail together."
 
  # Ratio & Apportionment Charter Labels
  nte_ratio_4_0: "4.0"
