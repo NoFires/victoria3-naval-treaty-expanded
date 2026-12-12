@@ -98,6 +98,52 @@ nte_country_vote_weight = {
 	round = yes
 }
 
+# Recommissioning locks out mothballing for a year. Check both caps without
+# relying on temporary scrapping credits or falsified tonnage.
+nte_ai_recommission_chance = {
+	value = 0
+	if = {
+		limit = { is_at_war = yes }
+		value = 100
+	}
+	else_if = {
+		limit = {
+			in_default = no
+			NOT = { has_modifier = nte_isolated_sanction_modifier }
+			has_variable = nte_raw_tonnage
+			OR = {
+				NOT = { has_variable = gnl_participating_country }
+				AND = {
+					has_variable = nte_current_legal_limit
+					var:nte_raw_tonnage <= var:nte_current_legal_limit
+				}
+			}
+			OR = {
+				NOT = { has_variable = nte_bilateral_restricted_flag }
+				AND = {
+					has_variable = nte_bilateral_cap
+					var:nte_raw_tonnage <= var:nte_bilateral_cap
+				}
+			}
+		}
+		value = 50
+		if = {
+			limit = {
+				has_global_variable = mnms_active
+				has_variable = mnms_home_waters_threatened
+			}
+			value = 100
+		}
+		else_if = {
+			limit = {
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
+			}
+			value = 80
+		}
+	}
+}
+
 # Cached O(1) effective tonnage lookup for AI acceptance, treaty triggers, and non-member scans
 nte_country_cached_effective_tonnage = {
 	value = 0

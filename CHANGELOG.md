@@ -2,6 +2,12 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.7] - 2026-12-13
+
+### Changed
+- Near treaty limits, navies favor escorts and curb peacetime expansion. Recommissioning checks both bilateral and multilateral limits.
+- Governments prioritize threats to home waters when considering emergency expansion and weigh their finances before acting.
+
 ## [v0.2.6] - 2026-12-12
 
 ### Changed

@@ -106,33 +106,7 @@ nte_btn_recommission_fleet = {
 	}
 
 	ai_chance = {
-		value = 0
-		if = {
-			limit = { is_at_war = yes }
-			add = 100
-		}
-		if = {
-			limit = {
-				NOR = {
-					has_variable = nte_global_over_limit_flag
-					has_variable = nte_global_near_limit_flag
-					has_variable = nte_bilateral_over_limit_flag
-					has_modifier = nte_isolated_sanction_modifier
-				}
-			}
-			add = 60
-		}
-		if = {
-			limit = {
-				has_global_variable = mnms_active
-				has_variable = mnms_fonop_alert_flag
-				NOR = {
-					has_variable = nte_global_over_limit_flag
-					has_variable = nte_bilateral_over_limit_flag
-				}
-			}
-			add = 40
-		}
+		value = nte_ai_recommission_chance
 	}
 }
 
