@@ -71,7 +71,7 @@
  nte_btn_falsify_effect_tt: "于 #v 两年#! 内暗中掩藏 #g 12%#! 有效吨位（四年内不可再用；东窗事发必受重罚）。"
  nte_btn_scrap_effect_tt: "获享 #g -12%#! 老舰除籍折抵配额并更新名册，为期 #v 两年#!（四年内不可重办）。"
  nte_btn_submarine_protocol_effect_tt: "在 #v 五年#! 内恪守潜艇作战规范，并抬升公约公信（#g +3 稳固度#!）。"
- nte_btn_submarine_protocol_mnms_tt: "议定书生效期间，我方巡防舰队蓝水制海权提升 #p +6%#!，主权航道通航规费收入提升 #p +10%#!。"
+ nte_btn_submarine_protocol_mnms_tt: "议定书生效期间，我方巡防舰队蓝水制海权提升 #p +6%#!。"
  nte_btn_mothball_mnms_tt: "舰队封存期间，我国舰队在各海区的蓝水制海投射能力降低 #n -25%#!。"
  nte_btn_falsify_mnms_tt: "若敌对巡洋舰正在争议航道尾随我国舰队，和平期将额外面临 #n 16%#! 查获瞒报吨位的暴露风险。"
  nte_btn_bilateral_ease_mnms_tt: "立即将双方海军之间所有对峙主权航道的海上紧张度归零。"

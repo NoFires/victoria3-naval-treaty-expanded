@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Naval Treaty Expanded `[Early Demo v0.2.7]`
+# Naval Treaty Expanded `[Early Demo v0.2.8]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3838936983-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **⚠️ Early Demo Notice (`v0.2.7`):** Currently in early playable demo stage. Real ship tonnage, the International Naval Conference Hall, treaty sanctions, and war-enforceable bilateral disarmament are implemented while balance continues to be tuned. Feedback and bug reports are welcome.
+> **⚠️ Early Demo Notice (`v0.2.8`):** Currently in early playable demo stage. Real ship tonnage, the International Naval Conference Hall, treaty sanctions, and war-enforceable bilateral disarmament are implemented while balance continues to be tuned. Feedback and bug reports are welcome.
 
 **Naval Treaty Expanded** is a naval arms limitation and maritime diplomacy mod for **Victoria 3 (`1.15.*`)**. Inspired by the Washington and London Naval Treaties, it adds real ship tonnage tracking, multilateral naval treaties with enforceable sanctions, and coercive bilateral disarmament.
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Current Features (`v0.2.7`)
+## Current Features (`v0.2.8`)
 
 ### Real Tonnage, Qualitative Limits & Fleet Roster
 - Near treaty limits, navies favor escorts and curb peacetime expansion. Recommissioning checks both bilateral and multilateral limits.
@@ -55,13 +55,13 @@
 
 ### Mod Synergy
 - **With [Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)**: Displacement scales with hull `HP`, armor, and armament cost, making 10-slot refits a tradeoff between ship quality and fleet tonnage while treaty-exempt destroyers and submarines remain effective asymmetric counters.
-- **With [Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)**: Sea powers gain extra conference voting weight, Naval Holidays double new-claim infamy, Council Isolation Sanctions penalize sea sovereignty and charter dues, and custom Admiralty medallions appear on the main menu.
+- **With [Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)**: Sea powers gain extra conference voting weight, Naval Holidays double new-claim infamy, Council Isolation Sanctions reduce naval projection and Admiralty Capacity, and custom Admiralty medallions appear on the main menu.
 
 ---
 
 ## Version Info
 
-- **Current Version**: `v0.2.7` (Early Demo)
+- **Current Version**: `v0.2.8` (Early Demo)
 - **Supported Languages**: English, 简体中文
 - **Multiplayer**: Synchronized
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)

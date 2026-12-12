@@ -2,6 +2,11 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.8] - 2026-12-13
+
+### Fixed
+- Updated the Submarine Protocol tooltip and integration notes for Mare Nostrum’s new strait tolls. The protocol still grants +6% sea control. Treaty rules are unchanged.
+
 ## [v0.2.7] - 2026-12-13
 
 ### Changed
