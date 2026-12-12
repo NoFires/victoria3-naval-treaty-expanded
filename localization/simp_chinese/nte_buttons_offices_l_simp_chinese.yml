@@ -192,7 +192,7 @@
  nte_seat_tt_public_red_r: "#g -[Country.MakeScope.Var('nte_public_reduction_pct').GetValue|0]%#!"
  nte_seat_tt_footer: "依各国呈送海事理事院之舰船名册核定；悬停上方舰种行次可逐舰察看单舰吨位细目与质限防线。"
  nte_seat_tt_msv_mandate_l: "主权航道：#v [Country.MakeScope.Var('msv_owned_zone_count').GetValue|0]#! 处 · 海权分 #v [Country.MakeScope.Var('msv_effective_score').GetValue|0]#!"
- nte_seat_tt_msv_censure: "#n -20 大会表决权（海权谴责）#!"
+ nte_seat_tt_msv_censure: "#n 海权谴责罚扣 -20（武装临检或过扩）#!"
  nte_seat_tt_msv_tier3: "#p +35 大会表决权（远洋霸主）#!"
  nte_seat_tt_msv_tier2: "#p +20 大会表决权（海权委任）#!"
  nte_seat_tt_msv_tier1: "#p +10 大会表决权（近海巡防）#!"

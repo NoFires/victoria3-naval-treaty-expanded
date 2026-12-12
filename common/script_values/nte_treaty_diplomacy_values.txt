@@ -76,6 +76,18 @@ nte_country_vote_weight = {
 			subtract = 20
 		}
 	}
+	# 3-Mod Soft-Compat Synergy (Iron & Steam): Recent Naval Arms Race victory or concession shifts conference clout
+	if = {
+		limit = { has_global_variable = naval_overhaul_active }
+		if = {
+			limit = { has_variable = overhaul_arms_race_victor_flag }
+			add = 15
+		}
+		else_if = {
+			limit = { has_variable = overhaul_arms_race_defeated_flag }
+			subtract = 10
+		}
+	}
 	min = 20
 	max = 400
 	round = yes
