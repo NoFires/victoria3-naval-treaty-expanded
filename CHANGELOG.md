@@ -2,6 +2,19 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.6] - 2026-12-12
+
+### Changed
+- Isolated countries lose Escalator Clause benefits and have their conference voting weight halved.
+- Refusing a bilateral breach ultimatum (`nte_bilateral.3.b`) now also triggers a trade embargo.
+- Freedom of the Seas actions lower Mare Nostrum sea-zone tension.
+- AI: carrier construction is throttled under treaty caps, isolated AI mothballs or scraps ships to get back under its cap, AI uses punitive enforcement more consistently, and bilateral and accession events weigh Iron & Steam and Mare Nostrum factors.
+- AI response to exposed tonnage falsification now depends on rivalry, relations, alliances, and war status.
+
+### Fixed
+- Fixed a rounding desync on the 60% sanction threshold.
+- The Conference Hall sanction hearing summary still showed the old 75% threshold; it now shows 60%.
+
 ## [v0.2.5] - 2026-12-12
 
 ### Added

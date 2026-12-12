@@ -103,7 +103,7 @@
  nte_hall_sum_draft: "拟定章程：#b [JournalEntry.GetCountry.GetCustom('nte_charter_regime_name')]#!（准绳：[JournalEntry.GetCountry.GetCustom('nte_anchor_mode_name')]）。\n我方拟定等次：#b [JournalEntry.GetCountry.GetCustom('nte_seat_standing_badge')]（[JournalEntry.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#! · 现役 #v [JournalEntry.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨 / 草案限额 #v [JournalEntry.GetCountry.MakeScope.Var('nte_draft_cap').GetValue|0]#! 吨。请抉择签押批准抑或当场退席。"
  nte_hall_sum_open_reap: "理事院已立案重审配额比制，各邦可直择五大成熟世界海军格局，或开启五轮逐项重议。"
  nte_hall_sum_open_rev: "各国代表团正就全洋总吨额加减幅度进行加权折中表决，最终变更按全体票权加权均数裁定。"
- nte_hall_sum_open_iso: "理事院正对#r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#!展开联合制裁听证：需获 #v 75%#! 及以上赞成票权方能正式施行孤立制裁。"
+ nte_hall_sum_open_iso: "理事院正对#r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#!展开联合制裁听证：需获 #v 60%#! 及以上赞成票权方能正式施行孤立制裁。"
  nte_hall_sum_open_crisis: "#r [GetGlobalVariable('gnl_crisis_leaver').GetCountry.GetName]#! 猝然退约震撼大洋格局！请留约诸强当庭抉择：按新领袖重核全洋限额、维持原额援引升级条款、集体解散，抑或随同退约（重核预计我国限额 #v [JournalEntry.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! 吨）。"
  nte_hall_sum_open_quinq: "五年一度国际海军大会开幕！请各缔约国表明立场：重申现行限额以巩稳固度、动议放宽全洋总吨额 +5%，抑或愤而退约。"
 

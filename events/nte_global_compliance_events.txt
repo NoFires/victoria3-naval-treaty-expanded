@@ -411,13 +411,44 @@ nte_global.11 = {
 			limit = { exists = scope:nte_cheater }
 			change_relations = { country = scope:nte_cheater value = -25 }
 		}
-		ai_chance = { base = 75 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					exists = scope:nte_cheater
+					OR = {
+						any_rival_country = { this = scope:nte_cheater }
+						"relations(scope:nte_cheater)" < 0
+						has_law_or_variant = law_type:law_diplomatic_navy
+					}
+				}
+				add = 30
+			}
+		}
 	}
 
 	option = {
 		name = nte_global.11.b # Use evidence for quiet diplomatic leverage
 		add_modifier = { name = nte_naval_intelligence_exchange_modifier months = 12 }
-		ai_chance = { base = 25 }
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						AND = {
+							exists = scope:nte_cheater
+							OR = {
+								has_treaty_alliance_with = { TARGET = scope:nte_cheater }
+								has_treaty_defensive_pact_with = { TARGET = scope:nte_cheater }
+								"relations(scope:nte_cheater)" >= 30
+							}
+						}
+					}
+				}
+				add = 45
+			}
+		}
 	}
 
 	option = {
