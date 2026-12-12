@@ -9,7 +9,7 @@ nte_action_propose_naval_sanction = {
 	requires_approval = no
 	should_notify_third_parties = yes
 	show_effect_in_tooltip = yes
-	texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	texture = "gfx/interface/icons/diplomatic_action_icons/nte_action_sanction_gavel.png"
 
 	selectable = {
 		NOT = { is_country_type = decentralized }
@@ -173,7 +173,7 @@ nte_action_punitive_naval_enforcement = {
 	requires_approval = no
 	should_notify_third_parties = yes
 	show_effect_in_tooltip = yes
-	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/nte_action_punitive_fleet.png"
 
 	selectable = {
 		NOT = { is_country_type = decentralized }

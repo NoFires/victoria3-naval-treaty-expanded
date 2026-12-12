@@ -75,6 +75,75 @@ nte_btn_bilateral_attache_inspection = {
 	}
 }
 
+nte_btn_bilateral_enforce_sanctions = {
+	name = "nte_btn_bilateral_enforce_sanctions_name"
+	desc = "nte_btn_bilateral_enforce_sanctions_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_crises.dds"
+
+	possible = {
+		hidden_trigger = {
+			exists = var:nte_bilateral_enforcing_target
+			var:nte_bilateral_enforcing_target = {
+				is_country_alive = yes
+				has_variable = nte_bilateral_restricted_flag
+			}
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_target_breaching_tt
+			var:nte_bilateral_enforcing_target = {
+				NOT = { has_variable = nte_bilateral_wartime_flag }
+				OR = {
+					has_variable = nte_bilateral_over_limit_flag
+					has_modifier = nte_bilateral_breach_penalty
+				}
+			}
+		}
+		custom_tooltip = {
+			text = nte_btn_bilateral_enforce_cd_tt
+			NOT = { has_variable = nte_bilateral_enforce_cd }
+		}
+		is_at_war = no
+		var:nte_bilateral_enforcing_target = { is_at_war = no }
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_bilateral_enforce_sanctions_effect_tt
+		change_relations = { country = var:nte_bilateral_enforcing_target value = -20 }
+		hidden_effect = {
+			set_variable = { name = nte_bilateral_enforce_cd months = 24 }
+			save_scope_as = nte_enforcer
+			var:nte_bilateral_enforcing_target = {
+				save_scope_as = nte_breaker
+				trigger_event = { id = nte_bilateral.2 days = 3 popup = yes }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				exists = var:nte_bilateral_enforcing_target
+				var:nte_bilateral_enforcing_target = {
+					OR = {
+						has_variable = nte_bilateral_over_limit_flag
+						has_modifier = nte_bilateral_breach_penalty
+					}
+					NOR = {
+						has_treaty_alliance_with = { TARGET = root }
+						has_treaty_defensive_pact_with = { TARGET = root }
+					}
+					OR = {
+						any_rival_country = { this = root }
+						"relations(root)" < 10
+					}
+				}
+			}
+			add = 30
+		}
+	}
+}
+
 nte_btn_bilateral_ease_terms = {
 	name = "nte_btn_bilateral_ease_terms_name"
 	desc = "nte_btn_bilateral_ease_terms_desc"

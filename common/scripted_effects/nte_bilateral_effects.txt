@@ -208,6 +208,7 @@ nte_bilateral_on_end_clean = {
 					}
 					remove_variable = nte_bilateral_renewal_target
 				}
+				remove_variable = nte_bilateral_enforce_cd
 				nte_clear_bilateral_enforcer_slot = yes
 			}
 		}
@@ -306,6 +307,7 @@ nte_bilateral_monthly_check = {
 						}
 						remove_variable = nte_bilateral_renewal_target
 					}
+					remove_variable = nte_bilateral_enforce_cd
 					nte_clear_bilateral_enforcer_slot = yes
 				}
 			}

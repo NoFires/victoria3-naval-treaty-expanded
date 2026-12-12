@@ -169,6 +169,7 @@ je_nte_bilateral_enforcer = {
 
 	scripted_progress_bar = nte_bilateral_enforcer_quota_bar
 	scripted_button = nte_btn_bilateral_attache_inspection
+	scripted_button = nte_btn_bilateral_enforce_sanctions
 	scripted_button = nte_btn_bilateral_ease_terms
 
 	widget = {
