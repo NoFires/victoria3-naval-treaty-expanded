@@ -131,6 +131,7 @@
  nte_global.18.f: "\"Limiting guns while enclosing the sea lanes merely replaces one maritime rivalry with another,\" warned the diplomatic rapporteur."
  nte_global.18.a: "Champion the Freedom of the Seas Protocol."
  nte_global.18.a.tt: "Global Treaty Stability changes by #p +5#!."
+ nte_global.18.a.mnms_tt: "Reduces maritime standoff tension by #p -15#! across all of our sovereign sea zones."
  nte_global.18.b: "Keep Admiralty sea-lane sovereignty outside treaty jurisdiction."
  nte_global.18.b.tt: "Global Treaty Stability changes by #n -3#!."
  nte_global.19.t: "Naval Attaché Blueprint Espionage"

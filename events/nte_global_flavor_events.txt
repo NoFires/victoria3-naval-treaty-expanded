@@ -395,6 +395,31 @@ nte_global.18 = {
 		default_option = yes
 		add_modifier = { name = nte_freedom_of_seas_protocol_modifier years = 3 }
 		custom_tooltip = nte_global.18.a.tt
+		if = {
+			limit = {
+				has_global_variable = mnms_active
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 1
+			}
+			custom_tooltip = nte_global.18.a.mnms_tt
+			hidden_effect = {
+				save_temporary_scope_as = nte_fots_actor
+				every_state_region = {
+					limit = {
+						is_state_region_land = no
+						has_variable = mnms_owner
+						var:mnms_owner ?= scope:nte_fots_actor
+						has_variable = mnms_tension
+						var:mnms_tension > 0
+					}
+					change_variable = { name = mnms_tension add = -15 }
+					if = {
+						limit = { var:mnms_tension < 0 }
+						set_variable = { name = mnms_tension value = 0 }
+					}
+				}
+			}
+		}
 		hidden_effect = {
 			if = {
 				limit = { has_global_variable = gnl_treaty_stability }
