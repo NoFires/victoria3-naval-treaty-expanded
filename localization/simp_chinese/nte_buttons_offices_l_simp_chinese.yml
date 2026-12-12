@@ -233,14 +233,14 @@
  dlc_nte_overhaul_footer: "凡两部海事篇章并驾齐驱之际，此枚金锚徽章即辉映于正殿之畔。"
  dlc_trinity_naval: "铁甲、协约与海权：大洋三合璧"
  dlc_trinity_naval_badge_type: "三部海事合璧 · 典藏徽章"
- dlc_trinity_naval_desc: "《铁与蒸汽：海军大修》、《海军条约拓展》与《海权霸业：海洋主权拓展》三部海事长卷业已全面贯通，缔造完整的维多利亚大洋霸权秩序。"
+ dlc_trinity_naval_desc: "《铁与蒸汽：海军大修》、《海军条约拓展》与《我们的海：海洋主权》三部海事长卷业已全面贯通，缔造完整的维多利亚大洋霸权秩序。"
  dlc_trinity_naval_feat_1: "• @ship_hp! #b 船坞改装 × 条约质限：#!十槽精兵改装直联吨位核定与质限红线，迫使海军部在主力巨舰与远洋条约巡洋舰之间权衡取舍。"
  dlc_trinity_naval_feat_2: "• @ships! #b 海洋主权 × 理事院博弈：#!黄金主航道掌控力转化为国际会议议席分量；港口封存将削弱远洋制海投射，和平期自由航行对峙更可揭露对手暗中造假吨位。"
  dlc_trinity_naval_feat_3: "• @trade! #b 航道争端 × 军备竞赛：#!主航道挑衅与失守可于铁甲时代提前引爆大洋军备竞赛，海军假日期间强占海区则将招致双倍恶名与公海外交谴责。"
  dlc_trinity_naval_footer: "唯有三部大洋篇章齐聚海图桌前，此枚古铜海权三合璧徽章方会点亮。"
  dlc_nte_mnms: "协约与海权：万国航道秩序"
  dlc_nte_mnms_badge_type: "海事合璧 · 主权协约徽章"
- dlc_nte_mnms_desc: "《海军条约拓展》与《海权霸业：海洋主权拓展》已协同生效，全球公海航道主权正式纳入国际海军会议的法度天平。"
+ dlc_nte_mnms_desc: "《海军条约拓展》与《我们的海：海洋主权》已协同生效，全球公海航道主权正式纳入国际海军会议的法度天平。"
  dlc_nte_mnms_footer: "当多边海约与海洋主权并行启航之际，此枚海权徽章即点亮于正殿之畔。"
 
  # Ratio & Apportionment Charter Labels

@@ -125,7 +125,7 @@
 
 # Supervising / Enforcer perspective for Bilateral Naval Limitation Treaties
 je_nte_bilateral_enforcer = {
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/diplomatic_action_icons/nte_action_punitive_fleet.png"
 	group = global_naval_limitation_union_group
 
 	activation_description = {

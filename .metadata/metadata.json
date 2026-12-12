@@ -1,9 +1,9 @@
 {
   "name" : "Naval Treaty Expanded",
   "id" : "naval_treaty_expanded",
-  "version" : "0.2.4",
+  "version" : "0.2.5",
   "supported_game_version" : "1.15.*",
-  "short_description" : "Early playable demo (v0.2.4) introducing a real ship tonnage engine, multilateral global naval limitation treaties, and enforceable bilateral disarmament treaties for Victoria 3 (1.15.*).",
+  "short_description" : "Early playable demo (v0.2.5) introducing a real ship tonnage engine, multilateral global naval limitation treaties with full sanctions/embargo enforcement, and war-enforceable bilateral disarmament for Victoria 3 (1.15.*).",
   "tags" : [
     "Gameplay",
     "Military",

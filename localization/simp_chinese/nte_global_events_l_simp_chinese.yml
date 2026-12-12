@@ -62,6 +62,8 @@
  nte_global.8.a: "严词谴责质限越轨，重申公约约束"
  nte_global.8.a.tt: "表达严正抗议（全球公约稳固度略降 -1）。"
  nte_global.8.b: "急令追加海军预算，备战新一轮大洋争霸"
+ nte_global.8.c: "立即在理事院对 [SCOPE.sCountry('nte_super_heavy_builder').GetName] 提起孤立制裁！"
+ nte_global.8.c.tt: "立即针对#r [SCOPE.sCountry('nte_super_heavy_builder').GetName]#! 开启#b 60% 票权海事会议厅孤立制裁听证#!（两国公约则当场施加孤立制裁与贸易禁运；两年间隔）。"
 
  nte_global.9.t: "大舰巨炮时代再临：裁军公约宣告解体"
  nte_global.9.d: "随着公约稳固度消耗殆尽或诸强相继退约，曾几何时缚住各大强国船台的国际海军裁军体系已名存实亡。各大洋沿岸的船台再次响起密如急雨的铆钉敲击声。"
@@ -83,6 +85,8 @@
  nte_global.11.f: "在外洋实勘的浪花面前，伪造的账簿无法永远替钢铁说谎。"
  nte_global.11.a: "将海军部勘验档册公诸于世"
  nte_global.11.b: "暂藏铁证，留作秘室外交筹码"
+ nte_global.11.c: "公诸于世并立即发起理事院孤立制裁！"
+ nte_global.11.c.tt: "公开瞒报铁证并立即针对#r [SCOPE.sCountry('nte_cheater').GetName]#! 开启#b 60% 票权海事会议厅孤立制裁听证#!（两国公约则当场施加孤立制裁与贸易禁运；两年间隔）。"
 
  nte_global.12.t: "船坞工匠因限武停工起怨"
  nte_global.12.d: "因公约停造主力舰之令，船坞行会首领警告大批熟练铆工与木模匠濒临失业，各军港城邑恐生工潮。"

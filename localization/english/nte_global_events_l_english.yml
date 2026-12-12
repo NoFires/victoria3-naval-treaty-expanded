@@ -62,6 +62,8 @@
  nte_global.8.a: "Condemn qualitative escalation"
  nte_global.8.a.tt: "Issue a formal protest (-1 global treaty stability)."
  nte_global.8.b: "Authorize emergency naval appropriations"
+ nte_global.8.c: "Indict [SCOPE.sCountry('nte_super_heavy_builder').GetName] for Council Sanctions!"
+ nte_global.8.c.tt: "Immediately summons a #b 60% Conference Hall Isolation Hearing#! against #r [SCOPE.sCountry('nte_super_heavy_builder').GetName]#! (or enforces direct sanctions & embargo in a 2-power pact; 2-year interval)."
 
  nte_global.9.t: "Treaty Dissolution: Return of the Dreadnought Race"
  nte_global.9.d: "With confidence exhausted and signatories dispersing, the International Naval Limitation system has dissolved. Great Power dockyards roar back to full capacity."
@@ -83,6 +85,8 @@
  nte_global.11.f: "Iron weighed on open water never lies."
  nte_global.11.a: "Publish the Admiralty Dossier"
  nte_global.11.b: "Hold the dossier for quiet diplomatic leverage"
+ nte_global.11.c: "Publish the Dossier & Move for Council Sanctions!"
+ nte_global.11.c.tt: "Publishes the proof and immediately summons a #b 60% Conference Hall Isolation Hearing#! against #r [SCOPE.sCountry('nte_cheater').GetName]#! (or enforces direct sanctions & embargo in a 2-power pact; 2-year interval)."
 
  nte_global.12.t: "Dockyard Guilds Protest Halted Keels"
  nte_global.12.d: "With capital slipways idle under treaty quotas, shipwrights and riveters warn of layoffs and waterfront unrest."

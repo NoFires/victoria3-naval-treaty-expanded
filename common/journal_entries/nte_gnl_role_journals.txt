@@ -1,7 +1,7 @@
 ﻿# Naval Treaty Expanded - GNL linked office entries (Russia Tsarpoints pattern: each office holds 2-3 focused directives and links from the overview directory).
 
 nte_gnl_treaty_council = {
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
 	group = global_naval_limitation_union_group
 	activation_description = { always = yes }
 
@@ -69,7 +69,7 @@ nte_gnl_treaty_council = {
 }
 
 nte_gnl_fleet_compliance = {
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/event_icons/nte_inspectorate_crest.png"
 	group = global_naval_limitation_union_group
 	activation_description = { always = yes }
 

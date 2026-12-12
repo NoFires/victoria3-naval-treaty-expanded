@@ -323,6 +323,45 @@ nte_global.8 = {
 			}
 		}
 	}
+
+	option = {
+		name = nte_global.8.c # Immediately Table Council Isolation Sanctions!
+		trigger = {
+			has_variable = gnl_participating_country
+			exists = scope:nte_super_heavy_builder
+			scope:nte_super_heavy_builder = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				NOT = { this = root }
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+				NOR = {
+					has_treaty_alliance_with = { TARGET = root }
+					has_treaty_defensive_pact_with = { TARGET = root }
+				}
+			}
+			NOT = { has_global_variable = gnl_isolation_vote_active }
+			NOT = { has_global_variable = gnl_conf_hall_active }
+			NOT = { has_global_variable = gnl_isolation_cooldown }
+		}
+		custom_tooltip = nte_global.8.c.tt
+		hidden_effect = {
+			scope:nte_super_heavy_builder = { save_scope_as = nte_sanction_target }
+			nte_launch_sanction_motion_on_target = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					exists = scope:nte_super_heavy_builder
+					OR = {
+						any_rival_country = { this = scope:nte_super_heavy_builder }
+						"relations(scope:nte_super_heavy_builder)" < 0
+					}
+				}
+				add = 45
+			}
+		}
+	}
 }
 
 # 9: Treaty Collapse - Return of the Unfettered Naval Arms Race
@@ -379,5 +418,46 @@ nte_global.11 = {
 		name = nte_global.11.b # Use evidence for quiet diplomatic leverage
 		add_modifier = { name = nte_naval_intelligence_exchange_modifier months = 12 }
 		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = nte_global.11.c # Publish Dossier & Move for Council Sanctions Immediately!
+		trigger = {
+			has_variable = gnl_participating_country
+			exists = scope:nte_cheater
+			scope:nte_cheater = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				NOT = { this = root }
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+				NOR = {
+					has_treaty_alliance_with = { TARGET = root }
+					has_treaty_defensive_pact_with = { TARGET = root }
+				}
+			}
+			NOT = { has_global_variable = gnl_isolation_vote_active }
+			NOT = { has_global_variable = gnl_conf_hall_active }
+			NOT = { has_global_variable = gnl_isolation_cooldown }
+		}
+		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		change_relations = { country = scope:nte_cheater value = -30 }
+		custom_tooltip = nte_global.11.c.tt
+		hidden_effect = {
+			scope:nte_cheater = { save_scope_as = nte_sanction_target }
+			nte_launch_sanction_motion_on_target = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					exists = scope:nte_cheater
+					OR = {
+						any_rival_country = { this = scope:nte_cheater }
+						"relations(scope:nte_cheater)" < 0
+					}
+				}
+				add = 45
+			}
+		}
 	}
 }

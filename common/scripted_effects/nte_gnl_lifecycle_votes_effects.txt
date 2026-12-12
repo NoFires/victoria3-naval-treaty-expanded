@@ -375,6 +375,78 @@ nte_strip_chair_from_sanctioned = {
 	}
 }
 
+# Helper: Launch a 60% Conference Hall Isolation Hearing (3+ members) or direct isolation (2 members) on scope:nte_sanction_target
+nte_launch_sanction_motion_on_target = {
+	if = {
+		limit = {
+			exists = scope:nte_sanction_target
+			scope:nte_sanction_target = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+			}
+			NOT = { has_global_variable = gnl_isolation_vote_active }
+			NOT = { has_global_variable = gnl_conf_hall_active }
+			NOT = { has_global_variable = gnl_isolation_cooldown }
+		}
+		if = {
+			limit = {
+				any_country = {
+					count >= 3
+					has_variable = gnl_participating_country
+				}
+			}
+			scope:nte_sanction_target = {
+				set_global_variable = { name = gnl_isolation_target value = this }
+			}
+			set_global_variable = gnl_isolation_vote_active
+			set_global_variable = { name = gnl_isolation_months_left value = 3 }
+			set_global_variable = { name = gnl_isolation_cooldown months = 24 }
+			set_global_variable = { name = gnl_iso_yes_weight value = 0 }
+			set_global_variable = { name = gnl_iso_total_weight value = 0 }
+			set_global_variable = gnl_conf_hall_active
+			set_global_variable = { name = gnl_conf_hall_type value = 4 }
+			set_global_variable = { name = nte_hall_last_summary_code value = 0 }
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = gnl_participating_country
+				}
+				remove_variable = nte_iso_voted_yes
+				set_variable = nte_hall_participant
+			}
+			set_global_variable = gnl_hall_opening_event_sent
+			nte_hall_open_round = yes
+			every_country = {
+				limit = { is_country_alive = yes has_variable = nte_hall_participant }
+				trigger_event = { id = nte_conf.20 days = 1 popup = yes }
+			}
+		}
+		else = {
+			set_global_variable = { name = gnl_isolation_cooldown months = 24 }
+			set_global_variable = { name = gnl_last_iso_passed value = 1 }
+			scope:nte_sanction_target = {
+				set_global_variable = { name = gnl_last_iso_target value = this }
+				save_scope_as = nte_embargo_target
+				add_modifier = { name = nte_isolated_sanction_modifier years = 3 }
+				set_variable = { name = nte_isolated_sanction_flag years = 3 }
+				set_variable = { name = nte_iso_min_term_lock months = 12 }
+				change_infamy = 8
+				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
+				if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+				nte_strip_chair_from_sanctioned = yes
+				nte_update_country_tonnage_vars = yes
+			}
+			change_relations = { country = scope:nte_sanction_target value = -40 }
+			nte_apply_sanction_embargo_on_target = yes
+			every_country = {
+				limit = { is_country_alive = yes has_variable = gnl_participating_country }
+				trigger_event = { id = nte_conf.21 days = 1 popup = yes }
+			}
+		}
+	}
+}
+
 # Resolve Diplomatic Isolation Sanction Vote (60% weighted council majority)
 nte_resolve_isolation_vote = {
 	remove_global_variable = gnl_isolation_vote_active
