@@ -82,3 +82,26 @@ nte_conf_vote_pending_alert = {
 		}
 	}
 }
+
+nte_escalator_available_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/has_navy_in_reserve.dds"
+	open_panel = journal
+	type = alert
+	color = yellow
+
+	valid = {
+		has_journal_entry = global_naval_limitation_union
+		has_global_variable = gnl_escalator_threat_active
+		NOT = { has_modifier = nte_escalator_clause_modifier }
+		OR = {
+			has_variable = nte_global_near_limit_flag
+			has_variable = nte_global_over_limit_flag
+			is_at_war = yes
+			AND = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+		}
+	}
+}

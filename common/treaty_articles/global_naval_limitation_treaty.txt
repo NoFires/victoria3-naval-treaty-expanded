@@ -500,6 +500,26 @@
 					value = 18
 				}
 			}
+			if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = overhaul_arms_race_victor_flag
+				}
+				add = {
+					desc = "NTE_ACCEPTANCE_ARMS_RACE_VICTOR"
+					value = -15
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = overhaul_arms_race_defeated_flag
+				}
+				add = {
+					desc = "NTE_ACCEPTANCE_ARMS_RACE_DEFEATED"
+					value = 18
+				}
+			}
 
 			if = {
 				limit = { is_at_war = yes }
