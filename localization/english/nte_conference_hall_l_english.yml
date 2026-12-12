@@ -49,7 +49,7 @@
  nte_hall_tally_4_r: "#v [GetGlobalVariable('nte_hall_tally_4').GetValue|0]#! (#v [GetGlobalVariable('nte_hall_tally_pct_4').GetValue|0]%#!)"
  nte_hall_tally_5_r: "#v [GetGlobalVariable('nte_hall_tally_5').GetValue|0]#! (#v [GetGlobalVariable('nte_hall_tally_pct_5').GetValue|0]%#!)"
  nte_hall_rev_avg_label: "Weighted Council Average Revision"
- nte_hall_msv_mandate_label: "Our Maritime Sovereignty Mandate"
+ nte_hall_mnms_mandate_label: "Our Maritime Sovereignty Mandate"
  nte_hall_rev_avg_num: "#v [GetGlobalVariable('nte_hall_rev_avg_pct').GetValue|0]%#!"
  nte_hall_iso_pct_label: "Share Backing Sanctions (75% Required)"
  nte_hall_iso_pct_num: "#v [GetGlobalVariable('nte_hall_iso_yes_pct').GetValue|0]%#!"

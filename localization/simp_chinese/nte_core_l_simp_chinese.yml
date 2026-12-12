@@ -64,7 +64,7 @@
  # Progress Bars
  nte_treaty_stability_bar_name: "公约体系稳固度"
  nte_treaty_stability_bar_desc: "稳固度 #v [GetGlobalVariable('gnl_treaty_stability').GetValue|0] / 100#!"
- nte_stability_drift_tt: "年度公约稳固度消长（诸国守约则互信日深，背约与会外扩军则加速侵蚀，跌至零则公约瓦解）"
+ nte_stability_drift_tt: "年度公约稳固度消长（诸国守约则互信日深，背约、会外扩军、升级期军备竞速与公海临检摩擦则加速侵蚀，跌至零则公约瓦解）"
  nte_personal_quota_bar_name: "本国主力舰配额"
  nte_personal_quota_bar_desc: "#v [JournalEntry.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! / #v [JournalEntry.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨（[JournalEntry.GetCountry.MakeScope.Var('nte_quota_usage_pct').GetValue|0]%）"
 
@@ -201,8 +201,8 @@
  NTE_ACCEPTANCE_STRATEGY_BALANCE_PEACE: "来自[SCOPE.sCountry('target').GetName]尚均势或孤立慎战之国策"
  NTE_ACCEPTANCE_DREADNOUGHT_RACE: "来自[SCOPE.sCountry('target').GetName]对无畏巨舰竞赛拖垮国库之深忧"
  NTE_ACCEPTANCE_FOUNDING_CONFERENCE: "来自[SCOPE.sCountry('target').GetName]筹开列强海军裁军会议之威望考量"
- NTE_ACCEPTANCE_MSV_OVEREXTENSION: "来自[SCOPE.sCountry('target').GetName]渴望通过海约稳定海外航道驻防与主权压力"
- NTE_ACCEPTANCE_MSV_ARMED_INSPECTION: "来自[SCOPE.sCountry('target').GetName]正推行武装海上临检、抵触国际海军约束"
+ NTE_ACCEPTANCE_MNMS_OVEREXTENSION: "来自[SCOPE.sCountry('target').GetName]渴望通过海约稳定海外航道驻防与主权压力"
+ NTE_ACCEPTANCE_MNMS_ARMED_INSPECTION: "来自[SCOPE.sCountry('target').GetName]正推行武装海上临检、抵触国际海军约束"
  NTE_ACCEPTANCE_ARMS_RACE_FATIGUE: "来自[SCOPE.sCountry('target').GetName]深陷海军军备竞赛与财政赤字双重承压"
  NTE_ACCEPTANCE_ARMS_RACE_VICTOR: "来自[SCOPE.sCountry('target').GetName]新近赢得海军军备竞赛而气势正盛"
  NTE_ACCEPTANCE_ARMS_RACE_DEFEATED: "来自[SCOPE.sCountry('target').GetName]军备竞速受挫后亟盼借条约锁定均势"

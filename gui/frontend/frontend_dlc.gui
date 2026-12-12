@@ -43,7 +43,7 @@ types dlc_types {
 		widget = {
 			parentanchor = vcenter
 			size = { 62 62 }
-			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), EqualTo_string( Localize( 'je_msv_maritime_sovereignty' ), 'je_msv_maritime_sovereignty' ) )]"
+			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), EqualTo_string( Localize( 'je_mnms_maritime_sovereignty' ), 'je_mnms_maritime_sovereignty' ) )]"
 
 			button = {
 				size = { 100% 100% }
@@ -65,7 +65,7 @@ types dlc_types {
 		widget = {
 			parentanchor = vcenter
 			size = { 68 68 }
-			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), Not( EqualTo_string( Localize( 'je_msv_maritime_sovereignty' ), 'je_msv_maritime_sovereignty' ) ) )]"
+			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), Not( EqualTo_string( Localize( 'je_mnms_maritime_sovereignty' ), 'je_mnms_maritime_sovereignty' ) ) )]"
 
 			button = {
 				size = { 100% 100% }
@@ -87,12 +87,12 @@ types dlc_types {
 		widget = {
 			parentanchor = vcenter
 			size = { 62 62 }
-			visible = "[And( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ), Not( EqualTo_string( Localize( 'je_msv_maritime_sovereignty' ), 'je_msv_maritime_sovereignty' ) ) )]"
+			visible = "[And( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ), Not( EqualTo_string( Localize( 'je_mnms_maritime_sovereignty' ), 'je_mnms_maritime_sovereignty' ) ) )]"
 
 			button = {
 				size = { 100% 100% }
 				tooltipwidget = {
-					nte_fancy_tooltip_nte_msv = {}
+					nte_fancy_tooltip_nte_mnms = {}
 				}
 				using = tooltip_ne
 
@@ -220,7 +220,7 @@ types dlc_types {
 		}
 	}
 
-	type nte_fancy_tooltip_nte_msv = FancyTooltipWidgetType {
+	type nte_fancy_tooltip_nte_mnms = FancyTooltipWidgetType {
 		blockoverride "text" {}
 
 		blockoverride "color" {
@@ -239,16 +239,16 @@ types dlc_types {
 		}
 
 		blockoverride "name" {
-			text = "dlc_nte_msv"
+			text = "dlc_nte_mnms"
 		}
 
 		blockoverride "type" {
-			text = "dlc_nte_msv_badge_type"
+			text = "dlc_nte_mnms_badge_type"
 		}
 
 		blockoverride "tooltip_content_after" {
 			custom_tooltip_textbox_with_empty_line_fixed_width = {
-				text = "dlc_nte_msv_desc"
+				text = "dlc_nte_mnms_desc"
 			}
 
 			flowcontainer = {
@@ -270,7 +270,7 @@ types dlc_types {
 
 			custom_tooltip_textbox_fixed_width = {
 				default_format = "#lore"
-				text = "dlc_nte_msv_footer"
+				text = "dlc_nte_mnms_footer"
 			}
 		}
 	}

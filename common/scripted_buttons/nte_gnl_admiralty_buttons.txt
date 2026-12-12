@@ -25,8 +25,8 @@ nte_btn_toggle_mothball_fleet = {
 		add_modifier = { name = nte_mothballed_fleet_modifier }
 		custom_tooltip = nte_btn_mothball_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_mothball_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_mothball_mnms_tt
 		}
 		hidden_effect = {
 			set_variable = nte_mothballed_fleet_flag
@@ -47,8 +47,8 @@ nte_btn_toggle_mothball_fleet = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 			}
 			add = -25
 		}
@@ -119,8 +119,8 @@ nte_btn_recommission_fleet = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 				NOR = {
 					has_variable = nte_global_over_limit_flag
 					has_variable = nte_bilateral_over_limit_flag
@@ -208,8 +208,8 @@ nte_btn_falsify_tonnage = {
 		add_modifier = { name = nte_falsification_cost_modifier months = 24 }
 		custom_tooltip = nte_btn_falsify_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_falsify_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_falsify_mnms_tt
 		}
 		hidden_effect = {
 			set_variable = { name = nte_tonnage_falsification_active months = 24 }
@@ -229,8 +229,8 @@ nte_btn_falsify_tonnage = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_under_naval_shadowing
+				has_global_variable = mnms_active
+				has_variable = mnms_under_naval_shadowing
 			}
 			add = -10
 		}
@@ -268,8 +268,8 @@ nte_btn_submarine_protocol = {
 		add_modifier = { name = nte_submarine_protocol_modifier years = 5 }
 		custom_tooltip = nte_btn_submarine_protocol_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_submarine_protocol_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_submarine_protocol_mnms_tt
 		}
 		hidden_effect = {
 			set_variable = { name = nte_submarine_protocol_active years = 5 }
@@ -310,9 +310,9 @@ nte_btn_submarine_protocol = {
 			# 3-Mod Synergy: Sea-lane hegemons strongly support curbing submarine commerce raiding
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				add = 25
 			}
@@ -386,10 +386,10 @@ nte_btn_naval_intelligence_exchange = {
 			}
 			if = {
 				limit = {
-					has_global_variable = msv_active
+					has_global_variable = mnms_active
 					OR = {
-						has_variable = msv_fonop_alert_flag
-						has_variable = msv_under_naval_shadowing
+						has_variable = mnms_fonop_alert_flag
+						has_variable = mnms_under_naval_shadowing
 					}
 				}
 				add = 15

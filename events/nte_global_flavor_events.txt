@@ -234,8 +234,8 @@ nte_global.13 = {
 					OR = {
 						has_law_or_variant = law_type:law_professional_navy
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_fonop_alert_flag
+							has_global_variable = mnms_active
+							has_variable = mnms_fonop_alert_flag
 						}
 					}
 				}
@@ -297,8 +297,8 @@ nte_global.14 = {
 					OR = {
 						has_law_or_variant = law_type:law_professional_navy
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_fonop_alert_flag
+							has_global_variable = mnms_active
+							has_variable = mnms_fonop_alert_flag
 						}
 					}
 				}
@@ -410,9 +410,9 @@ nte_global.18 = {
 						has_law_or_variant = law_type:law_free_trade
 						has_law_or_variant = law_type:law_diplomatic_navy
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_overextension
-							var:msv_overextension >= 1
+							has_global_variable = mnms_active
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 1
 						}
 					}
 				}
@@ -442,9 +442,9 @@ nte_global.18 = {
 					OR = {
 						has_law_or_variant = law_type:law_professional_navy
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_owned_zone_count
-							var:msv_owned_zone_count >= 3
+							has_global_variable = mnms_active
+							has_variable = mnms_owned_zone_count
+							var:mnms_owned_zone_count >= 3
 						}
 					}
 				}
@@ -509,8 +509,8 @@ nte_global.19 = {
 					OR = {
 						has_law_or_variant = law_type:law_diplomatic_navy
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_under_naval_shadowing
+							has_global_variable = mnms_active
+							has_variable = mnms_under_naval_shadowing
 						}
 					}
 				}
@@ -554,8 +554,8 @@ nte_global.20 = {
 			}
 			modifier = {
 				trigger = {
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				add = 20
 			}

@@ -133,7 +133,7 @@ widget = {
 
 	# 3-Mod Soft-Compat: Mare Nostrum Maritime Disarmament Impact Ribbon
 	widget = {
-		visible = "[GetGlobalVariable('msv_active').IsSet]"
+		visible = "[GetGlobalVariable('mnms_active').IsSet]"
 		parentanchor = bottom|hcenter
 		size = { 494 24 }
 		position = { 0 -2 }
@@ -148,7 +148,7 @@ widget = {
 			autoresize = yes
 			align = center|nobaseline
 			fontsize = 13
-			text = "nte_bilateral_banner_msv_restricted_pill"
+			text = "nte_bilateral_banner_mnms_restricted_pill"
 		}
 	}
 }
@@ -286,7 +286,7 @@ widget = {
 
 	# 3-Mod Soft-Compat: Mare Nostrum Maritime Disarmament Impact Ribbon
 	widget = {
-		visible = "[GetGlobalVariable('msv_active').IsSet]"
+		visible = "[GetGlobalVariable('mnms_active').IsSet]"
 		parentanchor = bottom|hcenter
 		size = { 494 24 }
 		position = { 0 -2 }
@@ -301,7 +301,7 @@ widget = {
 			autoresize = yes
 			align = center|nobaseline
 			fontsize = 13
-			text = "nte_bilateral_banner_msv_enforcer_pill"
+			text = "nte_bilateral_banner_mnms_enforcer_pill"
 		}
 	}
 }

@@ -61,12 +61,12 @@ nte_btn_bilateral_attache_inspection = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
+				has_global_variable = mnms_active
 				exists = var:nte_bilateral_enforcing_target
 				var:nte_bilateral_enforcing_target = {
 					OR = {
-						has_variable = msv_under_naval_shadowing
-						has_variable = msv_fonop_alert_flag
+						has_variable = mnms_under_naval_shadowing
+						has_variable = mnms_fonop_alert_flag
 					}
 				}
 			}
@@ -104,8 +104,8 @@ nte_btn_bilateral_ease_terms = {
 		}
 		custom_tooltip = nte_btn_bilateral_ease_terms_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_bilateral_ease_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_bilateral_ease_mnms_tt
 		}
 		hidden_effect = {
 			save_temporary_scope_as = nte_ease_supervisor
@@ -125,26 +125,26 @@ nte_btn_bilateral_ease_terms = {
 				nte_sync_bilateral_enforcer_je = yes
 			}
 			if = {
-				limit = { has_global_variable = msv_active }
+				limit = { has_global_variable = mnms_active }
 				every_state_region = {
 					limit = {
 						is_state_region_land = no
 						OR = {
 							AND = {
-								has_variable = msv_owner
-								var:msv_owner ?= scope:nte_ease_supervisor
-								has_variable = msv_top_challenger
-								var:msv_top_challenger ?= scope:nte_ease_target
+								has_variable = mnms_owner
+								var:mnms_owner ?= scope:nte_ease_supervisor
+								has_variable = mnms_top_challenger
+								var:mnms_top_challenger ?= scope:nte_ease_target
 							}
 							AND = {
-								has_variable = msv_owner
-								var:msv_owner ?= scope:nte_ease_target
-								has_variable = msv_top_challenger
-								var:msv_top_challenger ?= scope:nte_ease_supervisor
+								has_variable = mnms_owner
+								var:mnms_owner ?= scope:nte_ease_target
+								has_variable = mnms_top_challenger
+								var:mnms_top_challenger ?= scope:nte_ease_supervisor
 							}
 						}
 					}
-					set_variable = { name = msv_tension value = 0 }
+					set_variable = { name = mnms_tension value = 0 }
 				}
 			}
 		}
@@ -188,8 +188,8 @@ nte_btn_bilateral_mothball_fleet = {
 		add_modifier = { name = nte_mothballed_fleet_modifier }
 		custom_tooltip = nte_btn_mothball_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_mothball_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_mothball_mnms_tt
 		}
 		hidden_effect = {
 			set_variable = nte_mothballed_fleet_flag
@@ -210,8 +210,8 @@ nte_btn_bilateral_mothball_fleet = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 			}
 			add = -25
 		}
@@ -282,8 +282,8 @@ nte_btn_bilateral_recommission_fleet = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 				NOR = {
 					has_variable = nte_bilateral_over_limit_flag
 					has_variable = nte_global_over_limit_flag
@@ -321,8 +321,8 @@ nte_btn_bilateral_falsify_tonnage = {
 		add_modifier = { name = nte_falsification_cost_modifier months = 24 }
 		custom_tooltip = nte_btn_falsify_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_falsify_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_falsify_mnms_tt
 		}
 		hidden_effect = {
 			set_variable = { name = nte_tonnage_falsification_active months = 24 }
@@ -346,8 +346,8 @@ nte_btn_bilateral_falsify_tonnage = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_under_naval_shadowing
+				has_global_variable = mnms_active
+				has_variable = mnms_under_naval_shadowing
 			}
 			add = -10
 		}

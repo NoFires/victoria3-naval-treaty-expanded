@@ -64,7 +64,7 @@
  # Progress Bars
  nte_treaty_stability_bar_name: "Treaty Stability"
  nte_treaty_stability_bar_desc: "Stability #v [GetGlobalVariable('gnl_treaty_stability').GetValue|0] / 100#!"
- nte_stability_drift_tt: "Annual Treaty Stability Drift (compliance strengthens order; breaches and outside rearmament erode confidence until dissolution at 0)"
+ nte_stability_drift_tt: "Annual Treaty Stability Drift (compliance strengthens order; tonnage breaches, outside rearmament, Escalator arms races, and high-seas abuses erode confidence until dissolution at 0)"
  nte_personal_quota_bar_name: "National Capital Tonnage Quota"
  nte_personal_quota_bar_desc: "#v [JournalEntry.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! / #v [JournalEntry.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! t ([JournalEntry.GetCountry.MakeScope.Var('nte_quota_usage_pct').GetValue|0]%)"
 
@@ -201,8 +201,8 @@
  NTE_ACCEPTANCE_STRATEGY_BALANCE_PEACE: "From [SCOPE.sCountry('target').GetName] balance-of-power or isolationist diplomacy"
  NTE_ACCEPTANCE_DREADNOUGHT_RACE: "From [SCOPE.sCountry('target').GetName] dreadnought-race fiscal anxiety"
  NTE_ACCEPTANCE_FOUNDING_CONFERENCE: "From [SCOPE.sCountry('target').GetName] prestige of convening an international naval conference"
- NTE_ACCEPTANCE_MSV_OVEREXTENSION: "From [SCOPE.sCountry('target').GetName] desire to stabilize overstretched or contested sovereign sea lanes"
- NTE_ACCEPTANCE_MSV_ARMED_INSPECTION: "From [SCOPE.sCountry('target').GetName] aggressive Armed Maritime Inspection posture"
+ NTE_ACCEPTANCE_MNMS_OVEREXTENSION: "From [SCOPE.sCountry('target').GetName] desire to stabilize overstretched or contested sovereign sea lanes"
+ NTE_ACCEPTANCE_MNMS_ARMED_INSPECTION: "From [SCOPE.sCountry('target').GetName] aggressive Armed Maritime Inspection posture"
  NTE_ACCEPTANCE_ARMS_RACE_FATIGUE: "From [SCOPE.sCountry('target').GetName] fiscal exhaustion in an ongoing naval arms race"
  NTE_ACCEPTANCE_ARMS_RACE_VICTOR: "From [SCOPE.sCountry('target').GetName] triumph in a recent naval arms race"
  NTE_ACCEPTANCE_ARMS_RACE_DEFEATED: "From [SCOPE.sCountry('target').GetName] desire for parity after a naval arms race setback"

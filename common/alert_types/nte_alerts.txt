@@ -99,8 +99,8 @@ nte_escalator_available_alert = {
 			has_variable = nte_global_over_limit_flag
 			is_at_war = yes
 			AND = {
-				has_global_variable = msv_active
-				has_variable = msv_fonop_alert_flag
+				has_global_variable = mnms_active
+				has_variable = mnms_fonop_alert_flag
 			}
 		}
 	}

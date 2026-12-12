@@ -464,28 +464,28 @@
 			# 3-Mod Synergy Acceptance Factors (Mare Nostrum & Iron & Steam)
 			if = {
 				limit = {
-					has_global_variable = msv_active
+					has_global_variable = mnms_active
 					OR = {
 						AND = {
-							has_variable = msv_overextension
-							var:msv_overextension >= 1
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 1
 						}
-						has_variable = msv_fonop_alert_flag
+						has_variable = mnms_fonop_alert_flag
 					}
 				}
 				add = {
-					desc = "NTE_ACCEPTANCE_MSV_OVEREXTENSION"
+					desc = "NTE_ACCEPTANCE_MNMS_OVEREXTENSION"
 					value = 15
 				}
 			}
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_posture
-					var:msv_posture = 3
+					has_global_variable = mnms_active
+					has_variable = mnms_posture
+					var:mnms_posture = 3
 				}
 				add = {
-					desc = "NTE_ACCEPTANCE_MSV_ARMED_INSPECTION"
+					desc = "NTE_ACCEPTANCE_MNMS_ARMED_INSPECTION"
 					value = -25
 				}
 			}

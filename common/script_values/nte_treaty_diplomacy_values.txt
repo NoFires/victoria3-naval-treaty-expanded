@@ -38,25 +38,25 @@ nte_country_vote_weight = {
 	# 3-Mod Soft-Compat Synergy (Mare Nostrum): Sovereign sea-lane mandate adds conference clout,
 	# while aggressive Armed Inspection or overextension erodes diplomatic legitimacy.
 	if = {
-		limit = { has_global_variable = msv_active }
+		limit = { has_global_variable = mnms_active }
 		if = {
 			limit = {
-				has_variable = msv_effective_score
-				var:msv_effective_score >= 80
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 80
 			}
 			add = 35
 		}
 		else_if = {
 			limit = {
-				has_variable = msv_effective_score
-				var:msv_effective_score >= 40
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 40
 			}
 			add = 20
 		}
 		else_if = {
 			limit = {
-				has_variable = msv_effective_score
-				var:msv_effective_score >= 15
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 15
 			}
 			add = 10
 		}
@@ -64,12 +64,12 @@ nte_country_vote_weight = {
 			limit = {
 				OR = {
 					AND = {
-						has_variable = msv_posture
-						var:msv_posture = 3
+						has_variable = mnms_posture
+						var:mnms_posture = 3
 					}
 					AND = {
-						has_variable = msv_overextension
-						var:msv_overextension >= 2
+						has_variable = mnms_overextension
+						var:mnms_overextension >= 2
 					}
 				}
 			}

@@ -4,7 +4,8 @@
 nte_global_treaty_monthly_pulse = {
 	set_local_variable = { name = breach_count value = 0 }
 	set_local_variable = { name = qualitative_breach_count value = 0 }
-	set_local_variable = { name = msv_strain_count value = 0 }
+	set_local_variable = { name = mnms_strain_count value = 0 }
+	set_local_variable = { name = arms_race_strain_count value = 0 }
 	set_local_variable = { name = member_count value = 0 }
 	set_local_variable = { name = intra_treaty_war value = 0 }
 
@@ -38,31 +39,40 @@ nte_global_treaty_monthly_pulse = {
 
 		# 3-Mod Soft-Compat Synergy (Mare Nostrum): track Maritime Monopoly Abuse & Naval Holiday claims
 		if = {
-			limit = { has_global_variable = msv_active }
+			limit = { has_global_variable = mnms_active }
 			if = {
 				limit = {
 					OR = {
 						AND = {
-							has_variable = msv_posture
-							var:msv_posture = 3
+							has_variable = mnms_posture
+							var:mnms_posture = 3
 						}
 						AND = {
-							has_variable = msv_overextension
-							var:msv_overextension >= 2
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
 						}
 					}
 				}
-				change_local_variable = { name = msv_strain_count add = 1 }
+				change_local_variable = { name = mnms_strain_count add = 1 }
 			}
 			if = {
-				limit = { has_variable = msv_holiday_claim_breach }
-				remove_variable = msv_holiday_claim_breach
+				limit = { has_variable = mnms_holiday_claim_breach }
+				remove_variable = mnms_holiday_claim_breach
 				if = {
 					limit = { has_global_variable = gnl_treaty_stability }
 					change_global_variable = { name = gnl_treaty_stability add = -3 }
 				}
-				change_local_variable = { name = msv_strain_count add = 1 }
+				change_local_variable = { name = mnms_strain_count add = 1 }
 			}
+		}
+
+		# 3-Mod Soft-Compat Synergy (Iron & Steam): active Escalator-era Naval Arms Race strains global concord
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				has_variable = naval_arms_race_rival
+			}
+			change_local_variable = { name = arms_race_strain_count add = 1 }
 		}
 
 		# Qualitative super-heavy & Treaty Cruiser breach check (unified thresholds, excludes pocket battleships)
@@ -147,8 +157,8 @@ nte_global_treaty_monthly_pulse = {
 			limit = { has_variable = nte_tonnage_falsification_active }
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_under_naval_shadowing
+					has_global_variable = mnms_active
+					has_variable = mnms_under_naval_shadowing
 				}
 				random = {
 					chance = 16
@@ -157,14 +167,14 @@ nte_global_treaty_monthly_pulse = {
 					save_scope_as = nte_cheater
 					if = {
 						limit = {
-							has_variable = msv_last_fonop_rival
-							var:msv_last_fonop_rival ?= {
+							has_variable = mnms_last_fonop_rival
+							var:mnms_last_fonop_rival ?= {
 								is_country_alive = yes
 								has_variable = gnl_participating_country
 								NOT = { this = scope:nte_cheater }
 							}
 						}
-						var:msv_last_fonop_rival = {
+						var:mnms_last_fonop_rival = {
 							save_scope_as = nte_discoverer
 							trigger_event = { id = nte_global.11 days = 1 }
 						}
@@ -498,8 +508,12 @@ nte_global_treaty_monthly_pulse = {
 				multiply = 2
 			}
 			subtract = {
-				value = local_var:msv_strain_count
+				value = local_var:mnms_strain_count
 				multiply = 2
+			}
+			subtract = {
+				value = local_var:arms_race_strain_count
+				max = 2
 			}
 			if = {
 				limit = { has_global_variable = gnl_escalator_threat_active }

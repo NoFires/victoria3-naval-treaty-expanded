@@ -51,8 +51,8 @@ INJECT:ai_strategy_default = {
 			# 3-Mod Synergy (Mare Nostrum): Defend contested sovereign sea lanes if within treaty allowance
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_fonop_alert_flag
+					has_global_variable = mnms_active
+					has_variable = mnms_fonop_alert_flag
 					NOR = {
 						has_variable = nte_global_over_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
@@ -175,9 +175,9 @@ INJECT:ai_strategy_default = {
 			# 3-Mod Synergy (Mare Nostrum): Blue-water sea powers avoid building 0-sovereignty coastal monitors
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 2
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 2
 				}
 				subtract = 10
 				min = 0
@@ -215,9 +215,9 @@ INJECT:ai_strategy_default = {
 			# Maritime Sovereignty 3-Mod Synergy: Cruisers deliver peak blue-water sea control per treaty ton
 			if = {
 				limit = {
-					has_global_variable = msv_active
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 1
+					has_global_variable = mnms_active
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 1
 				}
 				add = 8
 				if = {

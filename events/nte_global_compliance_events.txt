@@ -38,9 +38,9 @@ nte_global.5 = {
 			}
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_overextension
-					var:msv_overextension >= 1
+					has_global_variable = mnms_active
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 1
 				}
 				add = 20
 			}
@@ -66,8 +66,8 @@ nte_global.5 = {
 			}
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_fonop_alert_flag
+					has_global_variable = mnms_active
+					has_variable = mnms_fonop_alert_flag
 				}
 				add = 25
 			}
@@ -310,8 +310,8 @@ nte_global.8 = {
 					OR = {
 						has_variable = naval_arms_race_rival
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_fonop_alert_flag
+							has_global_variable = mnms_active
+							has_variable = mnms_fonop_alert_flag
 						}
 					}
 				}

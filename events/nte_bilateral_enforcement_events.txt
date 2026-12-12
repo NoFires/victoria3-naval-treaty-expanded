@@ -61,10 +61,10 @@ nte_bilateral.1 = {
 			base = 80
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
+					has_global_variable = mnms_active
 					scope:nte_breaker = {
-						has_variable = msv_posture
-						var:msv_posture = 3
+						has_variable = mnms_posture
+						var:mnms_posture = 3
 					}
 				}
 				add = 20
@@ -213,8 +213,8 @@ nte_bilateral.3 = {
 			}
 			modifier = {
 				trigger = {
-					has_global_variable = msv_active
-					has_variable = msv_fonop_alert_flag
+					has_global_variable = mnms_active
+					has_variable = mnms_fonop_alert_flag
 				}
 				add = 20
 			}

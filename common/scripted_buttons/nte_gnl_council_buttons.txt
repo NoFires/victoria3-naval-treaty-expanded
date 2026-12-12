@@ -76,9 +76,9 @@ nte_btn_propose_revision_vote = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 4
+				has_global_variable = mnms_active
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 4
 				has_variable = nte_global_near_limit_flag
 			}
 			add = 8
@@ -159,10 +159,10 @@ nte_btn_propose_charter_reapportionment = {
 						global_var:gnl_rank1_country = { infamy >= 25 }
 					}
 					AND = {
-						has_global_variable = msv_active
+						has_global_variable = mnms_active
 						global_var:gnl_rank1_country = {
-							has_variable = msv_overextension
-							var:msv_overextension >= 2
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
 						}
 					}
 				}
@@ -201,9 +201,9 @@ nte_btn_propose_isolation_sanction = {
 			}
 		}
 		trigger_if = {
-			limit = { has_global_variable = msv_active }
+			limit = { has_global_variable = mnms_active }
 			custom_tooltip = {
-				text = nte_btn_need_breaching_member_msv_tt
+				text = nte_btn_need_breaching_member_mnms_tt
 				any_country = {
 					has_variable = gnl_participating_country
 					NOT = { this = root }
@@ -215,10 +215,10 @@ nte_btn_propose_isolation_sanction = {
 						has_modifier = global_naval_limitation_union_penalty
 						infamy >= 50
 						AND = {
-							has_variable = msv_posture
-							var:msv_posture = 3
-							has_variable = msv_overextension
-							var:msv_overextension >= 2
+							has_variable = mnms_posture
+							var:mnms_posture = 3
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
 						}
 					}
 				}
@@ -258,11 +258,11 @@ nte_btn_propose_isolation_sanction = {
 						has_modifier = global_naval_limitation_union_penalty
 						infamy >= 50
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_posture
-							var:msv_posture = 3
-							has_variable = msv_overextension
-							var:msv_overextension >= 2
+							has_global_variable = mnms_active
+							has_variable = mnms_posture
+							var:mnms_posture = 3
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
 						}
 					}
 				}
@@ -315,11 +315,11 @@ nte_btn_propose_isolation_sanction = {
 						has_modifier = global_naval_limitation_union_penalty
 						infamy >= 50
 						AND = {
-							has_global_variable = msv_active
-							has_variable = msv_posture
-							var:msv_posture = 3
-							has_variable = msv_overextension
-							var:msv_overextension >= 2
+							has_global_variable = mnms_active
+							has_variable = mnms_posture
+							var:mnms_posture = 3
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
 						}
 					}
 					OR = {
@@ -365,8 +365,8 @@ nte_btn_propose_naval_holiday = {
 	effect = {
 		custom_tooltip = nte_btn_propose_naval_holiday_effect_tt
 		if = {
-			limit = { has_global_variable = msv_active }
-			custom_tooltip = nte_btn_propose_naval_holiday_msv_tt
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = nte_btn_propose_naval_holiday_mnms_tt
 		}
 		hidden_effect = {
 			set_global_variable = { name = gnl_naval_holiday_active months = 36 }
@@ -394,9 +394,9 @@ nte_btn_propose_naval_holiday = {
 		}
 		if = {
 			limit = {
-				has_global_variable = msv_active
-				has_variable = msv_overextension
-				var:msv_overextension >= 1
+				has_global_variable = mnms_active
+				has_variable = mnms_overextension
+				var:mnms_overextension >= 1
 			}
 			add = 12
 		}
@@ -451,12 +451,12 @@ nte_btn_invoke_escalator_clause = {
 					has_variable = nte_global_over_limit_flag
 					is_at_war = yes
 					AND = {
-						has_global_variable = msv_active
+						has_global_variable = mnms_active
 						OR = {
-							has_variable = msv_fonop_alert_flag
+							has_variable = mnms_fonop_alert_flag
 							AND = {
-								has_variable = msv_contested_count
-								var:msv_contested_count >= 2
+								has_variable = mnms_contested_count
+								var:mnms_contested_count >= 2
 							}
 						}
 					}
