@@ -588,6 +588,27 @@ nte_hall_ai_decide_single = {
 						add = 20
 					}
 					if = {
+						limit = { has_global_variable = msv_active exists = scope:nte_cand1 scope:nte_cand1 = { has_variable = msv_owned_zone_count var:msv_owned_zone_count >= 3 } }
+						add = 25
+					}
+					if = {
+						limit = { has_global_variable = naval_overhaul_active exists = scope:nte_cand1 scope:nte_cand1 = { has_variable = overhaul_arms_race_victor_flag } }
+						add = 15
+					}
+					if = {
+						limit = {
+							has_global_variable = msv_active
+							exists = scope:nte_cand1
+							NOT = { scope:nte_cand1 ?= this }
+							NOR = {
+								has_treaty_alliance_with = { TARGET = scope:nte_cand1 }
+								has_treaty_defensive_pact_with = { TARGET = scope:nte_cand1 }
+							}
+							scope:nte_cand1 = { has_variable = msv_posture var:msv_posture = 3 has_variable = msv_overextension var:msv_overextension >= 2 }
+						}
+						multiply = 0.45
+					}
+					if = {
 						limit = {
 							exists = scope:nte_cand1
 							OR = {
@@ -624,6 +645,27 @@ nte_hall_ai_decide_single = {
 					if = {
 						limit = { exists = scope:nte_cand2 scope:nte_cand2 = { has_variable = nte_conf_founder } }
 						add = 20
+					}
+					if = {
+						limit = { has_global_variable = msv_active exists = scope:nte_cand2 scope:nte_cand2 = { has_variable = msv_owned_zone_count var:msv_owned_zone_count >= 3 } }
+						add = 25
+					}
+					if = {
+						limit = { has_global_variable = naval_overhaul_active exists = scope:nte_cand2 scope:nte_cand2 = { has_variable = overhaul_arms_race_victor_flag } }
+						add = 15
+					}
+					if = {
+						limit = {
+							has_global_variable = msv_active
+							exists = scope:nte_cand2
+							NOT = { scope:nte_cand2 ?= this }
+							NOR = {
+								has_treaty_alliance_with = { TARGET = scope:nte_cand2 }
+								has_treaty_defensive_pact_with = { TARGET = scope:nte_cand2 }
+							}
+							scope:nte_cand2 = { has_variable = msv_posture var:msv_posture = 3 has_variable = msv_overextension var:msv_overextension >= 2 }
+						}
+						multiply = 0.45
 					}
 					if = {
 						limit = {
@@ -664,6 +706,27 @@ nte_hall_ai_decide_single = {
 						add = 20
 					}
 					if = {
+						limit = { has_global_variable = msv_active exists = scope:nte_cand3 scope:nte_cand3 = { has_variable = msv_owned_zone_count var:msv_owned_zone_count >= 3 } }
+						add = 25
+					}
+					if = {
+						limit = { has_global_variable = naval_overhaul_active exists = scope:nte_cand3 scope:nte_cand3 = { has_variable = overhaul_arms_race_victor_flag } }
+						add = 15
+					}
+					if = {
+						limit = {
+							has_global_variable = msv_active
+							exists = scope:nte_cand3
+							NOT = { scope:nte_cand3 ?= this }
+							NOR = {
+								has_treaty_alliance_with = { TARGET = scope:nte_cand3 }
+								has_treaty_defensive_pact_with = { TARGET = scope:nte_cand3 }
+							}
+							scope:nte_cand3 = { has_variable = msv_posture var:msv_posture = 3 has_variable = msv_overextension var:msv_overextension >= 2 }
+						}
+						multiply = 0.45
+					}
+					if = {
 						limit = {
 							exists = scope:nte_cand3
 							OR = {
@@ -698,6 +761,27 @@ nte_hall_ai_decide_single = {
 					if = {
 						limit = { exists = scope:nte_cand4 scope:nte_cand4 = { has_variable = nte_conf_founder } }
 						add = 18
+					}
+					if = {
+						limit = { has_global_variable = msv_active exists = scope:nte_cand4 scope:nte_cand4 = { has_variable = msv_owned_zone_count var:msv_owned_zone_count >= 3 } }
+						add = 25
+					}
+					if = {
+						limit = { has_global_variable = naval_overhaul_active exists = scope:nte_cand4 scope:nte_cand4 = { has_variable = overhaul_arms_race_victor_flag } }
+						add = 15
+					}
+					if = {
+						limit = {
+							has_global_variable = msv_active
+							exists = scope:nte_cand4
+							NOT = { scope:nte_cand4 ?= this }
+							NOR = {
+								has_treaty_alliance_with = { TARGET = scope:nte_cand4 }
+								has_treaty_defensive_pact_with = { TARGET = scope:nte_cand4 }
+							}
+							scope:nte_cand4 = { has_variable = msv_posture var:msv_posture = 3 has_variable = msv_overextension var:msv_overextension >= 2 }
+						}
+						multiply = 0.45
 					}
 					if = {
 						limit = { exists = scope:nte_cand4 scope:nte_cand4 = { has_law_or_variant = law_type:law_diplomatic_navy } }
@@ -790,6 +874,25 @@ nte_hall_ai_decide_single = {
 					if = {
 						limit = { scope:nte_fw_cand1 ?= this has_global_variable = gnl_prep_cand1_hegemon }
 						add = 70
+					}
+					if = {
+						limit = {
+							scope:nte_fw_cand1 ?= this
+							OR = {
+								AND = { has_global_variable = msv_active has_variable = msv_owned_zone_count var:msv_owned_zone_count >= 4 }
+								AND = { has_global_variable = naval_overhaul_active has_variable = overhaul_arms_race_victor_flag }
+							}
+						}
+						add = 45
+					}
+					if = {
+						limit = {
+							exists = scope:nte_fw_cand1
+							NOT = { scope:nte_fw_cand1 = this }
+							has_global_variable = msv_active
+							has_variable = msv_fonop_alert_flag
+						}
+						multiply = 0.35
 					}
 					if = {
 						limit = {
@@ -897,6 +1000,20 @@ nte_hall_ai_decide_single = {
 							}
 						}
 						add = 45
+					}
+					if = {
+						limit = {
+							exists = scope:nte_fw_cand1
+							NOT = { scope:nte_fw_cand1 = this }
+							has_global_variable = msv_active
+							scope:nte_fw_cand1 = {
+								OR = {
+									AND = { has_variable = msv_posture var:msv_posture = 3 }
+									AND = { has_variable = msv_overextension var:msv_overextension >= 2 }
+								}
+							}
+						}
+						add = 35
 					}
 					if = {
 						limit = {
@@ -1107,6 +1224,19 @@ nte_hall_ai_decide_single = {
 							}
 						}
 						add = 55
+					}
+					if = {
+						limit = {
+							exists = scope:nte_neg_cand1
+							has_global_variable = msv_active
+							scope:nte_neg_cand1 = {
+								has_variable = msv_posture
+								var:msv_posture = 3
+								has_variable = msv_overextension
+								var:msv_overextension >= 2
+							}
+						}
+						add = 40
 					}
 					if = {
 						limit = {
@@ -1441,6 +1571,10 @@ nte_hall_ai_decide_single = {
 						add = 20
 					}
 					if = {
+						limit = { has_global_variable = msv_active has_variable = msv_overextension var:msv_overextension >= 2 }
+						add = 20
+					}
+					if = {
 						limit = { has_law_or_variant = law_type:law_professional_navy }
 						add = -5
 					}
@@ -1464,6 +1598,15 @@ nte_hall_ai_decide_single = {
 						add = 20
 					}
 					if = {
+						limit = {
+							OR = {
+								AND = { has_global_variable = msv_active has_variable = msv_owned_zone_count var:msv_owned_zone_count >= 3 has_variable = msv_contested_count var:msv_contested_count >= 1 }
+								AND = { has_global_variable = naval_overhaul_active has_variable = overhaul_arms_race_victor_flag }
+							}
+						}
+						add = 20
+					}
+					if = {
 						limit = { gold_reserves > 0 net_fixed_income > 0 }
 						add = 10
 					}
@@ -1475,6 +1618,10 @@ nte_hall_ai_decide_single = {
 					if = {
 						limit = { has_variable = nte_quota_usage_pct var:nte_quota_usage_pct > 100 }
 						add = 50
+					}
+					if = {
+						limit = { has_global_variable = msv_active has_variable = msv_fonop_alert_flag has_variable = msv_contested_count var:msv_contested_count >= 2 }
+						add = 30
 					}
 				}
 				nte_hall_cast_vote_5 = yes
@@ -1500,6 +1647,28 @@ nte_hall_ai_decide_single = {
 						if = {
 							limit = { exists = scope:nte_iso_target any_rival_country = { this = scope:nte_iso_target } }
 							add = 40
+						}
+						if = {
+							limit = {
+								exists = scope:nte_iso_target
+								has_global_variable = msv_active
+								scope:nte_iso_target = {
+									has_variable = msv_posture
+									var:msv_posture = 3
+									has_variable = msv_overextension
+									var:msv_overextension >= 2
+								}
+							}
+							add = 45
+						}
+						if = {
+							limit = {
+								exists = scope:nte_iso_target
+								has_global_variable = msv_active
+								has_variable = msv_last_fonop_rival
+								var:msv_last_fonop_rival ?= scope:nte_iso_target
+							}
+							add = 35
 						}
 						if = {
 							limit = {
@@ -1570,6 +1739,15 @@ nte_hall_ai_decide_single = {
 						limit = { has_law_or_variant = law_type:law_professional_navy }
 						add = 20
 					}
+					if = {
+						limit = {
+							OR = {
+								AND = { has_global_variable = msv_active has_variable = msv_fonop_alert_flag }
+								has_variable = naval_arms_race_rival
+							}
+						}
+						add = 25
+					}
 				}
 				nte_hall_cast_vote_2 = yes
 			}
@@ -1615,6 +1793,15 @@ nte_hall_ai_decide_single = {
 					if = {
 						limit = { has_variable = nte_global_over_limit_flag }
 						add = 40
+					}
+					if = {
+						limit = {
+							OR = {
+								AND = { has_global_variable = msv_active has_variable = msv_contested_count var:msv_contested_count >= 2 }
+								AND = { has_global_variable = naval_overhaul_active has_variable = overhaul_arms_race_victor_flag }
+							}
+						}
+						add = 25
 					}
 				}
 				nte_hall_cast_vote_2 = yes
