@@ -77,6 +77,7 @@ nte_gnl_fleet_compliance = {
 	scripted_button = nte_btn_recommission_fleet
 	scripted_button = nte_btn_scrap_obsolete_hulls
 	scripted_button = nte_btn_falsify_tonnage
+	scripted_button = nte_btn_petition_lift_isolation
 
 	widget = {
 		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"

@@ -339,6 +339,83 @@ nte_btn_submarine_protocol = {
 	}
 }
 
+nte_btn_petition_lift_isolation = {
+	name = "nte_btn_petition_lift_isolation_name"
+	desc = "nte_btn_petition_lift_isolation_desc"
+	icon = "gfx/interface/icons/diplomatic_action_icons/nte_action_sanction_gavel.png"
+
+	visible = {
+		has_modifier = nte_isolated_sanction_modifier
+	}
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+			has_modifier = nte_isolated_sanction_modifier
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = nte_btn_iso_min_term_tt
+			NOT = { has_variable = nte_iso_min_term_lock }
+		}
+		custom_tooltip = {
+			text = nte_btn_iso_fleet_compliant_tt
+			NOT = { has_variable = nte_global_over_limit_flag }
+			NOT = { has_variable = nte_qualitative_breach_flag }
+		}
+		custom_tooltip = {
+			text = nte_btn_not_falsifying_tt
+			NOT = { has_variable = nte_tonnage_falsification_active }
+		}
+	}
+
+	effect = {
+		remove_modifier = nte_isolated_sanction_modifier
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		add_modifier = { name = nte_bilateral_pressure_cost_modifier years = 1 }
+		custom_tooltip = nte_btn_petition_lift_isolation_effect_tt
+		hidden_effect = {
+			remove_variable = nte_isolated_sanction_flag
+			remove_variable = nte_iso_min_term_lock
+			save_scope_as = nte_penitent
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = gnl_participating_country
+					NOT = { this = scope:nte_penitent }
+				}
+				change_relations = { country = scope:nte_penitent value = 15 }
+				if = {
+					limit = { has_diplomatic_pact = { who = scope:nte_penitent type = embargo } }
+					remove_diplomatic_pact = { country = scope:nte_penitent type = embargo }
+				}
+			}
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = 4 }
+				nte_sync_global_stability_bars = yes
+			}
+			nte_update_country_tonnage_vars = yes
+		}
+	}
+
+	ai_chance = {
+		value = 35
+		if = {
+			limit = { scaled_debt >= 0.15 }
+			add = 30
+		}
+		if = {
+			limit = {
+				has_global_variable = mnms_active
+				has_variable = mnms_overextension
+				var:mnms_overextension >= 1
+			}
+			add = 25
+		}
+	}
+}
+
 nte_btn_naval_intelligence_exchange = {
 	name = "nte_btn_naval_intelligence_exchange_name"
 	desc = "nte_btn_naval_intelligence_exchange_desc"

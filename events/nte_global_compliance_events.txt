@@ -334,7 +334,7 @@ nte_global.9 = {
 	flavor = nte_global.9.f
 
 	event_image = {
-		video = "unspecific_naval_battle"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

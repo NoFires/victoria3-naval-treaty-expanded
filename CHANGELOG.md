@@ -2,6 +2,21 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.5] - 2026-12-12
+
+### Added
+- Complete Naval Treaty Sanctions & Enforcement Overhaul: added two direct map-level Diplomatic Actions (right-click any violating country -> Move for Naval Treaty Sanctions and Launch Punitive Naval Enforcement with 0 Infamy and bespoke diplomatic icons), top-bar red alerts for both multilateral and bilateral treaty violators, crimson compliance tags ([Isolated]/[Breach]/[Over-Limit]/[Sanctionable]) right on the Signatory Tonnage Roll, a sanction guidance banner on the main treaty overview, tooltip action prompts, and an active Deliver Breach Ultimatum directive in the Bilateral Oversight journal.
+- Added Submit to Inspectorate & Lift Isolation in Fleet Compliance so isolated powers that endure 12 months of sanctions and genuinely disarm below their punished -25% ceiling can publicly atone to end sanctions and fellow signatories' embargoes early (+4 treaty stability).
+- Added a pressure-gated top-bar alert for Escalator Safeguard availability, full 3-mod soft-compatibility synergy with Mare Nostrum: Maritime Sovereignty and Iron & Steam: Naval Overhaul (maritime mandate voting clout, Escalator arms-race stability strain, arms-race victory/defeat treaty acceptance factors, and punitive enforcement victory stability closure), and 100% bespoke Victorian oil painting art across every event and office banner.
+
+### Changed
+- Strengthened multilateral isolation, multilateral breach, and bilateral breach sanctions with real bite: lowered Council isolation threshold from 75% to 60%, made all backing signatories impose real Victoria 3 trade embargoes upon passage (and on bilateral defiance), added +10 Infamy and Conference Chair removal, and added loan interest, trade advantage, shipyard/naval administration throughput, fleet supply/readiness, diplomatic reputation, and prestige penalties.
+- Broadened sanction eligibility to cover immediate over-limit fleets, qualitative super-heavy breaches, exposed falsification, extreme infamy, and severely overextended Armed Maritime Inspection, with direct enforcement support in 2-power treaties and smarter AI voting across all 6 Conference Hall ballot types.
+
+### Fixed
+- Fixed a critical bug in treaty ratification where global revision, isolation sanction, and Naval Holiday cooldowns were initialized as permanent numeric values instead of expiring month timers, and added automatic one-time save-game self-healing so ongoing campaigns unlock Council motions on the next monthly tick.
+- Fixed bilateral wartime auto-recommission leaving the mothballed fleet flag set, aligned shadowed bilateral falsification exposure with Mare Nostrum patrols, and safeguarded treaty exit cleanup for submarine protocol, isolation, and arms-race flags.
+
 ## [v0.2.4] - 2026-12-06
 
 ### Fixed

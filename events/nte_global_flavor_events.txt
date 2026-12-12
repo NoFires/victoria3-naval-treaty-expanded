@@ -129,7 +129,7 @@ nte_global.12 = {
 	flavor = nte_global.12.f
 
 	event_image = {
-		video = "unspecific_factory_closed"
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

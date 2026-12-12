@@ -359,6 +359,7 @@ nte_punitive_disarmament_enforced = {
 				remove_variable = nte_punitive_enforcer
 				if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
 				if = { limit = { has_variable = nte_isolated_sanction_flag } remove_variable = nte_isolated_sanction_flag }
+				if = { limit = { has_variable = nte_iso_min_term_lock } remove_variable = nte_iso_min_term_lock }
 			}
 			scope:actor = {
 				set_variable = { name = nte_bilateral_enforced_by_war months = 4 }

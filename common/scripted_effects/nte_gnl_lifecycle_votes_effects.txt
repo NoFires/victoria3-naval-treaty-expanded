@@ -402,6 +402,7 @@ nte_resolve_isolation_vote = {
 				save_scope_as = nte_embargo_target
 				add_modifier = { name = nte_isolated_sanction_modifier years = 3 }
 				set_variable = { name = nte_isolated_sanction_flag years = 3 }
+				set_variable = { name = nte_iso_min_term_lock months = 12 }
 				change_infamy = 10
 				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
 				if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
