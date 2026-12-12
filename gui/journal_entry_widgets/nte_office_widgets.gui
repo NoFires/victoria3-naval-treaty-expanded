@@ -343,7 +343,7 @@ flowcontainer = {
 nte_office_banner = {
 	name = "widget_nte_office_council_banner"
 	blockoverride "banner_texture" {
-		texture = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 	blockoverride "banner_flag_datacontext" {
 		datacontext = "[GetGlobalVariable('global_gnl_chair_country').GetCountry]"
@@ -359,7 +359,7 @@ nte_office_banner = {
 nte_office_banner = {
 	name = "widget_nte_office_compliance_banner"
 	blockoverride "banner_texture" {
-		texture = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 	blockoverride "banner_flag_datacontext" {
 		datacontext = "[JournalEntry.GetCountry]"
@@ -375,7 +375,7 @@ nte_office_banner = {
 nte_office_banner = {
 	name = "widget_nte_office_diplomacy_banner"
 	blockoverride "banner_texture" {
-		texture = "gfx/interface/illustrations/journal/je_group_illu_great_game.dds"
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
 	}
 	blockoverride "banner_flag_datacontext" {
 		datacontext = "[JournalEntry.GetCountry]"

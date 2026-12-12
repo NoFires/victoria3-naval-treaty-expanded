@@ -55,6 +55,7 @@
  nte_btn_invoke_escalator_clause_effect_tt: "Raises our legal tonnage ceiling by #g +20%#! for #v 3 years#! to answer outside naval expansion."
  nte_btn_peaceful_withdrawal_effect_tt: "Ends our obligations under the active multilateral naval treaty; transfers the Chair if held and may summon an emergency crisis council if top-tier."
  nte_btn_propose_naval_holiday_effect_tt: "Invites all treaty signatories to observe a #b 3-year Capital Naval Holiday#! (5-year interval before reuse)."
+ nte_btn_propose_naval_holiday_msv_tt: "While the Naval Holiday is in force, asserting new maritime sovereignty claims incurs #n double infamy#! and diplomatic censure at the Treaty Council."
  nte_btn_mothball_effect_tt: "Mothballs reserve squadrons and recounts #b counted treaty tonnage#! (#g -18%#!); requires #v 12 months#! in peace before lifting, or unlocks immediately at war."
  nte_btn_recommission_effect_tt: "Ends harbour lay-up immediately and restores full readiness and #b counted treaty tonnage#! (12-month peacetime / 6-month wartime turnaround before re-mothballing)."
  nte_btn_intel_exchange_effect_tt: "Refreshes public dockyard returns across all signatories, improves stability (#g +1#!), and risks exposing covert cheats (2-year interval before reuse)."

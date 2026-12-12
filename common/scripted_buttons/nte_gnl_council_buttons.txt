@@ -329,6 +329,10 @@ nte_btn_propose_naval_holiday = {
 
 	effect = {
 		custom_tooltip = nte_btn_propose_naval_holiday_effect_tt
+		if = {
+			limit = { has_global_variable = msv_active }
+			custom_tooltip = nte_btn_propose_naval_holiday_msv_tt
+		}
 		hidden_effect = {
 			set_global_variable = { name = gnl_naval_holiday_active months = 36 }
 			set_global_variable = { name = gnl_holiday_cooldown months = 60 }
@@ -352,6 +356,14 @@ nte_btn_propose_naval_holiday = {
 		if = {
 			limit = { has_law_or_variant = law_type:law_merchant_navy }
 			add = 10
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_overextension
+				var:msv_overextension >= 1
+			}
+			add = 12
 		}
 		if = {
 			limit = { has_law_or_variant = law_type:law_professional_navy }

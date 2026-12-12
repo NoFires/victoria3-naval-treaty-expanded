@@ -55,6 +55,7 @@
  nte_btn_invoke_escalator_clause_effect_tt: "依法启动三年期安全升级扩建额，我国法定吨位上限临时放宽 #g +20%#!。"
  nte_btn_peaceful_withdrawal_effect_tt: "正式解除我国于[GetGlobalVariable('global_gnl_chair_country').GetCountry.GetCustom('nte_treaty_name')]中之全部义务；若我国主议条约或居前列席次，将引发紧急善后危机会议。"
  nte_btn_propose_naval_holiday_effect_tt: "向诸缔约国发出#b 三年主力舰海军假日#!照会（五年内不可重倡）。"
+ nte_btn_propose_naval_holiday_msv_tt: "海军假日生效期间，任何国家宣示新海域主权都将招致#n 双倍恶名#!并引发海约理事会谴责。"
  nte_btn_mothball_effect_tt: "即刻封存港口预备舰队并重核#b 公约有效吨位#!（减计 #g 18%#!；和平时期须满 #v 一年#! 方可解除，开战时可立即复航）。"
  nte_btn_recommission_effect_tt: "即刻解除港口舰队封存、恢复全部战备与#b 核定有效吨位#!（和平时期一年内、战时半年内不可再度封存）。"
  nte_btn_intel_exchange_effect_tt: "核正各缔约国船坞公开名册，微增公约互信（#g +1 稳固度#!）并可能当场揭破暗箱瞒报（两年内不可重复）。"
