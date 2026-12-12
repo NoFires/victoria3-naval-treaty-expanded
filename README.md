@@ -1,72 +1,61 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Naval Treaty Expanded `[Early Demo v0.2.5]`
+# Naval Treaty Expanded `[v0.2.5 Demo]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3838936983-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
-[![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
+[![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info--source)
 
-> **⚠️ Early Demo (`v0.2.5`):** Active playable demo. Real tonnage, live International Naval Conference Hall, map-level treaty sanctions with real embargoes & 0-infamy punitive plays, war-enforceable bilateral disarmament, 100% bespoke Victorian art, and 3-mod soft synergy are live. Feedback and PRs welcome!
+> **Early Demo (`v0.2.5`):** Active playable demo. Real ship displacement, the live International Naval Conference Hall, map-level sanctions with real trade embargoes, war-enforceable bilateral disarmament, bespoke Victorian artwork, and 3-mod synergy are live and verified. Bug reports, balance feedback, and PRs are always welcome!
 
-**Naval Treaty Expanded** adds Washington/London-style naval arms limitation and maritime diplomacy for **Victoria 3 (`1.15.*`)**, with a real tonnage engine, locked-tier multilateral treaties with real sanctions, and coercive bilateral disarmament.
-
-**Load Order:** After framework mods (e.g. Community Mod Framework) and before total conversions. Compatible with **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** in any order.
+Once ironclads and dreadnoughts arrive, naval arms races in Victoria 3 tend to spiral out of control with no real diplomatic way to cap rival fleets. **Naval Treaty Expanded** brings Washington- and London-style naval limitation to the game: measure fleets by real ship tonnage instead of flat ship counts, bring great powers to the conference table, punish cheaters with collective trade embargoes and 0-infamy enforcement wars, or force bilateral disarmament after a victory.
 
 ---
 
-## Open-Source Collaboration
+## What It Adds
 
-Open source on GitHub—contributions on balance, 1836–1936 observer runs, UI/events, localization, and compatibility patches are welcome:
+### 1. Real Ship Tonnage & Qualitative Limits
+- Calculates every ship's treaty tonnage from hull class, `HP`, armor belt, and armament/yard build cost, paired with main-gun caliber limits.
+- Capital ships and cruisers count toward quotas; destroyers, torpedo boats, submarines, supply ships, and troopships are exempt.
+- Hover any ship, template, ledger row, or signatory rank to inspect a live single-ship displacement card and a grouped fleet roster with quota progress bars.
+- Navy laws shape treaty politics: **`Jeune École`** gives compliant cruisers a `0.72x` tonnage discount, while **`Diplomatic Navy`** adds `+15%` council voting weight.
 
-- **GitHub**: <https://github.com/NoFires/victoria3-naval-treaty-expanded>
+### 2. Multi-Round Naval Conferences & Dynamic Treaties
+- After unlocking `Ironclad`, coastal Great and Major Powers (`>= 10` ships and `>= 20` tonnage) can summon a naval conference across a linked 4-entry journal (**Overview**, **Treaty Council**, **Fleet Compliance**, **Naval Diplomacy**).
+- Delegates meet inside the pinned **International Naval Conference Hall** to cast live votes, elect a Chair by effective tonnage, pick a historical signing venue (London, The Hague, Geneva, or major ports), and either fast-track standard formulas (unipolar, two-power, tripartite) or bargain tonnage yardsticks and seat ratios clause by clause. If the leading signatory walks out, an emergency crisis council convenes.
+- Wartime signatories are exempt from breach escalation with a 6-month postwar grace period, and upholding the accord for 15 years reaches a peaceful conclusion.
 
----
+### 3. Sanctions With Real Teeth & Treaty Maneuvers
+- **Map-Level Sanctions & Real Embargoes:** Propose `-15%` to `+15%` cap revisions, or right-click any violating signatory on the map (**Diplomacy -> Move for Naval Treaty Sanctions**, backed by top-bar alerts and red `[Over-Limit]/[Breach]/[Isolated]` roster badges). A **60%+** majority (or direct action in 2-power treaties) strips the Chair, adds `+10` Infamy, cuts caps `-25%`, triggers **real Victoria 3 trade embargoes** from backing powers, hits credit/shipyards/fleet supply, and unlocks **0-Infamy Punitive Naval Enforcement** plays.
+- **Compliance Way Out:** Isolated powers that disarm below their punished cap and stay compliant for 12 months can formally submit to lift isolation and embargoes early.
+- **Escalator Clause, Naval Holidays, Mothballing & Cheating:** Trigger the `+20%` Escalator Clause if a non-signatory GP builds past limits; call a 3-year Naval Holiday, mothball peacetime reserves (`-18%` tonnage, `-20%` upkeep), scrap old battleships, sign the London Submarine Protocol, or secretly hide `12%` of your tonnage via Falsification (risking sanctions if exposed).
 
-## Compatibility
-
-Uses `INJECT:`, isolated namespaces (`nte_*` / `gnl_*`), and a 6-line `gui/custom_tooltip.gui` injection for displacement cards—never touching vanilla ship types or the Ship Designer UI.
-
-- **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** & **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** — Official companions with zero-dependency soft integration.
-- Compatible with most economy, politics, and UI mods.
-
----
-
-## Current Features (`v0.2.5 Demo`)
-
-### Real Tonnage, Qualitative Redlines & Fleet Roster
-- Computes **real treaty tonnage** from hull class, `HP`, armor belt, and armament/yard build cost (with main-gun caliber advisories), replacing abstract ship counts.
-- Capital ships and Cruisers count toward quotas; Destroyers, Torpedo Boats, Submarines, Supply Ships, and Troopships are exempt.
-- Hover any ship, template, ledger row, or signatory rank for a live **single-ship displacement card** plus a hierarchical fleet roster with quota progress bars and qualitative limits.
-- Navy laws matter: **`Jeune École`** grants `0.72×` compliant cruiser tonnage; **`Diplomatic Navy`** adds `+15%` council voting weight.
-
-### Multilateral Naval Conference & Dynamic Treaties
-- Once `Ironclad` is unlocked, coastal Great/Major Powers (`>= 10` ships, `>= 20` tonnage) can summon a multi-round conference across a 4-entry linked Victorian journal (**Overview**, **Treaty Council**, **Fleet Compliance**, **Naval Diplomacy**).
-- Negotiate live inside the pinned **International Naval Conference Hall**: track stances and tallies, elect a Chair by effective tonnage, pick a historical venue (London, The Hague, Geneva, or port treaties), fast-track accords (unipolar, two-power, tripartite) or bargain yardstick and seat ratios clause by clause, and run crisis councils on walkouts.
-- Multi-factor AI acceptance (fleet ratio, fiscal strain/reserves, navy laws, strategy, trust), `1.15` map coloring, Sea Power Ladder, and **Treaty Stability** / **Quota Usage** bars.
-- Single-Chair deterministic settlement for MP sync; wartime breach exemption + 6-month postwar grace; 15-year peaceful conclusion.
-
-### Sanctions, Real Embargoes & Treaty Diplomacy
-- **Map Sanctions & Real Embargoes**: Propose `-15%` to `+15%` cap revisions, or right-click violating signatories on the map (**Diplomacy -> Move for Naval Treaty Sanctions**, also surfaced by top-bar alerts and crimson `[Over-Limit]/[Breach]/[Isolated]` badges). A **60%+** council majority (or direct action in 2-power treaties) strips the Chair, adds `+10` Infamy, cuts caps `-25%`, imposes **real Victoria 3 trade embargoes** from backing powers, penalizes credit/shipyards/fleet supply, and unlocks **0-Infamy Punitive Naval Enforcement** plays—while isolated states that disarm below their punished cap for 12 months can submit to lift isolation early.
-- **Escalator Clause**: After the 6-month grace, if a non-signatory GP exceeds `85%` of Seat 1 (`5.0`) or `100%` of Seat 2 (`3.0`), signatories can raise caps `+20%` and speed up capital construction.
-- **Naval Holiday, Mothballing & Scrapping**: Call a 3-year Naval Holiday, mothball peacetime reserves (`-18%` tonnage, `-20%` upkeep), or scrap old battleships for industrial conversion.
-- **Submarine Protocol & Falsification**: Sign the London Submarine Protocol for prestige and raiding curbs, or hide `12%` tonnage via Falsification—risking exposure and sanctions.
-
-### Bilateral Naval Limitation Treaty (War-Enforceable)
-- Unilateral disarmament pact with Enforcer and Restricted-party journals: defaults to a **`60%`** cap, with post-signing **`30% / 50% / 60% / 75%`** tiers.
-- Enforceable via **Diplomatic Play Wargoal** (`create_treaty`); auto-ends if enforcer and target go to war and pauses escalation during third-party wars.
-- Enforcers get a breach alert, **Deliver Breach Ultimatum**, and map-level **Launch Punitive Naval Enforcement**; restricted states get **Mothball Reserve Fleet**, **Covert Falsification**, and **Cap-Relief Petition**.
-
-### Synergy with Iron & Steam & Mare Nostrum
-- Built to pair with **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** in any order: raises super-capital ceilings, links Escalator races and maritime mandate clout into treaty votes, hammers isolated pariahs across sea sovereignty and oceanic hegemony, and illuminates custom Admiralty DLC medallions.
-- Real displacement makes 10-slot refits a genuine **quality vs. fleet tonnage** tradeoff, while treaty-exempt destroyers and submarines shine as asymmetric counters.
+### 4. Bilateral Naval Limitation Treaty (War-Enforceable)
+- Gives enforcers and restricted states dedicated journals: defaults to a **`60%`** cap, with post-signing **`30% / 50% / 60% / 75%`** tiers.
+- Enforceable as a **Diplomatic Play Wargoal**; auto-ends if enforcer and target go to war and pauses breach escalation during third-party wars.
+- Enforcers get breach alerts, **Deliver Breach Ultimatum**, and 0-infamy punitive enforcement; restricted states can mothball reserves, falsify displacement, or petition for cap relief.
 
 ---
 
-## Version Info
+## Companion Mod Synergy
 
-- **Current Version**: `v0.2.5` (Early Demo)
-- **Supported Languages**: English, 简体中文 (Full bilingual localization)
-- **Multiplayer**: Fully `multiplayer_synchronized = true`
-- **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)
-- **Steam Workshop**: <https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983>
-- **GitHub Repository**: <https://github.com/NoFires/victoria3-naval-treaty-expanded>
+Works completely standalone, and automatically integrates with our other two naval mods in any load order:
+
+- **With [Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174):** Real displacement makes 10-slot refits a genuine **ship quality vs. fleet tonnage** tradeoff, while treaty-exempt destroyers and submarines shine as asymmetric counters.
+- **With [Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281):** Sea powers bring extra voting clout to the conference table, Naval Holidays deter reckless high-seas claims, Council Isolation Sanctions hit pariahs' sea sovereignty and dues hard, and custom Admiralty medallions light up on the main menu.
+
+---
+
+## Compatibility & Load Order
+
+- Load after framework mods (such as Community Mod Framework) and before total conversions; compatible with **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** in any order.
+- Does not modify vanilla ship types or the Ship Designer UI (only appends a displacement breakdown to ship tooltips), so it works smoothly with most economy, politics, and UI mods.
+
+---
+
+## Version Info & Source
+
+- **Version:** `v0.2.5` for Victoria 3 **`1.15.*`** (tested on `1.15.3`)
+- **Languages & MP:** Full English & Simplified Chinese localization, multiplayer synchronized
+- **Steam Workshop:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983>
+- **GitHub:** <https://github.com/NoFires/victoria3-naval-treaty-expanded> (issues, balance feedback, and PRs welcome)
