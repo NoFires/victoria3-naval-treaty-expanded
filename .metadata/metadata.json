@@ -3,7 +3,7 @@
   "id" : "naval_treaty_expanded",
   "version" : "0.2.5",
   "supported_game_version" : "1.15.*",
-  "short_description" : "Washington- and London-style naval limitation treaties for Victoria 3: real ship tonnage, multi-round naval conferences, collective trade embargoes and 0-infamy enforcement wars, plus war-enforceable bilateral disarmament.",
+  "short_description" : "Adds real ship tonnage tracking, multilateral naval limitation treaties with sanctions and trade embargoes, and war-enforceable bilateral disarmament for Victoria 3 (1.15.*).",
   "tags" : [
     "Gameplay",
     "Military",
