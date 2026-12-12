@@ -10,7 +10,7 @@ nte_global.5 = {
 	flavor = nte_global.5.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -36,6 +36,14 @@ nte_global.5 = {
 				trigger = { scaled_debt > 0.1 }
 				add = 25
 			}
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_overextension
+					var:msv_overextension >= 1
+				}
+				add = 20
+			}
 		}
 	}
 
@@ -56,6 +64,13 @@ nte_global.5 = {
 				}
 				add = 30
 			}
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_fonop_alert_flag
+				}
+				add = 25
+			}
 		}
 	}
 }
@@ -69,7 +84,7 @@ nte_global.6 = {
 	flavor = nte_global.6.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -244,7 +259,7 @@ nte_global.8 = {
 	flavor = nte_global.8.f
 
 	event_image = {
-		video = "unspecific_naval_battle"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -289,6 +304,18 @@ nte_global.8 = {
 			modifier = {
 				trigger = { has_law_or_variant = law_type:law_professional_navy }
 				add = 45
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_variable = naval_arms_race_rival
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_fonop_alert_flag
+						}
+					}
+				}
+				add = 25
 			}
 			modifier = {
 				trigger = { scaled_debt > 0.20 }

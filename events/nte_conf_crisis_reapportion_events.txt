@@ -15,7 +15,7 @@ nte_conf.11 = {
 	flavor = nte_conf.11.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -47,7 +47,7 @@ nte_conf.13 = {
 	flavor = nte_conf.13.f
 
 	event_image = {
-		video = "unspecific_politicians_arguing"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

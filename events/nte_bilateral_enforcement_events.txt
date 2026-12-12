@@ -38,7 +38,7 @@ nte_bilateral.1 = {
 	flavor = nte_bilateral.1.f
 
 	event_image = {
-		video = "unspecific_military_parade"
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -57,7 +57,19 @@ nte_bilateral.1 = {
 		scope:nte_breaker = {
 			trigger_event = { id = nte_bilateral.2 days = 5 }
 		}
-		ai_chance = { base = 80 }
+		ai_chance = {
+			base = 80
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					scope:nte_breaker = {
+						has_variable = msv_posture
+						var:msv_posture = 3
+					}
+				}
+				add = 20
+			}
+		}
 	}
 
 	option = {
@@ -76,7 +88,7 @@ nte_bilateral.2 = {
 	flavor = nte_bilateral.2.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -141,7 +153,7 @@ nte_bilateral.3 = {
 	flavor = nte_bilateral.3.f
 
 	event_image = {
-		video = "unspecific_military_parade"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -198,6 +210,13 @@ nte_bilateral.3 = {
 			modifier = {
 				trigger = { navy_size > scope:nte_breaker.navy_size }
 				add = 30
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = msv_active
+					has_variable = msv_fonop_alert_flag
+				}
+				add = 20
 			}
 		}
 	}
