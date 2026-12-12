@@ -179,7 +179,7 @@ nte_bilateral.21 = {
 	flavor = nte_bilateral.21.f
 
 	event_image = {
-		video = "africa_diplomats_negotiating"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -288,7 +288,7 @@ nte_bilateral.22 = {
 	flavor = nte_bilateral.22.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

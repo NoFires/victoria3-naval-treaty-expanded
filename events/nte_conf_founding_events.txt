@@ -12,7 +12,7 @@ nte_conf.1 = {
 	flavor = nte_conf.1.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -47,7 +47,7 @@ nte_conf.2 = {
 	flavor = nte_conf.2.f
 
 	event_image = {
-		video = "africa_diplomats_negotiating"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -200,7 +200,7 @@ nte_conf.7 = {
 	flavor = nte_conf.7.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

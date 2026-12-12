@@ -218,7 +218,7 @@ nte_bilateral.10 = {
 	flavor = nte_bilateral.10.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

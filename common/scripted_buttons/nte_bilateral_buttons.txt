@@ -59,6 +59,19 @@ nte_btn_bilateral_attache_inspection = {
 			}
 			add = 25
 		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				exists = var:nte_bilateral_enforcing_target
+				var:nte_bilateral_enforcing_target = {
+					OR = {
+						has_variable = msv_under_naval_shadowing
+						has_variable = msv_fonop_alert_flag
+					}
+				}
+			}
+			add = 20
+		}
 	}
 }
 
@@ -90,8 +103,14 @@ nte_btn_bilateral_ease_terms = {
 			change_relations = { country = root value = 20 }
 		}
 		custom_tooltip = nte_btn_bilateral_ease_terms_effect_tt
+		if = {
+			limit = { has_global_variable = msv_active }
+			custom_tooltip = nte_btn_bilateral_ease_msv_tt
+		}
 		hidden_effect = {
+			save_temporary_scope_as = nte_ease_supervisor
 			var:nte_bilateral_enforcing_target = {
+				save_temporary_scope_as = nte_ease_target
 				set_variable = { name = nte_bilateral_ratio_pct value = 75 }
 				set_variable = {
 					name = nte_bilateral_cap
@@ -104,6 +123,29 @@ nte_btn_bilateral_ease_terms = {
 					}
 				}
 				nte_sync_bilateral_enforcer_je = yes
+			}
+			if = {
+				limit = { has_global_variable = msv_active }
+				every_state_region = {
+					limit = {
+						is_state_region_land = no
+						OR = {
+							AND = {
+								has_variable = msv_owner
+								var:msv_owner ?= scope:nte_ease_supervisor
+								has_variable = msv_top_challenger
+								var:msv_top_challenger ?= scope:nte_ease_target
+							}
+							AND = {
+								has_variable = msv_owner
+								var:msv_owner ?= scope:nte_ease_target
+								has_variable = msv_top_challenger
+								var:msv_top_challenger ?= scope:nte_ease_supervisor
+							}
+						}
+					}
+					set_variable = { name = msv_tension value = 0 }
+				}
 			}
 		}
 	}
@@ -145,7 +187,12 @@ nte_btn_bilateral_mothball_fleet = {
 	effect = {
 		add_modifier = { name = nte_mothballed_fleet_modifier }
 		custom_tooltip = nte_btn_mothball_effect_tt
+		if = {
+			limit = { has_global_variable = msv_active }
+			custom_tooltip = nte_btn_mothball_msv_tt
+		}
 		hidden_effect = {
+			set_variable = nte_mothballed_fleet_flag
 			set_variable = { name = nte_mothball_cooldown months = 12 }
 			nte_refresh_bilateral_tonnage = yes
 			if = {
@@ -160,6 +207,13 @@ nte_btn_bilateral_mothball_fleet = {
 		if = {
 			limit = { has_variable = nte_bilateral_over_limit_flag }
 			add = 75
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+			}
+			add = -25
 		}
 	}
 }
@@ -194,6 +248,7 @@ nte_btn_bilateral_recommission_fleet = {
 		remove_modifier = nte_mothballed_fleet_modifier
 		custom_tooltip = nte_btn_recommission_effect_tt
 		hidden_effect = {
+			remove_variable = nte_mothballed_fleet_flag
 			if = {
 				limit = { is_at_war = yes }
 				set_variable = { name = nte_mothball_cooldown months = 6 }
@@ -225,6 +280,17 @@ nte_btn_bilateral_recommission_fleet = {
 			}
 			add = 50
 		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_fonop_alert_flag
+				NOR = {
+					has_variable = nte_bilateral_over_limit_flag
+					has_variable = nte_global_over_limit_flag
+				}
+			}
+			add = 40
+		}
 	}
 }
 
@@ -254,6 +320,10 @@ nte_btn_bilateral_falsify_tonnage = {
 	effect = {
 		add_modifier = { name = nte_falsification_cost_modifier months = 24 }
 		custom_tooltip = nte_btn_falsify_effect_tt
+		if = {
+			limit = { has_global_variable = msv_active }
+			custom_tooltip = nte_btn_falsify_msv_tt
+		}
 		hidden_effect = {
 			set_variable = { name = nte_tonnage_falsification_active months = 24 }
 			set_variable = { name = nte_falsification_cooldown months = 48 }
@@ -273,6 +343,13 @@ nte_btn_bilateral_falsify_tonnage = {
 				infamy < 30
 			}
 			add = 18
+		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_under_naval_shadowing
+			}
+			add = -10
 		}
 	}
 }

@@ -101,7 +101,7 @@ nte_conf.20 = {
 	flavor = nte_conf.20.f
 
 	event_image = {
-		video = "europenorthamerica_london_center"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -149,7 +149,7 @@ nte_conf.21 = {
 	flavor = nte_conf.21.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -189,7 +189,7 @@ nte_conf.22 = {
 	flavor = nte_conf.22.f
 
 	event_image = {
-		video = "europenorthamerica_capitalists_meeting"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -210,7 +210,7 @@ nte_conf.23 = {
 	type = country_event
 	placement = root
 	event_image = {
-		video = "europenorthamerica_london_center"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
@@ -335,7 +335,7 @@ nte_conf.24 = {
 	flavor = nte_conf.24.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
