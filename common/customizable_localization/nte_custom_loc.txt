@@ -283,6 +283,51 @@ nte_seat_standing_badge = {
 	}
 }
 
+nte_seat_compliance_tag = {
+	type = country
+	text = {
+		trigger = { has_modifier = nte_isolated_sanction_modifier }
+		localization_key = nte_seat_tag_isolated
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_modifier = global_naval_limitation_union_penalty
+				has_variable = nte_falsification_caught_penalty
+			}
+		}
+		localization_key = nte_seat_tag_breach
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_variable = nte_global_over_limit_flag
+				has_variable = nte_qualitative_breach_flag
+			}
+		}
+		localization_key = nte_seat_tag_overlimit
+	}
+	text = {
+		trigger = {
+			OR = {
+				infamy >= 50
+				AND = {
+					has_global_variable = mnms_active
+					has_variable = mnms_posture
+					var:mnms_posture = 3
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 2
+				}
+			}
+		}
+		localization_key = nte_seat_tag_sanctionable
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_seat_tag_clean
+	}
+}
+
 nte_charter_regime_name = {
 	type = country
 	text = {

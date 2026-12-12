@@ -464,3 +464,34 @@ nte_has_sanctionable_breacher_sgui = {
 		}
 	}
 }
+
+nte_seat_is_isolated_sgui = {
+	scope = country
+
+	is_valid = {
+		has_modifier = nte_isolated_sanction_modifier
+	}
+}
+
+nte_seat_is_sanctionable_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = gnl_participating_country
+		NOT = { has_modifier = nte_isolated_sanction_modifier }
+		OR = {
+			has_variable = nte_global_over_limit_flag
+			has_modifier = global_naval_limitation_union_penalty
+			has_variable = nte_qualitative_breach_flag
+			has_variable = nte_falsification_caught_penalty
+			infamy >= 50
+			AND = {
+				has_global_variable = mnms_active
+				has_variable = mnms_posture
+				var:mnms_posture = 3
+				has_variable = mnms_overextension
+				var:mnms_overextension >= 2
+			}
+		}
+	}
+}

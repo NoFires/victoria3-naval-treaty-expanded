@@ -672,6 +672,27 @@ types nte_tooltip_types
 				}
 			}
 
+			# Sanction / Enforcement Guidance Box (only shown for isolated or sanctionable violators)
+			flowcontainer = {
+				visible = "[Or(GetScriptedGui('nte_seat_is_isolated_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('nte_seat_is_sanctionable_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				direction = vertical
+				minimumsize = { 500 0 }
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 2
+				ignoreinvisible = yes
+
+				custom_tooltip_textbox_fixed_width = {
+					visible = "[GetScriptedGui('nte_seat_is_isolated_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					text = "nte_seat_tt_status_isolated"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					visible = "[GetScriptedGui('nte_seat_is_sanctionable_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					text = "nte_seat_tt_status_sanctionable"
+				}
+			}
+
 			custom_tooltip_textbox_fixed_width = {
 				margin_top = 6
 				margin_bottom = 18

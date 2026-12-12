@@ -355,9 +355,24 @@ nte_punitive_disarmament_enforced = {
 					var:nte_punitive_enforcer ?= scope:actor
 				}
 			}
-			scope:target = { remove_variable = nte_punitive_enforcer }
+			scope:target = {
+				remove_variable = nte_punitive_enforcer
+				if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
+				if = { limit = { has_variable = nte_isolated_sanction_flag } remove_variable = nte_isolated_sanction_flag }
+			}
 			scope:actor = {
 				set_variable = { name = nte_bilateral_enforced_by_war months = 4 }
+				add_modifier = { name = nte_prestige_gain_modifier years = 3 }
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_formed
+					has_global_variable = gnl_treaty_stability
+					scope:actor = { has_variable = gnl_participating_country }
+					scope:target = { has_variable = gnl_participating_country }
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 6 }
+				nte_sync_global_stability_bars = yes
 			}
 			if = {
 				limit = {
