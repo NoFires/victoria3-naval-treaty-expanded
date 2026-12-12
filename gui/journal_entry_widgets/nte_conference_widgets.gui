@@ -366,6 +366,50 @@ flowcontainer = {
 			}
 		}
 
+		# 3-Mod Soft-Compat: Our Live ISNO Arms Race Standing Strip (only when Overhaul is loaded & outcome active)
+		widget = {
+			visible = "[And(GetGlobalVariable('naval_overhaul_active').IsSet, Or(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet, JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet))]"
+			size = { 496 28 }
+			parentanchor = hcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.30
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				spacing = 8
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_seat_tt_isno_race_l"
+				}
+
+				textbox = {
+					visible = "[JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_isno_victor"
+				}
+
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet)]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_isno_defeated"
+				}
+			}
+		}
+
 		# Revision Vote weighted average highlight (Type 3 only)
 		widget = {
 			visible = "[GetScriptedGui('nte_hall_is_revision_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"

@@ -201,6 +201,9 @@
  nte_seat_tt_msv_tier2: "#p +20 大会表决权（海权委任）#!"
  nte_seat_tt_msv_tier1: "#p +10 大会表决权（近海巡防）#!"
  nte_seat_tt_msv_none: "#low +0 大会表决权#!"
+ nte_seat_tt_isno_race_l: "海军军备竞赛声望"
+ nte_seat_tt_isno_victor: "#p 军备竞赛凯旋（+15 大会表决权）#!"
+ nte_seat_tt_isno_defeated: "#n 军备竞赛受挫（-10 大会表决权）#!"
  nte_rank_tt_vacant_title: "虚位以待"
  nte_rank_tt_vacant_body: "目前尚无缔约列强获配这一等次席位，待日后新强入约或改制重编时递补。"
 

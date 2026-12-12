@@ -628,6 +628,50 @@ types nte_tooltip_types
 				}
 			}
 
+			# 3-Mod Soft-Compat: ISNO Naval Arms Race Outcome Voting Standing (only when Overhaul is loaded & outcome active)
+			flowcontainer = {
+				visible = "[And(GetGlobalVariable('naval_overhaul_active').IsSet, Or(Country.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet, Country.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet))]"
+				direction = vertical
+				minimumsize = { 500 0 }
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+				spacing = 2
+				ignoreinvisible = yes
+
+				widget = {
+					size = { 500 24 }
+					hbox = {
+						margin = { 4 0 }
+						spacing = 8
+
+						textbox = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 22 }
+							align = left|nobaseline
+							elide = right
+							using = tooltip_font
+							text = "nte_seat_tt_isno_race_l"
+						}
+
+						textbox = {
+							visible = "[Country.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_isno_victor"
+						}
+
+						textbox = {
+							visible = "[And(Not(Country.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), Country.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet)]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_isno_defeated"
+						}
+					}
+				}
+			}
+
 			custom_tooltip_textbox_fixed_width = {
 				margin_top = 6
 				margin_bottom = 18
