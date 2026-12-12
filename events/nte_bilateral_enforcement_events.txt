@@ -129,6 +129,16 @@ nte_bilateral.2 = {
 				trigger = { navy_size < scope:nte_enforcer.navy_size }
 				add = 40
 			}
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						scaled_debt >= 0.20
+						in_default = yes
+					}
+				}
+				add = 30
+			}
 		}
 	}
 
@@ -140,7 +150,18 @@ nte_bilateral.2 = {
 		scope:nte_enforcer = {
 			trigger_event = { id = nte_bilateral.3 days = 5 }
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						navy_size >= scope:nte_enforcer.navy_size
+						has_law_or_variant = law_type:law_professional_navy
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
 
@@ -196,12 +217,14 @@ nte_bilateral.3 = {
 			NOT = { has_treaty_defensive_pact_with = { TARGET = scope:nte_breaker } }
 		}
 		scope:nte_breaker = {
+			save_scope_as = nte_embargo_target
 			set_variable = {
 				name = nte_punitive_enforcer
 				value = root
 				years = 5
 			}
 		}
+		nte_apply_sanction_embargo_on_target = yes
 		create_diplomatic_play = {
 			name = nte_punitive_naval_play
 			target_country = scope:nte_breaker
@@ -219,6 +242,15 @@ nte_bilateral.3 = {
 					has_variable = mnms_fonop_alert_flag
 				}
 				add = 20
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.25
+						in_default = yes
+					}
+				}
+				add = -40
 			}
 		}
 	}
@@ -251,12 +283,29 @@ nte_bilateral.10 = {
 		default_option = yes
 		change_relations = { country = scope:nte_breaker value = 15 }
 		add_modifier = { name = nte_bilateral_appeasement_prestige_loss years = 3 }
-		ai_chance = { base = 75 }
+		ai_chance = {
+			base = 70
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						scaled_debt >= 0.20
+					}
+				}
+				add = 20
+			}
+		}
 	}
 
 	option = {
 		name = nte_bilateral.10.b # Express stern disappointment
 		change_relations = { country = scope:nte_breaker value = -20 }
-		ai_chance = { base = 25 }
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 25
+			}
+		}
 	}
 }

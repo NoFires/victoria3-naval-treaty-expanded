@@ -64,9 +64,20 @@ nte_bilateral.20 = {
 					OR = {
 						has_variable = nte_bilateral_enforced_by_war
 						has_attitude = { who = scope:nte_bilateral_target attitude = antagonistic }
+						any_rival_country = { this = scope:nte_bilateral_target }
 					}
 				}
 				add = 40
+			}
+			modifier = {
+				trigger = {
+					has_global_variable = mnms_active
+					scope:nte_bilateral_target = {
+						has_variable = mnms_posture
+						var:mnms_posture = 3
+					}
+				}
+				add = 25
 			}
 		}
 	}
@@ -166,6 +177,12 @@ nte_bilateral.20 = {
 				}
 				add = 20
 			}
+			modifier = {
+				trigger = {
+					has_law_or_variant = law_type:law_diplomatic_navy
+				}
+				add = 15
+			}
 		}
 	}
 }
@@ -213,6 +230,29 @@ nte_bilateral.21 = {
 		}
 		ai_chance = {
 			base = 45
+			modifier = {
+				trigger = {
+					exists = var:nte_bilateral_renewal_target
+					OR = {
+						any_rival_country = { this = var:nte_bilateral_renewal_target }
+						"relations(var:nte_bilateral_renewal_target)" < 0
+						var:nte_bilateral_renewal_target = { has_variable = nte_bilateral_over_limit_flag }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.25
+						AND = {
+							exists = var:nte_bilateral_renewal_target
+							has_treaty_alliance_with = { TARGET = var:nte_bilateral_renewal_target }
+						}
+					}
+				}
+				add = -20
+			}
 		}
 	}
 
@@ -303,7 +343,22 @@ nte_bilateral.22 = {
 			limit = { has_variable = nte_bilateral_enforcer }
 			change_relations = { country = var:nte_bilateral_enforcer value = 10 }
 		}
-		ai_chance = { base = 65 }
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_merchant_navy
+						AND = {
+							has_variable = nte_bilateral_enforcer
+							navy_size < var:nte_bilateral_enforcer.navy_size
+						}
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -315,7 +370,22 @@ nte_bilateral.22 = {
 		ig:ig_armed_forces ?= {
 			add_modifier = { name = nte_ig_navy_expansion_happy years = 1 }
 		}
-		ai_chance = { base = 35 }
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_variable = nte_tonnage_falsification_active
+						has_law_or_variant = law_type:law_professional_navy
+						AND = {
+							has_variable = nte_bilateral_enforcer
+							any_rival_country = { this = var:nte_bilateral_enforcer }
+						}
+					}
+				}
+				add = 35
+			}
+		}
 	}
 }
 
