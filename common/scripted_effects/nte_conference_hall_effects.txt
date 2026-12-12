@@ -2375,16 +2375,6 @@ nte_hall_resolve_current_round = {
 			}
 			set_global_variable = { name = gnl_iso_yes_weight value = global_var:nte_hall_tally_1 }
 			set_global_variable = { name = gnl_iso_total_weight value = global_var:nte_hall_total_weight }
-			set_global_variable = { name = gnl_last_iso_passed value = 0 }
-			if = {
-				limit = {
-					exists = global_var:nte_hall_total_weight
-					global_var:nte_hall_total_weight > 0
-					exists = global_var:nte_hall_iso_yes_pct
-					global_var:nte_hall_iso_yes_pct >= 60
-				}
-				set_global_variable = { name = gnl_last_iso_passed value = 1 }
-			}
 			global_var:gnl_isolation_target ?= {
 				set_global_variable = { name = gnl_last_iso_target value = this }
 			}

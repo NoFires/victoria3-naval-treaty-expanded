@@ -312,7 +312,7 @@
  nte_conf.20.a.tt: "Opens the #b International Naval Conference Hall#! journal entry where live national stances, tallies, and multi-round proposals appear."
 
  nte_conf.21.t: "Diplomatic Isolation Verdict"
- nte_conf.21.d_passed: "In the International Naval Conference Hall, a 60%+ weighted council majority voted to isolate #r [SCOPE.sCountry('nte_iso_target').GetName]#!: its legal ceiling is slashed by #r 25%#!, any Conference Chairmanship is stripped, #r +10 Infamy#! is incurred, every backing signatory enforces a #r real trade embargo#! alongside crushing 3-year credit, shipyard, and fleet-supply sanctions, and all signatories may now launch #b 0-Infamy Punitive Naval Enforcement#! via Diplomacy!"
+ nte_conf.21.d_passed: "In the International Naval Conference Hall, a 60%+ weighted council majority voted to isolate #r [SCOPE.sCountry('nte_iso_target').GetName]#!: its legal ceiling is slashed by #r 25%#!, any Conference Chairmanship and Escalator allowance are revoked, its Conference Hall voting clout is halved, #r +10 Infamy#! is incurred, every backing signatory enforces a #r real trade embargo#! alongside crushing 3-year credit, shipyard, and fleet-supply sanctions, and all signatories may now launch #b 0-Infamy Punitive Naval Enforcement#! via Diplomacy!"
  nte_conf.21.d_failed: "Ballots counted in the International Naval Conference Hall fell short of the 60% weighted majority required to isolate #b [SCOPE.sCountry('nte_iso_target').GetName]#!; the sanction motion lapses."
  nte_conf.21.f: "Whether the gavel condemns or spares, every admiralty notes who stood beside whom."
  nte_conf.21.a: "Enter the Verdict in Admiralty Records"

@@ -13,12 +13,20 @@ INJECT:ai_strategy_default = {
 			if = {
 				limit = {
 					OR = {
+						has_modifier = nte_isolated_sanction_modifier
+						has_variable = nte_isolated_sanction_flag
+					}
+				}
+				multiply = 0.60
+			}
+			else_if = {
+				limit = {
+					OR = {
 						has_variable = nte_global_over_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
 						has_modifier = nte_grace_period_warning_modifier
 						has_modifier = global_naval_limitation_union_penalty
 						has_modifier = nte_bilateral_breach_penalty
-						has_modifier = nte_isolated_sanction_modifier
 					}
 				}
 				multiply = 0.72
@@ -237,6 +245,7 @@ INJECT:ai_strategy_default = {
 					OR = {
 						has_variable = nte_global_over_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
+						has_modifier = nte_isolated_sanction_modifier
 					}
 				}
 				multiply = 0.65
@@ -248,6 +257,7 @@ INJECT:ai_strategy_default = {
 					NOR = {
 						has_variable = nte_global_over_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
+						has_modifier = nte_isolated_sanction_modifier
 					}
 				}
 				add = 8 # Historical Treaty Cruiser pivot during Capital Ship Naval Holiday
@@ -290,6 +300,7 @@ INJECT:ai_strategy_default = {
 						has_variable = nte_global_near_limit_flag
 						has_variable = nte_global_over_limit_flag
 						has_modifier = nte_naval_holiday_modifier
+						has_modifier = nte_isolated_sanction_modifier
 						has_variable = nte_bilateral_near_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
 					}
@@ -386,6 +397,35 @@ INJECT:ai_strategy_default = {
 				}
 				else = {
 					add = 5
+				}
+			}
+
+			# Carriers count as heavy treaty tonnage (22+ base tons): throttle under limits, holidays, or isolation
+			if = {
+				limit = { is_at_war = no }
+				if = {
+					limit = {
+						OR = {
+							has_variable = nte_global_over_limit_flag
+							has_variable = nte_bilateral_over_limit_flag
+							has_modifier = nte_naval_holiday_modifier
+							has_modifier = nte_isolated_sanction_modifier
+						}
+					}
+					multiply = 0.15
+					min = 0
+				}
+				else_if = {
+					limit = {
+						NOT = { has_modifier = nte_escalator_clause_modifier }
+						OR = {
+							has_variable = nte_global_near_limit_flag
+							has_variable = nte_bilateral_near_limit_flag
+							has_modifier = nte_bilateral_capital_slowdown
+						}
+					}
+					multiply = 0.50
+					min = 0
 				}
 			}
 		}

@@ -434,6 +434,8 @@ nte_launch_sanction_motion_on_target = {
 				change_infamy = 8
 				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
 				if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+				if = { limit = { has_modifier = nte_escalator_clause_modifier } remove_modifier = nte_escalator_clause_modifier }
+				if = { limit = { has_variable = nte_escalator_clause_active } remove_variable = nte_escalator_clause_active }
 				nte_strip_chair_from_sanctioned = yes
 				nte_update_country_tonnage_vars = yes
 			}
@@ -451,6 +453,7 @@ nte_launch_sanction_motion_on_target = {
 nte_resolve_isolation_vote = {
 	remove_global_variable = gnl_isolation_vote_active
 	remove_global_variable = gnl_isolation_months_left
+	set_global_variable = { name = gnl_last_iso_passed value = 0 }
 	if = {
 		limit = {
 			exists = global_var:gnl_isolation_target
@@ -470,6 +473,7 @@ nte_resolve_isolation_vote = {
 		}
 		if = {
 			limit = { local_var:iso_support_ratio >= 0.60 }
+			set_global_variable = { name = gnl_last_iso_passed value = 1 }
 			global_var:gnl_isolation_target = {
 				save_scope_as = nte_embargo_target
 				add_modifier = { name = nte_isolated_sanction_modifier years = 3 }
@@ -478,6 +482,8 @@ nte_resolve_isolation_vote = {
 				change_infamy = 10
 				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
 				if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+				if = { limit = { has_modifier = nte_escalator_clause_modifier } remove_modifier = nte_escalator_clause_modifier }
+				if = { limit = { has_variable = nte_escalator_clause_active } remove_variable = nte_escalator_clause_active }
 				nte_strip_chair_from_sanctioned = yes
 				nte_update_country_tonnage_vars = yes
 				every_country = {

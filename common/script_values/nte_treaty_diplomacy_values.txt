@@ -88,6 +88,11 @@ nte_country_vote_weight = {
 			subtract = 10
 		}
 	}
+	# Sanctioned pariahs lose half their Conference Hall diplomatic clout until redeemed
+	if = {
+		limit = { has_modifier = nte_isolated_sanction_modifier }
+		multiply = 0.50
+	}
 	min = 20
 	max = 400
 	round = yes
