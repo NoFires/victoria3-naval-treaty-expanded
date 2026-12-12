@@ -298,6 +298,74 @@ flowcontainer = {
 			}
 		}
 
+		# 3-Mod Soft-Compat: Our Live Maritime Sovereignty Voting Mandate Strip (only when MSV is loaded)
+		widget = {
+			visible = "[GetGlobalVariable('msv_active').IsSet]"
+			size = { 496 28 }
+			parentanchor = hcenter
+
+			background = {
+				using = dark_area
+				alpha = 0.30
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				spacing = 8
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_hall_msv_mandate_label"
+				}
+
+				textbox = {
+					visible = "[Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)2'))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_msv_censure"
+				}
+
+				textbox = {
+					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)2'))), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue, '(CFixedPoint)80'))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_msv_tier3"
+				}
+
+				textbox = {
+					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)2'))), And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue, '(CFixedPoint)40'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue, '(CFixedPoint)80')))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_msv_tier2"
+				}
+
+				textbox = {
+					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)2'))), And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue, '(CFixedPoint)15'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue, '(CFixedPoint)40')))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_msv_tier1"
+				}
+
+				textbox = {
+					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)2'))), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue, '(CFixedPoint)15'))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_msv_none"
+				}
+			}
+		}
+
 		# Revision Vote weighted average highlight (Type 3 only)
 		widget = {
 			visible = "[GetScriptedGui('nte_hall_is_revision_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
