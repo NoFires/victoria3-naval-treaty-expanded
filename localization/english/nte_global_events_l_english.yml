@@ -24,7 +24,7 @@
  nte_global.3.d: "A formal motion of censure and diplomatic isolation has been tabled before the Council against [SCOPE.sCountry('nte_iso_target').GetName], accusing its admiralty of endangering the maritime order. Delegations await our vote on collective ostracism."
  nte_global.3.f: "When a power scorns common law, collective isolation proves diplomacy's coldest iron."
  nte_global.3.a: "Vote YES to isolate and sanction"
- nte_global.3.a.tt: "Cast our council ballot for sanctions; passing with #v 75%+#! council majority strips treaty privileges, cuts their legal ceiling by #r 25%#!, and imposes collective trade and diplomatic isolation."
+ nte_global.3.a.tt: "Cast our council ballot for sanctions; passing with #v 60%+#! council majority strips treaty privileges and Chairmanship, adds #r +10 Infamy#!, cuts their ceiling by #r 25%#!, imposes simultaneous real trade embargoes and 3-year credit/shipyard/supply sanctions, and opens 0-Infamy Punitive Naval Enforcement."
  nte_global.3.b: "Vote NO"
  nte_global.3.b.tt: "Cast our council ballot against collective sanctions."
 

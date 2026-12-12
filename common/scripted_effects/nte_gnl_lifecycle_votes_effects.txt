@@ -325,7 +325,57 @@ nte_resolve_revision_vote = {
 	}
 }
 
-# Resolve Diplomatic Isolation Sanction Vote
+# Helper: Safely impose a real trade embargo onto scope:nte_embargo_target if legally eligible
+nte_apply_sanction_embargo_on_target = {
+	save_scope_as = nte_embargo_imposer
+	if = {
+		limit = {
+			exists = scope:nte_embargo_target
+			is_country_alive = yes
+			scope:nte_embargo_target = { is_country_alive = yes }
+			NOT = { this = scope:nte_embargo_target }
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+			has_technology_researched = international_trade
+			has_diplomatic_relevance = scope:nte_embargo_target
+			NOT = { has_diplomatic_pact = { who = scope:nte_embargo_target type = embargo } }
+			NOT = { is_in_same_power_bloc = scope:nte_embargo_target }
+			NOT = { is_subject_of = scope:nte_embargo_target }
+			NOT = { scope:nte_embargo_target = { is_subject_of = scope:nte_embargo_imposer } }
+			NOT = { scope:nte_embargo_target = { has_treaty_trade_privilege_with = { TARGET = scope:nte_embargo_imposer } } }
+			NOT = { scope:nte_embargo_target = { has_treaty_foreign_investment_rights_with = { TARGET = scope:nte_embargo_imposer } } }
+		}
+		create_diplomatic_pact = {
+			country = scope:nte_embargo_target
+			type = embargo
+		}
+	}
+}
+
+# Helper: Strip Conference Chair from a sanctioned pariah and transfer to highest-tonnage compliant signatory
+nte_strip_chair_from_sanctioned = {
+	if = {
+		limit = {
+			exists = global_var:global_gnl_chair_country
+			global_var:global_gnl_chair_country ?= this
+		}
+		if = { limit = { has_modifier = nte_conference_host_modifier } remove_modifier = nte_conference_host_modifier }
+		ordered_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				NOT = { this = prev }
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+			}
+			order_by = nte_country_effective_tonnage
+			position = 0
+			set_global_variable = { name = global_gnl_chair_country value = this }
+			add_modifier = { name = nte_conference_host_modifier }
+		}
+	}
+}
+
+# Resolve Diplomatic Isolation Sanction Vote (60% weighted council majority)
 nte_resolve_isolation_vote = {
 	remove_global_variable = gnl_isolation_vote_active
 	remove_global_variable = gnl_isolation_months_left
@@ -347,14 +397,20 @@ nte_resolve_isolation_vote = {
 			}
 		}
 		if = {
-			limit = { local_var:iso_support_ratio >= 0.75 }
+			limit = { local_var:iso_support_ratio >= 0.60 }
 			global_var:gnl_isolation_target = {
+				save_scope_as = nte_embargo_target
 				add_modifier = { name = nte_isolated_sanction_modifier years = 3 }
+				set_variable = { name = nte_isolated_sanction_flag years = 3 }
+				change_infamy = 10
 				if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
 				if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+				nte_strip_chair_from_sanctioned = yes
+				nte_update_country_tonnage_vars = yes
 				every_country = {
 					limit = { has_variable = nte_iso_voted_yes }
-					change_relations = { country = prev value = -35 }
+					change_relations = { country = scope:nte_embargo_target value = -40 }
+					nte_apply_sanction_embargo_on_target = yes
 				}
 			}
 		}

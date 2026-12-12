@@ -2,6 +2,15 @@
 
 # Monthly Global Pulse (executed ONLY by chair country)
 nte_global_treaty_monthly_pulse = {
+	# One-time save-game self-heal: clear pre-Round-21 non-expiring cooldown values so Council actions unlock immediately
+	if = {
+		limit = { NOT = { has_global_variable = nte_v21_cooldown_migrated } }
+		set_global_variable = nte_v21_cooldown_migrated
+		remove_global_variable = gnl_revision_cooldown
+		remove_global_variable = gnl_isolation_cooldown
+		remove_global_variable = gnl_holiday_cooldown
+	}
+
 	set_local_variable = { name = breach_count value = 0 }
 	set_local_variable = { name = qualitative_breach_count value = 0 }
 	set_local_variable = { name = mnms_strain_count value = 0 }

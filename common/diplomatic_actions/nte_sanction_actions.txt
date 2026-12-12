@@ -1,0 +1,284 @@
+﻿# Naval Treaty Expanded - Direct Map-Level Sanction & Punitive Enforcement Diplomatic Actions (1.15)
+
+# 1. Propose Collective Naval Treaty Sanctions directly against a specific breaching signatory
+nte_action_propose_naval_sanction = {
+	groups = {
+		general
+	}
+
+	requires_approval = no
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+	texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+
+	selectable = {
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		has_variable = gnl_participating_country
+	}
+
+	potential = {
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+			has_variable = gnl_participating_country
+		}
+	}
+
+	possible = {
+		NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
+		custom_tooltip = {
+			text = nte_btn_no_active_iso_tt
+			NOT = { has_global_variable = gnl_isolation_vote_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_iso_cooldown_tt
+			NOT = { has_global_variable = gnl_isolation_cooldown }
+		}
+		custom_tooltip = {
+			text = nte_action_target_not_isolated_tt
+			NOT = { scope:target_country = { has_modifier = nte_isolated_sanction_modifier } }
+		}
+		trigger_if = {
+			limit = { has_global_variable = mnms_active }
+			custom_tooltip = {
+				text = nte_action_target_is_breaching_mnms_tt
+				scope:target_country = {
+					OR = {
+						has_variable = nte_global_over_limit_flag
+						has_modifier = global_naval_limitation_union_penalty
+						has_variable = nte_qualitative_breach_flag
+						has_variable = nte_falsification_caught_penalty
+						infamy >= 50
+						AND = {
+							has_variable = mnms_posture
+							var:mnms_posture = 3
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
+						}
+					}
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = nte_action_target_is_breaching_tt
+				scope:target_country = {
+					OR = {
+						has_variable = nte_global_over_limit_flag
+						has_modifier = global_naval_limitation_union_penalty
+						has_variable = nte_qualitative_breach_flag
+						has_variable = nte_falsification_caught_penalty
+						infamy >= 50
+					}
+				}
+			}
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = nte_action_propose_naval_sanction_effect_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					any_country = {
+						count >= 3
+						has_variable = gnl_participating_country
+					}
+				}
+				scope:target_country = {
+					set_global_variable = { name = gnl_isolation_target value = this }
+				}
+				set_global_variable = gnl_isolation_vote_active
+				set_global_variable = { name = gnl_isolation_months_left value = 3 }
+				set_global_variable = { name = gnl_isolation_cooldown months = 24 }
+				set_global_variable = { name = gnl_iso_yes_weight value = 0 }
+				set_global_variable = { name = gnl_iso_total_weight value = 0 }
+				set_global_variable = gnl_conf_hall_active
+				set_global_variable = { name = gnl_conf_hall_type value = 4 }
+				set_global_variable = { name = nte_hall_last_summary_code value = 0 }
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = gnl_participating_country
+					}
+					remove_variable = nte_iso_voted_yes
+					set_variable = nte_hall_participant
+				}
+				set_global_variable = gnl_hall_opening_event_sent
+				nte_hall_open_round = yes
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_hall_participant }
+					trigger_event = { id = nte_conf.20 days = 1 popup = yes }
+				}
+			}
+			else = {
+				set_global_variable = { name = gnl_isolation_cooldown months = 24 }
+				set_global_variable = { name = gnl_last_iso_passed value = 1 }
+				scope:target_country = {
+					set_global_variable = { name = gnl_last_iso_target value = this }
+					save_scope_as = nte_embargo_target
+					add_modifier = { name = nte_isolated_sanction_modifier years = 3 }
+					set_variable = { name = nte_isolated_sanction_flag years = 3 }
+					change_infamy = 8
+					if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
+					if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+					nte_strip_chair_from_sanctioned = yes
+					nte_update_country_tonnage_vars = yes
+				}
+				change_relations = { country = scope:target_country value = -40 }
+				nte_apply_sanction_embargo_on_target = yes
+				every_country = {
+					limit = { is_country_alive = yes has_variable = gnl_participating_country }
+					trigger_event = { id = nte_conf.21 days = 1 popup = yes }
+				}
+			}
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.25
+		}
+
+		propose_score = {
+			value = 100
+		}
+
+		will_propose = {
+			NOR = {
+				has_modifier = global_naval_limitation_union_penalty
+				has_modifier = nte_isolated_sanction_modifier
+				infamy >= 50
+			}
+			OR = {
+				any_rival_country = { this = scope:target_country }
+				"relations(scope:target_country)" < 0
+			}
+		}
+	}
+}
+
+# 2. Launch a Zero-Infamy Punitive Naval Enforcement Play against a sanctioned or persistently breaching power
+nte_action_punitive_naval_enforcement = {
+	groups = {
+		general
+	}
+
+	requires_approval = no
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+
+	selectable = {
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		OR = {
+			has_variable = gnl_participating_country
+			has_variable = nte_bilateral_enforcing_target
+		}
+	}
+
+	potential = {
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+			OR = {
+				has_modifier = nte_isolated_sanction_modifier
+				has_modifier = global_naval_limitation_union_penalty
+				has_modifier = nte_bilateral_breach_penalty
+			}
+		}
+		OR = {
+			AND = {
+				has_variable = gnl_participating_country
+				scope:target_country = { has_variable = gnl_participating_country }
+			}
+			scope:target_country = {
+				has_variable = nte_bilateral_restricted_flag
+				var:nte_bilateral_enforcer ?= root
+			}
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		has_diplomatic_relevance = scope:target_country
+		scope:target_country = {
+			is_country_alive = yes
+			is_at_war = no
+			NOT = { is_subject_of = root }
+		}
+		NOT = { is_subject_of = scope:target_country }
+		NOT = { has_truce_with = scope:target_country }
+		NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
+		custom_tooltip = {
+			text = nte_action_punitive_cd_tt
+			NOT = { has_variable = nte_punitive_play_cd }
+		}
+		custom_tooltip = {
+			text = nte_action_punitive_target_eligible_tt
+			scope:target_country = {
+				OR = {
+					has_modifier = nte_isolated_sanction_modifier
+					has_modifier = global_naval_limitation_union_penalty
+					has_modifier = nte_bilateral_breach_penalty
+					has_variable = nte_global_over_limit_flag
+					has_variable = nte_bilateral_over_limit_flag
+				}
+			}
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = nte_action_punitive_naval_enforcement_effect_tt
+		set_variable = { name = nte_punitive_play_cd years = 5 }
+		change_relations = { country = scope:target_country value = -30 }
+		scope:target_country = {
+			set_variable = {
+				name = nte_punitive_enforcer
+				value = root
+				years = 5
+			}
+			save_scope_as = nte_embargo_target
+		}
+		nte_apply_sanction_embargo_on_target = yes
+		create_diplomatic_play = {
+			name = nte_punitive_naval_play
+			target_country = scope:target_country
+			type = dp_humiliation
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.15
+		}
+
+		propose_score = {
+			value = 80
+		}
+
+		will_propose = {
+			infamy < 25
+			navy_size > scope:target_country.navy_size
+			OR = {
+				any_rival_country = { this = scope:target_country }
+				"relations(scope:target_country)" < -20
+			}
+			scope:target_country = {
+				OR = {
+					has_modifier = nte_isolated_sanction_modifier
+					has_modifier = global_naval_limitation_union_penalty
+					has_modifier = nte_bilateral_breach_penalty
+				}
+			}
+		}
+	}
+}

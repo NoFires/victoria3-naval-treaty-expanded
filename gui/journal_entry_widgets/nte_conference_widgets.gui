@@ -443,7 +443,7 @@ flowcontainer = {
 			}
 		}
 
-		# Isolation Hearing 75% threshold tracker (Type 4 only)
+		# Isolation Hearing 60% threshold tracker (Type 4 only)
 		flowcontainer = {
 			visible = "[GetScriptedGui('nte_hall_is_isolation_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
 			direction = vertical
@@ -492,11 +492,11 @@ flowcontainer = {
 					}
 				}
 
-				# 75% supermajority threshold hairline benchmark
+				# 60% weighted council majority threshold hairline benchmark (60% of 472px = 283px)
 				widget = {
 					size = { 2 14 }
 					parentanchor = vcenter
-					position = { 354 0 }
+					position = { 283 0 }
 					background = {
 						texture = "gfx/interface/backgrounds/white.dds"
 						color = { 0.94 0.82 0.48 0.92 }

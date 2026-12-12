@@ -4,6 +4,7 @@
 	if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
 	if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
 	if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
+	if = { limit = { has_variable = nte_isolated_sanction_flag } remove_variable = nte_isolated_sanction_flag }
 	if = { limit = { has_modifier = nte_escalator_clause_modifier } remove_modifier = nte_escalator_clause_modifier }
 	if = { limit = { has_modifier = nte_naval_holiday_modifier } remove_modifier = nte_naval_holiday_modifier }
 	if = {

@@ -169,12 +169,14 @@ nte_bilateral.3 = {
 		name = nte_bilateral.3.a # Impose Trade & Diplomatic Sanctions
 		default_option = yes
 		scope:nte_breaker = {
+			save_scope_as = nte_embargo_target
 			if = {
 				limit = { has_modifier = nte_bilateral_capital_slowdown }
 				remove_modifier = nte_bilateral_capital_slowdown
 			}
 			add_modifier = { name = nte_bilateral_breach_penalty years = 5 }
 		}
+		nte_apply_sanction_embargo_on_target = yes
 		ai_chance = { base = 60 }
 	}
 

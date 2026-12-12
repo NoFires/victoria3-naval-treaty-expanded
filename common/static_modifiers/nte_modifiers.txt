@@ -24,24 +24,39 @@ nte_grace_period_warning_modifier = {
 # Global Treaty - Breach Penalty (exceeded grace period)
 global_naval_limitation_union_penalty = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_ship_group_capital_ships_construction_efficiency_add = -0.80
-	country_infamy_decay_mult = -0.35
-	state_trade_capacity_mult = -0.25
-	building_trade_center_throughput_add = -0.20
-	country_influence_mult = -0.25
-	country_navy_goods_cost_mult = 0.25
-	country_prestige_from_navy_power_projection_mult = -0.30
+	country_ship_group_capital_ships_construction_efficiency_add = -0.85
+	country_infamy_decay_mult = -0.40
+	state_trade_capacity_mult = -0.35
+	state_trade_advantage_mult = -0.25
+	building_trade_center_throughput_add = -0.30
+	building_shipyard_throughput_add = -0.25
+	country_loan_interest_rate_mult = 0.35
+	country_influence_mult = -0.30
+	country_diplomatic_reputation_add = -15
+	country_prestige_mult = -0.10
+	country_navy_goods_cost_mult = 0.35
+	ship_supply_efficiency_mult = -0.20
+	country_prestige_from_navy_power_projection_mult = -0.35
 }
 
 # Global Treaty - Diplomatic Isolation Sanction (voted by members)
 nte_isolated_sanction_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_ship_group_capital_ships_construction_efficiency_add = -0.90
-	country_infamy_decay_mult = -0.50
-	state_trade_capacity_mult = -0.40
-	building_trade_center_throughput_add = -0.35
-	country_influence_mult = -0.40
-	country_navy_goods_cost_mult = 0.40
+	country_ship_group_capital_ships_construction_efficiency_add = -0.95
+	country_infamy_decay_mult = -0.75
+	state_trade_capacity_mult = -0.60
+	state_trade_advantage_mult = -0.50
+	building_trade_center_throughput_add = -0.50
+	building_shipyard_throughput_add = -0.50
+	building_naval_administration_throughput_add = -0.35
+	country_loan_interest_rate_mult = 0.75
+	country_influence_mult = -0.50
+	country_diplomatic_reputation_add = -30
+	country_prestige_mult = -0.20
+	country_navy_goods_cost_mult = 0.65
+	ship_supply_efficiency_mult = -0.35
+	ship_readiness_gain_mult = -0.25
+	country_prestige_from_navy_power_projection_mult = -0.50
 }
 
 # Global Treaty - Escalator Clause Invoked (temporary naval expansion)
@@ -60,12 +75,19 @@ nte_bilateral_capital_slowdown = {
 # Bilateral Treaty - Breach / Sanctions Penalty
 nte_bilateral_breach_penalty = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	country_ship_group_capital_ships_construction_efficiency_add = -0.75
-	country_infamy_decay_mult = -0.30
-	state_trade_capacity_mult = -0.25
-	building_trade_center_throughput_add = -0.15
-	country_influence_mult = -0.20
-	country_prestige_from_navy_power_projection_mult = -0.25
+	country_ship_group_capital_ships_construction_efficiency_add = -0.85
+	country_infamy_decay_mult = -0.45
+	state_trade_capacity_mult = -0.40
+	state_trade_advantage_mult = -0.30
+	building_trade_center_throughput_add = -0.30
+	building_shipyard_throughput_add = -0.30
+	country_loan_interest_rate_mult = 0.45
+	country_influence_mult = -0.30
+	country_diplomatic_reputation_add = -20
+	country_prestige_mult = -0.15
+	country_navy_goods_cost_mult = 0.35
+	ship_supply_efficiency_mult = -0.25
+	country_prestige_from_navy_power_projection_mult = -0.35
 }
 
 # Bilateral Treaty - Appeasement / Prestige Loss for Enforcer

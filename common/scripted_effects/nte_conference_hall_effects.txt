@@ -1641,6 +1641,38 @@ nte_hall_ai_decide_single = {
 				25 = {
 					modifier = {
 						if = {
+							limit = {
+								exists = scope:nte_iso_target
+								scope:nte_iso_target = {
+									OR = {
+										has_modifier = global_naval_limitation_union_penalty
+										has_variable = nte_falsification_caught_penalty
+									}
+								}
+							}
+							add = 30
+						}
+						if = {
+							limit = {
+								exists = scope:nte_iso_target
+								scope:nte_iso_target = {
+									OR = {
+										has_variable = nte_global_over_limit_flag
+										has_variable = nte_qualitative_breach_flag
+									}
+								}
+							}
+							add = 20
+						}
+						if = {
+							limit = { exists = scope:nte_iso_target scope:nte_iso_target = { infamy >= 50 } }
+							add = 25
+						}
+						if = {
+							limit = { NOT = { has_variable = nte_global_over_limit_flag } }
+							add = 15
+						}
+						if = {
 							limit = { exists = scope:nte_iso_target "relations(scope:nte_iso_target)" < 0 }
 							add = 50
 						}
@@ -2349,7 +2381,7 @@ nte_hall_resolve_current_round = {
 					exists = global_var:nte_hall_total_weight
 					global_var:nte_hall_total_weight > 0
 					exists = global_var:nte_hall_iso_yes_pct
-					global_var:nte_hall_iso_yes_pct >= 75
+					global_var:nte_hall_iso_yes_pct >= 60
 				}
 				set_global_variable = { name = gnl_last_iso_passed value = 1 }
 			}

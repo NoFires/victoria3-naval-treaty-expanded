@@ -430,3 +430,37 @@ nte_hall_delegate_is_self_sgui = {
 		this = scope:viewer
 	}
 }
+
+nte_has_sanctionable_breacher_sgui = {
+	scope = country
+
+	is_valid = {
+		has_variable = gnl_participating_country
+		NOT = { has_global_variable = gnl_isolation_vote_active }
+		NOT = { has_global_variable = gnl_conf_hall_active }
+		NOT = { has_global_variable = gnl_isolation_cooldown }
+		any_country = {
+			has_variable = gnl_participating_country
+			NOT = { this = root }
+			NOT = { has_modifier = nte_isolated_sanction_modifier }
+			NOR = {
+				has_treaty_alliance_with = { TARGET = root }
+				has_treaty_defensive_pact_with = { TARGET = root }
+			}
+			OR = {
+				has_variable = nte_global_over_limit_flag
+				has_modifier = global_naval_limitation_union_penalty
+				has_variable = nte_qualitative_breach_flag
+				has_variable = nte_falsification_caught_penalty
+				infamy >= 50
+				AND = {
+					has_global_variable = mnms_active
+					has_variable = mnms_posture
+					var:mnms_posture = 3
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 2
+				}
+			}
+		}
+	}
+}

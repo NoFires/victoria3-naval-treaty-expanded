@@ -660,9 +660,9 @@ nte_conference_ratify_and_launch = {
 	set_global_variable = gnl_formed
 	set_global_variable = gnl_tiers_initialized
 	set_global_variable = { name = gnl_conference_months value = 0 }
-	set_global_variable = { name = gnl_revision_cooldown value = 12 }
-	set_global_variable = { name = gnl_isolation_cooldown value = 12 }
-	set_global_variable = { name = gnl_holiday_cooldown value = 12 }
+	set_global_variable = { name = gnl_revision_cooldown months = 12 }
+	set_global_variable = { name = gnl_isolation_cooldown months = 6 }
+	set_global_variable = { name = gnl_holiday_cooldown months = 12 }
 	set_global_variable = { name = gnl_stability_drift value = 1 }
 	set_global_variable = { name = gnl_treaty_stability value = 75 }
 	set_global_variable = { name = gnl_months_active value = 0 }
@@ -672,7 +672,7 @@ nte_conference_ratify_and_launch = {
 	if = {
 		limit = { global_var:gnl_inaugural_protocol = 1 }
 		set_global_variable = { name = gnl_naval_holiday_active months = 36 }
-		set_global_variable = { name = gnl_holiday_cooldown value = 84 }
+		set_global_variable = { name = gnl_holiday_cooldown months = 84 }
 		set_global_variable = { name = gnl_treaty_stability value = 78 }
 	}
 	else_if = {

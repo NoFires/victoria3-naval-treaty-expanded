@@ -51,7 +51,7 @@
  nte_hall_rev_avg_label: "当前加权折中全洋总吨额变动"
  nte_hall_mnms_mandate_label: "我国海洋主权大会话语权"
  nte_hall_rev_avg_num: "#v [GetGlobalVariable('nte_hall_rev_avg_pct').GetValue|0]%#!"
- nte_hall_iso_pct_label: "当前赞成孤立制裁票比（需满 75%）"
+ nte_hall_iso_pct_label: "当前赞成孤立制裁票比（需满 60%）"
  nte_hall_iso_pct_num: "#v [GetGlobalVariable('nte_hall_iso_yes_pct').GetValue|0]%#!"
 
  nte_conference_proposals_header: "当庭可呈议案（落槌前可改投）"
@@ -79,7 +79,7 @@
  nte_hall_adv_btn_need_all: "全员表决未毕 · 候诸强齐票或期满"
  nte_hall_adv_btn_waiting: "代表团陆续唱票中 · 敬候过半或齐票"
  nte_hall_adv_tt_venue: "【主席专属裁定】缔约名城由当选主席国单独决断，选定后即可零等待立即敲槌揭幕正会。"
- nte_hall_adv_tt_full_roll: "【全员权重议案】终轮批准、总吨额加权折中复议及 75% 联合孤立听证关乎每邦切身配额与票比，须待全体与会列强皆已呈票方能提前敲槌，否则于倒计时归零后自动结票。"
+ nte_hall_adv_tt_full_roll: "【全员权重议案】终轮批准、总吨额加权折中复议及 60% 联合孤立听证关乎每邦切身配额与票比，须待全体与会列强皆已呈票方能提前敲槌，否则于倒计时归零后自动结票。"
  nte_hall_adv_tt_plurality: "【多数决公议】只要诸玩家国皆已落票，且满足「全体列强皆已表态」或「次波唱票后某案已稳占过半总票权」任一条件，即可提前敲槌结票推进下一程。"
 
  nte_hall_delegates_header: "与会列强实时表态名册"
@@ -276,7 +276,7 @@
  nte_hall_opt5_rev_desc: "主张大幅放宽全洋总吨额 15% 以容各强新式战舰入役。"
 
  nte_hall_opt1_iso_name: "赞成合众孤立制裁"
- nte_hall_opt1_iso_desc: "投赞成制裁票：若赞成票权达 #v 75%#! 及以上，#r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#! 将被褫夺守约优待、法定限额削减 #r 25%#! 并承受三年联合商贸孤立。"
+ nte_hall_opt1_iso_desc: "投赞成制裁票：若赞成票权达 #v 60%#! 及以上，#r [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]#! 将被褫夺守约优待与主席荣衔、加罚 #r +10 恶名#!、法定限额削减 #r 25%#!，全体赞成国同步施加#r 正式贸易禁运#!，目标国承受三年重度金融/船坞/舰队补给封锁，且诸国可对其发动零恶名「海约惩戒军事干预」。"
  nte_hall_opt2_iso_name: "反对或暂缓孤立制裁"
  nte_hall_opt2_iso_desc: "反对将外交孤立铁锤降于 [GetGlobalVariable('gnl_isolation_target').GetCountry.GetName]，维护列强协调余地。"
 
@@ -303,7 +303,7 @@
  nte_conf.20.t_quinq: "五年一度国际海军大会开幕"
  nte_conf.20.t_reap: "理事院配额比制改订会议开幕"
  nte_conf.20.d_crisis: "随着#r [SCOPE.sCountry('nte_crisis_leaver').GetName]#! 突然宣告退出公约，大洋均衡顿失支点。主席国#b [SCOPE.sCountry('nte_conf_chair').GetName]#! 已紧急召集全体留约代表重开「海事全权会议厅」，各国最新立场与票权比重正实时汇入堂前名册，请代表团移步会议厅决断公约存废与善后。"
- nte_conf.20.d_isolation: "缔约国已正式于海事理事院对#r [SCOPE.sCountry('nte_iso_target').GetName]#! 提起集体制裁听证。堂前票台正实时统计各国赞否动向（满 75% 票权即告生效），请全权代表移步「海事全权会议厅」审度众意并投下我国一票。"
+ nte_conf.20.d_isolation: "缔约国已正式于海事理事院对#r [SCOPE.sCountry('nte_iso_target').GetName]#! 提起集体制裁听证。堂前票台正实时统计各国赞否动向（满 60% 票权即告生效并触发联合禁运），请全权代表移步「海事全权会议厅」审度众意并投下我国一票。"
  nte_conf.20.d_revision: "经列强动议，新一轮全洋总吨额复议已于「海事全权会议厅」开席。各国使团所投增减幅度正当庭实时陈列于清册之上，并按全体票权加权折中定数；请我国代表前往会议厅表态。"
  nte_conf.20.d_quinq: "五年复审之期已至，诸缔约国全权使节复聚「海事全权会议厅」。是恪守旧宪以固和平、抑或放宽船台总限以备新锐，皆将在堂前名册之交锋中决出真章。"
  nte_conf.20.d_reap: "随着诸邦海权消长，理事院已正式开启配额比制改订大会。诸国不仅可直接于一超多强、两强均势、列强共治、按实冻结等秩序间抉择，亦可开启五轮逐席议约——请移步「海事全权会议厅」，实时察看各邦风向并落票决断。"
@@ -312,8 +312,8 @@
  nte_conf.20.a.tt: "「海事全权会议厅」分日志已开启并置顶于概要；请于其中察看诸国实时表态、投出我国立场并随时改票或敲槌推进。"
 
  nte_conf.21.t: "外交孤立听证表决裁定"
- nte_conf.21.d_passed: "经海事全权会议厅诸强公议计票，对#r [SCOPE.sCountry('nte_iso_target').GetName]#! 施以联合制裁之动议已获四分之三以上重票通过！其守约优待即刻褫夺，法定吨位上限严削 #r 25%#!，并承受列强联合贸易封锁与外交孤立三年。"
- nte_conf.21.d_failed: "经海事全权会议厅诸强清点表决，针对#b [SCOPE.sCountry('nte_iso_target').GetName]#! 之外交孤立动议未达四分之三法定重票，议案遂告搁置。"
+ nte_conf.21.d_passed: "经海事全权会议厅诸强公议计票，对#r [SCOPE.sCountry('nte_iso_target').GetName]#! 施以联合制裁之动议已获六成以上票权通过！其守约优待与主席荣衔即刻褫夺，加罚 #r +10 恶名#!、法定限额严削 #r 25%#!，全体赞成国同步施加#r 正式贸易禁运#!并重创其金融、船坞与舰队补给三年；各缔约国现已可在大地图外交中对其「#b 发动海约惩戒军事干预#!」（零恶名）！"
+ nte_conf.21.d_failed: "经海事全权会议厅诸强清点表决，针对#b [SCOPE.sCountry('nte_iso_target').GetName]#! 之外交孤立动议未达 60% 法定票权，议案遂告搁置。"
  nte_conf.21.f: "制裁之槌或沉重落下，或悬停半空——公海上的账目自会留作他日伏笔。"
  nte_conf.21.a: "谨录听证院裁定"
 

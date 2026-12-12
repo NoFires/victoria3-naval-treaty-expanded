@@ -375,6 +375,40 @@ flowcontainer = {
 				text = "nte_rank_self_other_nums"
 			}
 		}
+
+		# Prominent Crimson Guidance Banner whenever a non-allied fellow signatory is eligible for sanctions
+		widget = {
+			visible = "[GetScriptedGui('nte_has_sanctionable_breacher_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			size = { 496 48 }
+			parentanchor = hcenter
+
+			background = {
+				texture = "gfx/interface/backgrounds/white.dds"
+				color = { 0.34 0.09 0.09 0.78 }
+				using = simple_frame
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 10 4 }
+				spacing = 8
+
+				icon = {
+					size = { 26 26 }
+					texture = "gfx/interface/icons/alert_icons/treaty_non_fulfillment.dds"
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					multiline = yes
+					align = left|vcenter|nobaseline
+					fontsize = 13
+					text = "nte_ladder_sanction_guide_banner"
+				}
+			}
+		}
 	}
 }
 
