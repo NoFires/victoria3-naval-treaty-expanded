@@ -10,7 +10,7 @@ nte_global.10 = {
 	flavor = nte_global.10.f
 
 	event_image = {
-		video = "unspecific_naval_battle"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -143,7 +143,18 @@ nte_global.12 = {
 		ig:ig_industrialists ?= {
 			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
 		}
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						scaled_debt < 0.15
+					}
+				}
+				add = 20
+			}
+		}
 	}
 
 	option = {
@@ -151,7 +162,13 @@ nte_global.12 = {
 		ig:ig_armed_forces ?= {
 			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { scaled_debt >= 0.25 }
+				add = 35
+			}
+		}
 	}
 }
 
@@ -164,7 +181,7 @@ nte_global.13 = {
 	flavor = nte_global.13.f
 
 	event_image = {
-		video = "unspecific_politicians_arguing"
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -183,7 +200,18 @@ nte_global.13 = {
 				nte_sync_global_stability_bars = yes
 			}
 		}
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -199,7 +227,21 @@ nte_global.13 = {
 				nte_sync_global_stability_bars = yes
 			}
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_fonop_alert_flag
+						}
+					}
+				}
+				add = 25
+			}
+		}
 	}
 }
 
@@ -212,7 +254,7 @@ nte_global.14 = {
 	flavor = nte_global.14.f
 
 	event_image = {
-		video = "unspecific_military_parade"
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -228,7 +270,18 @@ nte_global.14 = {
 		ig:ig_intelligentsia ?= {
 			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
 		}
-		ai_chance = { base = 70 }
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						scaled_debt >= 0.20
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -237,7 +290,21 @@ nte_global.14 = {
 		ig:ig_armed_forces ?= {
 			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
 		}
-		ai_chance = { base = 30 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_fonop_alert_flag
+						}
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
 
@@ -342,6 +409,11 @@ nte_global.18 = {
 					OR = {
 						has_law_or_variant = law_type:law_free_trade
 						has_law_or_variant = law_type:law_diplomatic_navy
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_overextension
+							var:msv_overextension >= 1
+						}
 					}
 				}
 				add = 30
@@ -366,7 +438,16 @@ nte_global.18 = {
 		ai_chance = {
 			base = 45
 			modifier = {
-				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_owned_zone_count
+							var:msv_owned_zone_count >= 3
+						}
+					}
+				}
 				add = 25
 			}
 		}
@@ -396,7 +477,18 @@ nte_global.19 = {
 		ig:ig_armed_forces ?= {
 			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
 		}
-		ai_chance = { base = 55 }
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						has_variable = nte_tonnage_falsification_active
+						has_law_or_variant = law_type:law_professional_navy
+					}
+				}
+				add = 35
+			}
+		}
 	}
 
 	option = {
@@ -410,7 +502,21 @@ nte_global.19 = {
 				nte_sync_global_stability_bars = yes
 			}
 		}
-		ai_chance = { base = 45 }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						AND = {
+							has_global_variable = msv_active
+							has_variable = msv_under_naval_shadowing
+						}
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
 
