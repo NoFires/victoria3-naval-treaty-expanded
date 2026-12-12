@@ -384,6 +384,16 @@ nte_btn_naval_intelligence_exchange = {
 				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
 				add = 15
 			}
+			if = {
+				limit = {
+					has_global_variable = msv_active
+					OR = {
+						has_variable = msv_fonop_alert_flag
+						has_variable = msv_under_naval_shadowing
+					}
+				}
+				add = 15
+			}
 		}
 	}
 }

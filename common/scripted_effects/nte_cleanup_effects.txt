@@ -18,7 +18,15 @@
 	if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
 	if = { limit = { has_modifier = nte_scrap_dividend_modifier } remove_modifier = nte_scrap_dividend_modifier }
 	if = { limit = { has_modifier = nte_submarine_protocol_modifier } remove_modifier = nte_submarine_protocol_modifier }
+	if = { limit = { has_variable = nte_submarine_protocol_active } remove_variable = nte_submarine_protocol_active }
 	if = { limit = { has_modifier = nte_conference_host_modifier } remove_modifier = nte_conference_host_modifier }
+	if = {
+		limit = {
+			has_variable = overhaul_arms_race_paused_by_treaty
+			NOT = { has_variable = nte_bilateral_restricted_flag }
+		}
+		remove_variable = overhaul_arms_race_paused_by_treaty
+	}
 }
 
 nte_clear_all_bilateral_modifiers = {
@@ -31,6 +39,16 @@ nte_clear_all_bilateral_modifiers = {
 		if = { limit = { has_modifier = nte_mothballed_fleet_modifier } remove_modifier = nte_mothballed_fleet_modifier }
 		remove_variable = nte_mothballed_fleet_flag
 		remove_variable = nte_mothball_cooldown
+	}
+	if = {
+		limit = {
+			has_variable = overhaul_arms_race_paused_by_treaty
+			OR = {
+				NOT = { has_variable = gnl_participating_country }
+				has_variable = nte_escalator_clause_active
+			}
+		}
+		remove_variable = overhaul_arms_race_paused_by_treaty
 	}
 }
 

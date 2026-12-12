@@ -74,6 +74,22 @@ nte_btn_propose_revision_vote = {
 			}
 			add = 10
 		}
+		if = {
+			limit = {
+				has_global_variable = msv_active
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 4
+				has_variable = nte_global_near_limit_flag
+			}
+			add = 8
+		}
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				has_variable = overhaul_arms_race_victor_flag
+			}
+			add = 6
+		}
 	}
 }
 
@@ -184,24 +200,43 @@ nte_btn_propose_isolation_sanction = {
 				has_variable = gnl_participating_country
 			}
 		}
-		custom_tooltip = {
-			text = nte_btn_need_breaching_member_tt
-			any_country = {
-				has_variable = gnl_participating_country
-				NOT = { this = root }
-				NOR = {
-					has_treaty_alliance_with = { TARGET = root }
-					has_treaty_defensive_pact_with = { TARGET = root }
+		trigger_if = {
+			limit = { has_global_variable = msv_active }
+			custom_tooltip = {
+				text = nte_btn_need_breaching_member_msv_tt
+				any_country = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+					NOR = {
+						has_treaty_alliance_with = { TARGET = root }
+						has_treaty_defensive_pact_with = { TARGET = root }
+					}
+					OR = {
+						has_modifier = global_naval_limitation_union_penalty
+						infamy >= 50
+						AND = {
+							has_variable = msv_posture
+							var:msv_posture = 3
+							has_variable = msv_overextension
+							var:msv_overextension >= 2
+						}
+					}
 				}
-				OR = {
-					has_modifier = global_naval_limitation_union_penalty
-					infamy >= 50
-					AND = {
-						has_global_variable = msv_active
-						has_variable = msv_posture
-						var:msv_posture = 3
-						has_variable = msv_overextension
-						var:msv_overextension >= 2
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = nte_btn_need_breaching_member_tt
+				any_country = {
+					has_variable = gnl_participating_country
+					NOT = { this = root }
+					NOR = {
+						has_treaty_alliance_with = { TARGET = root }
+						has_treaty_defensive_pact_with = { TARGET = root }
+					}
+					OR = {
+						has_modifier = global_naval_limitation_union_penalty
+						infamy >= 50
 					}
 				}
 			}
@@ -391,6 +426,10 @@ nte_btn_invoke_escalator_clause = {
 	effect = {
 		add_modifier = { name = nte_escalator_clause_modifier years = 3 }
 		custom_tooltip = nte_btn_invoke_escalator_clause_effect_tt
+		if = {
+			limit = { has_global_variable = naval_overhaul_active }
+			custom_tooltip = nte_btn_invoke_escalator_clause_overhaul_tt
+		}
 		hidden_effect = {
 			set_variable = { name = nte_escalator_clause_active years = 3 }
 			if = { limit = { has_variable = overhaul_arms_race_paused_by_treaty } remove_variable = overhaul_arms_race_paused_by_treaty }
@@ -413,7 +452,13 @@ nte_btn_invoke_escalator_clause = {
 					is_at_war = yes
 					AND = {
 						has_global_variable = msv_active
-						has_variable = msv_fonop_alert_flag
+						OR = {
+							has_variable = msv_fonop_alert_flag
+							AND = {
+								has_variable = msv_contested_count
+								var:msv_contested_count >= 2
+							}
+						}
 					}
 				}
 			}
@@ -448,6 +493,10 @@ nte_btn_peaceful_withdrawal = {
 			add_modifier = { name = nte_withdrawal_cost_modifier years = 2 }
 		}
 		custom_tooltip = nte_btn_peaceful_withdrawal_effect_tt
+		if = {
+			limit = { has_global_variable = naval_overhaul_active }
+			custom_tooltip = nte_btn_peaceful_withdrawal_overhaul_tt
+		}
 		hidden_effect = {
 			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=PEACEFUL_WITHDRAWAL|country=[THIS.GetCountry.GetNameNoFormatting]"
 			set_variable = { name = nte_withdrawn_from_treaty months = 24 }
