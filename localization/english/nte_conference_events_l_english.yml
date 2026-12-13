@@ -1,6 +1,6 @@
 ﻿l_english:
  # Founding, Re-apportionment & Emergency Crisis Conferences (nte_conf.1 - 13)
- nte_crisis_outcome_reanchor_loc: "the emergency council voted to #b recast treaty ceilings downward#! to match the remaining leading power (fixing our revised ceiling at #v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! tons), steadying the compact."
+ nte_crisis_outcome_reanchor_loc: "the emergency council voted to #b recalibrate treaty ceilings#! to match the remaining leading power (fixing our interim ceiling at #v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! tons) and #b reconvene Charter Re-apportionment#! to settle revised ratios across the remaining signatories."
  nte_crisis_outcome_escalator_loc: "the emergency council voted to #b preserve prior treaty ceilings#! and collectively invoked the #b Three-Year Escalator Clause#!, leaving mutual confidence visibly strained."
  nte_crisis_outcome_dissolve_loc: "mutual confidence collapsed amidst the shock, and delegates voted to #r dissolve the [ROOT.GetCountry.GetCustom('nte_treaty_name')]#! forthwith."
 
@@ -31,7 +31,7 @@
  nte_conf.4.d: "#b [SCOPE.sCountry('nte_conf_chair').GetName]#! has been elected inaugural Conference Chair.\n\nBefore draft ceilings can be drawn up, fierce debate erupts over how oceanic tonnage shall be apportioned: traditionalists urge classic two-power parity, pragmatists favor freezing existing fleets as they float, and reformers demand broader equality or sweeping retrenchment — while several envoys demand an open #b clause-by-clause conference negotiating both the tonnage yardstick and each seat's share#!."
  nte_conf.4.f: "Every ratio inscribed on parchment becomes steel and estimates in next spring's budget."
  nte_conf.4.a: "Champion the Two-Power Parity Accord"
- nte_conf.4.a.tt: "Fast-track classic Washington parity (#v 5 : 5 : 3 : 1.75 : 1.75 : 1.35#!), balancing the top two sea powers over descending tiers."
+ nte_conf.4.a.tt: "Fast-track classic two-power parity (#v 5 : 5 : 3 : 1.75 : 1.75 : 1.35#!), balancing the top two sea powers over descending tiers."
  nte_conf.4.b: "Propose a Status-Quo Fleet Freeze"
  nte_conf.4.b.tt: "Set aside fixed schedules and bind every navy's ceiling directly to its active fleet relative to Seat 1."
  nte_conf.4.c: "Champion a Concert of Maritime Equals"
@@ -65,10 +65,10 @@
  nte_conf.7.a.tt: "Activates the [ROOT.GetCountry.GetCustom('nte_treaty_name')] journal and Permanent Admiralty Commissions."
 
  nte_conf.10.t: "Emergency Crisis Council: #r [SCOPE.sCountry('nte_crisis_leaver').GetName]#! Withdraws"
- nte_conf.10.d: "#r [SCOPE.sCountry('nte_crisis_leaver').GetName]#!'s abrupt withdrawal has shaken the treaty balance. Remaining signatories have hurried back into an emergency crisis council under #b [SCOPE.sCountry('nte_conf_chair').GetName]#! to decide the compact's fate:\n\n• Our Counted Tonnage: #v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! t\n• Current Temporary Ceiling: #v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! t\n• If #b Recast Downward#! to Remaining Lead: #v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! t"
+ nte_conf.10.d: "#r [SCOPE.sCountry('nte_crisis_leaver').GetName]#!'s abrupt withdrawal has shaken the treaty balance. Remaining signatories have hurried back into an emergency crisis council under #b [SCOPE.sCountry('nte_conf_chair').GetName]#! to decide the compact's fate:\n\n• Our Counted Tonnage: #v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! t\n• Current Temporary Ceiling: #v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! t\n• If #b Recalibrated#! to Remaining Lead: #v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! t"
  nte_conf.10.f: "When one pillar buckles, the remaining arches must either draw closer together or tumble."
- nte_conf.10.a: "Lower Treaty Ceilings to Fit Remaining Powers"
- nte_conf.10.a.tt: "Trim treaty ceilings to fit remaining signatories (projecting our ceiling at #v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! t) and restore #g +3#! treaty stability."
+ nte_conf.10.a: "Recalibrate Treaty Ceilings & Reconvene Apportionment"
+ nte_conf.10.a.tt: "Recalibrate treaty ceilings to fit remaining signatories (projecting our interim ceiling at #v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! t), restore #g +3#! treaty stability, and reconvene Charter Re-apportionment."
  nte_conf.10.b: "Preserve Prior Ceilings & Trigger 3-Year Escalator Clause"
  nte_conf.10.b.tt: "Keep pre-crisis ceilings and grant loyal signatories a 3-year #g +20%#! emergency margin (#r -8#! treaty stability)."
  nte_conf.10.c: "Move to Dissolve the Disarmament Treaty"
@@ -85,7 +85,7 @@
  nte_conf.12.d: "The Permanent Naval Council has opened a contentious plenary to reconsider the treaty's fleet apportionment charter. Signatories may confirm or adopt one of the established accords straightaway, or launch a #b clause-by-clause renegotiation of both the tonnage yardstick and every seat's proportion#!."
  nte_conf.12.f: "Old proportions seldom survive shifting dockyards and diplomatic alignments forever."
  nte_conf.12.a: "Uphold the Two-Power Parity Accord"
- nte_conf.12.a.tt: "Vote to uphold or restore classic Washington parity ratios (#v 5 : 5 : 3 : 1.75 : 1.75 : 1.35#!)."
+ nte_conf.12.a.tt: "Vote to uphold or restore classic two-power parity ratios (#v 5 : 5 : 3 : 1.75 : 1.75 : 1.35#!)."
  nte_conf.12.b: "Adopt the Status-Quo Fleet Freeze"
  nte_conf.12.b.tt: "Vote to bind every signatory's ceiling directly to current counted fleet proportions."
  nte_conf.12.c: "Adopt the Concert of Maritime Equals"

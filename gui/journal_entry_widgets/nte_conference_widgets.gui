@@ -1027,11 +1027,13 @@ flowcontainer = {
 		flowcontainer = {
 			direction = vertical
 			parentanchor = hcenter
+			ignoreinvisible = yes
 			spacing = 2
 			datamodel = "[JournalEntry.GetInvolvedCountries]"
 
 			item = {
 				widget = {
+					visible = "[And(Country.IsValid, Country.Exists)]"
 					size = { 496 34 }
 					tooltip = "nte_conf_delegate_row_tt"
 

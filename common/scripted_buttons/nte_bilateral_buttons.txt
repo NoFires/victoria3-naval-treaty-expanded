@@ -123,7 +123,10 @@ nte_btn_bilateral_enforce_sanctions = {
 		value = 0
 		if = {
 			limit = {
+				in_default = no
+				scaled_debt < 0.25
 				exists = var:nte_bilateral_enforcing_target
+				nte_ai_has_enforcement_strength_against = { TARGET = var:nte_bilateral_enforcing_target }
 				var:nte_bilateral_enforcing_target = {
 					OR = {
 						has_variable = nte_bilateral_over_limit_flag

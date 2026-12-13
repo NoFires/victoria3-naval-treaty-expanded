@@ -218,6 +218,14 @@
 		container = "custom_widget_container_4"
 	}
 
+	# Weekly sync (7d < DEAD_OBJ_UNDESTROYED_DAYS = 22d) prunes dead/departed signatories before engine GC
+	# and self-heals legacy saves with already-GC'd dangling involved-country references.
+	on_weekly_pulse = {
+		effect = {
+			nte_gnl_sync_this_je_involved = yes
+		}
+	}
+
 	on_monthly_pulse = {
 		effect = {
 			# Also migrates members from older saves that only have the overview entry.
@@ -298,6 +306,7 @@
 					}
 				}
 			}
+			nte_gnl_sync_this_je_involved = yes
 		}
 	}
 

@@ -1,5 +1,269 @@
 ﻿# Emergency Withdrawal Crisis Conference & Council Charter Re-apportionment
 
+# Safe anti-cheese grace reset after re-apportionment / membership cap shifts:
+# - If the new cap brings the country into compliance, clear breach penalty/grace immediately (unless falsification penalty).
+# - Otherwise, only reset nte_grace_months when NOT already under active breach penalty or isolation sanctions.
+nte_grant_reapportion_grace = {
+	if = {
+		limit = {
+			has_variable = nte_current_tonnage
+			has_variable = nte_current_legal_limit
+			var:nte_current_tonnage <= var:nte_current_legal_limit
+		}
+		remove_variable = nte_grace_months
+		remove_variable = nte_global_over_limit_flag
+		if = {
+			limit = { has_modifier = nte_grace_period_warning_modifier }
+			remove_modifier = nte_grace_period_warning_modifier
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = nte_falsification_caught_penalty }
+				has_modifier = global_naval_limitation_union_penalty
+			}
+			remove_modifier = global_naval_limitation_union_penalty
+		}
+	}
+	else_if = {
+		limit = {
+			NOR = {
+				has_modifier = nte_isolated_sanction_modifier
+				has_modifier = global_naval_limitation_union_penalty
+			}
+		}
+		remove_variable = nte_grace_months
+	}
+}
+
+# Coalesced Membership Re-Planning Queue (7-day debounce, priority 2 [major withdrawal] > 3 [routine/dead withdrawal] > 1 [accession]).
+# Expects local_var:conf_kind (1, 2, or 3) and optional scope:nte_subject_country.
+nte_queue_membership_conference = {
+	if = {
+		limit = {
+			has_global_variable = gnl_formed
+			NOT = { has_global_variable = gnl_dissolved_flag }
+			NOT = { has_global_variable = gnl_peace_achieved }
+			any_country = {
+				count >= 2
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = gnl_pending_membership_conf } }
+			set_global_variable = { name = gnl_pending_membership_conf value = local_var:conf_kind }
+			if = {
+				limit = {
+					exists = scope:nte_subject_country
+					scope:nte_subject_country = { is_country_alive = yes }
+				}
+				set_global_variable = { name = gnl_pending_conf_subject value = scope:nte_subject_country }
+			}
+			else = {
+				remove_global_variable = gnl_pending_conf_subject
+			}
+		}
+		else_if = {
+			limit = { local_var:conf_kind = 2 }
+			set_global_variable = { name = gnl_pending_membership_conf value = 2 }
+			if = {
+				limit = {
+					exists = scope:nte_subject_country
+					scope:nte_subject_country = { is_country_alive = yes }
+				}
+				set_global_variable = { name = gnl_pending_conf_subject value = scope:nte_subject_country }
+			}
+			else = {
+				remove_global_variable = gnl_pending_conf_subject
+			}
+		}
+		else_if = {
+			limit = {
+				local_var:conf_kind = 3
+				global_var:gnl_pending_membership_conf = 1
+			}
+			set_global_variable = { name = gnl_pending_membership_conf value = 3 }
+			if = {
+				limit = {
+					exists = scope:nte_subject_country
+					scope:nte_subject_country = { is_country_alive = yes }
+				}
+				set_global_variable = { name = gnl_pending_conf_subject value = scope:nte_subject_country }
+			}
+			else = {
+				remove_global_variable = gnl_pending_conf_subject
+			}
+		}
+
+		if = {
+			limit = { NOT = { has_global_variable = gnl_membership_conf_timer } }
+			set_global_variable = { name = gnl_membership_conf_timer days = 7 }
+			if = {
+				limit = {
+					exists = global_var:global_gnl_chair_country
+					global_var:global_gnl_chair_country = {
+						is_country_alive = yes
+						has_variable = gnl_participating_country
+					}
+				}
+				global_var:global_gnl_chair_country = {
+					trigger_event = { id = nte_conf.96 days = 7 }
+				}
+			}
+			else_if = {
+				limit = {
+					any_country = {
+						is_country_alive = yes
+						has_variable = gnl_participating_country
+					}
+				}
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = gnl_participating_country
+					}
+					order_by = nte_country_cached_effective_tonnage
+					position = 0
+					trigger_event = { id = nte_conf.96 days = 7 }
+				}
+			}
+		}
+	}
+}
+
+# Automatic Membership Re-apportionment (Type 2 Hall; works for >= 2 signatories; 6m auto-CD; never touches 10y manual CD).
+nte_start_membership_reapportionment = {
+	if = {
+		limit = {
+			has_global_variable = gnl_formed
+			NOT = { has_global_variable = gnl_conf_hall_active }
+			NOT = { has_global_variable = gnl_reapportion_active }
+			NOT = { has_global_variable = gnl_crisis_active }
+			any_country = {
+				count >= 2
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+			}
+		}
+		set_global_variable = gnl_reapportion_active
+		set_global_variable = { name = gnl_reap_phase value = 2 }
+		remove_global_variable = gnl_reap_player_wait
+		set_global_variable = { name = gnl_membership_reap_cooldown months = 6 }
+		set_global_variable = { name = gnl_reap_trigger_reason value = local_var:reap_reason }
+		if = {
+			limit = {
+				exists = scope:nte_reap_subject
+				scope:nte_reap_subject = { is_country_alive = yes }
+			}
+			set_global_variable = { name = gnl_reap_trigger_country value = scope:nte_reap_subject }
+		}
+		else = {
+			remove_global_variable = gnl_reap_trigger_country
+		}
+		set_global_variable = { name = gnl_reap_w6 value = 0 }
+		set_global_variable = { name = gnl_reap_w0 value = 0 }
+		set_global_variable = { name = gnl_reap_w1 value = 0 }
+		set_global_variable = { name = gnl_reap_w2 value = 0 }
+		set_global_variable = { name = gnl_reap_w3 value = 0 }
+		set_global_variable = { name = gnl_reap_w5 value = 0 }
+
+		every_country = {
+			limit = { is_country_alive = yes has_variable = gnl_participating_country }
+			nte_update_country_tonnage_vars = yes
+			set_variable = nte_hall_participant
+		}
+		nte_reap_refresh_candidates = yes
+		if = {
+			limit = { exists = global_var:gnl_neg_cand1 }
+			set_global_variable = { name = gnl_reap_target value = global_var:gnl_neg_cand1 }
+		}
+		set_global_variable = gnl_conf_hall_active
+		set_global_variable = { name = gnl_conf_hall_type value = 2 }
+		set_global_variable = { name = nte_hall_last_summary_code value = 0 }
+		set_global_variable = gnl_hall_opening_event_sent
+		nte_hall_open_round = yes
+		every_country = {
+			limit = { is_country_alive = yes has_variable = nte_hall_participant }
+			trigger_event = { id = nte_conf.20 days = 1 popup = yes }
+		}
+	}
+}
+
+# Coalesced Dispatcher: launches queued Crisis (Type 5) or Membership Re-apportionment (Type 2) once the Conference Hall is free.
+nte_try_dispatch_pending_membership_conf = {
+	if = {
+		limit = { has_global_variable = gnl_pending_membership_conf }
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_global_variable = gnl_formed }
+					has_global_variable = gnl_dissolved_flag
+					has_global_variable = gnl_peace_achieved
+					NOT = {
+						any_country = {
+							count >= 2
+							is_country_alive = yes
+							has_variable = gnl_participating_country
+						}
+					}
+				}
+			}
+			remove_global_variable = gnl_pending_membership_conf
+			remove_global_variable = gnl_pending_conf_subject
+			remove_global_variable = gnl_membership_conf_timer
+		}
+		else_if = {
+			limit = { has_global_variable = gnl_conf_hall_active }
+			remove_global_variable = gnl_membership_conf_timer
+		}
+		else = {
+			set_local_variable = { name = dispatch_kind value = global_var:gnl_pending_membership_conf }
+			if = {
+				limit = {
+					exists = global_var:gnl_pending_conf_subject
+					global_var:gnl_pending_conf_subject = { is_country_alive = yes }
+				}
+				global_var:gnl_pending_conf_subject = { save_scope_as = nte_dispatch_subject }
+			}
+			remove_global_variable = gnl_pending_membership_conf
+			remove_global_variable = gnl_pending_conf_subject
+			remove_global_variable = gnl_membership_conf_timer
+
+			if = {
+				limit = {
+					local_var:dispatch_kind = 2
+					exists = scope:nte_dispatch_subject
+					scope:nte_dispatch_subject = { is_country_alive = yes }
+					NOT = { has_global_variable = gnl_crisis_active }
+					NOT = { has_global_variable = gnl_crisis_cooldown }
+					has_global_variable = gnl_tonnage_base_limit
+				}
+				scope:nte_dispatch_subject = { save_scope_as = nte_leaving_country }
+				nte_start_crisis_conference = yes
+			}
+			else_if = {
+				limit = {
+					NOT = { has_global_variable = gnl_membership_reap_cooldown }
+					NOT = { has_global_variable = gnl_reapportion_active }
+					NOT = { has_global_variable = gnl_crisis_active }
+				}
+				if = {
+					limit = { local_var:dispatch_kind = 1 }
+					set_local_variable = { name = reap_reason value = 1 }
+				}
+				else = {
+					set_local_variable = { name = reap_reason value = 2 }
+				}
+				if = {
+					limit = { exists = scope:nte_dispatch_subject }
+					scope:nte_dispatch_subject = { save_scope_as = nte_reap_subject }
+				}
+				nte_start_membership_reapportionment = yes
+			}
+		}
+	}
+}
+
 nte_crisis_reset_vars = {
 	remove_global_variable = gnl_crisis_active
 	remove_global_variable = gnl_crisis_months_left
@@ -38,27 +302,9 @@ nte_start_crisis_conference = {
 	set_global_variable = { name = gnl_crisis_escalator_w value = 0 }
 	set_global_variable = { name = gnl_crisis_dissolve_w value = 0 }
 
+	# Two-way re-anchoring: compute fresh baseline directly from remaining Seat 1/2 active fleet
+	# (works both upward and downward, even if prior gnl_base_anchor_mode was static era Standard/Austere).
 	if = {
-		limit = {
-			exists = global_var:gnl_base_anchor_mode
-			global_var:gnl_base_anchor_mode = 3
-			exists = global_var:gnl_rank1_country
-		}
-		global_var:gnl_rank1_country = {
-			set_local_variable = { name = reanchor_raw value = nte_era_base_limit_min }
-		}
-	}
-	else_if = {
-		limit = {
-			exists = global_var:gnl_base_anchor_mode
-			global_var:gnl_base_anchor_mode = 2
-			exists = global_var:gnl_rank1_country
-		}
-		global_var:gnl_rank1_country = {
-			set_local_variable = { name = reanchor_raw value = nte_era_base_limit_standard }
-		}
-	}
-	else_if = {
 		limit = {
 			exists = global_var:gnl_rank2_country
 			OR = {
@@ -107,7 +353,6 @@ nte_start_crisis_conference = {
 			name = gnl_crisis_reanchor_base
 			value = {
 				value = local_var:reanchor_raw
-				max = global_var:gnl_crisis_pre_withdraw_base
 				round = yes
 			}
 		}
@@ -163,8 +408,9 @@ nte_start_crisis_conference = {
 	}
 }
 
-# Clean individual walkout during nte_conf.10 Option D (no cascaded crisis or full break penalty).
+# Clean individual walkout during Type 5 Option 4 or nte_conf.13.b (full cleanup parity with nte_global_on_withdrawal).
 nte_crisis_walkout_member = {
+	save_scope_as = nte_walkout_country
 	remove_variable = gnl_participating_country
 	remove_variable = nte_joined_notified
 	remove_variable = nte_grace_months
@@ -172,20 +418,106 @@ nte_crisis_walkout_member = {
 	remove_variable = nte_global_over_limit_flag
 	remove_variable = nte_locked_tier_ratio
 	remove_variable = nte_locked_tier_rank
+	remove_variable = nte_seat_share
+	remove_variable = nte_current_tonnage
 	remove_variable = nte_current_legal_limit
 	remove_variable = nte_tonnage_remaining
 	remove_variable = nte_quota_usage_pct
 	remove_variable = nte_qualitative_breach_flag
 	remove_variable = nte_qualitative_panic_sent
 	remove_variable = nte_tonnage_falsification_active
+	remove_variable = nte_falsification_caught_penalty
 	remove_variable = nte_scrapping_program_active
+	remove_variable = nte_iso_voted_yes
+	remove_variable = nte_mothball_cooldown
+	remove_variable = nte_intel_cooldown
+	remove_variable = nte_falsification_cooldown
+	remove_variable = nte_scrap_cooldown
+	remove_variable = nte_escalator_threat_country
 	remove_variable = nte_escalator_clause_active
 	remove_variable = nte_country_holiday_accepted
 	remove_variable = nte_submarine_protocol_active
+	remove_variable = nte_overhaul_flavor_received
+	remove_variable = nte_exposure_crisis_cooldown
+	remove_variable = nte_wartime_exemption_flag
+	remove_variable = nte_postwar_demob_window
+	remove_variable = overhaul_arms_race_paused_by_treaty
+	remove_variable = naval_arms_race_frozen_cd
+	if = {
+		limit = { has_variable = nte_hall_participant }
+		remove_variable = nte_hall_participant
+		remove_variable = nte_conf_choice
+		remove_variable = nte_conf_vote_weight
+		remove_variable = nte_conf_cast_weight
+	}
+	if = {
+		limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
+		remove_variable = nte_capital_count
+		remove_variable = nte_capital_tonnage
+		remove_variable = nte_coastal_def_count
+		remove_variable = nte_coastal_def_tonnage
+		remove_variable = nte_cruiser_count
+		remove_variable = nte_cruiser_tonnage
+		remove_variable = nte_exempt_count
+		remove_variable = nte_heaviest_ship_tonnage
+		remove_variable = nte_raw_tonnage
+		remove_variable = nte_reduction_pct
+		remove_variable = nte_public_reduction_pct
+	}
 	nte_clear_all_global_modifiers = yes
 	set_variable = { name = nte_withdrawn_from_treaty months = 24 }
-	change_infamy = 2
-	add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+	if = {
+		limit = { NOT = { has_local_variable = nte_walkout_penalty_applied } }
+		change_infamy = 2
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+	}
+
+	every_country = {
+		limit = { has_journal_entry = global_naval_limitation_union }
+		je:global_naval_limitation_union ?= {
+			if = {
+				limit = {
+					any_scope_je_involved = {
+						exists = this
+						this = scope:nte_walkout_country
+					}
+				}
+				remove_involved_country = scope:nte_walkout_country
+			}
+		}
+	}
+
+	if = {
+		limit = { global_var:gnl_rank1_country ?= scope:nte_walkout_country }
+		remove_global_variable = gnl_rank1_country
+	}
+	if = {
+		limit = { global_var:gnl_rank2_country ?= scope:nte_walkout_country }
+		remove_global_variable = gnl_rank2_country
+	}
+	if = {
+		limit = { global_var:gnl_rank3_country ?= scope:nte_walkout_country }
+		remove_global_variable = gnl_rank3_country
+	}
+	if = {
+		limit = { global_var:gnl_rank4_country ?= scope:nte_walkout_country }
+		remove_global_variable = gnl_rank4_country
+	}
+	if = {
+		limit = { global_var:gnl_rank5_country ?= scope:nte_walkout_country }
+		remove_global_variable = gnl_rank5_country
+	}
+	if = {
+		limit = { global_var:gnl_contained_target ?= scope:nte_walkout_country }
+		remove_global_variable = gnl_contained_target
+		if = {
+			limit = {
+				exists = global_var:gnl_tier_regime
+				global_var:gnl_tier_regime = 4
+			}
+			set_global_variable = { name = gnl_tier_regime value = 2 }
+		}
+	}
 
 	if = {
 		limit = {
@@ -225,7 +557,25 @@ nte_crisis_walkout_member = {
 	}
 	else = {
 		nte_assign_locked_tiers = yes
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+			}
+			nte_update_country_tonnage_vars = yes
+			nte_grant_reapportion_grace = yes
+		}
 		nte_sync_global_stability_bars = yes
+		nte_gnl_sync_all_je_involved = yes
+		if = {
+			limit = { NOT = { has_local_variable = nte_in_crisis_resolution } }
+			if = {
+				limit = { scope:nte_walkout_country = { is_country_alive = yes } }
+				scope:nte_walkout_country = { save_scope_as = nte_subject_country }
+			}
+			set_local_variable = { name = conf_kind value = 2 }
+			nte_queue_membership_conference = yes
+		}
 	}
 }
 
@@ -307,16 +657,8 @@ nte_resolve_crisis_conference = {
 		else = {
 			set_global_variable = { name = gnl_crisis_outcome_reanchor months = 3 }
 			if = {
-				limit = {
-					has_global_variable = gnl_crisis_reanchor_base
-					has_global_variable = gnl_crisis_pre_withdraw_base
-					global_var:gnl_crisis_reanchor_base < global_var:gnl_crisis_pre_withdraw_base
-				}
+				limit = { has_global_variable = gnl_crisis_reanchor_base }
 				set_global_variable = { name = gnl_tonnage_base_limit value = global_var:gnl_crisis_reanchor_base }
-				every_country = {
-					limit = { has_variable = gnl_participating_country }
-					remove_variable = nte_grace_months
-				}
 			}
 			nte_assign_locked_tiers = yes
 			change_global_variable = { name = gnl_treaty_stability add = 3 }
@@ -330,9 +672,60 @@ nte_resolve_crisis_conference = {
 					has_variable = gnl_participating_country
 				}
 				nte_update_country_tonnage_vars = yes
+				nte_grant_reapportion_grace = yes
 				trigger_event = { id = nte_conf.11 }
 			}
 			nte_sync_global_stability_bars = yes
+			# Queue follow-up Charter Re-apportionment (Type 2) right after this Crisis Hall closes
+			# so remaining powers can recalibrate ratios for the new membership.
+			if = {
+				limit = { local_var:crisis_members >= 2 }
+				remove_global_variable = gnl_membership_reap_cooldown
+				remove_global_variable = gnl_membership_conf_timer
+				set_global_variable = { name = gnl_pending_membership_conf value = 3 }
+				if = {
+					limit = {
+						exists = scope:nte_crisis_leaver
+						scope:nte_crisis_leaver = { is_country_alive = yes }
+					}
+					set_global_variable = { name = gnl_pending_conf_subject value = scope:nte_crisis_leaver }
+				}
+				else = {
+					remove_global_variable = gnl_pending_conf_subject
+				}
+				if = {
+					limit = { NOT = { has_global_variable = gnl_conf_hall_active } }
+					if = {
+						limit = {
+							exists = global_var:global_gnl_chair_country
+							global_var:global_gnl_chair_country = {
+								is_country_alive = yes
+								has_variable = gnl_participating_country
+							}
+						}
+						global_var:global_gnl_chair_country = {
+							trigger_event = { id = nte_conf.96 days = 1 }
+						}
+					}
+					else_if = {
+						limit = {
+							any_country = {
+								is_country_alive = yes
+								has_variable = gnl_participating_country
+							}
+						}
+						ordered_country = {
+							limit = {
+								is_country_alive = yes
+								has_variable = gnl_participating_country
+							}
+							order_by = nte_country_cached_effective_tonnage
+							position = 0
+							trigger_event = { id = nte_conf.96 days = 1 }
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -354,7 +747,11 @@ nte_reapportion_reset_vars = {
 	if = {
 		limit = { NOT = { has_global_variable = gnl_prep_active } }
 		nte_neg_clear_vars = yes
+		remove_global_variable = gnl_prep_cand1_dominant
+		remove_global_variable = gnl_prep_cand1_hegemon
 	}
+	remove_global_variable = gnl_reap_trigger_reason
+	remove_global_variable = gnl_reap_trigger_country
 	every_country = {
 	}
 }
@@ -394,17 +791,36 @@ nte_schedule_reap_tick = {
 	}
 }
 
-# Refresh living signatory candidates 1..3 for Clause-by-Clause Council Re-apportionment.
+# Refresh living signatory candidates 1..3 for Council Re-apportionment by fresh active tonnage
+# with GP >= 50t priority (exact parity with nte_assign_locked_tiers) and recompute dominance flags.
 nte_reap_refresh_candidates = {
+	every_country = {
+		limit = { is_country_alive = yes has_variable = gnl_participating_country }
+		nte_update_country_tonnage_vars = yes
+	}
 	remove_global_variable = gnl_neg_cand1
 	remove_global_variable = gnl_neg_cand2
 	remove_global_variable = gnl_neg_cand3
 	if = {
 		limit = {
-			exists = global_var:gnl_rank1_country
-			global_var:gnl_rank1_country = { is_country_alive = yes has_variable = gnl_participating_country }
+			any_country = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
+			}
 		}
-		set_global_variable = { name = gnl_neg_cand1 value = global_var:gnl_rank1_country }
+		ordered_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
+			}
+			order_by = var:nte_current_tonnage
+			position = 0
+			set_global_variable = { name = gnl_neg_cand1 value = this }
+		}
 	}
 	else_if = {
 		limit = { any_country = { is_country_alive = yes has_variable = gnl_participating_country } }
@@ -417,14 +833,26 @@ nte_reap_refresh_candidates = {
 	}
 	if = {
 		limit = {
-			exists = global_var:gnl_rank2_country
-			global_var:gnl_rank2_country = {
+			any_country = {
 				is_country_alive = yes
 				has_variable = gnl_participating_country
 				NOT = { global_var:gnl_neg_cand1 ?= this }
+				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
 			}
 		}
-		set_global_variable = { name = gnl_neg_cand2 value = global_var:gnl_rank2_country }
+		ordered_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				NOT = { global_var:gnl_neg_cand1 ?= this }
+				country_rank >= rank_value:great_power
+				var:nte_current_tonnage >= 50
+			}
+			order_by = var:nte_current_tonnage
+			position = 0
+			set_global_variable = { name = gnl_neg_cand2 value = this }
+		}
 	}
 	else_if = {
 		limit = { any_country = { is_country_alive = yes has_variable = gnl_participating_country NOT = { global_var:gnl_neg_cand1 ?= this } } }
@@ -436,18 +864,6 @@ nte_reap_refresh_candidates = {
 		}
 	}
 	if = {
-		limit = {
-			exists = global_var:gnl_rank3_country
-			global_var:gnl_rank3_country = {
-				is_country_alive = yes
-				has_variable = gnl_participating_country
-				NOT = { global_var:gnl_neg_cand1 ?= this }
-				NOT = { global_var:gnl_neg_cand2 ?= this }
-			}
-		}
-		set_global_variable = { name = gnl_neg_cand3 value = global_var:gnl_rank3_country }
-	}
-	else_if = {
 		limit = {
 			any_country = {
 				is_country_alive = yes
@@ -468,14 +884,17 @@ nte_reap_refresh_candidates = {
 			set_global_variable = { name = gnl_neg_cand3 value = this }
 		}
 	}
+	nte_neg_compute_dominance_flags = yes
 }
 
-# Launch Council Charter Re-apportionment (10-year cooldown, 14-day round pacing).
+# Launch Manual Council Charter Re-apportionment (10-year cooldown, 14-day round pacing).
 nte_start_charter_reapportionment = {
 	set_global_variable = gnl_reapportion_active
 	set_global_variable = { name = gnl_reap_phase value = 2 }
 	remove_global_variable = gnl_reap_player_wait
 	set_global_variable = { name = gnl_reapportion_cooldown months = 120 }
+	set_global_variable = { name = gnl_reap_trigger_reason value = 0 }
+	remove_global_variable = gnl_reap_trigger_country
 	set_global_variable = { name = gnl_reap_w6 value = 0 }
 	set_global_variable = { name = gnl_reap_w0 value = 0 }
 	set_global_variable = { name = gnl_reap_w1 value = 0 }
@@ -570,60 +989,89 @@ nte_reapportion_advance_phase = {
 			}
 			else = {
 				remove_global_variable = gnl_contained_target
+				# Strict Opt 1 (w6) >= Opt 2 (w0) >= Opt 3 (w2) >= Opt 4 (w1) >= legacy w3 tie-break matching nte_hall_opt_leading_sgui
 				if = {
 					limit = {
-						local_var:w6 > local_var:w0
-						local_var:w6 > local_var:w1
-						local_var:w6 > local_var:w2
-						local_var:w6 > local_var:w3
+						local_var:w6 > 0
+						local_var:w6 >= local_var:w0
+						local_var:w6 >= local_var:w2
+						local_var:w6 >= local_var:w1
+						local_var:w6 >= local_var:w3
 					}
 					set_global_variable = { name = gnl_tier_regime value = 6 }
-					remove_global_variable = gnl_tonnage_base_limit
 				}
 				else_if = {
 					limit = {
-						local_var:w3 > local_var:w0
-						local_var:w3 > local_var:w1
-						local_var:w3 > local_var:w2
+						local_var:w0 > 0
+						local_var:w0 >= local_var:w2
+						local_var:w0 >= local_var:w1
+						local_var:w0 >= local_var:w3
 					}
+					set_global_variable = { name = gnl_tier_regime value = 0 }
+				}
+				else_if = {
+					limit = {
+						local_var:w2 > 0
+						local_var:w2 >= local_var:w1
+						local_var:w2 >= local_var:w3
+					}
+					set_global_variable = { name = gnl_tier_regime value = 2 }
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+				}
+				else_if = {
+					limit = {
+						local_var:w1 > 0
+						local_var:w1 >= local_var:w3
+					}
+					set_global_variable = { name = gnl_tier_regime value = 1 }
+				}
+				else_if = {
+					limit = { local_var:w3 > 0 }
 					set_global_variable = { name = gnl_tier_regime value = 3 }
-					if = {
-						limit = { has_global_variable = gnl_tonnage_base_limit }
-						change_global_variable = { name = gnl_tonnage_base_limit multiply = 0.90 }
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+				}
+				else = {
+					set_global_variable = { name = gnl_tier_regime value = 0 }
+				}
+
+				# Always clear gnl_tonnage_base_limit across ALL presets (0, 1, 2, 3, 6) so nte_assign_locked_tiers recomputes fresh baseline
+				remove_global_variable = gnl_tonnage_base_limit
+				nte_sync_preset_shares = yes
+				nte_assign_locked_tiers = yes
+
+				# Regime 2 (4:4:4) & legacy Regime 3 promise -10% overall standard cut: apply cleanly in Rank 1 tech scope and re-sync
+				if = {
+					limit = {
+						exists = global_var:gnl_tier_regime
+						OR = {
+							global_var:gnl_tier_regime = 2
+							global_var:gnl_tier_regime = 3
+						}
+						has_global_variable = gnl_tonnage_base_limit
+						exists = global_var:gnl_rank1_country
+					}
+					global_var:gnl_rank1_country = {
 						set_global_variable = {
 							name = gnl_tonnage_base_limit
 							value = {
 								value = global_var:gnl_tonnage_base_limit
+								multiply = 0.90
 								min = nte_era_base_limit_min
 								max = nte_era_base_limit_max
 								round = yes
 							}
 						}
 					}
-					change_global_variable = { name = gnl_treaty_stability add = 2 }
-				}
-				else_if = {
-					limit = {
-						local_var:w2 > local_var:w0
-						local_var:w2 > local_var:w1
+					every_country = {
+						limit = { is_country_alive = yes has_variable = gnl_participating_country }
+						nte_sync_quota_vars_only = yes
 					}
-					set_global_variable = { name = gnl_tier_regime value = 2 }
-					change_global_variable = { name = gnl_treaty_stability add = 2 }
-				}
-				else_if = {
-					limit = { local_var:w1 > local_var:w0 }
-					set_global_variable = { name = gnl_tier_regime value = 1 }
-				}
-				else = {
-					set_global_variable = { name = gnl_tier_regime value = 0 }
 				}
 
-				nte_sync_preset_shares = yes
-				nte_assign_locked_tiers = yes
 				every_country = {
 					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					remove_variable = nte_grace_months
 					nte_update_country_tonnage_vars = yes
+					nte_grant_reapportion_grace = yes
 					trigger_event = { id = nte_conf.13 days = 1 popup = yes }
 				}
 				nte_sync_global_stability_bars = yes
@@ -719,8 +1167,8 @@ nte_reapportion_advance_phase = {
 				nte_assign_locked_tiers = yes
 				every_country = {
 					limit = { is_country_alive = yes has_variable = gnl_participating_country }
-					remove_variable = nte_grace_months
 					nte_update_country_tonnage_vars = yes
+					nte_grant_reapportion_grace = yes
 					trigger_event = { id = nte_conf.13 days = 1 popup = yes }
 				}
 				nte_sync_global_stability_bars = yes

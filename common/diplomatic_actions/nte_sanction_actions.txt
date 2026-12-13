@@ -155,11 +155,15 @@ nte_action_punitive_naval_enforcement = {
 	}
 
 	possible = {
+		is_subject = no
+		aggressive_diplomatic_plays_permitted = yes
 		is_at_war = no
+		is_diplomatic_play_committed_participant = no
 		has_diplomatic_relevance = scope:target_country
 		scope:target_country = {
 			is_country_alive = yes
 			is_at_war = no
+			is_diplomatic_play_committed_participant = no
 			NOT = { is_subject_of = root }
 		}
 		NOT = { is_subject_of = scope:target_country }
@@ -210,38 +214,67 @@ nte_action_punitive_naval_enforcement = {
 		}
 
 		propose_score = {
-			value = 80
+			value = 40
+			if = {
+				limit = {
+					any_rival_country = { this = scope:target_country }
+				}
+				add = 30
+			}
+			if = {
+				limit = {
+					scope:target_country = { has_modifier = nte_isolated_sanction_modifier }
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					has_global_variable = naval_overhaul_active
+					has_variable = naval_arms_race_rival
+					var:naval_arms_race_rival ?= scope:target_country
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					has_global_variable = mnms_active
+					has_variable = mnms_last_fonop_rival
+					var:mnms_last_fonop_rival ?= scope:target_country
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					has_global_variable = mnms_active
+					has_variable = mnms_home_waters_threatened
+				}
+				add = 20
+			}
+			if = {
+				limit = {
+					exists = global_var:global_gnl_chair_country
+					global_var:global_gnl_chair_country ?= this
+				}
+				add = 20
+			}
+			if = {
+				limit = {
+					naval_power_projection >= {
+						value = scope:target_country.naval_power_projection
+						multiply = 1.25
+					}
+				}
+				add = 15
+			}
+			if = {
+				limit = { scaled_debt >= 0.10 }
+				add = -20
+			}
+			min = 10
 		}
 
 		will_propose = {
-			is_at_war = no
-			in_default = no
-			scaled_debt < 0.25
-			infamy < 25
-			OR = {
-				navy_size > scope:target_country.navy_size
-				AND = {
-					scope:target_country = { has_modifier = nte_isolated_sanction_modifier }
-					OR = {
-						navy_size >= {
-							value = scope:target_country.navy_size
-							multiply = 0.70
-						}
-						AND = {
-							exists = global_var:global_gnl_chair_country
-							global_var:global_gnl_chair_country ?= this
-							navy_size >= {
-								value = scope:target_country.navy_size
-								multiply = 0.55
-							}
-						}
-					}
-				}
-			}
-			OR = {
-				any_rival_country = { this = scope:target_country }
-				"relations(scope:target_country)" < -20
-			}
+			nte_ai_can_enforce_punitive_play = { TARGET = scope:target_country }
 			scope:target_country = {
 				OR = {
 					has_modifier = nte_isolated_sanction_modifier

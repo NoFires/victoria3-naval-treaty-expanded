@@ -682,6 +682,46 @@ nte_hall_round_summary = {
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } localization_key = nte_hall_sum_open_iso }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } localization_key = nte_hall_sum_open_rev }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 6 } localization_key = nte_hall_sum_open_quinq }
+	text = {
+		trigger = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 2
+			exists = global_var:gnl_reap_trigger_reason
+			global_var:gnl_reap_trigger_reason = 1
+			exists = global_var:gnl_reap_trigger_country
+			global_var:gnl_reap_trigger_country = { is_country_alive = yes }
+		}
+		localization_key = nte_hall_sum_open_reap_accession
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 2
+			exists = global_var:gnl_reap_trigger_reason
+			global_var:gnl_reap_trigger_reason = 1
+		}
+		localization_key = nte_hall_sum_open_reap_accession_generic
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 2
+			exists = global_var:gnl_reap_trigger_reason
+			global_var:gnl_reap_trigger_reason = 2
+			exists = global_var:gnl_reap_trigger_country
+			global_var:gnl_reap_trigger_country = { is_country_alive = yes }
+		}
+		localization_key = nte_hall_sum_open_reap_withdrawal
+	}
+	text = {
+		trigger = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 2
+			exists = global_var:gnl_reap_trigger_reason
+			global_var:gnl_reap_trigger_reason = 2
+		}
+		localization_key = nte_hall_sum_open_reap_withdrawal_generic
+	}
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 2 } localization_key = nte_hall_sum_open_reap }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 1 } localization_key = nte_hall_sum_open_chair }
 	text = { trigger = { always = yes } localization_key = nte_hall_sum_gathering }

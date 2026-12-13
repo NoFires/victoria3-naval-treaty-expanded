@@ -69,13 +69,27 @@ nte_bilateral.1 = {
 				}
 				add = 20
 			}
+			modifier = {
+				trigger = {
+					NOT = { nte_ai_can_enforce_punitive_play = { TARGET = scope:nte_breaker } }
+				}
+				factor = 0.25
+			}
 		}
 	}
 
 	option = {
 		name = nte_bilateral.1.b # Lodge formal protest only
 		add_modifier = { name = nte_bilateral_appeasement_prestige_loss years = 2 }
-		ai_chance = { base = 20 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					NOT = { nte_ai_has_enforcement_strength_against = { TARGET = scope:nte_breaker } }
+				}
+				add = 40
+			}
+		}
 	}
 }
 
@@ -117,6 +131,14 @@ nte_bilateral.2 = {
 				limit = { has_variable = nte_bilateral_restricted_flag }
 				set_variable = { name = nte_bilateral_grace_months value = 0 }
 				set_variable = { name = nte_bilateral_crisis_triggered months = 36 }
+				if = {
+					limit = {
+						is_ai = yes
+						is_at_war = no
+						is_diplomatic_play_committed_participant = no
+					}
+					nte_ai_execute_bilateral_ultimatum_scrap = yes
+				}
 			}
 			if = {
 				limit = { has_variable = nte_bilateral_formally_broken_flag }
@@ -205,10 +227,15 @@ nte_bilateral.3 = {
 		name = nte_bilateral.3.b # Launch Punitive Naval Diplomatic Play!
 		trigger = {
 			exists = scope:nte_breaker
+			is_subject = no
+			aggressive_diplomatic_plays_permitted = yes
 			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			has_diplomatic_relevance = scope:nte_breaker
 			scope:nte_breaker = {
 				is_country_alive = yes
 				is_at_war = no
+				is_diplomatic_play_committed_participant = no
 				NOT = { is_subject_of = root }
 			}
 			NOT = { is_subject_of = scope:nte_breaker }
@@ -216,6 +243,7 @@ nte_bilateral.3 = {
 			NOT = { has_treaty_alliance_with = { TARGET = scope:nte_breaker } }
 			NOT = { has_treaty_defensive_pact_with = { TARGET = scope:nte_breaker } }
 		}
+		set_variable = { name = nte_punitive_play_cd years = 5 }
 		scope:nte_breaker = {
 			save_scope_as = nte_embargo_target
 			set_variable = {
@@ -234,12 +262,31 @@ nte_bilateral.3 = {
 			base = 25
 			modifier = {
 				trigger = { navy_size > scope:nte_breaker.navy_size }
-				add = 30
+				add = 20
+			}
+			modifier = {
+				trigger = { naval_power_projection > scope:nte_breaker.naval_power_projection }
+				add = 20
 			}
 			modifier = {
 				trigger = {
-					has_global_variable = mnms_active
-					has_variable = mnms_fonop_alert_flag
+					OR = {
+						AND = {
+							has_global_variable = naval_overhaul_active
+							has_variable = naval_arms_race_rival
+							var:naval_arms_race_rival ?= scope:nte_breaker
+						}
+						AND = {
+							has_global_variable = mnms_active
+							OR = {
+								has_variable = mnms_fonop_alert_flag
+								AND = {
+									has_variable = mnms_last_fonop_rival
+									var:mnms_last_fonop_rival ?= scope:nte_breaker
+								}
+							}
+						}
+					}
 				}
 				add = 20
 			}
@@ -251,6 +298,12 @@ nte_bilateral.3 = {
 					}
 				}
 				add = -40
+			}
+			modifier = {
+				trigger = {
+					NOT = { nte_ai_can_enforce_punitive_play = { TARGET = scope:nte_breaker } }
+				}
+				factor = 0
 			}
 		}
 	}

@@ -82,8 +82,13 @@ nte_conf.13 = {
 				AND = {
 					exists = global_var:gnl_tier_regime
 					global_var:gnl_tier_regime = 5
-					has_variable = nte_quota_usage_pct
-					var:nte_quota_usage_pct >= 125
+					has_variable = nte_current_tonnage
+					has_variable = nte_current_legal_limit
+					var:nte_current_legal_limit > 0
+					var:nte_current_tonnage >= {
+						value = var:nte_current_legal_limit
+						multiply = 1.25
+					}
 				}
 			}
 		}
@@ -91,6 +96,7 @@ nte_conf.13 = {
 		change_infamy = 2
 		add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
 		hidden_effect = {
+			set_local_variable = { name = nte_walkout_penalty_applied value = 1 }
 			nte_crisis_walkout_member = yes
 		}
 		ai_chance = {
@@ -129,5 +135,22 @@ nte_conf.98 = {
 
 	immediate = {
 		nte_reapportion_advance_phase = yes
+	}
+}
+
+# ==============================================================================
+# 96: Hidden Coalesced Membership Re-Planning Dispatcher (Accession / Withdrawal)
+# ==============================================================================
+nte_conf.96 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_global_variable = gnl_formed
+		has_global_variable = gnl_pending_membership_conf
+	}
+
+	immediate = {
+		nte_try_dispatch_pending_membership_conf = yes
 	}
 }

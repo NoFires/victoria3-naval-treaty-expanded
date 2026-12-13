@@ -1,9 +1,9 @@
 ﻿l_simp_chinese:
  # Events - Bilateral
  nte_bilateral.1.t: "[SCOPE.sCountry('nte_breaker').GetName] 撕毁双边海军限武条约"
- nte_bilateral.1.d: "尽管此前已立有严格双边吨位限制成约，[SCOPE.sCountry('nte_breaker').GetName] 仍片面宣布废止限制条款。我海军部与内阁正恭候圣裁。"
+ nte_bilateral.1.d: "尽管此前已立有严格双边吨位限制成约，[SCOPE.sCountry('nte_breaker').GetName] 仍片面宣布废止限制条款。我海军部与内阁静候裁断。"
  nte_bilateral.1.t_overlimit: "[SCOPE.sCountry('nte_breaker').GetName] 逾越双边限武上限"
- nte_bilateral.1.d_overlimit: "驻外海军武官已确切奏报，[SCOPE.sCountry('nte_breaker').GetName] 之主力舰队于宽限期届满后仍显逾双边成约之法定吨位上限。我国海军部与内阁静待严正应对。"
+ nte_bilateral.1.d_overlimit: "驻外海军武官已确切禀报，[SCOPE.sCountry('nte_breaker').GetName] 之主力舰队于宽限期届满后仍显逾双边成约之法定吨位上限。我国海军部与内阁静待严正应对。"
  nte_bilateral.1.f: "白纸黑字之盟约究竟系铁铸法度，抑或对手眼中随时可撕之废纸？"
  nte_bilateral.1.a: "即刻递交最后通牒，勒令其退让裁军！"
  nte_bilateral.1.b: "仅致正式外交抗议，免致兵燹骤起"

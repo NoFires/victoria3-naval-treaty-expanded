@@ -470,28 +470,57 @@ nte_bilateral_monthly_check = {
 						if = { limit = { has_modifier = nte_bilateral_capital_slowdown } remove_modifier = nte_bilateral_capital_slowdown }
 						add_modifier = { name = nte_bilateral_breach_penalty months = 2 }
 					}
+					# Real AI warship decommissioning when breaching or in late grace under a bilateral limitation at peace
 					if = {
-						limit = {
-							var:nte_bilateral_grace_months >= 4
-							NOT = { has_variable = nte_bilateral_crisis_triggered }
-						}
-						set_variable = { name = nte_bilateral_crisis_triggered months = 24 }
-						save_scope_as = nte_breaker
-						var:nte_bilateral_enforcer = { save_scope_as = nte_enforcer }
+						limit = { is_ai = yes }
+						nte_ai_execute_bilateral_scrapping = yes
+					}
+					if = {
+						limit = { var:nte_bilateral_tonnage > var:nte_bilateral_cap }
 						if = {
 							limit = {
+								var:nte_bilateral_grace_months >= 4
+								NOT = { has_variable = nte_bilateral_crisis_triggered }
+							}
+							set_variable = { name = nte_bilateral_crisis_triggered months = 24 }
+							save_scope_as = nte_breaker
+							var:nte_bilateral_enforcer = { save_scope_as = nte_enforcer }
+							if = {
+								limit = {
+									scope:nte_enforcer = {
+										"relations(scope:nte_breaker)" >= 20
+									}
+								}
 								scope:nte_enforcer = {
-									"relations(scope:nte_breaker)" >= 20
+									trigger_event = { id = nte_bilateral.10 days = 3 }
 								}
 							}
-							scope:nte_enforcer = {
-								trigger_event = { id = nte_bilateral.10 days = 3 }
+							else = {
+								scope:nte_enforcer = {
+									trigger_event = { id = nte_bilateral.1 days = 3 }
+								}
 							}
 						}
-						else = {
-							scope:nte_enforcer = {
-								trigger_event = { id = nte_bilateral.1 days = 3 }
+					}
+					else = {
+						# Scrapping brought the restricted AI back within its bilateral cap: clear breach state immediately
+						remove_variable = nte_bilateral_over_limit_flag
+						remove_variable = nte_bilateral_grace_months
+						if = {
+							limit = {
+								var:nte_bilateral_tonnage >= {
+									value = var:nte_bilateral_cap
+									multiply = 0.90
+								}
 							}
+							set_variable = nte_bilateral_near_limit_flag
+						}
+						else = {
+							remove_variable = nte_bilateral_near_limit_flag
+						}
+						if = {
+							limit = { NOT = { has_variable = nte_falsification_caught_penalty } }
+							nte_clear_all_bilateral_modifiers = yes
 						}
 					}
 				}

@@ -2,6 +2,21 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.9] - 2026-12-13
+
+### Added
+- Added automatic coalesced re-apportionment conferences and two-way quota recalibration whenever a signatory joins or withdraws from an active International Naval Limitation Treaty, with safe grace handling for shifted seats.
+
+### Changed
+- Sanctioned or persistently over-limit AI signatories—under both the International Naval Limitation Treaty and Bilateral Naval Limitation Treaties—now actively decommission and scrap excess treaty-counted warships month by month while at peace, prioritizing obsolete and older hulls while sparing exempt escorts, transports, and flagships.
+- Over-limit or sanctioned AI navies now halt new treaty-counted capital ship, carrier, and cruiser construction in peacetime, and scrap offending oversized warships under Council isolation so AI powers genuinely disarm back to compliance.
+- Improved Punitive Naval Enforcement AI so powers weigh relative fleet strength, naval power projection, and regional threat before acting, preventing weak navies from launching suicidal enforcement plays against vastly stronger great powers.
+- Unified English and Chinese diplomatic and institution terminology across journals, events, and tooltips, and refreshed the Victorian cover artwork, main-menu medallion, and Conference Hall illustrations.
+
+### Fixed
+- Fixed five-round custom charter negotiation and fast-track preset re-apportionment so voted tonnage yardsticks, tie-breaks, and the Concert of Equals -10% reduction apply accurately, prevented AI powers from voting themselves into austere self-breach, and fixed the harsh-cut walkout option.
+- Fixed a blank gray flag that could appear in Participating Countries after a signatory withdrew or ceased to exist, with regular journal and Conference Hall cleanup plus silent self-healing on existing saves.
+
 ## [v0.2.8] - 2026-12-13
 
 ### Fixed

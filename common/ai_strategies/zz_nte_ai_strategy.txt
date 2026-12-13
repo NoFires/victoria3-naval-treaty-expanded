@@ -18,6 +18,11 @@ INJECT:ai_strategy_default = {
 					}
 				}
 				multiply = 0.60
+				max = {
+					value = navy_size
+					multiply = 0.85
+					floor = yes
+				}
 			}
 			else_if = {
 				limit = {
@@ -30,6 +35,11 @@ INJECT:ai_strategy_default = {
 					}
 				}
 				multiply = 0.72
+				max = {
+					value = navy_size
+					multiply = 0.92
+					floor = yes
+				}
 			}
 			else_if = {
 				limit = {
@@ -163,10 +173,16 @@ INJECT:ai_strategy_default = {
 						OR = {
 							has_variable = nte_global_over_limit_flag
 							has_variable = nte_bilateral_over_limit_flag
-							has_modifier = nte_naval_holiday_modifier
+							has_variable = nte_isolated_sanction_flag
 							has_modifier = nte_isolated_sanction_modifier
+							has_modifier = global_naval_limitation_union_penalty
+							has_modifier = nte_bilateral_breach_penalty
 						}
 					}
+					multiply = 0
+				}
+				else_if = {
+					limit = { has_modifier = nte_naval_holiday_modifier }
 					multiply = 0.15
 					min = 0
 				}
@@ -209,6 +225,21 @@ INJECT:ai_strategy_default = {
 				}
 				subtract = 10
 				min = 0
+			}
+			# Monitors & coastal defense ships count treaty tonnage: halt construction while over cap or sanctioned at peace
+			if = {
+				limit = {
+					is_at_war = no
+					OR = {
+						has_variable = nte_global_over_limit_flag
+						has_variable = nte_bilateral_over_limit_flag
+						has_variable = nte_isolated_sanction_flag
+						has_modifier = nte_isolated_sanction_modifier
+						has_modifier = global_naval_limitation_union_penalty
+						has_modifier = nte_bilateral_breach_penalty
+					}
+				}
+				multiply = 0
 			}
 		}
 		ai_ship_category_screens = {
@@ -285,11 +316,13 @@ INJECT:ai_strategy_default = {
 					OR = {
 						has_variable = nte_global_over_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
+						has_variable = nte_isolated_sanction_flag
 						has_modifier = nte_isolated_sanction_modifier
+						has_modifier = global_naval_limitation_union_penalty
+						has_modifier = nte_bilateral_breach_penalty
 					}
 				}
-				multiply = 0.65
-				min = 0
+				multiply = 0
 			}
 			else_if = {
 				limit = {
@@ -297,7 +330,10 @@ INJECT:ai_strategy_default = {
 					NOR = {
 						has_variable = nte_global_over_limit_flag
 						has_variable = nte_bilateral_over_limit_flag
+						has_variable = nte_isolated_sanction_flag
 						has_modifier = nte_isolated_sanction_modifier
+						has_modifier = global_naval_limitation_union_penalty
+						has_modifier = nte_bilateral_breach_penalty
 					}
 				}
 				add = 8 # Historical Treaty Cruiser pivot during Capital Ship Naval Holiday
@@ -447,7 +483,7 @@ INJECT:ai_strategy_default = {
 				}
 			}
 
-			# Carriers count as heavy treaty tonnage (22+ base tons): throttle under limits, holidays, or isolation
+			# Carriers count as heavy treaty tonnage (13-22+ base tons): halt when over limit or sanctioned, throttle under holidays/near-limit
 			if = {
 				limit = { is_at_war = no }
 				if = {
@@ -455,10 +491,16 @@ INJECT:ai_strategy_default = {
 						OR = {
 							has_variable = nte_global_over_limit_flag
 							has_variable = nte_bilateral_over_limit_flag
-							has_modifier = nte_naval_holiday_modifier
+							has_variable = nte_isolated_sanction_flag
 							has_modifier = nte_isolated_sanction_modifier
+							has_modifier = global_naval_limitation_union_penalty
+							has_modifier = nte_bilateral_breach_penalty
 						}
 					}
+					multiply = 0
+				}
+				else_if = {
+					limit = { has_modifier = nte_naval_holiday_modifier }
 					multiply = 0.15
 					min = 0
 				}

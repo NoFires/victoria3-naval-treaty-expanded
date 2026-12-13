@@ -84,64 +84,17 @@ nte_global_treaty_monthly_pulse = {
 			change_local_variable = { name = arms_race_strain_count add = 1 }
 		}
 
-		# Qualitative super-heavy & Treaty Cruiser breach check (unified thresholds, excludes pocket battleships)
+		# Qualitative super-heavy & Treaty Cruiser breach check (SSOT trigger in nte_gnl_triggers.txt)
+		set_local_variable = { name = nte_had_qual_breach value = 0 }
+		set_local_variable = { name = nte_ran_ai_scrap value = 0 }
 		if = {
 			limit = {
 				any_scope_ship = {
-					OR = {
-						AND = {
-							ship_group = ship_group:ship_group_capital_ships
-							NOT = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
-							OR = {
-								AND = {
-									has_global_variable = nte_naval_overhaul_detected
-									OR = {
-										nte_ship_max_hp >= 7200
-										armor >= 420
-										nte_ship_build_cost >= 13500
-									}
-								}
-								AND = {
-									NOT = { has_global_variable = nte_naval_overhaul_detected }
-									OR = {
-										nte_ship_max_hp >= 6500
-										armor >= 410
-										nte_ship_build_cost >= 5800
-									}
-								}
-							}
-						}
-						AND = {
-							ship_group = ship_group:ship_group_cruisers
-							NOR = {
-								is_ship_type = ship_type:ship_type_aircraft_carrier
-								is_ship_type = ship_type:ship_type_seaplane_tender
-								is_ship_type = ship_type:ship_type_early_troop_ship
-								is_ship_type = ship_type:ship_type_troop_ship
-							}
-							OR = {
-								AND = {
-									has_global_variable = nte_naval_overhaul_detected
-									OR = {
-										nte_ship_max_hp >= 3900
-										armor >= 315
-										nte_ship_build_cost >= 3600
-									}
-								}
-								AND = {
-									NOT = { has_global_variable = nte_naval_overhaul_detected }
-									OR = {
-										nte_ship_max_hp >= 3400
-										armor >= 310
-										nte_ship_build_cost >= 1500
-									}
-								}
-							}
-						}
-					}
+					nte_ship_is_qualitative_breach = yes
 				}
 			}
 			set_variable = nte_qualitative_breach_flag
+			set_local_variable = { name = nte_had_qual_breach value = 1 }
 			change_local_variable = { name = qualitative_breach_count add = 1 }
 			if = {
 				limit = { NOT = { has_variable = nte_qualitative_panic_sent } }
@@ -323,13 +276,31 @@ nte_global_treaty_monthly_pulse = {
 						}
 					}
 					else = {
-						change_local_variable = { name = breach_count add = 1 }
 						if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
 						if = {
 							limit = { NOT = { has_modifier = nte_isolated_sanction_modifier } }
 							add_modifier = { name = global_naval_limitation_union_penalty months = 2 }
 						}
-						# AI chronic over-limit compliance relief: trigger emergency decommissioning/scrapping if stuck >= 18 months
+					}
+				}
+
+				# Real AI warship decommissioning when sanctioned, penalized, or in late grace at peace
+				if = {
+					limit = { is_ai = yes }
+					set_local_variable = { name = nte_ran_ai_scrap value = 1 }
+					nte_ai_execute_gnl_scrapping = yes
+				}
+
+				if = {
+					limit = { var:nte_current_tonnage > var:nte_current_legal_limit }
+					if = {
+						limit = {
+							NOT = { has_variable = nte_postwar_demob_window }
+							has_variable = nte_grace_months
+							var:nte_grace_months > 4
+						}
+						change_local_variable = { name = breach_count add = 1 }
+						# AI chronic over-limit backstop if still over cap after 18 months (e.g. prolonged diplomatic plays)
 						if = {
 							limit = {
 								is_ai = yes
@@ -343,6 +314,41 @@ nte_global_treaty_monthly_pulse = {
 							add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
 							nte_update_country_tonnage_vars = yes
 						}
+					}
+				}
+				else = {
+					# Scrapping just brought the country back within its legal treaty cap: refresh flags immediately
+					remove_variable = nte_global_over_limit_flag
+					remove_variable = nte_postwar_demob_window
+					remove_variable = nte_grace_months
+					if = {
+						limit = {
+							var:nte_current_tonnage >= {
+								value = var:nte_current_legal_limit
+								multiply = 0.90
+							}
+						}
+						set_variable = nte_global_near_limit_flag
+					}
+					else = {
+						remove_variable = nte_global_near_limit_flag
+					}
+					if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
+					if = {
+						limit = {
+							NOT = { has_variable = nte_falsification_caught_penalty }
+							has_modifier = global_naval_limitation_union_penalty
+						}
+						remove_modifier = global_naval_limitation_union_penalty
+					}
+					if = {
+						limit = {
+							NOR = {
+								has_modifier = nte_isolated_sanction_modifier
+								has_variable = nte_falsification_caught_penalty
+							}
+						}
+						add_modifier = { name = global_naval_limitation_union_bonus months = 2 }
 					}
 				}
 			}
@@ -403,6 +409,27 @@ nte_global_treaty_monthly_pulse = {
 				add_modifier = { name = global_naval_limitation_union_bonus months = 2 }
 			}
 		}
+
+		# Qualitative-breach AI scrapping under isolation even when total tonnage is within cap
+		if = {
+			limit = {
+				local_var:nte_ran_ai_scrap = 0
+				is_ai = yes
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+				has_modifier = nte_isolated_sanction_modifier
+				has_variable = nte_qualitative_breach_flag
+			}
+			nte_ai_execute_gnl_scrapping = yes
+		}
+		if = {
+			limit = {
+				local_var:nte_had_qual_breach = 1
+				NOT = { has_variable = nte_qualitative_breach_flag }
+				local_var:qualitative_breach_count > 0
+			}
+			change_local_variable = { name = qualitative_breach_count subtract = 1 }
+		}
 	}
 
 	# Self-heal vacant Rank 1/2 anchor in mid-save treaties after pre-patch withdrawals
@@ -424,27 +451,16 @@ nte_global_treaty_monthly_pulse = {
 		}
 		if = {
 			limit = { has_global_variable = gnl_tonnage_base_limit }
-			set_local_variable = { name = old_base_limit value = global_var:gnl_tonnage_base_limit }
 			remove_global_variable = gnl_tonnage_base_limit
-			nte_assign_locked_tiers = yes
-			if = {
-				limit = { global_var:gnl_tonnage_base_limit > local_var:old_base_limit }
-				set_global_variable = { name = gnl_tonnage_base_limit value = local_var:old_base_limit }
-				every_country = {
-					limit = { has_variable = gnl_participating_country }
-					nte_sync_quota_vars_only = yes
-				}
-			}
-			else_if = {
-				limit = { global_var:gnl_tonnage_base_limit < local_var:old_base_limit }
-				every_country = {
-					limit = { has_variable = gnl_participating_country }
-					remove_variable = nte_grace_months
-				}
-			}
 		}
-		else = {
-			nte_assign_locked_tiers = yes
+		nte_assign_locked_tiers = yes
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+			}
+			nte_update_country_tonnage_vars = yes
+			nte_grant_reapportion_grace = yes
 		}
 	}
 
@@ -579,6 +595,16 @@ nte_global_treaty_monthly_pulse = {
 			NOT = { has_global_variable = gnl_hall_heartbeat }
 		}
 		nte_hall_weekly_tick = yes
+	}
+
+	# 4d. Coalesced Membership Re-Planning Watchdog (rescues queued conferences if host died before nte_conf.96 fired)
+	if = {
+		limit = {
+			has_global_variable = gnl_pending_membership_conf
+			NOT = { has_global_variable = gnl_conf_hall_active }
+			NOT = { has_global_variable = gnl_membership_conf_timer }
+		}
+		nte_try_dispatch_pending_membership_conf = yes
 	}
 
 	# 5. Quinquennial International Naval Conference (Every 60 months)

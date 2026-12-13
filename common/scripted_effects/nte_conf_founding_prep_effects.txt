@@ -43,6 +43,56 @@ nte_neg_reset_round_tallies = {
 	}
 }
 
+nte_neg_compute_dominance_flags = {
+	remove_global_variable = gnl_prep_cand1_dominant
+	remove_global_variable = gnl_prep_cand1_hegemon
+	if = {
+		limit = {
+			exists = global_var:gnl_neg_cand1
+			exists = global_var:gnl_neg_cand2
+			global_var:gnl_neg_cand1 = { is_country_alive = yes has_variable = nte_current_tonnage }
+			global_var:gnl_neg_cand2 = { is_country_alive = yes has_variable = nte_current_tonnage }
+		}
+		global_var:gnl_neg_cand1 = {
+			set_local_variable = { name = neg_c1_tons value = var:nte_current_tonnage }
+		}
+		global_var:gnl_neg_cand2 = {
+			set_local_variable = {
+				name = neg_c2_tons
+				value = {
+					value = var:nte_current_tonnage
+					min = 1
+				}
+			}
+		}
+		if = {
+			limit = { local_var:neg_c1_tons > 0 }
+			set_local_variable = {
+				name = neg_dom_thresh
+				value = {
+					value = local_var:neg_c2_tons
+					multiply = 1.40
+				}
+			}
+			set_local_variable = {
+				name = neg_heg_thresh
+				value = {
+					value = local_var:neg_c2_tons
+					multiply = 2.00
+				}
+			}
+			if = {
+				limit = { local_var:neg_c1_tons >= local_var:neg_dom_thresh }
+				set_global_variable = gnl_prep_cand1_dominant
+			}
+			if = {
+				limit = { local_var:neg_c1_tons >= local_var:neg_heg_thresh }
+				set_global_variable = gnl_prep_cand1_hegemon
+			}
+		}
+	}
+}
+
 nte_neg_prepare_yardstick_previews = {
 	if = {
 		limit = { exists = global_var:gnl_neg_cand1 }
@@ -184,19 +234,19 @@ nte_neg_tally_yardstick = {
 	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
 	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
 	if = {
-		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
-		set_global_variable = { name = gnl_base_anchor_mode value = 3 }
+		limit = { local_var:nw0 >= local_var:nw1 local_var:nw0 >= local_var:nw2 local_var:nw0 >= local_var:nw3 }
+		set_global_variable = { name = gnl_base_anchor_mode value = 0 }
 	}
 	else_if = {
-		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
-		set_global_variable = { name = gnl_base_anchor_mode value = 2 }
-	}
-	else_if = {
-		limit = { local_var:nw1 > local_var:nw0 exists = global_var:gnl_neg_cand2 }
+		limit = { exists = global_var:gnl_neg_cand2 local_var:nw1 >= local_var:nw2 local_var:nw1 >= local_var:nw3 }
 		set_global_variable = { name = gnl_base_anchor_mode value = 1 }
 	}
+	else_if = {
+		limit = { local_var:nw2 >= local_var:nw3 }
+		set_global_variable = { name = gnl_base_anchor_mode value = 2 }
+	}
 	else = {
-		set_global_variable = { name = gnl_base_anchor_mode value = 0 }
+		set_global_variable = { name = gnl_base_anchor_mode value = 3 }
 	}
 }
 
@@ -206,19 +256,23 @@ nte_neg_tally_r1 = {
 	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
 	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
 	if = {
-		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 exists = global_var:gnl_neg_cand3 }
-		set_global_variable = { name = gnl_share_r1 value = 2.0 }
+		limit = { local_var:nw0 > 0 local_var:nw0 >= local_var:nw1 local_var:nw0 >= local_var:nw2 local_var:nw0 >= local_var:nw3 }
+		set_global_variable = { name = gnl_share_r1 value = 7.5 }
 	}
 	else_if = {
-		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
+		limit = { local_var:nw1 >= local_var:nw0 local_var:nw1 >= local_var:nw2 local_var:nw1 >= local_var:nw3 }
+		set_global_variable = { name = gnl_share_r1 value = 5.0 }
+	}
+	else_if = {
+		limit = { local_var:nw2 >= local_var:nw3 }
 		set_global_variable = { name = gnl_share_r1 value = 3.5 }
 	}
 	else_if = {
-		limit = { local_var:nw0 > local_var:nw1 }
-		set_global_variable = { name = gnl_share_r1 value = 7.5 }
+		limit = { exists = global_var:gnl_neg_cand3 }
+		set_global_variable = { name = gnl_share_r1 value = 2.0 }
 	}
 	else = {
-		set_global_variable = { name = gnl_share_r1 value = 5.0 }
+		set_global_variable = { name = gnl_share_r1 value = 3.5 }
 	}
 }
 
@@ -228,19 +282,19 @@ nte_neg_tally_r2 = {
 	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
 	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
 	if = {
-		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
-		set_global_variable = { name = gnl_share_r2 value = 1.5 }
+		limit = { local_var:nw0 >= local_var:nw1 local_var:nw0 >= local_var:nw2 local_var:nw0 >= local_var:nw3 }
+		set_global_variable = { name = gnl_share_r2 value = 5.0 }
 	}
 	else_if = {
-		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
-		set_global_variable = { name = gnl_share_r2 value = 2.5 }
-	}
-	else_if = {
-		limit = { local_var:nw1 > local_var:nw0 }
+		limit = { local_var:nw1 >= local_var:nw2 local_var:nw1 >= local_var:nw3 }
 		set_global_variable = { name = gnl_share_r2 value = 3.5 }
 	}
+	else_if = {
+		limit = { local_var:nw2 >= local_var:nw3 }
+		set_global_variable = { name = gnl_share_r2 value = 2.5 }
+	}
 	else = {
-		set_global_variable = { name = gnl_share_r2 value = 5.0 }
+		set_global_variable = { name = gnl_share_r2 value = 1.5 }
 	}
 }
 
@@ -250,19 +304,19 @@ nte_neg_tally_r3 = {
 	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
 	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
 	if = {
-		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
-		set_global_variable = { name = gnl_share_r3 value = 1.0 }
-	}
-	else_if = {
-		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
-		set_global_variable = { name = gnl_share_r3 value = 2.0 }
-	}
-	else_if = {
-		limit = { local_var:nw0 > local_var:nw1 }
+		limit = { local_var:nw0 > 0 local_var:nw0 >= local_var:nw1 local_var:nw0 >= local_var:nw2 local_var:nw0 >= local_var:nw3 }
 		set_global_variable = { name = gnl_share_r3 value = 4.5 }
 	}
-	else = {
+	else_if = {
+		limit = { local_var:nw1 >= local_var:nw0 local_var:nw1 >= local_var:nw2 local_var:nw1 >= local_var:nw3 }
 		set_global_variable = { name = gnl_share_r3 value = 3.0 }
+	}
+	else_if = {
+		limit = { local_var:nw2 >= local_var:nw3 }
+		set_global_variable = { name = gnl_share_r3 value = 2.0 }
+	}
+	else = {
+		set_global_variable = { name = gnl_share_r3 value = 1.0 }
 	}
 }
 
@@ -272,23 +326,23 @@ nte_neg_tally_r456 = {
 	set_local_variable = { name = nw2 value = global_var:gnl_neg_w2 }
 	set_local_variable = { name = nw3 value = global_var:gnl_neg_w3 }
 	if = {
-		limit = { local_var:nw3 > local_var:nw0 local_var:nw3 > local_var:nw1 local_var:nw3 > local_var:nw2 }
-		set_global_variable = { name = gnl_share_r45 value = 0.75 }
-		set_global_variable = { name = gnl_share_r6 value = 0.5 }
-	}
-	else_if = {
-		limit = { local_var:nw2 > local_var:nw0 local_var:nw2 > local_var:nw1 }
-		set_global_variable = { name = gnl_share_r45 value = 1.25 }
-		set_global_variable = { name = gnl_share_r6 value = 0.75 }
-	}
-	else_if = {
-		limit = { local_var:nw0 > local_var:nw1 }
+		limit = { local_var:nw0 > 0 local_var:nw0 >= local_var:nw1 local_var:nw0 >= local_var:nw2 local_var:nw0 >= local_var:nw3 }
 		set_global_variable = { name = gnl_share_r45 value = 3.5 }
 		set_global_variable = { name = gnl_share_r6 value = 2.5 }
 	}
-	else = {
+	else_if = {
+		limit = { local_var:nw1 >= local_var:nw0 local_var:nw1 >= local_var:nw2 local_var:nw1 >= local_var:nw3 }
 		set_global_variable = { name = gnl_share_r45 value = 2.0 }
 		set_global_variable = { name = gnl_share_r6 value = 1.25 }
+	}
+	else_if = {
+		limit = { local_var:nw2 >= local_var:nw3 }
+		set_global_variable = { name = gnl_share_r45 value = 1.25 }
+		set_global_variable = { name = gnl_share_r6 value = 0.75 }
+	}
+	else = {
+		set_global_variable = { name = gnl_share_r45 value = 0.75 }
+		set_global_variable = { name = gnl_share_r6 value = 0.5 }
 	}
 }
 
@@ -422,6 +476,12 @@ nte_start_founding_conference = {
 	remove_global_variable = gnl_crisis_outcome_escalator
 	remove_global_variable = gnl_crisis_outcome_dissolve
 	remove_global_variable = gnl_crisis_resolving_dissolve
+	remove_global_variable = gnl_pending_membership_conf
+	remove_global_variable = gnl_pending_conf_subject
+	remove_global_variable = gnl_membership_conf_timer
+	remove_global_variable = gnl_membership_reap_cooldown
+	remove_global_variable = gnl_reap_trigger_reason
+	remove_global_variable = gnl_reap_trigger_country
 
 	set_global_variable = gnl_prep_active
 	set_global_variable = { name = gnl_prep_phase value = 0 }
@@ -939,15 +999,34 @@ nte_conference_advance_phase = {
 				# Enter Custom Clause-by-Clause Charter Negotiation (Phases 3..7)
 				set_global_variable = { name = gnl_tier_regime value = 5 }
 				set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
+				every_country = {
+					limit = { is_country_alive = yes has_variable = nte_conf_delegate }
+					nte_update_country_tonnage_vars = yes
+				}
 				remove_global_variable = gnl_neg_cand1
 				remove_global_variable = gnl_neg_cand2
 				remove_global_variable = gnl_neg_cand3
+				# Sort top 3 living delegates with GP >= 50t priority (exact parity with nte_conference_compute_draft_caps)
 				if = {
 					limit = {
-						exists = global_var:gnl_prep_cand1
-						global_var:gnl_prep_cand1 = { is_country_alive = yes has_variable = nte_conf_delegate }
+						any_country = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							country_rank >= rank_value:great_power
+							var:nte_current_tonnage >= 50
+						}
 					}
-					set_global_variable = { name = gnl_neg_cand1 value = global_var:gnl_prep_cand1 }
+					ordered_country = {
+						limit = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							country_rank >= rank_value:great_power
+							var:nte_current_tonnage >= 50
+						}
+						order_by = var:nte_current_tonnage
+						position = 0
+						set_global_variable = { name = gnl_neg_cand1 value = this }
+					}
 				}
 				else = {
 					ordered_country = {
@@ -959,35 +1038,47 @@ nte_conference_advance_phase = {
 				}
 				if = {
 					limit = {
-						exists = global_var:gnl_prep_cand2
-						global_var:gnl_prep_cand2 = { is_country_alive = yes has_variable = nte_conf_delegate NOT = { global_var:gnl_neg_cand1 ?= this } }
+						any_country = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+							country_rank >= rank_value:great_power
+							var:nte_current_tonnage >= 50
+						}
 					}
-					set_global_variable = { name = gnl_neg_cand2 value = global_var:gnl_prep_cand2 }
+					ordered_country = {
+						limit = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+							country_rank >= rank_value:great_power
+							var:nte_current_tonnage >= 50
+						}
+						order_by = var:nte_current_tonnage
+						position = 0
+						set_global_variable = { name = gnl_neg_cand2 value = this }
+					}
 				}
 				else_if = {
 					limit = {
-						any_country = { is_country_alive = yes has_variable = nte_conf_delegate NOT = { global_var:gnl_neg_cand1 ?= this } }
+						any_country = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+						}
 					}
 					ordered_country = {
-						limit = { is_country_alive = yes has_variable = nte_conf_delegate NOT = { global_var:gnl_neg_cand1 ?= this } }
+						limit = {
+							is_country_alive = yes
+							has_variable = nte_conf_delegate
+							NOT = { global_var:gnl_neg_cand1 ?= this }
+						}
 						order_by = var:nte_current_tonnage
 						position = 0
 						set_global_variable = { name = gnl_neg_cand2 value = this }
 					}
 				}
 				if = {
-					limit = {
-						exists = global_var:gnl_prep_cand3
-						global_var:gnl_prep_cand3 = {
-							is_country_alive = yes
-							has_variable = nte_conf_delegate
-							NOT = { global_var:gnl_neg_cand1 ?= this }
-							NOT = { global_var:gnl_neg_cand2 ?= this }
-						}
-					}
-					set_global_variable = { name = gnl_neg_cand3 value = global_var:gnl_prep_cand3 }
-				}
-				else_if = {
 					limit = {
 						any_country = {
 							is_country_alive = yes
@@ -1009,6 +1100,7 @@ nte_conference_advance_phase = {
 					}
 				}
 
+				nte_neg_compute_dominance_flags = yes
 				nte_neg_prepare_yardstick_previews = yes
 				nte_neg_reset_round_tallies = yes
 				set_global_variable = { name = gnl_prep_phase value = 3 }
@@ -1016,37 +1108,49 @@ nte_conference_advance_phase = {
 				nte_hall_open_round = yes
 			}
 			else = {
+				# Strict Opt 1 (w6) >= Opt 2 (w0) >= Opt 3 (w2) >= Opt 4 (w1) >= legacy w3 tie-break matching nte_hall_opt_leading_sgui
 				if = {
 					limit = {
-						local_var:w6 > local_var:w0
-						local_var:w6 > local_var:w1
-						local_var:w6 > local_var:w2
-						local_var:w6 > local_var:w3
+						local_var:w6 > 0
+						local_var:w6 >= local_var:w0
+						local_var:w6 >= local_var:w2
+						local_var:w6 >= local_var:w1
+						local_var:w6 >= local_var:w3
 					}
 					set_global_variable = { name = gnl_tier_regime value = 6 }
 					set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
 				}
 				else_if = {
 					limit = {
-						local_var:w3 > local_var:w0
-						local_var:w3 > local_var:w1
-						local_var:w3 > local_var:w2
+						local_var:w0 > 0
+						local_var:w0 >= local_var:w2
+						local_var:w0 >= local_var:w1
+						local_var:w0 >= local_var:w3
 					}
-					set_global_variable = { name = gnl_tier_regime value = 3 }
-					set_global_variable = { name = gnl_prep_baseline_mult value = 0.85 }
+					set_global_variable = { name = gnl_tier_regime value = 0 }
+					set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
 				}
 				else_if = {
 					limit = {
-						local_var:w2 > local_var:w0
-						local_var:w2 > local_var:w1
+						local_var:w2 > 0
+						local_var:w2 >= local_var:w1
+						local_var:w2 >= local_var:w3
 					}
 					set_global_variable = { name = gnl_tier_regime value = 2 }
 					set_global_variable = { name = gnl_prep_baseline_mult value = 0.90 }
 				}
 				else_if = {
-					limit = { local_var:w1 > local_var:w0 }
+					limit = {
+						local_var:w1 > 0
+						local_var:w1 >= local_var:w3
+					}
 					set_global_variable = { name = gnl_tier_regime value = 1 }
 					set_global_variable = { name = gnl_prep_baseline_mult value = 1.00 }
+				}
+				else_if = {
+					limit = { local_var:w3 > 0 }
+					set_global_variable = { name = gnl_tier_regime value = 3 }
+					set_global_variable = { name = gnl_prep_baseline_mult value = 0.85 }
 				}
 				else = {
 					set_global_variable = { name = gnl_tier_regime value = 0 }

@@ -310,21 +310,126 @@ nte_era_base_limit_standard = {
 }
 
 nte_era_base_limit_max = {
-	value = 900
+	value = 1200
 	if = {
 		limit = { has_technology_researched = ironclad_tech }
-		add = 400
+		add = 600
 	}
 	if = {
 		limit = { has_technology_researched = pre_dreadnought_tech }
-		add = 500
+		add = 900
 	}
 	if = {
 		limit = { has_technology_researched = dreadnought_tech }
-		add = 700
+		add = 1100
 	}
 	if = {
 		limit = { has_technology_researched = carrier_tech }
-		add = 700
+		add = 1400
+	}
+}
+
+# Smart Admiralty AI scrapping priority score (evaluated in `ship` scope; higher = scrapped FIRST)
+# Hard caller limits must already filter to `is_in_battle = no` and (for tonnage scrapping) `nte_single_ship_effective_tonnage > 0`.
+nte_ai_scrap_priority_score = {
+	value = 0
+
+	# 1. Tech-obsolete hulls are always decommissioned before current-generation warships
+	if = {
+		limit = {
+			exists = owner
+			is_ship_obsolete_for = owner
+		}
+		add = 20000
+	}
+
+	# 2. Era ladder: oldest ship generations first, modern capital ships & carriers last
+	if = {
+		limit = {
+			OR = {
+				is_ship_type = ship_type:ship_type_ship_of_the_line
+				is_ship_type = ship_type:ship_type_frigate
+			}
+		}
+		add = 8000
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_ship_type = ship_type:ship_type_monitor
+				is_ship_type = ship_type:ship_type_iron_frigate
+			}
+		}
+		add = 6500
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_ship_type = ship_type:ship_type_early_ironclad
+				is_ship_type = ship_type:ship_type_protected_cruiser
+			}
+		}
+		add = 5000
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_ship_type = ship_type:ship_type_modern_ironclad
+				is_ship_type = ship_type:ship_type_coastal_defense_ship
+				is_ship_type = ship_type:ship_type_armored_cruiser
+			}
+		}
+		add = 3500
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_ship_type = ship_type:ship_type_pre_dreadnought
+				is_ship_type = ship_type:ship_type_light_cruiser
+			}
+		}
+		add = 2000
+	}
+	else_if = {
+		limit = { is_ship_type = ship_type:ship_type_seaplane_tender }
+		add = 1500
+	}
+	else_if = {
+		limit = { is_ship_type = ship_type:ship_type_dreadnought }
+		add = 800
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_ship_type = ship_type:ship_type_super_dreadnought
+				is_ship_type = ship_type:ship_type_aircraft_carrier
+			}
+		}
+		add = 200
+	}
+	else = {
+		add = 1000
+	}
+
+	# 3. Tie-break within same era: shed heavy tonnage efficiently, retire damaged & cheaper hulls first
+	add = {
+		value = nte_single_ship_effective_tonnage
+		multiply = 25
+	}
+	if = {
+		limit = { hit_points_percent < 0.75 }
+		add = 500
+	}
+	subtract = {
+		value = ai_ship_value
+		divide = 100
+		min = 0
+		max = 400
+	}
+
+	# 4. Flagship protection: scrapped absolute dead last
+	if = {
+		limit = { is_flagship = yes }
+		subtract = 50000
 	}
 }

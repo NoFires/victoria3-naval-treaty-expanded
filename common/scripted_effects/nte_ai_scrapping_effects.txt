@@ -1,0 +1,394 @@
+﻿# Naval Treaty Expanded - Real AI Warship Scrapping & Disarmament Effects (1.15.3)
+# Strict invariants:
+#   1. NEVER scrap human player ships (`is_ai = yes` enforced on every entry point).
+#   2. NEVER scrap during war, committed diplomatic plays, or while a ship is in battle.
+#   3. NEVER touch 0-tonnage treaty-exempt escorts, destroyers, submarines, troop ships, or supply ships.
+#   4. Re-check live tonnage before and refresh after EVERY single hull destroyed to prevent overscrapping.
+
+# Atomic helper: scrap the single highest-priority treaty-counted warship of an AI country at peace
+nte_ai_scrap_one_treaty_ship = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			any_scope_ship = {
+				nte_single_ship_effective_tonnage > 0
+				is_in_battle = no
+			}
+		}
+		ordered_scope_ship = {
+			limit = {
+				nte_single_ship_effective_tonnage > 0
+				is_in_battle = no
+			}
+			order_by = nte_ai_scrap_priority_score
+			position = 0
+			check_range_bounds = no
+			kill_ship = yes
+		}
+	}
+}
+
+# Atomic helper: scrap the single highest-priority qualitative-breach warship of an AI country at peace
+nte_ai_scrap_one_qualitative_ship = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			any_scope_ship = {
+				nte_ship_is_qualitative_breach = yes
+				is_in_battle = no
+			}
+		}
+		ordered_scope_ship = {
+			limit = {
+				nte_ship_is_qualitative_breach = yes
+				is_in_battle = no
+			}
+			order_by = nte_ai_scrap_priority_score
+			position = 0
+			check_range_bounds = no
+			kill_ship = yes
+		}
+	}
+}
+
+# Global Naval Limitation (GNL) monthly AI disarmament executor (called in signatory country scope)
+nte_ai_execute_gnl_scrapping = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			has_variable = gnl_participating_country
+		}
+		set_local_variable = { name = nte_qual_scrapped value = 0 }
+		set_local_variable = { name = nte_tonnage_scrapped value = 0 }
+
+		# 1. Qualitative breach under Council isolation: scrap 1 offending super-heavy / Treaty-Cruiser hull per month
+		if = {
+			limit = {
+				has_modifier = nte_isolated_sanction_modifier
+				has_variable = nte_qualitative_breach_flag
+				any_scope_ship = {
+					nte_ship_is_qualitative_breach = yes
+					is_in_battle = no
+				}
+			}
+			nte_ai_scrap_one_qualitative_ship = yes
+			change_local_variable = { name = nte_qual_scrapped add = 1 }
+			nte_update_country_tonnage_vars = yes
+			if = {
+				limit = {
+					NOT = {
+						any_scope_ship = {
+							nte_ship_is_qualitative_breach = yes
+						}
+					}
+				}
+				remove_variable = nte_qualitative_breach_flag
+				remove_variable = nte_qualitative_panic_sent
+			}
+		}
+
+		# 2. Over-limit tonnage scrapping: gradual, proportional, stops the exact moment compliance is reached
+		if = {
+			limit = {
+				has_variable = nte_current_tonnage
+				has_variable = nte_current_legal_limit
+				var:nte_current_tonnage > var:nte_current_legal_limit
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			set_local_variable = { name = nte_scrap_quota value = 0 }
+			if = {
+				limit = { has_modifier = nte_isolated_sanction_modifier }
+				if = {
+					limit = {
+						var:nte_current_tonnage > {
+							value = var:nte_current_legal_limit
+							multiply = 1.40
+						}
+					}
+					set_local_variable = { name = nte_scrap_quota value = 4 }
+				}
+				else = {
+					set_local_variable = { name = nte_scrap_quota value = 3 }
+				}
+			}
+			else_if = {
+				limit = { has_modifier = global_naval_limitation_union_penalty }
+				if = {
+					limit = {
+						var:nte_current_tonnage > {
+							value = var:nte_current_legal_limit
+							multiply = 1.30
+						}
+					}
+					set_local_variable = { name = nte_scrap_quota value = 3 }
+				}
+				else = {
+					set_local_variable = { name = nte_scrap_quota value = 2 }
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = nte_postwar_demob_window }
+					has_variable = nte_grace_months
+					var:nte_grace_months >= 3
+					var:nte_current_tonnage > {
+						value = var:nte_current_legal_limit
+						multiply = 1.05
+					}
+				}
+				set_local_variable = { name = nte_scrap_quota value = 1 }
+			}
+
+			if = {
+				limit = {
+					local_var:nte_scrap_quota >= 1
+					var:nte_current_tonnage > var:nte_current_legal_limit
+					any_scope_ship = {
+						nte_single_ship_effective_tonnage > 0
+						is_in_battle = no
+					}
+				}
+				nte_ai_scrap_one_treaty_ship = yes
+				change_local_variable = { name = nte_tonnage_scrapped add = 1 }
+				nte_update_country_tonnage_vars = yes
+			}
+			if = {
+				limit = {
+					local_var:nte_scrap_quota >= 2
+					var:nte_current_tonnage > var:nte_current_legal_limit
+					any_scope_ship = {
+						nte_single_ship_effective_tonnage > 0
+						is_in_battle = no
+					}
+				}
+				nte_ai_scrap_one_treaty_ship = yes
+				change_local_variable = { name = nte_tonnage_scrapped add = 1 }
+				nte_update_country_tonnage_vars = yes
+			}
+			if = {
+				limit = {
+					local_var:nte_scrap_quota >= 3
+					var:nte_current_tonnage > var:nte_current_legal_limit
+					any_scope_ship = {
+						nte_single_ship_effective_tonnage > 0
+						is_in_battle = no
+					}
+				}
+				nte_ai_scrap_one_treaty_ship = yes
+				change_local_variable = { name = nte_tonnage_scrapped add = 1 }
+				nte_update_country_tonnage_vars = yes
+			}
+			if = {
+				limit = {
+					local_var:nte_scrap_quota >= 4
+					var:nte_current_tonnage > var:nte_current_legal_limit
+					any_scope_ship = {
+						nte_single_ship_effective_tonnage > 0
+						is_in_battle = no
+					}
+				}
+				nte_ai_scrap_one_treaty_ship = yes
+				change_local_variable = { name = nte_tonnage_scrapped add = 1 }
+				nte_update_country_tonnage_vars = yes
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					local_var:nte_qual_scrapped > 0
+					local_var:nte_tonnage_scrapped > 0
+				}
+				has_variable = nte_bilateral_restricted_flag
+			}
+			nte_refresh_bilateral_tonnage = yes
+		}
+
+		if = {
+			limit = { local_var:nte_qual_scrapped > 0 }
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=qualitative|ton=[THIS.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
+		}
+		if = {
+			limit = { local_var:nte_tonnage_scrapped > 0 }
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=tonnage|ton=[THIS.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
+		}
+	}
+}
+
+# Bilateral Naval Limitation monthly AI disarmament executor (called in restricted country scope)
+nte_ai_execute_bilateral_scrapping = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			has_variable = nte_bilateral_restricted_flag
+			has_variable = nte_bilateral_tonnage
+			has_variable = nte_bilateral_cap
+			var:nte_bilateral_tonnage > var:nte_bilateral_cap
+			any_scope_ship = {
+				nte_single_ship_effective_tonnage > 0
+				is_in_battle = no
+			}
+		}
+		set_local_variable = { name = nte_bilateral_scrapped value = 0 }
+		set_local_variable = { name = nte_bilateral_scrap_quota value = 0 }
+
+		if = {
+			limit = { has_modifier = nte_bilateral_breach_penalty }
+			if = {
+				limit = {
+					var:nte_bilateral_tonnage > {
+						value = var:nte_bilateral_cap
+						multiply = 1.30
+					}
+				}
+				set_local_variable = { name = nte_bilateral_scrap_quota value = 3 }
+			}
+			else = {
+				set_local_variable = { name = nte_bilateral_scrap_quota value = 2 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = nte_bilateral_grace_months
+				var:nte_bilateral_grace_months >= 3
+				var:nte_bilateral_tonnage > {
+					value = var:nte_bilateral_cap
+					multiply = 1.05
+				}
+			}
+			set_local_variable = { name = nte_bilateral_scrap_quota value = 1 }
+		}
+
+		if = {
+			limit = {
+				local_var:nte_bilateral_scrap_quota >= 1
+				var:nte_bilateral_tonnage > var:nte_bilateral_cap
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			nte_ai_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_bilateral_scrapped add = 1 }
+			nte_refresh_bilateral_tonnage = yes
+		}
+		if = {
+			limit = {
+				local_var:nte_bilateral_scrap_quota >= 2
+				var:nte_bilateral_tonnage > var:nte_bilateral_cap
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			nte_ai_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_bilateral_scrapped add = 1 }
+			nte_refresh_bilateral_tonnage = yes
+		}
+		if = {
+			limit = {
+				local_var:nte_bilateral_scrap_quota >= 3
+				var:nte_bilateral_tonnage > var:nte_bilateral_cap
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			nte_ai_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_bilateral_scrapped add = 1 }
+			nte_refresh_bilateral_tonnage = yes
+		}
+
+		if = {
+			limit = { local_var:nte_bilateral_scrapped > 0 }
+			if = {
+				limit = { has_variable = gnl_participating_country }
+				nte_sync_quota_vars_only = yes
+			}
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=bilateral|ton=[THIS.GetCountry.MakeScope.Var('nte_bilateral_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_bilateral_cap').GetValue|0]"
+		}
+	}
+}
+
+# Immediate 1-2 ship goodwill disarmament when an over-cap AI backs down to a bilateral ultimatum (`nte_bilateral.2.a`)
+nte_ai_execute_bilateral_ultimatum_scrap = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			has_variable = nte_bilateral_restricted_flag
+		}
+		nte_refresh_bilateral_tonnage = yes
+		set_local_variable = { name = nte_ultimatum_scrapped value = 0 }
+
+		if = {
+			limit = {
+				has_variable = nte_bilateral_tonnage
+				has_variable = nte_bilateral_cap
+				var:nte_bilateral_tonnage > var:nte_bilateral_cap
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			nte_ai_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_ultimatum_scrapped add = 1 }
+			nte_refresh_bilateral_tonnage = yes
+		}
+		if = {
+			limit = {
+				has_variable = nte_bilateral_tonnage
+				has_variable = nte_bilateral_cap
+				var:nte_bilateral_tonnage > var:nte_bilateral_cap
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			nte_ai_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_ultimatum_scrapped add = 1 }
+			nte_refresh_bilateral_tonnage = yes
+		}
+
+		if = {
+			limit = { local_var:nte_ultimatum_scrapped > 0 }
+			if = {
+				limit = {
+					has_variable = nte_bilateral_tonnage
+					has_variable = nte_bilateral_cap
+					var:nte_bilateral_tonnage <= var:nte_bilateral_cap
+				}
+				remove_variable = nte_bilateral_over_limit_flag
+				if = {
+					limit = {
+						var:nte_bilateral_tonnage >= {
+							value = var:nte_bilateral_cap
+							multiply = 0.90
+						}
+					}
+					set_variable = nte_bilateral_near_limit_flag
+				}
+				else = {
+					remove_variable = nte_bilateral_near_limit_flag
+				}
+			}
+			if = {
+				limit = { has_variable = gnl_participating_country }
+				nte_sync_quota_vars_only = yes
+			}
+			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=bilateral_ultimatum|ton=[THIS.GetCountry.MakeScope.Var('nte_bilateral_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_bilateral_cap').GetValue|0]"
+		}
+	}
+}

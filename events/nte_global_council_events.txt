@@ -111,6 +111,9 @@ nte_global.15 = {
 		hidden_effect = {
 			nte_gnl_admit_member = yes
 			nte_gnl_refresh_members = yes
+			save_scope_as = nte_subject_country
+			set_local_variable = { name = conf_kind value = 1 }
+			nte_queue_membership_conference = yes
 			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_ACCEDED|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 		ai_chance = {

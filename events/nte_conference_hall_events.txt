@@ -50,6 +50,13 @@ nte_conf.95 = {
 nte_conf.20 = {
 	type = country_event
 	placement = root
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 2
+
 	title = {
 		first_valid = {
 			triggered_desc = {
@@ -67,6 +74,24 @@ nte_conf.20 = {
 			triggered_desc = {
 				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 6 }
 				desc = nte_conf.20.t_quinq
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 2
+					exists = global_var:gnl_reap_trigger_reason
+					global_var:gnl_reap_trigger_reason = 1
+				}
+				desc = nte_conf.20.t_reap_accession
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 2
+					exists = global_var:gnl_reap_trigger_reason
+					global_var:gnl_reap_trigger_reason = 2
+				}
+				desc = nte_conf.20.t_reap_withdrawal
 			}
 			triggered_desc = {
 				trigger = { always = yes }
@@ -93,20 +118,52 @@ nte_conf.20 = {
 				desc = nte_conf.20.d_quinq
 			}
 			triggered_desc = {
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 2
+					exists = global_var:gnl_reap_trigger_reason
+					global_var:gnl_reap_trigger_reason = 1
+					exists = global_var:gnl_reap_trigger_country
+					global_var:gnl_reap_trigger_country = { is_country_alive = yes }
+				}
+				desc = nte_conf.20.d_reap_accession
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 2
+					exists = global_var:gnl_reap_trigger_reason
+					global_var:gnl_reap_trigger_reason = 1
+				}
+				desc = nte_conf.20.d_reap_accession_generic
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 2
+					exists = global_var:gnl_reap_trigger_reason
+					global_var:gnl_reap_trigger_reason = 2
+					exists = global_var:gnl_reap_trigger_country
+					global_var:gnl_reap_trigger_country = { is_country_alive = yes }
+				}
+				desc = nte_conf.20.d_reap_withdrawal
+			}
+			triggered_desc = {
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 2
+					exists = global_var:gnl_reap_trigger_reason
+					global_var:gnl_reap_trigger_reason = 2
+				}
+				desc = nte_conf.20.d_reap_withdrawal_generic
+			}
+			triggered_desc = {
 				trigger = { always = yes }
 				desc = nte_conf.20.d_reap
 			}
 		}
 	}
 	flavor = nte_conf.20.f
-
-	event_image = {
-		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
-	duration = 2
 
 	trigger = {
 		has_global_variable = gnl_conf_hall_active
@@ -117,6 +174,12 @@ nte_conf.20 = {
 		global_var:global_gnl_chair_country ?= { save_scope_as = nte_conf_chair }
 		global_var:gnl_crisis_leaver ?= { save_scope_as = nte_crisis_leaver }
 		global_var:gnl_isolation_target ?= { save_scope_as = nte_iso_target }
+		global_var:gnl_reap_trigger_country ?= {
+			if = {
+				limit = { is_country_alive = yes }
+				save_scope_as = nte_reap_trigger_scope
+			}
+		}
 	}
 
 	option = {

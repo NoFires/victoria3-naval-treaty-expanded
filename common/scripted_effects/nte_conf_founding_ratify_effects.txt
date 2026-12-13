@@ -187,6 +187,14 @@ nte_conference_compute_draft_caps = {
 	set_local_variable = { name = classic_base value = 160 }
 	if = {
 		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 5
+			has_global_variable = gnl_neg_base_unit
+		}
+		set_local_variable = { name = classic_base value = global_var:gnl_neg_base_unit }
+	}
+	else_if = {
+		limit = {
 			exists = global_var:gnl_base_anchor_mode
 			global_var:gnl_base_anchor_mode = 3
 		}
@@ -587,6 +595,42 @@ nte_conference_ratify_and_launch = {
 
 	set_local_variable = { name = final_classic_base value = 160 }
 	if = {
+		limit = {
+			exists = global_var:gnl_tier_regime
+			global_var:gnl_tier_regime = 5
+			has_global_variable = gnl_neg_base_unit
+			NAND = {
+				OR = {
+					NOT = { exists = global_var:gnl_base_anchor_mode }
+					global_var:gnl_base_anchor_mode = 0
+				}
+				OR = {
+					NOT = { exists = global_var:gnl_neg_cand1 }
+					global_var:gnl_neg_cand1 = {
+						OR = {
+							is_country_alive = no
+							NOT = { has_variable = nte_conf_ratified }
+						}
+					}
+				}
+			}
+			NAND = {
+				exists = global_var:gnl_base_anchor_mode
+				global_var:gnl_base_anchor_mode = 1
+				OR = {
+					NOT = { exists = global_var:gnl_neg_cand2 }
+					global_var:gnl_neg_cand2 = {
+						OR = {
+							is_country_alive = no
+							NOT = { has_variable = nte_conf_ratified }
+						}
+					}
+				}
+			}
+		}
+		set_local_variable = { name = final_classic_base value = global_var:gnl_neg_base_unit }
+	}
+	else_if = {
 		limit = {
 			exists = global_var:gnl_base_anchor_mode
 			global_var:gnl_base_anchor_mode = 3
