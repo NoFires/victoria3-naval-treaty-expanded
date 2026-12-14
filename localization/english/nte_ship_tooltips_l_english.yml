@@ -62,10 +62,10 @@
  nte_ship_card_caliber_ref: "@hull_attack_damage! Main Gun Ordnance (Caliber Gauge): #v [ShipTemplate.GetHullDamage|v0]#!"
  nte_ship_card_redline_cap_breach: "#r Qualitative Status: Exceeds Capital Ship Ceiling!#! (Triggers breach panic once commissioned)"
  nte_ship_card_redline_cap_ok: "#g Qualitative Status: Within Capital Ship Treaty Limits.#!"
- nte_ship_card_caliber_cap_warn: "#t Caliber Advisory (460+): Matches main batteries exceeding 16-inch caliber, sharply raising armament yard cost under Council scrutiny.#!"
+ nte_ship_card_caliber_cap_warn: "#t Caliber Advisory: Main batteries exceed 16-inch caliber, sharply raising armament yard cost under Council scrutiny.#!"
  nte_ship_card_redline_cru_breach: "#r Qualitative Status: Exceeds Cruiser Ceiling — +8t Heavy Cruiser Surcharge Applied.#!"
  nte_ship_card_redline_cru_ok: "#g Qualitative Status: Within Cruiser Qualitative Limits.#!"
- nte_ship_card_caliber_cru_warn: "#t Caliber Advisory (330+): Matches heavy cruiser main batteries exceeding 8-inch caliber.#!"
+ nte_ship_card_caliber_cru_warn: "#t Caliber Advisory: Main batteries exceed 8-inch heavy cruiser caliber.#!"
 
  nte_ship_group_tt_type: "Admiralty Fleet Registry"
  nte_ship_group_tt_capitals_title: "[Country.GetNameNoFormatting] · Capital Battlefleet"

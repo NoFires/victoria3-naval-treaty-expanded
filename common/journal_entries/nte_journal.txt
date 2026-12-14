@@ -18,15 +18,15 @@
 				}
 			}
 			triggered_desc = {
-				desc = nte_je_status_escalator
-				trigger = {
-					has_global_variable = gnl_escalator_threat_active
-				}
-			}
-			triggered_desc = {
 				desc = nte_je_status_isolation_crisis
 				trigger = {
 					has_global_variable = gnl_isolation_vote_active
+				}
+			}
+			triggered_desc = {
+				desc = nte_je_status_joint_blockade
+				trigger = {
+					has_global_variable = gnl_blockade_active
 				}
 			}
 			triggered_desc = {
@@ -45,6 +45,18 @@
 				desc = nte_je_status_quinquennial
 				trigger = {
 					has_global_variable = gnl_conference_pending
+				}
+			}
+			triggered_desc = {
+				desc = nte_je_status_escalator_active
+				trigger = {
+					has_modifier = nte_escalator_clause_modifier
+				}
+			}
+			triggered_desc = {
+				desc = nte_je_status_escalator
+				trigger = {
+					has_global_variable = gnl_escalator_threat_active
 				}
 			}
 			triggered_desc = {
@@ -127,13 +139,22 @@
 	map_tooltip = {
 		if = {
 			limit = {
+				has_global_variable = gnl_blockade_active
+				owner ?= {
+					global_var:gnl_blockade_target ?= this
+				}
+			}
+			custom_tooltip_no_bullet = "nte_map_tt_blockaded"
+		}
+		else_if = {
+			limit = {
 				owner = {
-					has_variable = gnl_participating_country
 					has_modifier = nte_isolated_sanction_modifier
 				}
 			}
 			custom_tooltip_no_bullet = "nte_map_tt_isolated"
 		}
+
 		else_if = {
 			limit = {
 				owner = {

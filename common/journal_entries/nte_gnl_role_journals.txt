@@ -8,6 +8,7 @@ nte_gnl_treaty_council = {
 	scripted_button = nte_btn_propose_revision_vote
 	scripted_button = nte_btn_propose_charter_reapportionment
 	scripted_button = nte_btn_propose_isolation_sanction
+	scripted_button = nte_btn_propose_joint_blockade
 	scripted_button = nte_btn_propose_naval_holiday
 
 	widget = {
@@ -35,6 +36,10 @@ nte_gnl_treaty_council = {
 			triggered_desc = {
 				desc = nte_je_status_isolation_crisis
 				trigger = { has_global_variable = gnl_isolation_vote_active }
+			}
+			triggered_desc = {
+				desc = nte_je_status_joint_blockade
+				trigger = { has_global_variable = gnl_blockade_active }
 			}
 			triggered_desc = {
 				desc = nte_je_status_reapportion
@@ -114,12 +119,32 @@ nte_gnl_fleet_compliance = {
 				}
 			}
 			triggered_desc = {
+				desc = nte_compliance_status_blockaded
+				trigger = {
+					has_global_variable = gnl_blockade_active
+					global_var:gnl_blockade_target ?= this
+				}
+			}
+
+			triggered_desc = {
+				desc = nte_compliance_status_isolated
+				trigger = { has_modifier = nte_isolated_sanction_modifier }
+			}
+			triggered_desc = {
+				desc = nte_compliance_status_qualitative
+				trigger = { has_variable = nte_qualitative_breach_flag }
+			}
+			triggered_desc = {
 				desc = nte_compliance_status_over
 				trigger = { has_variable = nte_global_over_limit_flag }
 			}
 			triggered_desc = {
 				desc = nte_compliance_status_near
 				trigger = { has_variable = nte_global_near_limit_flag }
+			}
+			triggered_desc = {
+				desc = nte_compliance_status_escalator
+				trigger = { has_modifier = nte_escalator_clause_modifier }
 			}
 			triggered_desc = {
 				desc = nte_compliance_status_mothballed

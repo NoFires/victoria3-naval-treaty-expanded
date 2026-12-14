@@ -189,7 +189,7 @@ types nte_widget_types
 					fontsize = 15
 				}
 				blockoverride "text" {
-					raw_text = "#b [ScriptedButton.GetName]#!"
+					raw_text = "#bold [ScriptedButton.GetName]#!"
 				}
 			}
 
@@ -480,7 +480,7 @@ types nte_widget_types
 					fontsize_min = 12
 				}
 				blockoverride "text" {
-					raw_text = "#b [ScriptedButton.GetName]#!"
+					raw_text = "#bold [ScriptedButton.GetName]#!"
 				}
 			}
 

@@ -1,0 +1,348 @@
+﻿# Naval Treaty Expanded - Council Joint Naval Blockade & Escalation Scripted Buttons (1.15)
+
+# 1. Council Resolution Button (displayed in Permanent Naval Council)
+nte_btn_propose_joint_blockade = {
+	name = "nte_btn_propose_joint_blockade_name"
+	desc = "nte_btn_propose_joint_blockade_desc"
+	icon = "gfx/interface/icons/diplomatic_action_icons/nte_action_punitive_fleet.png"
+
+	possible = {
+		hidden_trigger = {
+			has_variable = gnl_participating_country
+		}
+		is_subject = no
+		custom_tooltip = {
+			text = nte_btn_blockade_need_navy_tt
+			has_port_country = yes
+			navy_size >= 8
+		}
+		custom_tooltip = {
+			text = nte_btn_no_active_blockade_tt
+			NOT = { has_global_variable = gnl_blockade_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_blockade_cooldown_tt
+			NOT = { has_global_variable = gnl_blockade_cooldown }
+		}
+		custom_tooltip = {
+			text = nte_btn_need_blockade_target_tt
+			any_country = {
+				is_country_alive = yes
+				is_coastal = yes
+				NOT = { this = root }
+				NOT = { is_subject_of = root }
+				NOT = { root = { is_subject_of = prev } }
+				NOT = { has_war_with = root }
+				NOT = { has_truce_with = root }
+				NOT = { has_variable = nte_blockade_immunity_cd }
+				NOR = {
+					has_treaty_alliance_with = { TARGET = root }
+					has_treaty_defensive_pact_with = { TARGET = root }
+				}
+				OR = {
+					has_modifier = nte_isolated_sanction_modifier
+					AND = {
+						has_variable = gnl_participating_country
+						OR = {
+							has_modifier = global_naval_limitation_union_penalty
+							has_variable = nte_qualitative_breach_flag
+							has_variable = nte_falsification_caught_penalty
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_propose_joint_blockade_effect_tt
+		hidden_effect = {
+			# Prefer an isolated pariah first (even if they exited the treaty), then highest-tonnage persistent breacher
+			if = {
+				limit = {
+					any_country = {
+						is_country_alive = yes
+						is_coastal = yes
+						NOT = { this = root }
+						NOT = { is_subject_of = root }
+						NOT = { root = { is_subject_of = prev } }
+						NOT = { has_war_with = root }
+						NOT = { has_truce_with = root }
+						NOT = { has_variable = nte_blockade_immunity_cd }
+						NOR = {
+							has_treaty_alliance_with = { TARGET = root }
+							has_treaty_defensive_pact_with = { TARGET = root }
+						}
+						has_modifier = nte_isolated_sanction_modifier
+					}
+				}
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						is_coastal = yes
+						NOT = { this = root }
+						NOT = { is_subject_of = root }
+						NOT = { root = { is_subject_of = prev } }
+						NOT = { has_war_with = root }
+						NOT = { has_truce_with = root }
+						NOT = { has_variable = nte_blockade_immunity_cd }
+						NOR = {
+							has_treaty_alliance_with = { TARGET = root }
+							has_treaty_defensive_pact_with = { TARGET = root }
+						}
+						has_modifier = nte_isolated_sanction_modifier
+					}
+					order_by = nte_country_cached_effective_tonnage
+					position = 0
+					save_scope_as = nte_blk_target_init
+				}
+			}
+			else = {
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						is_coastal = yes
+						has_variable = gnl_participating_country
+						NOT = { this = root }
+						NOT = { is_subject_of = root }
+						NOT = { root = { is_subject_of = prev } }
+						NOT = { has_war_with = root }
+						NOT = { has_truce_with = root }
+						NOT = { has_variable = nte_blockade_immunity_cd }
+						NOR = {
+							has_treaty_alliance_with = { TARGET = root }
+							has_treaty_defensive_pact_with = { TARGET = root }
+						}
+						OR = {
+							has_modifier = global_naval_limitation_union_penalty
+							has_variable = nte_qualitative_breach_flag
+							has_variable = nte_falsification_caught_penalty
+						}
+					}
+					order_by = nte_country_cached_effective_tonnage
+					position = 0
+					save_scope_as = nte_blk_target_init
+				}
+			}
+			nte_start_joint_blockade_on_target = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				is_at_war = no
+				in_default = no
+				scaled_debt < 0.20
+				navy_size >= 25
+				NOR = {
+					has_modifier = nte_isolated_sanction_modifier
+					has_modifier = global_naval_limitation_union_penalty
+				}
+				any_country = {
+					is_country_alive = yes
+					is_coastal = yes
+					NOT = { this = root }
+					NOT = { has_war_with = root }
+					NOT = { has_truce_with = root }
+					NOT = { has_variable = nte_blockade_immunity_cd }
+					NOR = {
+						has_treaty_alliance_with = { TARGET = root }
+						has_treaty_defensive_pact_with = { TARGET = root }
+					}
+					has_modifier = nte_isolated_sanction_modifier
+					OR = {
+						any_rival_country = { this = root }
+						"relations(root)" < -10
+					}
+				}
+			}
+			add = 12
+			if = {
+				limit = {
+					exists = global_var:global_gnl_chair_country
+					global_var:global_gnl_chair_country ?= this
+				}
+				add = 10
+			}
+		}
+	}
+}
+
+# 2. Target Button (inside nte_gnl_joint_blockade): Capitulate & Convene Disarmament Conference
+nte_btn_blockade_target_sue_peace = {
+	name = "nte_btn_blockade_target_sue_peace_name"
+	desc = "nte_btn_blockade_target_sue_peace_desc"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+
+	visible = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_target ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_blockade_target_sue_peace_effect_tt
+		hidden_effect = {
+			nte_convene_surrender_conference = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_global_variable = gnl_blockade_pressure
+				global_var:gnl_blockade_pressure >= 85
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				OR = {
+					in_default = yes
+					scaled_debt >= 0.45
+					navy_size <= 5
+				}
+			}
+			add = 30
+		}
+	}
+}
+
+# 3. Escalate Joint Blockade to Full-Scale Coalition War (Target anytime; Leader after 3m or naval clash)
+nte_btn_blockade_escalate_total_war = {
+	name = "nte_btn_blockade_escalate_total_war_name"
+	desc = "nte_btn_blockade_escalate_total_war_desc"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+
+	visible = {
+		has_global_variable = gnl_blockade_active
+		OR = {
+			global_var:gnl_blockade_target ?= this
+			global_var:gnl_blockade_leader ?= this
+		}
+	}
+
+	possible = {
+		is_diplomatic_play_committed_participant = no
+		trigger_if = {
+			limit = { global_var:gnl_blockade_leader ?= this }
+			custom_tooltip = {
+				text = nte_btn_blockade_leader_escalate_gate_tt
+				OR = {
+					AND = { exists = global_var:gnl_blockade_months global_var:gnl_blockade_months >= 3 }
+					AND = { exists = global_var:gnl_blockade_target_sunk global_var:gnl_blockade_target_sunk >= 1 }
+					AND = { exists = global_var:gnl_blockade_coalition_sunk global_var:gnl_blockade_coalition_sunk >= 1 }
+					AND = { exists = global_var:gnl_blockade_port_months global_var:gnl_blockade_port_months >= 1 }
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_blockade_escalate_total_war_effect_tt
+		hidden_effect = {
+			if = {
+				limit = { global_var:gnl_blockade_target ?= this }
+				set_local_variable = { name = nte_war_started_by_target value = 1 }
+			}
+			else = {
+				set_local_variable = { name = nte_war_started_by_target value = 0 }
+			}
+			nte_escalate_blockade_to_total_war = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}
+
+# 4. Blockade Leader Stand Down Button
+nte_btn_blockade_stand_down = {
+	name = "nte_btn_blockade_stand_down_name"
+	desc = "nte_btn_blockade_stand_down_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+
+	visible = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_leader ?= this
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		custom_tooltip = nte_btn_blockade_stand_down_effect_tt
+		hidden_effect = {
+			global_var:gnl_blockade_target ?= {
+				set_global_variable = { name = gnl_last_blockade_target value = this }
+				set_variable = { name = nte_blockade_immunity_cd years = 3 }
+			}
+			set_global_variable = { name = gnl_last_blockade_outcome value = 1 }
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					OR = {
+						has_variable = nte_blockade_enforcer
+						global_var:gnl_blockade_target ?= this
+					}
+				}
+				trigger_event = { id = nte_blockade.8 days = 1 popup = yes }
+			}
+			nte_end_joint_blockade = yes
+		}
+	}
+
+	ai_chance = { value = 0 }
+}
+
+# 5. Non-leader Coalition Enforcer Unilateral Withdrawal Button
+nte_btn_blockade_enforcer_withdraw = {
+	name = "nte_btn_blockade_enforcer_withdraw_name"
+	desc = "nte_btn_blockade_enforcer_withdraw_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+
+	visible = {
+		has_global_variable = gnl_blockade_active
+		has_variable = nte_blockade_enforcer
+		NOT = { global_var:gnl_blockade_leader ?= this }
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = nte_btn_blockade_enforcer_withdraw_effect_tt
+		hidden_effect = {
+			nte_leave_joint_blockade_enforcer = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					is_at_war = yes
+					in_default = yes
+					navy_size < 5
+				}
+			}
+			add = 35
+		}
+	}
+}

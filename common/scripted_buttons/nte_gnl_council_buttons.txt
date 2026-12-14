@@ -205,26 +205,12 @@ nte_btn_propose_isolation_sanction = {
 			custom_tooltip = {
 				text = nte_btn_need_breaching_member_mnms_tt
 				any_country = {
-					has_variable = gnl_participating_country
 					NOT = { this = root }
-					NOT = { has_modifier = nte_isolated_sanction_modifier }
 					NOR = {
 						has_treaty_alliance_with = { TARGET = root }
 						has_treaty_defensive_pact_with = { TARGET = root }
 					}
-					OR = {
-						has_variable = nte_global_over_limit_flag
-						has_modifier = global_naval_limitation_union_penalty
-						has_variable = nte_qualitative_breach_flag
-						has_variable = nte_falsification_caught_penalty
-						infamy >= 50
-						AND = {
-							has_variable = mnms_posture
-							var:mnms_posture = 3
-							has_variable = mnms_overextension
-							var:mnms_overextension >= 2
-						}
-					}
+					nte_is_eligible_for_isolation_sanction = yes
 				}
 			}
 		}
@@ -232,20 +218,12 @@ nte_btn_propose_isolation_sanction = {
 			custom_tooltip = {
 				text = nte_btn_need_breaching_member_tt
 				any_country = {
-					has_variable = gnl_participating_country
 					NOT = { this = root }
-					NOT = { has_modifier = nte_isolated_sanction_modifier }
 					NOR = {
 						has_treaty_alliance_with = { TARGET = root }
 						has_treaty_defensive_pact_with = { TARGET = root }
 					}
-					OR = {
-						has_variable = nte_global_over_limit_flag
-						has_modifier = global_naval_limitation_union_penalty
-						has_variable = nte_qualitative_breach_flag
-						has_variable = nte_falsification_caught_penalty
-						infamy >= 50
-					}
+					nte_is_eligible_for_isolation_sanction = yes
 				}
 			}
 		}
@@ -256,27 +234,12 @@ nte_btn_propose_isolation_sanction = {
 		hidden_effect = {
 			ordered_country = {
 				limit = {
-					has_variable = gnl_participating_country
 					NOT = { this = root }
-					NOT = { has_modifier = nte_isolated_sanction_modifier }
 					NOR = {
 						has_treaty_alliance_with = { TARGET = root }
 						has_treaty_defensive_pact_with = { TARGET = root }
 					}
-					OR = {
-						has_variable = nte_global_over_limit_flag
-						has_modifier = global_naval_limitation_union_penalty
-						has_variable = nte_qualitative_breach_flag
-						has_variable = nte_falsification_caught_penalty
-						infamy >= 50
-						AND = {
-							has_global_variable = mnms_active
-							has_variable = mnms_posture
-							var:mnms_posture = 3
-							has_variable = mnms_overextension
-							var:mnms_overextension >= 2
-						}
-					}
+					nte_is_eligible_for_isolation_sanction = yes
 				}
 				order_by = nte_country_effective_tonnage
 				position = 0
@@ -296,27 +259,12 @@ nte_btn_propose_isolation_sanction = {
 					infamy >= 50
 				}
 				any_country = {
-					has_variable = gnl_participating_country
 					NOT = { this = root }
-					NOT = { has_modifier = nte_isolated_sanction_modifier }
 					NOR = {
 						has_treaty_alliance_with = { TARGET = root }
 						has_treaty_defensive_pact_with = { TARGET = root }
 					}
-					OR = {
-						has_variable = nte_global_over_limit_flag
-						has_modifier = global_naval_limitation_union_penalty
-						has_variable = nte_qualitative_breach_flag
-						has_variable = nte_falsification_caught_penalty
-						infamy >= 50
-						AND = {
-							has_global_variable = mnms_active
-							has_variable = mnms_posture
-							var:mnms_posture = 3
-							has_variable = mnms_overextension
-							var:mnms_overextension >= 2
-						}
-					}
+					nte_is_eligible_for_isolation_sanction = yes
 					OR = {
 						any_rival_country = { this = root }
 						"relations(root)" < 0

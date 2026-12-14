@@ -421,3 +421,29 @@ nte_punitive_disarmament_enforced = {
 		}
 	}
 }
+
+# Joint Naval Blockade combat tracking on-actions
+nte_blockade_battle_started_action = {
+	effect = {
+		nte_blockade_on_battle_started = yes
+	}
+}
+
+nte_blockade_battle_won_action = {
+	effect = {
+		nte_blockade_on_battle_won = yes
+	}
+}
+
+nte_blockade_flagship_destroyed_action = {
+	effect = {
+		nte_blockade_on_flagship_destroyed = yes
+	}
+}
+
+nte_blockade_fleet_destroyed_action = {
+	effect = {
+		nte_blockade_on_fleet_destroyed = yes
+	}
+}
+

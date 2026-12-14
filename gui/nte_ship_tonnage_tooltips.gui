@@ -875,7 +875,7 @@
 														align = left|nobaseline
 														elide = right
 														using = tooltip_font
-														default_format = "#tooltippable_name;underline"
+														default_format = "#tooltippable_name"
 														text = "nte_ship_group_tt_class_row"
 													}
 

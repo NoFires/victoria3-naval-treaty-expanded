@@ -17,9 +17,16 @@ on_yearly_pulse_country = {
 	}
 }
 
+on_naval_battle_started = {
+	on_actions = {
+		nte_blockade_battle_started_action
+	}
+}
+
 on_naval_battle_won = {
 	on_actions = {
 		nte_at_sea_exposure_battle_action
+		nte_blockade_battle_won_action
 	}
 }
 
@@ -28,6 +35,19 @@ on_flagship_battle_won = {
 		nte_at_sea_exposure_flagship_action
 	}
 }
+
+on_flagship_destroyed = {
+	on_actions = {
+		nte_blockade_flagship_destroyed_action
+	}
+}
+
+on_fleet_destroyed = {
+	on_actions = {
+		nte_blockade_fleet_destroyed_action
+	}
+}
+
 
 on_wargoal_enforced = {
 	on_actions = {

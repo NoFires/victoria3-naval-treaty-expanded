@@ -59,7 +59,7 @@ widget = {
 	}
 
 	widget = {
-		size = { 62 54 }
+		size = { 56 54 }
 		parentanchor = center
 		position = { 0 -8 }
 
@@ -212,7 +212,7 @@ widget = {
 	}
 
 	widget = {
-		size = { 62 54 }
+		size = { 56 54 }
 		parentanchor = center
 		position = { 0 -8 }
 

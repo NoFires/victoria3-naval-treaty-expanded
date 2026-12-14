@@ -1,0 +1,846 @@
+﻿namespace = nte_blockade
+# Naval Treaty Expanded - Council Joint Naval Blockade, Sea Battle Crossroads & Disarmament Settlement Events
+
+# ==============================================================================
+# 1: Coalition Rally Dispatch (Signatories decide whether to commit fleets)
+# ==============================================================================
+nte_blockade.1 = {
+	type = country_event
+	placement = root
+	title = nte_blockade.1.t
+	desc = nte_blockade.1.d
+	flavor = nte_blockade.1.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_blockade_active
+		exists = global_var:gnl_blockade_target
+		global_var:gnl_blockade_target = { is_country_alive = yes }
+		NOT = { global_var:gnl_blockade_target ?= this }
+		NOT = { has_variable = nte_blockade_enforcer }
+	}
+
+	immediate = {
+		global_var:gnl_blockade_target ?= { save_scope_as = nte_blk_target }
+		global_var:gnl_blockade_leader ?= { save_scope_as = nte_blk_leader }
+	}
+
+	# Option A: Commit our fleet to the Council Joint Naval Blockade
+	option = {
+		name = nte_blockade.1.a
+		default_option = yes
+		custom_tooltip = nte_blockade.1.a.tt
+		hidden_effect = {
+			nte_join_joint_blockade_enforcer = yes
+			if = {
+				limit = { exists = scope:nte_blk_leader scope:nte_blk_leader = { is_country_alive = yes } }
+				change_relations = { country = scope:nte_blk_leader value = 15 }
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					exists = scope:nte_blk_target
+					any_rival_country = { this = scope:nte_blk_target }
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_blk_target
+					"relations(scope:nte_blk_target)" < 0
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_blk_target
+					scope:nte_blk_target = { has_modifier = nte_isolated_sanction_modifier }
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					exists = global_var:global_gnl_chair_country
+					global_var:global_gnl_chair_country ?= this
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						in_default = yes
+						scaled_debt >= 0.25
+						navy_size < 12
+					}
+				}
+				multiply = 0.15
+			}
+			modifier = {
+				trigger = {
+					exists = scope:nte_blk_target
+					"relations(scope:nte_blk_target)" >= 20
+				}
+				multiply = 0.10
+			}
+		}
+	}
+
+	# Option B: Remain neutral and keep our squadrons in port
+	option = {
+		name = nte_blockade.1.b
+		custom_tooltip = nte_blockade.1.b.tt
+		if = {
+			limit = { exists = scope:nte_blk_leader scope:nte_blk_leader = { is_country_alive = yes } }
+			change_relations = { country = scope:nte_blk_leader value = -15 }
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						scaled_debt >= 0.20
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 40
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 2: Blockade Ultimatum Served on the Target Power
+# ==============================================================================
+nte_blockade.2 = {
+	type = country_event
+	placement = root
+	title = nte_blockade.2.t
+	desc = nte_blockade.2.d
+	flavor = nte_blockade.2.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_target ?= this
+	}
+
+	immediate = {
+		global_var:gnl_blockade_leader ?= { save_scope_as = nte_blk_leader }
+	}
+
+	# Option A: Defy the coalition at sea (contest naval hostilities)
+	option = {
+		name = nte_blockade.2.a
+		default_option = yes
+		custom_tooltip = nte_blockade.2.a.tt
+		ai_chance = {
+			base = 70
+			modifier = {
+				trigger = { navy_size >= 25 }
+				add = 30
+			}
+		}
+	}
+
+	# Option B: Answer force with total war immediately
+	option = {
+		name = nte_blockade.2.b
+		custom_tooltip = nte_blockade.2.b.tt
+		hidden_effect = {
+			set_local_variable = { name = nte_war_started_by_target value = 1 }
+			nte_escalate_blockade_to_total_war = yes
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					is_at_war = no
+					in_default = no
+					country_rank >= rank_value:great_power
+					has_law_or_variant = law_type:law_professional_navy
+					navy_size >= 60
+				}
+				add = 10
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				multiply = 0
+			}
+		}
+	}
+
+	# Option C: Yield before bloodshed and request a Council Disarmament Conference
+	option = {
+		name = nte_blockade.2.c
+		custom_tooltip = nte_blockade.2.c.tt
+		hidden_effect = {
+			nte_convene_surrender_conference = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					OR = {
+						navy_size < 15
+						in_default = yes
+						scaled_debt >= 0.40
+					}
+				}
+				add = 45
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 3: Target Naval Defeat / Port Strangulation Crossroads (Total War / Fight On / Capitulate)
+# ==============================================================================
+nte_blockade.3 = {
+	type = country_event
+	placement = root
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	duration = 2
+
+	title = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 3 } desc = nte_blockade.3.t_flagship }
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 4 } desc = nte_blockade.3.t_fleet_wiped }
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 2 } desc = nte_blockade.3.t_capital }
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 5 } desc = nte_blockade.3.t_ports }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.3.t_battle }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 3 } desc = nte_blockade.3.d_flagship }
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 4 } desc = nte_blockade.3.d_fleet_wiped }
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 2 } desc = nte_blockade.3.d_capital }
+			triggered_desc = { trigger = { exists = global_var:gnl_blockade_last_trigger_kind global_var:gnl_blockade_last_trigger_kind = 5 } desc = nte_blockade.3.d_ports }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.3.d_battle }
+		}
+	}
+	flavor = nte_blockade.3.f
+
+	trigger = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_target ?= this
+	}
+
+	immediate = {
+		global_var:gnl_blockade_leader ?= { save_scope_as = nte_blk_leader }
+		if = {
+			limit = { exists = global_var:gnl_blockade_last_victor global_var:gnl_blockade_last_victor = { is_country_alive = yes } }
+			global_var:gnl_blockade_last_victor = { save_scope_as = nte_blk_victor }
+		}
+		else = {
+			global_var:gnl_blockade_leader ?= { save_scope_as = nte_blk_victor }
+		}
+	}
+
+	# Option A: Escalate to Full-Scale War!
+	option = {
+		name = nte_blockade.3.a
+		custom_tooltip = nte_blockade.3.a.tt
+		hidden_effect = {
+			set_local_variable = { name = nte_war_started_by_target value = 1 }
+			nte_escalate_blockade_to_total_war = yes
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					is_at_war = no
+					in_default = no
+					scaled_debt < 0.25
+					country_rank >= rank_value:great_power
+					has_law_or_variant = law_type:law_professional_navy
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						in_default = yes
+						scaled_debt >= 0.40
+					}
+				}
+				multiply = 0.10
+			}
+		}
+	}
+
+	# Option B: Refuse to bow — continue naval hostilities
+	option = {
+		name = nte_blockade.3.b
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+		custom_tooltip = nte_blockade.3.b.tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_blockade_enforcer
+				}
+				enable_temporary_hostilities = {
+					country = root
+					type = naval
+					duration = { months = 12 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { navy_size >= 30 }
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					exists = global_var:gnl_blockade_pressure
+					global_var:gnl_blockade_pressure >= 75
+				}
+				multiply = 0.35
+			}
+		}
+	}
+
+	# Option C: Declare Armistice & Capitulate — Convene Council Disarmament Conference
+	option = {
+		name = nte_blockade.3.c
+		default_option = yes
+		custom_tooltip = nte_blockade.3.c.tt
+		hidden_effect = {
+			nte_convene_surrender_conference = yes
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_blockade_target_flagship_sunk global_var:gnl_blockade_target_flagship_sunk >= 1 }
+						AND = { exists = global_var:gnl_blockade_target_fleet_wiped global_var:gnl_blockade_target_fleet_wiped >= 1 }
+						AND = { exists = global_var:gnl_blockade_target_sunk global_var:gnl_blockade_target_sunk >= 5 }
+						AND = { exists = global_var:gnl_blockade_pressure global_var:gnl_blockade_pressure >= 80 }
+					}
+				}
+				add = 50
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.30
+						navy_size < 15
+					}
+				}
+				add = 40
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 4: Two-Way Reversal — Target Mauls Coalition Blockade Fleet (Sent to Blockade Leader)
+# ==============================================================================
+nte_blockade.4 = {
+	type = country_event
+	placement = root
+	title = nte_blockade.4.t
+	desc = nte_blockade.4.d
+	flavor = nte_blockade.4.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_leader ?= this
+	}
+
+	immediate = {
+		global_var:gnl_blockade_target ?= { save_scope_as = nte_blk_target }
+		if = {
+			limit = { exists = global_var:gnl_blockade_last_beaten_enforcer global_var:gnl_blockade_last_beaten_enforcer = { is_country_alive = yes } }
+			global_var:gnl_blockade_last_beaten_enforcer = { save_scope_as = nte_blk_beaten }
+		}
+		else = {
+			save_scope_as = nte_blk_beaten
+		}
+	}
+
+	# Option A: Escalate to Full-Scale Coalition War to avenge the fleet!
+	option = {
+		name = nte_blockade.4.a
+		custom_tooltip = nte_blockade.4.a.tt
+		hidden_effect = {
+			set_local_variable = { name = nte_war_started_by_target value = 0 }
+			nte_escalate_blockade_to_total_war = yes
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					is_at_war = no
+					in_default = no
+					scaled_debt < 0.20
+					has_law_or_variant = law_type:law_professional_navy
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						in_default = yes
+						scaled_debt >= 0.30
+					}
+				}
+				multiply = 0.10
+			}
+		}
+	}
+
+	# Option B: Regroup squadrons and maintain the naval blockade
+	option = {
+		name = nte_blockade.4.b
+		default_option = yes
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		custom_tooltip = nte_blockade.4.b.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = -4 }
+				nte_sync_global_stability_bars = yes
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { navy_size >= 30 }
+				add = 20
+			}
+		}
+	}
+
+	# Option C: The blockade is broken — recall the coalition fleets and lift sanctions
+	option = {
+		name = nte_blockade.4.c
+		add_modifier = { name = nte_prestige_loss_major_modifier years = 3 }
+		custom_tooltip = nte_blockade.4.c.tt
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				change_global_variable = { name = gnl_treaty_stability add = -8 }
+				nte_sync_global_stability_bars = yes
+			}
+			global_var:gnl_blockade_target ?= {
+				save_scope_as = nte_blk_victor_target
+				set_global_variable = { name = gnl_last_blockade_target value = this }
+				if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
+				remove_variable = nte_isolated_sanction_flag
+				remove_variable = nte_iso_min_term_lock
+				set_variable = { name = nte_blockade_immunity_cd years = 5 }
+				add_modifier = { name = nte_prestige_gain_modifier years = 3 }
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_diplomatic_pact = { who = scope:nte_blk_victor_target type = embargo }
+						OR = {
+							has_variable = nte_blockade_enforcer
+							has_variable = gnl_participating_country
+						}
+					}
+					remove_diplomatic_pact = { country = scope:nte_blk_victor_target type = embargo }
+				}
+			}
+			set_global_variable = { name = gnl_last_blockade_outcome value = 2 }
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					OR = {
+						has_variable = nte_blockade_enforcer
+						global_var:gnl_blockade_target ?= this
+					}
+				}
+				trigger_event = { id = nte_blockade.8 days = 1 popup = yes }
+			}
+			nte_end_joint_blockade = yes
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						AND = { exists = global_var:gnl_blockade_coalition_sunk global_var:gnl_blockade_coalition_sunk >= 5 }
+						AND = { exists = global_var:gnl_blockade_coalition_flagship_sunk global_var:gnl_blockade_coalition_flagship_sunk >= 1 }
+						AND = { exists = global_var:gnl_blockade_coalition_fleet_wiped global_var:gnl_blockade_coalition_fleet_wiped >= 1 }
+						scaled_debt >= 0.25
+						navy_size < 15
+					}
+				}
+				add = 45
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 5: 24-Month Joint Blockade Stalemate (Sent to Blockade Leader)
+# ==============================================================================
+nte_blockade.5 = {
+	type = country_event
+	placement = root
+	title = nte_blockade.5.t
+	desc = nte_blockade.5.d
+	flavor = nte_blockade.5.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	duration = 2
+
+	trigger = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_leader ?= this
+	}
+
+	immediate = {
+		global_var:gnl_blockade_target ?= { save_scope_as = nte_blk_target }
+	}
+
+	# Option A: Renew naval hostilities for another 12 months
+	option = {
+		name = nte_blockade.5.a
+		custom_tooltip = nte_blockade.5.a.tt
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:nte_blk_target scope:nte_blk_target = { is_country_alive = yes } }
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_blockade_enforcer
+					}
+					enable_temporary_hostilities = {
+						country = scope:nte_blk_target
+						type = naval
+						duration = { months = 12 }
+					}
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					exists = global_var:gnl_blockade_pressure
+					global_var:gnl_blockade_pressure >= 50
+				}
+				add = 30
+			}
+		}
+	}
+
+	# Option B: Break the stalemate with Full-Scale Coalition War!
+	option = {
+		name = nte_blockade.5.b
+		custom_tooltip = nte_blockade.5.b.tt
+		hidden_effect = {
+			set_local_variable = { name = nte_war_started_by_target value = 0 }
+			nte_escalate_blockade_to_total_war = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { is_at_war = yes }
+				multiply = 0
+			}
+		}
+	}
+
+	# Option C: Call off the inconclusive blockade
+	option = {
+		name = nte_blockade.5.c
+		default_option = yes
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		custom_tooltip = nte_blockade.5.c.tt
+		hidden_effect = {
+			global_var:gnl_blockade_target ?= {
+				set_global_variable = { name = gnl_last_blockade_target value = this }
+				set_variable = { name = nte_blockade_immunity_cd years = 3 }
+			}
+			set_global_variable = { name = gnl_last_blockade_outcome value = 1 }
+			every_country = {
+				limit = {
+					is_country_alive = yes
+					OR = {
+						has_variable = nte_blockade_enforcer
+						global_var:gnl_blockade_target ?= this
+					}
+				}
+				trigger_event = { id = nte_blockade.8 days = 1 popup = yes }
+			}
+			nte_end_joint_blockade = yes
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+}
+
+# ==============================================================================
+# 6: Disarmament Conference Final Settlement Presented to Defeated Target (Sign or Total War!)
+# ==============================================================================
+nte_blockade.6 = {
+	type = country_event
+	placement = root
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 3
+
+	title = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 1 } desc = nte_blockade.6.t_strict }
+			triggered_desc = { trigger = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 3 } desc = nte_blockade.6.t_lenient }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.6.t_standard }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 1 } desc = nte_blockade.6.d_strict }
+			triggered_desc = { trigger = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 3 } desc = nte_blockade.6.d_lenient }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.6.d_standard }
+		}
+	}
+	flavor = nte_blockade.6.f
+
+	trigger = {
+		exists = global_var:gnl_surrender_target
+		global_var:gnl_surrender_target ?= this
+	}
+
+	immediate = {
+		global_var:gnl_surrender_leader ?= { save_scope_as = nte_surr_lead }
+	}
+
+	# Option A: Sign the Disarmament Accord and execute mandatory scrapping
+	option = {
+		name = nte_blockade.6.a
+		default_option = yes
+		if = {
+			limit = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 1 }
+			custom_tooltip = nte_blockade.6.a.strict_tt
+		}
+		else_if = {
+			limit = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 3 }
+			custom_tooltip = nte_blockade.6.a.lenient_tt
+		}
+		else = {
+			custom_tooltip = nte_blockade.6.a.standard_tt
+		}
+		hidden_effect = {
+			nte_execute_mandatory_disarmament = yes
+		}
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 3 }
+				add = 45
+			}
+			modifier = {
+				trigger = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 1 }
+				add = -25
+			}
+			modifier = {
+				trigger = {
+					exists = global_var:gnl_surrender_severe_defeat
+					global_var:gnl_surrender_severe_defeat = 1
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.30
+						is_at_war = yes
+						navy_size < 15
+					}
+				}
+				add = 35
+			}
+		}
+	}
+
+	# Option B: Tear up the humiliating draft — Full-Scale Coalition War!
+	option = {
+		name = nte_blockade.6.b
+		if = {
+			limit = { exists = global_var:gnl_surrender_terms global_var:gnl_surrender_terms = 1 }
+			change_infamy = 5
+		}
+		else = {
+			change_infamy = 8
+		}
+		custom_tooltip = nte_blockade.6.b.tt
+		hidden_effect = {
+			set_local_variable = { name = nte_war_started_by_target value = 0 }
+			nte_escalate_blockade_to_total_war = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					exists = global_var:gnl_surrender_terms
+					global_var:gnl_surrender_terms = 1
+					is_at_war = no
+					in_default = no
+					scaled_debt < 0.20
+					country_rank >= rank_value:great_power
+				}
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					exists = global_var:gnl_surrender_terms
+					global_var:gnl_surrender_terms = 3
+				}
+				multiply = 0.05
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						in_default = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 7: Disarmament Accord Signed Proclamation
+# ==============================================================================
+nte_blockade.7 = {
+	type = country_event
+	placement = root
+	title = nte_blockade.7.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_last_surrender_terms global_var:gnl_last_surrender_terms = 1 } desc = nte_blockade.7.d_strict }
+			triggered_desc = { trigger = { exists = global_var:gnl_last_surrender_terms global_var:gnl_last_surrender_terms = 3 } desc = nte_blockade.7.d_lenient }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.7.d_standard }
+		}
+	}
+	flavor = nte_blockade.7.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_maritime_conference_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+	duration = 2
+
+	immediate = {
+		global_var:gnl_last_surrender_target ?= { save_scope_as = nte_disarmed_target }
+	}
+
+	option = {
+		name = nte_blockade.7.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 8: Joint Naval Blockade Concluded / Broken Announcement
+# ==============================================================================
+nte_blockade.8 = {
+	type = country_event
+	placement = root
+	title = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_last_blockade_outcome global_var:gnl_last_blockade_outcome = 2 } desc = nte_blockade.8.t_broken }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.8.t_lifted }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = global_var:gnl_last_blockade_outcome global_var:gnl_last_blockade_outcome = 2 } desc = nte_blockade.8.d_broken }
+			triggered_desc = { trigger = { always = yes } desc = nte_blockade.8.d_lifted }
+		}
+	}
+	flavor = nte_blockade.8.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	duration = 2
+
+	immediate = {
+		global_var:gnl_last_blockade_target ?= { save_scope_as = nte_blk_end_target }
+	}
+
+	option = {
+		name = nte_blockade.8.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}
+
+# ==============================================================================
+# 9: Joint Blockade / Conference Breakdown Escalates into Full-Scale War
+# ==============================================================================
+nte_blockade.9 = {
+	type = country_event
+	placement = root
+	title = nte_blockade.9.t
+	desc = nte_blockade.9.d
+	flavor = nte_blockade.9.f
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_treaty_cruiser_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	duration = 2
+
+	option = {
+		name = nte_blockade.9.a
+		default_option = yes
+		ai_chance = { base = 100 }
+	}
+}

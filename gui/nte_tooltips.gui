@@ -209,7 +209,7 @@ types nte_tooltip_types
 					align = left|nobaseline
 					elide = right
 					using = tooltip_font
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_seat_tt_cap_l"
 				}
 				textbox = {
@@ -257,7 +257,7 @@ types nte_tooltip_types
 					align = left|nobaseline
 					elide = right
 					using = tooltip_font
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_seat_tt_coastal_l"
 				}
 				textbox = {
@@ -304,7 +304,7 @@ types nte_tooltip_types
 					align = left|nobaseline
 					elide = right
 					using = tooltip_font
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_seat_tt_cru_l"
 				}
 				textbox = {
@@ -351,7 +351,7 @@ types nte_tooltip_types
 					align = left|nobaseline
 					elide = right
 					using = tooltip_font
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_seat_tt_exempt_l"
 				}
 				textbox = {
@@ -478,6 +478,11 @@ types nte_tooltip_types
 							value = "[FixedPointToFloat(Country.MakeScope.Var('nte_quota_usage_pct').GetValue)]"
 						}
 					}
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					visible = "[GetScriptedGui('nte_seat_has_cap_modifier_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					text = "[Country.GetCustom('nte_cap_adjustment_tooltip')]"
 				}
 			}
 
@@ -672,14 +677,14 @@ types nte_tooltip_types
 				}
 			}
 
-			# Sanction / Enforcement Guidance Box (only shown for isolated or sanctionable violators)
+			# Compliance, Grace, Sanction Grounds & AI Defiance Guidance Box (tooltip-only, zero card clutter)
 			flowcontainer = {
-				visible = "[Or(GetScriptedGui('nte_seat_is_isolated_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('nte_seat_is_sanctionable_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				visible = "[Or(Or(GetScriptedGui('nte_seat_is_isolated_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('nte_seat_is_sanctionable_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )), GetScriptedGui('nte_seat_in_grace_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ))]"
 				direction = vertical
 				minimumsize = { 500 0 }
 				using = tooltip_segment_background
 				using = tooltip_segment_margin
-				spacing = 2
+				spacing = 4
 				ignoreinvisible = yes
 
 				custom_tooltip_textbox_fixed_width = {
@@ -690,6 +695,16 @@ types nte_tooltip_types
 				custom_tooltip_textbox_fixed_width = {
 					visible = "[GetScriptedGui('nte_seat_is_sanctionable_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
 					text = "nte_seat_tt_status_sanctionable"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					visible = "[GetScriptedGui('nte_seat_in_grace_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					text = "nte_seat_tt_status_grace"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					visible = "[GetScriptedGui('nte_seat_ai_defiant_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					text = "nte_seat_tt_ai_defiant"
 				}
 			}
 
@@ -765,6 +780,14 @@ types nte_tooltip_types
 
 				custom_tooltip_textbox_fixed_width = {
 					text = "nte_ledger_tt_final"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ledger_tt_cap"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "nte_ledger_tt_compliance"
 				}
 			}
 

@@ -3,9 +3,10 @@
 	if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
 	if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
 	if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
-	if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
-	if = { limit = { has_variable = nte_isolated_sanction_flag } remove_variable = nte_isolated_sanction_flag }
-	if = { limit = { has_variable = nte_iso_min_term_lock } remove_variable = nte_iso_min_term_lock }
+	# Diplomatic isolation and signed Disarmament Accords are standalone Council rulings, not treaty-membership buffs.
+
+	# Deliberately NOT cleared here: leaving, walking out, or dissolving the treaty must not
+	# erase an active 3-year sanction (otherwise a sanctioned pariah can shed it by exiting).
 	if = { limit = { has_modifier = nte_escalator_clause_modifier } remove_modifier = nte_escalator_clause_modifier }
 	if = { limit = { has_modifier = nte_naval_holiday_modifier } remove_modifier = nte_naval_holiday_modifier }
 	if = {

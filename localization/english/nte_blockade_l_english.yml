@@ -1,0 +1,186 @@
+﻿l_english:
+ # ==============================================================================
+ # Council Joint Naval Blockade & Post-Blockade Disarmament Conference (1.15)
+ # ==============================================================================
+
+ # Modifiers
+ nte_disarmament_versailles_modifier: "Versailles-Grade Naval Disarmament Accord"
+ nte_disarmament_standard_modifier: "Naval Disarmament Settlement Accord"
+ nte_disarmament_indemnity_modifier: "Naval Disarmament War Indemnity"
+
+ # Treaty & Diplomatic Play Names
+ nte_blockade_total_war_play: "Coalition Naval Enforcement War"
+ nte_disarmament_reparations_treaty_name: "Naval Disarmament Indemnity Accord"
+
+ # Journal Entry & Progress Bar
+ nte_gnl_joint_blockade: "Council Joint Naval Blockade"
+ nte_gnl_joint_blockade_reason: "Acting under mandate of the Permanent Naval Council, allied fleets have instituted active [concept_naval_hostilities] against a defiant maritime power—engaging its battle squadrons at sea and blockading its ports without formal war.\n\n#b Decisive Sea Thresholds#!: Sinking #v 3+ warships#! in a single action, #v 5+ warships#! cumulatively, #v 1+ capital ship#!, the enemy #v flagship#!, annihilating a #v fleet#!, or sustaining #v 4 months#! of heavy port blockade forces a crossroads: #b Total War#!, #b Continued Naval Hostilities#!, or #b Capitulation to a Council Disarmament Conference#!.\n\n#b Two-Way Risk#!: If the target breaks our squadrons at sea, the blockade itself may collapse and its sanctions be overturned."
+ nte_blockade_pressure_bar_name: "Coalition Blockade & Sea-Battle Pressure"
+ nte_blockade_pressure_bar_desc: "Blockade Pressure #v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0] / 100#! — Target Warships Sunk: #v [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! (Capitals: #v [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#!) · Coalition Losses: #v [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! · Heavy Port Blockade: #v [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! mo"
+ nte_blockade_je_status_enforcer: "#b Active Coalition Blockade#! against #r [GetGlobalVariable('gnl_blockade_target').GetCountry.GetName]#! (#v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! naval powers engaged · Target sunk: #g [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! warships / #g [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! capitals · Coalition lost: #r [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! · Heavy port blockade: #v [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! mo)"
+ nte_blockade_je_status_target: "#r Under Council Joint Naval Blockade#! led by #v [GetGlobalVariable('gnl_blockade_leader').GetCountry.GetName]#! (#v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! hostile fleets at sea · Our losses: #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! warships / #r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! capitals · Enemy sunk: #g [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! · Heavy port blockade: #r [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! mo)"
+ nte_blockade_je_status_ended: "Coalition blockade operations have concluded."
+
+ # Overview / Office Status & Map Tooltips
+ nte_je_status_joint_blockade: "#r Council Joint Naval Blockade Active#! — #v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! naval powers enforcing sea hostilities against #r [GetGlobalVariable('gnl_blockade_target').GetCountry.GetName]#!"
+ nte_compliance_status_blockaded: "#r Our coasts are under Council Joint Naval Blockade#! — allied fleets hold active [concept_naval_hostilities] against our ships and harbours! Break them at sea, sue for a Disarmament Conference, or escalate to Total War."
+ nte_map_tt_blockaded: "#r Under Council Joint Naval Blockade#!: [THIS.GetState.GetOwner.GetName] (Active [concept_naval_hostilities] with Council coalition fleets)"
+ nte_btn_not_under_joint_blockade_tt: "Not currently the target of an active Council Joint Naval Blockade"
+
+ # Alerts
+ nte_joint_blockade_active_alert_name: "Council Joint Naval Blockade Underway"
+ nte_joint_blockade_active_alert_desc: "Active [concept_naval_hostilities] are underway under the Council Joint Naval Blockade. Open the Joint Blockade journal to track sea-battle tallies, port strangulation, total-war escalation, or disarmament talks."
+ alert_nte_joint_blockade_active_alert_name: "Council Joint Naval Blockade Active!"
+ alert_nte_joint_blockade_active_alert_hint: "Allied and target fleets are actively clashing under the #v Council Joint Naval Blockade#! (Pressure: #v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0]%#!). Open the Journal to inspect losses or force a resolution!"
+ alert_nte_joint_blockade_active_alert_action: "Journal"
+ nte_joint_blockade_active_alert_setting_name: "Council Joint Naval Blockade Alert"
+
+ # Diplomatic Action (Map-Level Joint Naval Blockade)
+ nte_action_joint_naval_blockade: "Move for Council Joint Naval Blockade"
+ nte_action_joint_naval_blockade_action_name: "Move for Council Joint Naval Blockade"
+ nte_action_joint_naval_blockade_action_propose_name: "Move for Council Joint Naval Blockade"
+ nte_action_joint_naval_blockade_desc: "Rally naval signatories to institute active [concept_naval_hostilities] against this sanctioned or breaching coastal power—engaging its fleets directly at sea and blockading its ports without formal war. Decisive naval victories or sustained port strangulation force the target to choose between Total War, enduring hostilities, or capitulating to a Council Disarmament Conference."
+ nte_action_joint_naval_blockade_action_notification_name: "Council Joint Naval Blockade!"
+ nte_action_joint_naval_blockade_action_notification_desc: "[INITIATOR_COUNTRY.GetName] has moved for a Council Joint Naval Blockade, opening active [concept_naval_hostilities] against our fleets and ports!"
+ nte_action_joint_naval_blockade_action_notification_third_party_name: "Council Joint Naval Blockade Launched"
+ nte_action_joint_naval_blockade_action_notification_third_party_desc: "[INITIATOR_COUNTRY.GetName] has rallied naval signatories into a Council Joint Naval Blockade against [TARGET_COUNTRY.GetName]!"
+ nte_action_joint_naval_blockade_effect_tt: "Initiates a #b Council Joint Naval Blockade#! against this coastal power (3-year interval): immediately opens 18-month [concept_naval_hostilities] between our fleet and the target, invites all other eligible naval signatories to commit their fleets, and opens the #b Council Joint Naval Blockade#! journal."
+
+ # Scripted Buttons (Council & Joint Blockade Journal)
+ nte_btn_propose_joint_blockade_name: "Move for Council Joint Naval Blockade"
+ nte_btn_propose_joint_blockade_desc: "Rally fellow naval signatories to enforce active [concept_naval_hostilities] against an isolated pariah (even if it walked out of the treaty) or persistently breaching coastal signatory. Participating fleets engage the target directly at sea and blockade its ports; decisive naval losses or 4 months of heavy port strangulation force a showdown between Total War, continued hostilities, or a Council Disarmament Conference."
+ nte_btn_propose_joint_blockade_effect_tt: "Launches a #b Council Joint Naval Blockade#! against the chief sanctioned or breaching coastal power (3-year interval): immediately opens 18-month [concept_naval_hostilities] with our fleet, rallies eligible naval signatories to join, and opens the #b Council Joint Naval Blockade#! journal. To target a specific country, open its Diplomacy panel and choose #v Move for Council Joint Naval Blockade#!."
+ nte_btn_blockade_need_navy_tt: "We own a coastal port and maintain an active fleet of at least 8 ships"
+ nte_btn_no_active_blockade_tt: "No Council Joint Naval Blockade is currently active"
+ nte_btn_blockade_cooldown_tt: "Three years have passed since the last Council Joint Naval Blockade"
+ nte_btn_need_blockade_target_tt: "An eligible non-allied coastal power is currently under Council Isolation Sanctions (even if it left the treaty) or formally breaching naval treaty limits"
+
+ nte_btn_blockade_target_sue_peace_name: "Declare Armistice & Request Disarmament Conference"
+ nte_btn_blockade_target_sue_peace_desc: "Cease naval hostilities and submit to a plenary #b Naval Disarmament Settlement Conference#! in the International Naval Conference Hall. Mandatory fleet disarmament will be voted on by the Council—and if the final terms prove unbearable, you may still reject them and ignite a full-scale war."
+ nte_btn_blockade_target_sue_peace_effect_tt: "Immediately halts active [concept_naval_hostilities] and convenes the #b Naval Disarmament Settlement Conference#! in the International Naval Conference Hall."
+
+ nte_btn_blockade_escalate_total_war_name: "Escalate Blockade to Full-Scale War"
+ nte_btn_blockade_escalate_total_war_desc: "Abandon limited naval hostilities and expand the crisis into an immediate, full-scale coalition war spanning land and sea."
+ nte_btn_blockade_leader_escalate_gate_tt: "At least 3 months have elapsed or naval losses / port blockades have occurred since the blockade began"
+ nte_btn_blockade_escalate_total_war_effect_tt: "Ends temporary [concept_naval_hostilities] and #r immediately erupts into a full-scale war#! involving all active coalition blockade powers!"
+
+ nte_btn_blockade_stand_down_name: "Recall Coalition Fleets & Lift Blockade"
+ nte_btn_blockade_stand_down_desc: "End the Council Joint Naval Blockade early and recall all coalition squadrons from naval hostilities, accepting a minor 2-year diplomatic prestige setback."
+ nte_btn_blockade_stand_down_effect_tt: "Ends active [concept_naval_hostilities] for every coalition power, closes the Joint Blockade journal, and grants the target 3 years of blockade immunity."
+
+ nte_btn_blockade_enforcer_withdraw_name: "Withdraw Squadrons from Coalition Blockade"
+ nte_btn_blockade_enforcer_withdraw_desc: "Disengage our own fleets from the Council Joint Naval Blockade and end our [concept_naval_hostilities] with the target while remaining coalition powers continue."
+ nte_btn_blockade_enforcer_withdraw_effect_tt: "Immediately ends our [concept_naval_hostilities] against the target and leaves the coalition blockade."
+
+ # Conference Hall Type 7: Naval Disarmament Settlement Conference
+ nte_hall_banner_surrender: "Naval Disarmament Settlement Conference — [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]"
+ nte_hall_sum_open_surrender: "#r [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#! has declared an armistice and bowed to the Council's disarmament table. Weigh mandatory disarmament terms carefully: #v Versailles-grade terms#! strip the most ships and levy indemnities, but risk pushing the defeated court to tear up the treaty and spark #r Full-Scale War#!."
+ nte_hall_status_surrender_observer: "#r Our delegation sits before the Council as the defeated party#! — naval hostilities are suspended while the powers vote on our disarmament terms."
+ nte_stance_surrender_observer: "#r Defeated Party (Observer)#!"
+ nte_hall_not_surr_target_tt: "The defeated power awaiting terms cannot cast a ballot on its own settlement"
+ nte_hall_short_surr1: "Strict Versailles"
+ nte_hall_short_surr2: "Standard Washington"
+ nte_hall_short_surr3: "Lenient Accord"
+
+ nte_hall_opt1_surr_name: "Versailles-Grade Strict Disarmament & Indemnity"
+ nte_hall_opt1_surr_desc: "Demand severe historical disarmament from #r [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#!: immediate scrapping of all oversized hulls plus up to #r 6 heaviest warships#!, #r -25%#! treaty ceiling and #r -50%#! capital construction for 10 years, a 10-year Bilateral Naval Limitation Treaty, and a 5-year war indemnity. #n Warning: harsh terms carry a high risk that the target rejects the accord and ignites Full-Scale Coalition War!#!"
+ nte_hall_opt2_surr_name: "Washington-Grade Standard Disarmament Accord"
+ nte_hall_opt2_surr_desc: "Impose disciplined naval disarmament on #v [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#!: immediate scrapping of all oversized hulls plus up to #v 3 heaviest surplus warships#!, #r -10%#! treaty ceiling and #r -25%#! capital construction for 5 years, lifting isolation sanctions and establishing 5-year truces upon signature."
+ nte_hall_opt3_surr_name: "Lenient Compliance & Reintegration Accord"
+ nte_hall_opt3_surr_desc: "Offer measured peace terms to #b [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#!: immediate scrapping of oversized hulls and up to #v 2 excess warships#! to restore legal compliance, preserving its full treaty ceiling, lifting sanctions, and securing 5-year truces with minimal risk of war."
+
+ nte_conf.20.t_surrender: "Armistice Declared: Naval Disarmament Conference Opens"
+ nte_conf.20.d_surrender: "Naval hostilities have paused as #r [SCOPE.sCountry('nte_surrender_target').GetName]#! bows to the Council's table. Allied and signatory plenipotentiaries have assembled inside the #b International Naval Conference Hall#! to vote on mandatory fleet disarmament terms—ranging from punitive Versailles-grade reductions to lenient reintegration. Once the gavel falls, the final draft will be presented for signature—or defiance in full-scale war."
+
+ # ==============================================================================
+ # Events: nte_blockade.1 - nte_blockade.9
+ # ==============================================================================
+
+ nte_blockade.1.t: "Council Resolution: Rally Fleets for Joint Naval Blockade"
+ nte_blockade.1.d: "#b [SCOPE.sCountry('nte_blk_leader').GetName]#! has moved a Joint Naval Blockade Resolution before the Permanent Naval Council against #r [SCOPE.sCountry('nte_blk_target').GetName]#!. Allied admiralties are preparing to open active [concept_naval_hostilities], intercept its battle squadrons on the high seas, and blockade its commercial ports until it submits to naval disarmament."
+ nte_blockade.1.f: "Diplomatic notes gather dust; ironclads stationed off a rival's harbour mouth compel immediate attention."
+ nte_blockade.1.a: "Commit our fleet to the Council Joint Blockade"
+ nte_blockade.1.a.tt: "Joins the coalition blockade: immediately opens 18-month [concept_naval_hostilities] and a trade embargo against #r [SCOPE.sCountry('nte_blk_target').GetName]#!, allowing direct naval battles and real port blockades without formal war."
+ nte_blockade.1.b: "Declare neutrality and keep our squadrons in port"
+ nte_blockade.1.b.tt: "Declines to commit warships to the blockade; avoids naval losses at the cost of strained relations with the coalition lead."
+
+ nte_blockade.2.t: "Ultimatum: Council Joint Naval Blockade Declared!"
+ nte_blockade.2.d: "Acting under Council mandate, #r [SCOPE.sCountry('nte_blk_leader').GetName]#! and its naval coalition have opened active [concept_naval_hostilities] against our flag! Enemy squadrons are steaming toward our sea lanes and harbours to engage our warships and strangle our maritime trade.\n\nIf our fleet suffers decisive battle losses or our ports remain heavily blockaded, the coalition will force a final reckoning. Yet if we break their squadrons at sea, the blockade itself will shatter."
+ nte_blockade.2.f: "Smoke rises along the horizon—not yet a declaration of total war, but steel waiting outside our own roadsteads."
+ nte_blockade.2.a: "Clear decks for action — contest the blockade at sea!"
+ nte_blockade.2.a.tt: "Enters active [concept_naval_hostilities] against coalition fleets without declaring full-scale war. Win decisively at sea to shatter the blockade and overturn Council sanctions!"
+ nte_blockade.2.b: "Answer blockade with Total War immediately!"
+ nte_blockade.2.b.tt: "Ends limited naval hostilities and #r immediately erupts into a full-scale war#! against the coalition lead and all participating blockade powers!"
+ nte_blockade.2.c: "Yield before bloodshed — request a Disarmament Conference"
+ nte_blockade.2.c.tt: "Immediately halts naval hostilities and convenes the #b Naval Disarmament Settlement Conference#! in the International Naval Conference Hall."
+
+ nte_blockade.3.t_flagship: "Disaster at Sea: Our Flagship Sunk Under Blockade!"
+ nte_blockade.3.t_fleet_wiped: "Catastrophe: A Battle Fleet Annihilated at Sea!"
+ nte_blockade.3.t_capital: "Heavy Losses: Capital Warship Lost to Coalition Fleets!"
+ nte_blockade.3.t_ports: "Harbours Strangled: Coalition Port Blockade Bites Deep"
+ nte_blockade.3.t_battle: "Fleet Beaten at Sea: Coalition Demands Reckoning"
+ nte_blockade.3.d_flagship: "Stunned telegrams reach the Admiralty: #r [SCOPE.sCountry('nte_blk_victor').GetName]#!'s squadrons have sent our #r flagship#! beneath the waves! Cumulative losses now stand at #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! warships (#r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! capital ships), and cabinet ministers demand an immediate decision on whether to expand into total war, fight on at sea, or sue for a Disarmament Conference."
+ nte_blockade.3.d_fleet_wiped: "An entire naval formation flying our ensign has been #r annihilated#! under the coalition blockade! With cumulative losses reaching #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! warships, the Permanent Naval Council demands we come to terms at a Disarmament Conference."
+ nte_blockade.3.d_capital: "In a fierce engagement against #r [SCOPE.sCountry('nte_blk_victor').GetName]#!, our squadron was driven back with the loss of #r [GetGlobalVariable('gnl_blockade_last_battle_cap_sunk').GetValue|0]#! capital warship(s) and #r [GetGlobalVariable('gnl_blockade_last_battle_sunk').GetValue|0]#! total vessel(s) (cumulative losses: #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! warships). Envoys from #b [SCOPE.sCountry('nte_blk_leader').GetName]#! now demand our answer."
+ nte_blockade.3.d_ports: "For #r [GetGlobalVariable('gnl_blockade_port_months').GetValue|0] months#!, coalition squadrons led by #r [SCOPE.sCountry('nte_blk_leader').GetName]#! have held our coastal ports under heavy blockade while our warships remained bottled in harbour. Shipping houses clamor for relief as the Council presents its reckoning."
+ nte_blockade.3.d_battle: "Coalition squadrons led by #r [SCOPE.sCountry('nte_blk_victor').GetName]#! have worsted our fleet in open battle, sinking #r [GetGlobalVariable('gnl_blockade_last_battle_sunk').GetValue|0]#! warship(s) (cumulative losses: #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! warships, #r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! capital ships). The Council now challenges our Admiralty to choose its course."
+ nte_blockade.3.f: "Every sunken hull narrows the room between pride and ruin."
+ nte_blockade.3.a: "Enough half-measures — Declare Full-Scale War!"
+ nte_blockade.3.a.tt: "Abandons limited naval hostilities and #r immediately erupts into a full-scale war#! against the entire coalition blockade!"
+ nte_blockade.3.b: "Refuse to yield — fight on under Naval Hostilities!"
+ nte_blockade.3.b.tt: "Extends active [concept_naval_hostilities] by 12 months at a minor prestige cost; our squadrons keep contesting the seas."
+ nte_blockade.3.c: "Declare Armistice & Capitulate — Convene Disarmament Conference"
+ nte_blockade.3.c.tt: "Suspends all [concept_naval_hostilities] immediately and convenes the #b Naval Disarmament Settlement Conference#! in the International Naval Conference Hall to vote on our peace terms."
+
+ nte_blockade.4.t: "Coalition Blockade Mauled at Sea!"
+ nte_blockade.4.d: "Grim dispatches arrive from the blockade line: #r [SCOPE.sCountry('nte_blk_target').GetName]#!'s battlefleet has struck back hard against #b [SCOPE.sCountry('nte_blk_beaten').GetName]#!, sinking #r [GetGlobalVariable('gnl_blockade_last_coal_sunk').GetValue|0]#! coalition warship(s) (cumulative coalition losses: #r [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! warships, #r [GetGlobalVariable('gnl_blockade_coalition_cap_sunk').GetValue|0]#! capital ships). Public confidence in the limited naval blockade is faltering across the Council."
+ nte_blockade.4.f: "A blockade only holds as long as the blockader commands the sea."
+ nte_blockade.4.a: "Mobilize land and sea — Escalate to Full-Scale Coalition War!"
+ nte_blockade.4.a.tt: "Ends temporary naval hostilities and #r immediately triggers a full-scale coalition war#! against #r [SCOPE.sCountry('nte_blk_target').GetName]#!!"
+ nte_blockade.4.b: "Absorb the blow and hold the blockade line"
+ nte_blockade.4.b.tt: "Suffers minor prestige and treaty stability (-4) damage, but keeps active [concept_naval_hostilities] in force."
+ nte_blockade.4.c: "The blockade has failed — recall our fleets and lift sanctions"
+ nte_blockade.4.c.tt: "Ends the Joint Naval Blockade in defeat (-8 treaty stability): #g lifts Council Isolation Sanctions and trade embargoes#! from #b [SCOPE.sCountry('nte_blk_target').GetName]#!, granting it prestige and 5-year blockade immunity."
+
+ nte_blockade.5.t: "Joint Naval Blockade Reaches Stalemate"
+ nte_blockade.5.d: "Two full years have passed since the Council launched its Joint Naval Blockade against #r [SCOPE.sCountry('nte_blk_target').GetName]#! (current blockade pressure: #v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0]%#!). Admiralties across the coalition await our word on whether to renew hostilities, expand into total war, or withdraw."
+ nte_blockade.5.f: "Endless cruising burns coal and treasury without settling the question of command of the sea."
+ nte_blockade.5.a: "Renew naval hostilities for another 12 months"
+ nte_blockade.5.a.tt: "Refreshes [concept_naval_hostilities] for all active coalition enforcers by 12 months."
+ nte_blockade.5.b: "Break the deadlock — Escalate to Full-Scale War!"
+ nte_blockade.5.b.tt: "Ends temporary hostilities and #r immediately erupts into a full-scale coalition war#!."
+ nte_blockade.5.c: "Recall coalition squadrons and end the blockade"
+ nte_blockade.5.c.tt: "Concludes the Joint Naval Blockade cleanly and grants the target 3-year blockade immunity."
+
+ nte_blockade.6.t_strict: "Disarmament Conference Verdict: Versailles-Grade Terms"
+ nte_blockade.6.t_standard: "Disarmament Conference Verdict: Standard Disarmament Accord"
+ nte_blockade.6.t_lenient: "Disarmament Conference Verdict: Lenient Reintegration Accord"
+ nte_blockade.6.d_strict: "The International Naval Conference Hall has dropped its gavel on #r harsh Versailles-grade disarmament terms#! against our fleet: immediate scrapping of every oversized hull plus up to #r 6 heaviest warships#!, a 10-year #r -25%#! treaty cap and #r -50%#! capital construction restriction, a 10-year Bilateral Naval Limitation Treaty supervised by #b [SCOPE.sCountry('nte_surr_lead').GetName]#!, and 5 years of war indemnities.\n\nIf we refuse to sign, the entire Council coalition stands poised to launch #r Full-Scale War#! at once."
+ nte_blockade.6.d_standard: "The International Naval Conference Hall has voted for #v Washington-grade Standard Disarmament terms#!: immediate scrapping of every oversized hull plus up to #v 3 heaviest surplus warships#!, a 5-year #r -10%#! treaty cap and #r -25%#! capital construction slowdown, paired with full lifting of isolation sanctions, trade embargoes, and 5-year truces with the coalition.\n\nRefusing the Council's signed verdict will immediately ignite #r Full-Scale Coalition War#!."
+ nte_blockade.6.d_lenient: "The International Naval Conference Hall has chosen #b Lenient Reintegration terms#!: immediate scrapping of any oversized hulls and up to #v 2 excess warships#! to return within our legal quota, while preserving our full treaty tonnage ceiling, lifting all isolation sanctions and embargoes, and establishing 5-year truces.\n\nRejecting even these measured terms will trigger #r Full-Scale Coalition War#!."
+ nte_blockade.6.f: "Ink upon parchment costs steel in the breaker's yard; defiance costs blood across every frontier."
+ nte_blockade.6.a: "Sign the Disarmament Accord and decommission the warships"
+ nte_blockade.6.a.strict_tt: "#r Mandatory Versailles Disarmament#!: immediately #r scraps#! all oversized hulls and up to #r 6 heaviest warships#!, imposes #r -25%#! cap & #r -50%#! capital construction (10y), a 10-year Bilateral Naval Limitation Treaty, and 5-year indemnities; #g lifts isolation sanctions & embargoes#! and sets 5-year coalition truces."
+ nte_blockade.6.a.standard_tt: "#v Mandatory Standard Disarmament#!: immediately #r scraps#! all oversized hulls and up to #v 3 heaviest surplus warships#!, imposes #r -10%#! cap & #r -25%#! capital construction (5y); #g lifts isolation sanctions & embargoes#! and sets 5-year coalition truces."
+ nte_blockade.6.a.lenient_tt: "#g Lenient Disarmament#!: immediately #r scraps#! any oversized hulls and up to #v 2 surplus warships#! if over cap, keeps full treaty ceiling, #g lifts isolation sanctions & embargoes#!, and sets 5-year coalition truces."
+ nte_blockade.6.b: "Tear up this humiliating treaty — Full-Scale War!"
+ nte_blockade.6.b.tt: "Refuses the Conference Hall's verdict and #r immediately erupts into a full-scale war#! against #b [SCOPE.sCountry('nte_surr_lead').GetName]#! and the entire Council coalition!"
+
+ nte_blockade.7.t: "Naval Disarmament Accord Signed!"
+ nte_blockade.7.d_strict: "#r [SCOPE.sCountry('nte_disarmed_target').GetName]#! has signed the Council's #b Versailles-grade Disarmament Accord#!. Breaker's torches are already cutting down its heaviest warships, bilateral naval supervision and indemnities are in force, isolation sanctions and embargoes have been lifted, and five-year maritime truces bind the signatories."
+ nte_blockade.7.d_standard: "#v [SCOPE.sCountry('nte_disarmed_target').GetName]#! has ratified the Council's #b Standard Disarmament Accord#!, scrapping its offending and surplus hulls, accepting a five-year disarmament ceiling, and restoring normalized trade and five-year truces across the seas."
+ nte_blockade.7.d_lenient: "#b [SCOPE.sCountry('nte_disarmed_target').GetName]#! has signed the #b Lenient Reintegration Accord#!, trimming its surplus tonnage back within treaty bounds while trade, peace, and five-year truces return to the sea lanes."
+ nte_blockade.7.f: "What diplomacy alone could not compel, command of the sea brought to the signing table."
+ nte_blockade.7.a: "Record the Accord in Admiralty Archives"
+
+ nte_blockade.8.t_broken: "Coalition Blockade Broken at Sea!"
+ nte_blockade.8.t_lifted: "Council Joint Naval Blockade Lifted"
+ nte_blockade.8.d_broken: "After suffering severe losses to #b [SCOPE.sCountry('nte_blk_end_target').GetName]#!'s battlefleet, the Council coalition has called off its Joint Naval Blockade in defeat! Active naval hostilities have ended, Council isolation sanctions and embargoes on #b [SCOPE.sCountry('nte_blk_end_target').GetName]#! have been overturned, and the authority of the Permanent Naval Council stands shaken."
+ nte_blockade.8.d_lifted: "The coalition lead has recalled all blockading squadrons from the coasts of #b [SCOPE.sCountry('nte_blk_end_target').GetName]#!. Temporary [concept_naval_hostilities] have ended and normal navigation resumes."
+ nte_blockade.8.f: "Sea power speaks in iron and steam; the verdict of the waves is never easily appealed."
+ nte_blockade.8.a: "Noted"
+
+ nte_blockade.9.t: "Naval Blockade Crisis Erupts into Full-Scale War!"
+ nte_blockade.9.d: "Limited naval hostilities and diplomatic restraint have collapsed completely! Guns now speak across both land and sea as the Council's maritime enforcement crisis erupts into #r full-scale coalition war#!."
+ nte_blockade.9.f: "When blockades and conferences fail, history hands the pen back to the cannon."
+ nte_blockade.9.a: "Sound General Quarters!"

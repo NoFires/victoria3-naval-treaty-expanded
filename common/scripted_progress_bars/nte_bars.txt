@@ -88,3 +88,19 @@ nte_hall_round_timer_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+# Pushed on naval battles & monthly onto nte_gnl_joint_blockade: coalition blockade pressure (0..100).
+nte_blockade_pressure_bar = {
+	name = "nte_blockade_pressure_bar_name"
+	desc = "nte_blockade_pressure_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_default.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_gold_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_gold_glow_line.dds"
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+

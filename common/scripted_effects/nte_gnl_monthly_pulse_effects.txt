@@ -84,16 +84,11 @@ nte_global_treaty_monthly_pulse = {
 			change_local_variable = { name = arms_race_strain_count add = 1 }
 		}
 
-		# Qualitative super-heavy & Treaty Cruiser breach check (SSOT trigger in nte_gnl_triggers.txt)
+		# Qualitative super-heavy & Treaty Cruiser breach flags already computed in single-pass nte_update_country_tonnage_vars
 		set_local_variable = { name = nte_had_qual_breach value = 0 }
 		set_local_variable = { name = nte_ran_ai_scrap value = 0 }
 		if = {
-			limit = {
-				any_scope_ship = {
-					nte_ship_is_qualitative_breach = yes
-				}
-			}
-			set_variable = nte_qualitative_breach_flag
+			limit = { has_variable = nte_qualitative_breach_flag }
 			set_local_variable = { name = nte_had_qual_breach value = 1 }
 			change_local_variable = { name = qualitative_breach_count add = 1 }
 			if = {
@@ -108,10 +103,6 @@ nte_global_treaty_monthly_pulse = {
 					trigger_event = { id = nte_global.8 days = 2 }
 				}
 			}
-		}
-		else = {
-			remove_variable = nte_qualitative_breach_flag
-			remove_variable = nte_qualitative_panic_sent
 		}
 
 		# Secret tonnage falsification exposure roll (intelligence audit + peacetime naval shadowing)
@@ -217,8 +208,8 @@ nte_global_treaty_monthly_pulse = {
 		if = {
 			limit = { var:nte_current_tonnage > var:nte_current_legal_limit }
 			if = {
-				limit = { is_at_war = yes }
-				# Wartime Emergency Suspension (Washington/London Art. 22/24): suspend treaty sanctions while at war & grant 6-month postwar demob window
+				limit = { nte_in_major_naval_war = yes }
+				# Wartime Emergency Suspension (Washington/London Art. 22/24): genuine naval/GP/treaty war only (ignores 0-ship colonial skirmishes)
 				set_variable = nte_wartime_exemption_flag
 				set_variable = { name = nte_postwar_demob_window months = 6 }
 				remove_variable = nte_global_over_limit_flag
@@ -300,11 +291,12 @@ nte_global_treaty_monthly_pulse = {
 							var:nte_grace_months > 4
 						}
 						change_local_variable = { name = breach_count add = 1 }
-						# AI chronic over-limit backstop if still over cap after 18 months (e.g. prolonged diplomatic plays)
+						# AI chronic over-limit backstop only if the AI chose to comply (defiant naval powers refuse voluntary scrapping)
 						if = {
 							limit = {
 								is_ai = yes
-								is_at_war = no
+								nte_in_major_naval_war = no
+								NOT = { has_variable = nte_ai_defiant_stance }
 								var:nte_grace_months >= 18
 								NOT = { has_variable = nte_scrapping_program_active }
 								NOT = { has_variable = nte_scrap_cooldown }
@@ -410,13 +402,12 @@ nte_global_treaty_monthly_pulse = {
 			}
 		}
 
-		# Qualitative-breach AI scrapping under isolation even when total tonnage is within cap
+		# Qualitative-breach AI compliance evaluation under isolation even when total tonnage is within cap
 		if = {
 			limit = {
 				local_var:nte_ran_ai_scrap = 0
 				is_ai = yes
-				is_at_war = no
-				is_diplomatic_play_committed_participant = no
+				nte_in_major_naval_war = no
 				has_modifier = nte_isolated_sanction_modifier
 				has_variable = nte_qualitative_breach_flag
 			}
@@ -430,7 +421,15 @@ nte_global_treaty_monthly_pulse = {
 			}
 			change_local_variable = { name = qualitative_breach_count subtract = 1 }
 		}
+
 	}
+
+	# Advance active Council Joint Naval Blockade (port strangulation, self-heal, stalemate check)
+	if = {
+		limit = { has_global_variable = gnl_blockade_active }
+		nte_blockade_monthly_pulse = yes
+	}
+
 
 	# Self-heal vacant Rank 1/2 anchor in mid-save treaties after pre-patch withdrawals
 	if = {

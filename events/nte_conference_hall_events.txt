@@ -60,6 +60,10 @@ nte_conf.20 = {
 	title = {
 		first_valid = {
 			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 7 }
+				desc = nte_conf.20.t_surrender
+			}
+			triggered_desc = {
 				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 5 }
 				desc = nte_conf.20.t_crisis
 			}
@@ -101,6 +105,10 @@ nte_conf.20 = {
 	}
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 7 }
+				desc = nte_conf.20.d_surrender
+			}
 			triggered_desc = {
 				trigger = { exists = global_var:gnl_conf_hall_type  global_var:gnl_conf_hall_type = 5 }
 				desc = nte_conf.20.d_crisis
@@ -174,6 +182,7 @@ nte_conf.20 = {
 		global_var:global_gnl_chair_country ?= { save_scope_as = nte_conf_chair }
 		global_var:gnl_crisis_leaver ?= { save_scope_as = nte_crisis_leaver }
 		global_var:gnl_isolation_target ?= { save_scope_as = nte_iso_target }
+		global_var:gnl_surrender_target ?= { save_scope_as = nte_surrender_target }
 		global_var:gnl_reap_trigger_country ?= {
 			if = {
 				limit = { is_country_alive = yes }

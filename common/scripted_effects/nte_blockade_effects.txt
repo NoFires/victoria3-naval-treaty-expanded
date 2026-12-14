@@ -1,0 +1,1519 @@
+﻿# Naval Treaty Expanded - Council Joint Naval Blockade & Disarmament Settlement Engine (1.15)
+# Uses native 1.15 temporary naval hostilities (`enable_temporary_hostilities` / `disable_temporary_hostilities`),
+# live naval battle sunk-ship tracking, port blockade strangulation fallback, two-way reversal,
+# Conference Hall Type 7 (Disarmament Settlement), mandatory disarmament scrapping, and full-war escalation.
+
+# ==============================================================================
+# 1. Warship Snapshot & Live Blockade Pressure Helpers
+# ==============================================================================
+
+nte_blk_snapshot_warships = {
+	set_variable = { name = nte_blk_snap_warships value = 0 }
+	set_variable = { name = nte_blk_snap_capitals value = 0 }
+	every_scope_ship = {
+		if = {
+			limit = {
+				NOR = {
+					is_ship_type = ship_type:ship_type_early_troop_ship
+					is_ship_type = ship_type:ship_type_troop_ship
+					is_ship_type = ship_type:ship_type_supply_ship
+				}
+			}
+			prev = { change_variable = { name = nte_blk_snap_warships add = 1 } }
+		}
+		if = {
+			limit = { ship_group = ship_group:ship_group_capital_ships }
+			prev = { change_variable = { name = nte_blk_snap_capitals add = 1 } }
+		}
+	}
+}
+
+nte_blockade_sync_pressure_bars = {
+	if = {
+		limit = { has_global_variable = gnl_blockade_active }
+		set_global_variable = { name = gnl_blockade_enforcer_count value = 0 }
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_blockade_enforcer
+			}
+			change_global_variable = { name = gnl_blockade_enforcer_count add = 1 }
+		}
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_target_sunk } } set_global_variable = { name = gnl_blockade_target_sunk value = 0 } }
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_target_cap_sunk } } set_global_variable = { name = gnl_blockade_target_cap_sunk value = 0 } }
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_target_flagship_sunk } } set_global_variable = { name = gnl_blockade_target_flagship_sunk value = 0 } }
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_target_fleet_wiped } } set_global_variable = { name = gnl_blockade_target_fleet_wiped value = 0 } }
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_coalition_sunk } } set_global_variable = { name = gnl_blockade_coalition_sunk value = 0 } }
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_coalition_cap_sunk } } set_global_variable = { name = gnl_blockade_coalition_cap_sunk value = 0 } }
+		if = { limit = { NOT = { has_global_variable = gnl_blockade_port_months } } set_global_variable = { name = gnl_blockade_port_months value = 0 } }
+
+		set_global_variable = {
+			name = gnl_blockade_pressure
+			value = {
+				value = global_var:gnl_blockade_target_sunk
+				multiply = 12
+				add = {
+					value = global_var:gnl_blockade_target_cap_sunk
+					multiply = 20
+				}
+				add = {
+					value = global_var:gnl_blockade_target_flagship_sunk
+					multiply = 45
+				}
+				add = {
+					value = global_var:gnl_blockade_target_fleet_wiped
+					multiply = 50
+				}
+				add = {
+					value = global_var:gnl_blockade_port_months
+					multiply = 15
+				}
+				subtract = {
+					value = global_var:gnl_blockade_coalition_sunk
+					multiply = 10
+				}
+				subtract = {
+					value = global_var:gnl_blockade_coalition_cap_sunk
+					multiply = 15
+				}
+				min = 0
+				max = 100
+				round = yes
+			}
+		}
+
+		every_country = {
+			limit = { has_journal_entry = nte_gnl_joint_blockade }
+			je:nte_gnl_joint_blockade ?= {
+				set_bar_progress = {
+					value = global_var:gnl_blockade_pressure
+					name = nte_blockade_pressure_bar
+				}
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 2. Coalition Membership & Blockade Lifecycle
+# ==============================================================================
+
+nte_join_joint_blockade_enforcer = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+			global_var:gnl_blockade_target = { is_country_alive = yes }
+			NOT = { this = global_var:gnl_blockade_target }
+			is_country_alive = yes
+		}
+		global_var:gnl_blockade_target = { save_scope_as = nte_embargo_target }
+		set_variable = nte_blockade_enforcer
+		nte_blk_snapshot_warships = yes
+		enable_temporary_hostilities = {
+			country = scope:nte_embargo_target
+			type = naval
+			duration = { months = 18 }
+		}
+		change_relations = { country = scope:nte_embargo_target value = -25 }
+		nte_apply_sanction_embargo_on_target = yes
+		if = {
+			limit = { NOT = { has_journal_entry = nte_gnl_joint_blockade } }
+			add_journal_entry = { type = nte_gnl_joint_blockade }
+		}
+		nte_blockade_sync_pressure_bars = yes
+	}
+}
+
+nte_leave_joint_blockade_enforcer = {
+	if = {
+		limit = { has_variable = nte_blockade_enforcer }
+		if = {
+			limit = {
+				exists = global_var:gnl_blockade_target
+				global_var:gnl_blockade_target = { is_country_alive = yes }
+			}
+			global_var:gnl_blockade_target = { save_scope_as = nte_blk_leave_target }
+			disable_temporary_hostilities = {
+				country = scope:nte_blk_leave_target
+				type = naval
+			}
+		}
+		remove_variable = nte_blockade_enforcer
+		remove_variable = nte_blk_snap_warships
+		remove_variable = nte_blk_snap_capitals
+		remove_variable = nte_blk_battle_lock
+		if = {
+			limit = {
+				has_global_variable = gnl_blockade_active
+				exists = global_var:gnl_blockade_leader
+				global_var:gnl_blockade_leader ?= this
+			}
+			if = {
+				limit = {
+					any_country = {
+						is_country_alive = yes
+						has_variable = nte_blockade_enforcer
+					}
+				}
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_blockade_enforcer
+					}
+					order_by = nte_country_cached_effective_tonnage
+					position = 0
+					set_global_variable = { name = gnl_blockade_leader value = this }
+				}
+				nte_blockade_sync_pressure_bars = yes
+			}
+			else = {
+				nte_end_joint_blockade = yes
+			}
+		}
+		else_if = {
+			limit = { has_global_variable = gnl_blockade_active }
+			nte_blockade_sync_pressure_bars = yes
+		}
+	}
+}
+
+# Launch Council Joint Naval Blockade against scope:nte_blk_target_init (called in initiator country scope)
+nte_start_joint_blockade_on_target = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = gnl_blockade_active }
+			exists = scope:nte_blk_target_init
+			scope:nte_blk_target_init = {
+				is_country_alive = yes
+				is_coastal = yes
+			}
+		}
+		save_scope_as = nte_blk_initiator
+		set_global_variable = gnl_blockade_active
+		set_global_variable = { name = gnl_blockade_target value = scope:nte_blk_target_init }
+		set_global_variable = { name = gnl_blockade_leader value = root }
+		set_global_variable = { name = gnl_blockade_cooldown months = 36 }
+		set_global_variable = { name = gnl_blockade_months value = 0 }
+		set_global_variable = { name = gnl_blockade_pressure value = 0 }
+		set_global_variable = { name = gnl_blockade_enforcer_count value = 0 }
+		set_global_variable = { name = gnl_blockade_target_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_target_cap_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_target_flagship_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_target_fleet_wiped value = 0 }
+		set_global_variable = { name = gnl_blockade_coalition_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_coalition_cap_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_coalition_flagship_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_coalition_fleet_wiped value = 0 }
+		set_global_variable = { name = gnl_blockade_port_months value = 0 }
+		set_global_variable = { name = gnl_blockade_coalition_wins value = 0 }
+		set_global_variable = { name = gnl_blockade_target_wins value = 0 }
+		set_global_variable = { name = gnl_blockade_last_battle_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_last_battle_cap_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_last_coal_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_last_coal_cap_sunk value = 0 }
+		set_global_variable = { name = gnl_blockade_last_trigger_kind value = 0 }
+		remove_global_variable = gnl_blockade_crisis_event_cd
+		remove_global_variable = gnl_blockade_reversal_event_cd
+		remove_global_variable = gnl_blockade_stalemate_sent
+
+		# Initiator immediately deploys fleet under temporary naval hostilities
+		nte_join_joint_blockade_enforcer = yes
+
+		# Target snapshots its fleet, receives Blockade JE & ultimatum dispatch
+		scope:nte_blk_target_init = {
+			nte_blk_snapshot_warships = yes
+			if = {
+				limit = { NOT = { has_journal_entry = nte_gnl_joint_blockade } }
+				add_journal_entry = { type = nte_gnl_joint_blockade }
+			}
+			trigger_event = { id = nte_blockade.2 days = 2 popup = yes }
+		}
+		nte_blockade_sync_pressure_bars = yes
+
+		# Rally all other eligible naval signatories
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = gnl_participating_country
+				NOT = { this = scope:nte_blk_initiator }
+				NOT = { this = scope:nte_blk_target_init }
+				NOT = { has_modifier = nte_isolated_sanction_modifier }
+				has_port_country = yes
+				navy_size >= 5
+				is_subject = no
+				NOT = { is_subject_of = scope:nte_blk_target_init }
+				NOT = { scope:nte_blk_target_init = { is_subject_of = prev } }
+				NOT = { has_war_with = scope:nte_blk_target_init }
+				NOT = { has_truce_with = scope:nte_blk_target_init }
+				NOR = {
+					has_treaty_alliance_with = { TARGET = scope:nte_blk_target_init }
+					has_treaty_defensive_pact_with = { TARGET = scope:nte_blk_target_init }
+				}
+			}
+			trigger_event = { id = nte_blockade.1 days = 1 popup = yes }
+		}
+
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=JOINT_BLOCKADE_STARTED|leader=[THIS.GetCountry.GetNameNoFormatting]"
+	}
+}
+
+nte_end_joint_blockade = {
+	if = {
+		limit = {
+			exists = global_var:gnl_blockade_target
+			global_var:gnl_blockade_target = { is_country_alive = yes }
+		}
+		global_var:gnl_blockade_target = {
+			save_scope_as = nte_blk_end_target
+			remove_variable = nte_blk_snap_warships
+			remove_variable = nte_blk_snap_capitals
+			remove_variable = nte_blk_battle_lock
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_blockade_enforcer
+			}
+			disable_temporary_hostilities = {
+				country = scope:nte_blk_end_target
+				type = naval
+			}
+		}
+	}
+	every_country = {
+		remove_variable = nte_blockade_enforcer
+		remove_variable = nte_blk_snap_warships
+		remove_variable = nte_blk_snap_capitals
+		remove_variable = nte_blk_battle_lock
+	}
+	remove_global_variable = gnl_blockade_active
+	remove_global_variable = gnl_blockade_target
+	remove_global_variable = gnl_blockade_leader
+	remove_global_variable = gnl_blockade_months
+	remove_global_variable = gnl_blockade_pressure
+	remove_global_variable = gnl_blockade_enforcer_count
+	remove_global_variable = gnl_blockade_target_sunk
+	remove_global_variable = gnl_blockade_target_cap_sunk
+	remove_global_variable = gnl_blockade_target_flagship_sunk
+	remove_global_variable = gnl_blockade_target_fleet_wiped
+	remove_global_variable = gnl_blockade_coalition_sunk
+	remove_global_variable = gnl_blockade_coalition_cap_sunk
+	remove_global_variable = gnl_blockade_coalition_flagship_sunk
+	remove_global_variable = gnl_blockade_coalition_fleet_wiped
+	remove_global_variable = gnl_blockade_port_months
+	remove_global_variable = gnl_blockade_coalition_wins
+	remove_global_variable = gnl_blockade_target_wins
+	remove_global_variable = gnl_blockade_last_battle_sunk
+	remove_global_variable = gnl_blockade_last_battle_cap_sunk
+	remove_global_variable = gnl_blockade_last_coal_sunk
+	remove_global_variable = gnl_blockade_last_coal_cap_sunk
+	remove_global_variable = gnl_blockade_last_trigger_kind
+	remove_global_variable = gnl_blockade_last_victor
+	remove_global_variable = gnl_blockade_last_beaten_enforcer
+	remove_global_variable = gnl_blockade_crisis_event_cd
+	remove_global_variable = gnl_blockade_reversal_event_cd
+	remove_global_variable = gnl_blockade_stalemate_sent
+	remove_global_variable = gnl_blockade_monthly_done
+}
+
+nte_clear_surrender_conference_vars = {
+	remove_global_variable = gnl_surrender_target
+	remove_global_variable = gnl_surrender_leader
+	remove_global_variable = gnl_surrender_terms
+	remove_global_variable = gnl_surrender_severe_defeat
+	every_country = {
+		remove_variable = nte_surrender_coalition_member
+	}
+}
+
+# ==============================================================================
+# 3. Naval Battle & Port Blockade Tracking
+# ==============================================================================
+
+nte_blockade_on_battle_started = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+			exists = scope:enemy_country
+			OR = {
+				AND = {
+					has_variable = nte_blockade_enforcer
+					scope:enemy_country ?= global_var:gnl_blockade_target
+				}
+				AND = {
+					this = global_var:gnl_blockade_target
+					scope:enemy_country = { has_variable = nte_blockade_enforcer }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = nte_blk_battle_lock } }
+			nte_blk_snapshot_warships = yes
+			set_variable = { name = nte_blk_battle_lock days = 1 }
+		}
+	}
+}
+
+nte_blockade_on_battle_won = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+			exists = scope:enemy_country
+		}
+		# Case A: Coalition Enforcer defeats the Blockade Target
+		if = {
+			limit = {
+				has_variable = nte_blockade_enforcer
+				scope:enemy_country ?= global_var:gnl_blockade_target
+			}
+			# Compute Target's warships & capital ships lost in this battle
+			set_local_variable = { name = cur_target_warships value = 0 }
+			set_local_variable = { name = cur_target_capitals value = 0 }
+			scope:enemy_country = {
+				every_scope_ship = {
+					if = {
+						limit = {
+							NOR = {
+								is_ship_type = ship_type:ship_type_early_troop_ship
+								is_ship_type = ship_type:ship_type_troop_ship
+								is_ship_type = ship_type:ship_type_supply_ship
+							}
+						}
+						change_local_variable = { name = cur_target_warships add = 1 }
+					}
+					if = {
+						limit = { ship_group = ship_group:ship_group_capital_ships }
+						change_local_variable = { name = cur_target_capitals add = 1 }
+					}
+				}
+			}
+			set_local_variable = { name = battle_sunk value = 0 }
+			set_local_variable = { name = battle_cap_sunk value = 0 }
+			if = {
+				limit = { scope:enemy_country = { has_variable = nte_blk_snap_warships } }
+				set_local_variable = {
+					name = battle_sunk
+					value = {
+						value = scope:enemy_country.var:nte_blk_snap_warships
+						subtract = local_var:cur_target_warships
+						min = 0
+					}
+				}
+			}
+			if = {
+				limit = { scope:enemy_country = { has_variable = nte_blk_snap_capitals } }
+				set_local_variable = {
+					name = battle_cap_sunk
+					value = {
+						value = scope:enemy_country.var:nte_blk_snap_capitals
+						subtract = local_var:cur_target_capitals
+						min = 0
+					}
+				}
+			}
+			# Also capture any coalition victor losses during the battle
+			set_local_variable = { name = cur_victor_warships value = 0 }
+			set_local_variable = { name = cur_victor_capitals value = 0 }
+			every_scope_ship = {
+				if = {
+					limit = {
+						NOR = {
+							is_ship_type = ship_type:ship_type_early_troop_ship
+							is_ship_type = ship_type:ship_type_troop_ship
+							is_ship_type = ship_type:ship_type_supply_ship
+						}
+					}
+					change_local_variable = { name = cur_victor_warships add = 1 }
+				}
+				if = {
+					limit = { ship_group = ship_group:ship_group_capital_ships }
+					change_local_variable = { name = cur_victor_capitals add = 1 }
+				}
+			}
+			if = {
+				limit = { has_variable = nte_blk_snap_warships }
+				set_local_variable = {
+					name = victor_lost
+					value = {
+						value = var:nte_blk_snap_warships
+						subtract = local_var:cur_victor_warships
+						min = 0
+					}
+				}
+				if = {
+					limit = { local_var:victor_lost > 0 }
+					change_global_variable = { name = gnl_blockade_coalition_sunk add = local_var:victor_lost }
+				}
+			}
+			if = {
+				limit = { has_variable = nte_blk_snap_capitals }
+				set_local_variable = {
+					name = victor_cap_lost
+					value = {
+						value = var:nte_blk_snap_capitals
+						subtract = local_var:cur_victor_capitals
+						min = 0
+					}
+				}
+				if = {
+					limit = { local_var:victor_cap_lost > 0 }
+					change_global_variable = { name = gnl_blockade_coalition_cap_sunk add = local_var:victor_cap_lost }
+				}
+			}
+			# Refresh snapshots immediately so concurrent battles never double-count
+			scope:enemy_country = {
+				set_variable = { name = nte_blk_snap_warships value = local_var:cur_target_warships }
+				set_variable = { name = nte_blk_snap_capitals value = local_var:cur_target_capitals }
+			}
+			set_variable = { name = nte_blk_snap_warships value = local_var:cur_victor_warships }
+			set_variable = { name = nte_blk_snap_capitals value = local_var:cur_victor_capitals }
+
+			change_global_variable = { name = gnl_blockade_coalition_wins add = 1 }
+			change_global_variable = { name = gnl_blockade_target_sunk add = local_var:battle_sunk }
+			change_global_variable = { name = gnl_blockade_target_cap_sunk add = local_var:battle_cap_sunk }
+			set_global_variable = { name = gnl_blockade_last_battle_sunk value = local_var:battle_sunk }
+			set_global_variable = { name = gnl_blockade_last_battle_cap_sunk value = local_var:battle_cap_sunk }
+			set_global_variable = { name = gnl_blockade_last_victor value = root }
+			nte_blockade_sync_pressure_bars = yes
+
+			if = {
+				limit = {
+					NOT = { has_global_variable = gnl_blockade_crisis_event_cd }
+					NOT = { has_global_variable = gnl_conf_hall_active }
+				}
+				if = {
+					limit = { local_var:battle_cap_sunk >= 1 }
+					set_global_variable = { name = gnl_blockade_last_trigger_kind value = 2 }
+					set_global_variable = { name = gnl_blockade_crisis_event_cd months = 4 }
+					scope:enemy_country = { trigger_event = { id = nte_blockade.3 days = 2 popup = yes } }
+				}
+				else_if = {
+					limit = { local_var:battle_sunk >= 3 }
+					set_global_variable = { name = gnl_blockade_last_trigger_kind value = 1 }
+					set_global_variable = { name = gnl_blockade_crisis_event_cd months = 4 }
+					scope:enemy_country = { trigger_event = { id = nte_blockade.3 days = 2 popup = yes } }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							AND = {
+								global_var:gnl_blockade_target_sunk >= 5
+								local_var:battle_sunk >= 1
+							}
+							global_var:gnl_blockade_pressure >= 100
+						}
+					}
+					set_global_variable = { name = gnl_blockade_last_trigger_kind value = 6 }
+					set_global_variable = { name = gnl_blockade_crisis_event_cd months = 4 }
+					scope:enemy_country = { trigger_event = { id = nte_blockade.3 days = 2 popup = yes } }
+				}
+			}
+		}
+		# Case B: Two-Way Reversal — Blockade Target defeats a Coalition Enforcer
+		else_if = {
+			limit = {
+				this = global_var:gnl_blockade_target
+				scope:enemy_country = { has_variable = nte_blockade_enforcer }
+			}
+			set_local_variable = { name = cur_coal_warships value = 0 }
+			set_local_variable = { name = cur_coal_capitals value = 0 }
+			scope:enemy_country = {
+				every_scope_ship = {
+					if = {
+						limit = {
+							NOR = {
+								is_ship_type = ship_type:ship_type_early_troop_ship
+								is_ship_type = ship_type:ship_type_troop_ship
+								is_ship_type = ship_type:ship_type_supply_ship
+							}
+						}
+						change_local_variable = { name = cur_coal_warships add = 1 }
+					}
+					if = {
+						limit = { ship_group = ship_group:ship_group_capital_ships }
+						change_local_variable = { name = cur_coal_capitals add = 1 }
+					}
+				}
+			}
+			set_local_variable = { name = coal_sunk value = 0 }
+			set_local_variable = { name = coal_cap_sunk value = 0 }
+			if = {
+				limit = { scope:enemy_country = { has_variable = nte_blk_snap_warships } }
+				set_local_variable = {
+					name = coal_sunk
+					value = {
+						value = scope:enemy_country.var:nte_blk_snap_warships
+						subtract = local_var:cur_coal_warships
+						min = 0
+					}
+				}
+			}
+			if = {
+				limit = { scope:enemy_country = { has_variable = nte_blk_snap_capitals } }
+				set_local_variable = {
+					name = coal_cap_sunk
+					value = {
+						value = scope:enemy_country.var:nte_blk_snap_capitals
+						subtract = local_var:cur_coal_capitals
+						min = 0
+					}
+				}
+			}
+			# Also record any ships the victorious target lost
+			set_local_variable = { name = cur_target_warships value = 0 }
+			set_local_variable = { name = cur_target_capitals value = 0 }
+			every_scope_ship = {
+				if = {
+					limit = {
+						NOR = {
+							is_ship_type = ship_type:ship_type_early_troop_ship
+							is_ship_type = ship_type:ship_type_troop_ship
+							is_ship_type = ship_type:ship_type_supply_ship
+						}
+					}
+					change_local_variable = { name = cur_target_warships add = 1 }
+				}
+				if = {
+					limit = { ship_group = ship_group:ship_group_capital_ships }
+					change_local_variable = { name = cur_target_capitals add = 1 }
+				}
+			}
+			if = {
+				limit = { has_variable = nte_blk_snap_warships }
+				set_local_variable = {
+					name = target_lost
+					value = {
+						value = var:nte_blk_snap_warships
+						subtract = local_var:cur_target_warships
+						min = 0
+					}
+				}
+				if = {
+					limit = { local_var:target_lost > 0 }
+					change_global_variable = { name = gnl_blockade_target_sunk add = local_var:target_lost }
+				}
+			}
+			if = {
+				limit = { has_variable = nte_blk_snap_capitals }
+				set_local_variable = {
+					name = target_cap_lost
+					value = {
+						value = var:nte_blk_snap_capitals
+						subtract = local_var:cur_target_capitals
+						min = 0
+					}
+				}
+				if = {
+					limit = { local_var:target_cap_lost > 0 }
+					change_global_variable = { name = gnl_blockade_target_cap_sunk add = local_var:target_cap_lost }
+				}
+			}
+			scope:enemy_country = {
+				set_variable = { name = nte_blk_snap_warships value = local_var:cur_coal_warships }
+				set_variable = { name = nte_blk_snap_capitals value = local_var:cur_coal_capitals }
+			}
+			set_variable = { name = nte_blk_snap_warships value = local_var:cur_target_warships }
+			set_variable = { name = nte_blk_snap_capitals value = local_var:cur_target_capitals }
+
+			change_global_variable = { name = gnl_blockade_target_wins add = 1 }
+			change_global_variable = { name = gnl_blockade_coalition_sunk add = local_var:coal_sunk }
+			change_global_variable = { name = gnl_blockade_coalition_cap_sunk add = local_var:coal_cap_sunk }
+			set_global_variable = { name = gnl_blockade_last_coal_sunk value = local_var:coal_sunk }
+			set_global_variable = { name = gnl_blockade_last_coal_cap_sunk value = local_var:coal_cap_sunk }
+			set_global_variable = { name = gnl_blockade_last_beaten_enforcer value = scope:enemy_country }
+			nte_blockade_sync_pressure_bars = yes
+
+			if = {
+				limit = {
+					NOT = { has_global_variable = gnl_blockade_reversal_event_cd }
+					NOT = { has_global_variable = gnl_conf_hall_active }
+					OR = {
+						local_var:coal_cap_sunk >= 1
+						local_var:coal_sunk >= 3
+						AND = {
+							global_var:gnl_blockade_coalition_sunk >= 5
+							local_var:coal_sunk >= 1
+						}
+					}
+					exists = global_var:gnl_blockade_leader
+					global_var:gnl_blockade_leader = { is_country_alive = yes }
+				}
+				set_global_variable = { name = gnl_blockade_reversal_event_cd months = 4 }
+				global_var:gnl_blockade_leader = {
+					trigger_event = { id = nte_blockade.4 days = 2 popup = yes }
+				}
+			}
+		}
+	}
+}
+
+nte_blockade_on_flagship_destroyed = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+			exists = scope:other_country
+		}
+		if = {
+			limit = {
+				this = global_var:gnl_blockade_target
+				scope:other_country = { has_variable = nte_blockade_enforcer }
+			}
+			change_global_variable = { name = gnl_blockade_target_flagship_sunk add = 1 }
+			set_global_variable = { name = gnl_blockade_last_victor value = scope:other_country }
+			nte_blockade_sync_pressure_bars = yes
+			if = {
+				limit = { NOT = { has_global_variable = gnl_conf_hall_active } }
+				set_global_variable = { name = gnl_blockade_last_trigger_kind value = 3 }
+				set_global_variable = { name = gnl_blockade_crisis_event_cd months = 3 }
+				trigger_event = { id = nte_blockade.3 days = 1 popup = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = nte_blockade_enforcer
+				scope:other_country ?= global_var:gnl_blockade_target
+			}
+			change_global_variable = { name = gnl_blockade_coalition_flagship_sunk add = 1 }
+			set_global_variable = { name = gnl_blockade_last_beaten_enforcer value = root }
+			nte_blockade_sync_pressure_bars = yes
+			if = {
+				limit = {
+					NOT = { has_global_variable = gnl_conf_hall_active }
+					exists = global_var:gnl_blockade_leader
+					global_var:gnl_blockade_leader = { is_country_alive = yes }
+				}
+				set_global_variable = { name = gnl_blockade_reversal_event_cd months = 3 }
+				global_var:gnl_blockade_leader = {
+					trigger_event = { id = nte_blockade.4 days = 1 popup = yes }
+				}
+			}
+		}
+	}
+}
+
+nte_blockade_on_fleet_destroyed = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+			exists = owner
+		}
+		owner = {
+			if = {
+				limit = {
+					this = global_var:gnl_blockade_target
+					is_country_alive = yes
+					has_any_naval_only_hostilities = yes
+				}
+				change_global_variable = { name = gnl_blockade_target_fleet_wiped add = 1 }
+				nte_blockade_sync_pressure_bars = yes
+				if = {
+					limit = {
+						NOT = { has_global_variable = gnl_blockade_crisis_event_cd }
+						NOT = { has_global_variable = gnl_conf_hall_active }
+					}
+					set_global_variable = { name = gnl_blockade_last_trigger_kind value = 4 }
+					set_global_variable = { name = gnl_blockade_crisis_event_cd months = 3 }
+					trigger_event = { id = nte_blockade.3 days = 2 popup = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					is_country_alive = yes
+					has_variable = nte_blockade_enforcer
+					has_any_naval_only_hostilities = yes
+				}
+				change_global_variable = { name = gnl_blockade_coalition_fleet_wiped add = 1 }
+				set_global_variable = { name = gnl_blockade_last_beaten_enforcer value = this }
+				nte_blockade_sync_pressure_bars = yes
+				if = {
+					limit = {
+						NOT = { has_global_variable = gnl_blockade_reversal_event_cd }
+						NOT = { has_global_variable = gnl_conf_hall_active }
+						exists = global_var:gnl_blockade_leader
+						global_var:gnl_blockade_leader = { is_country_alive = yes }
+					}
+					set_global_variable = { name = gnl_blockade_reversal_event_cd months = 3 }
+					global_var:gnl_blockade_leader = {
+						trigger_event = { id = nte_blockade.4 days = 2 popup = yes }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Monthly maintenance, port blockade anti-turtling check, and stalemate timeout (debounced once per month)
+nte_blockade_monthly_pulse = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			NOT = { has_global_variable = gnl_blockade_monthly_done }
+		}
+		set_global_variable = { name = gnl_blockade_monthly_done days = 20 }
+
+		# 1. Self-heal target / leader / enforcer validity
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = global_var:gnl_blockade_target }
+					global_var:gnl_blockade_target = { is_country_alive = no }
+					NOT = {
+						any_country = {
+							is_country_alive = yes
+							has_variable = nte_blockade_enforcer
+						}
+					}
+				}
+			}
+			nte_end_joint_blockade = yes
+		}
+		else = {
+			# Reassign leader if leader died or left
+			if = {
+				limit = {
+					OR = {
+						NOT = { exists = global_var:gnl_blockade_leader }
+						global_var:gnl_blockade_leader = {
+							OR = {
+								is_country_alive = no
+								NOT = { has_variable = nte_blockade_enforcer }
+							}
+						}
+					}
+				}
+				ordered_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_blockade_enforcer
+					}
+					order_by = nte_country_cached_effective_tonnage
+					position = 0
+					set_global_variable = { name = gnl_blockade_leader value = this }
+				}
+			}
+
+			global_var:gnl_blockade_target = { save_scope_as = nte_blk_pulse_target }
+			# If target and blockade leader entered a full-scale war, retire the temporary blockade cleanly
+			if = {
+				limit = {
+					exists = global_var:gnl_blockade_leader
+					global_var:gnl_blockade_leader = {
+						has_war_with = scope:nte_blk_pulse_target
+					}
+				}
+				nte_end_joint_blockade = yes
+			}
+			else = {
+				change_global_variable = { name = gnl_blockade_months add = 1 }
+
+				# Ensure JEs stay attached to all living participants
+				global_var:gnl_blockade_target = {
+					if = {
+						limit = { NOT = { has_journal_entry = nte_gnl_joint_blockade } }
+						add_journal_entry = { type = nte_gnl_joint_blockade }
+					}
+				}
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = nte_blockade_enforcer
+						NOT = { has_journal_entry = nte_gnl_joint_blockade }
+					}
+					add_journal_entry = { type = nte_gnl_joint_blockade }
+				}
+
+				# 2. Port blockade anti-turtling check (tracks heavy coalition blockade of target's coastal states)
+				set_local_variable = { name = blk_total_coastal value = 0 }
+				set_local_variable = { name = blk_heavy_coastal value = 0 }
+				set_local_variable = { name = blk_capital_hit value = 0 }
+				global_var:gnl_blockade_target = {
+					every_scope_state = {
+						limit = { is_coastal = yes }
+						save_scope_as = nte_blk_chk_state
+						change_local_variable = { name = blk_total_coastal add = 1 }
+						if = {
+							limit = {
+								blockade_level >= 0.25
+								any_country = {
+									is_country_alive = yes
+									has_variable = nte_blockade_enforcer
+									scope:nte_blk_chk_state = { is_blockaded_by = prev }
+								}
+							}
+							change_local_variable = { name = blk_heavy_coastal add = 1 }
+							if = {
+								limit = { is_capital = yes }
+								set_local_variable = { name = blk_capital_hit value = 1 }
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						local_var:blk_heavy_coastal >= 1
+						OR = {
+							local_var:blk_capital_hit = 1
+							local_var:blk_heavy_coastal >= 2
+							AND = {
+								local_var:blk_total_coastal > 0
+								local_var:blk_heavy_coastal >= {
+									value = local_var:blk_total_coastal
+									multiply = 0.40
+								}
+							}
+						}
+					}
+					change_global_variable = { name = gnl_blockade_port_months add = 1 }
+				}
+
+				nte_blockade_sync_pressure_bars = yes
+
+				if = {
+					limit = {
+						NOT = { has_global_variable = gnl_blockade_crisis_event_cd }
+						NOT = { has_global_variable = gnl_conf_hall_active }
+						OR = {
+							global_var:gnl_blockade_port_months >= 4
+							global_var:gnl_blockade_pressure >= 100
+						}
+					}
+					set_global_variable = { name = gnl_blockade_last_trigger_kind value = 5 }
+					set_global_variable = { name = gnl_blockade_crisis_event_cd months = 4 }
+					global_var:gnl_blockade_target = {
+						trigger_event = { id = nte_blockade.3 days = 2 popup = yes }
+					}
+				}
+				else_if = {
+					limit = {
+						global_var:gnl_blockade_months >= 24
+						NOT = { has_global_variable = gnl_blockade_stalemate_sent }
+						NOT = { has_global_variable = gnl_conf_hall_active }
+						exists = global_var:gnl_blockade_leader
+						global_var:gnl_blockade_leader = { is_country_alive = yes }
+					}
+					set_global_variable = { name = gnl_blockade_stalemate_sent months = 12 }
+					global_var:gnl_blockade_leader = {
+						trigger_event = { id = nte_blockade.5 days = 2 popup = yes }
+					}
+				}
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 4. Escalation to Full-Scale Coalition War
+# ==============================================================================
+
+# Escalates an active blockade OR rejected Disarmament Conference into immediate full-scale war (`set_war = yes`).
+# Expects optional local_var:nte_war_started_by_target (1 = Target declares on Coalition; 0/unset = Coalition declares on Target).
+nte_escalate_blockade_to_total_war = {
+	# Resolve Target, Coalition Lead, and Backer marker from either active blockade OR surrender conference state
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+		}
+		global_var:gnl_blockade_target = { save_scope_as = nte_war_target }
+		if = {
+			limit = { exists = global_var:gnl_blockade_leader global_var:gnl_blockade_leader = { is_country_alive = yes } }
+			global_var:gnl_blockade_leader = { save_scope_as = nte_war_coal_lead }
+		}
+		else_if = {
+			limit = { exists = global_var:global_gnl_chair_country global_var:global_gnl_chair_country = { is_country_alive = yes } }
+			global_var:global_gnl_chair_country = { save_scope_as = nte_war_coal_lead }
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_blockade_enforcer
+			}
+			set_variable = { name = nte_war_coal_backer days = 5 }
+		}
+	}
+	else_if = {
+		limit = { exists = global_var:gnl_surrender_target }
+		global_var:gnl_surrender_target = { save_scope_as = nte_war_target }
+		if = {
+			limit = { exists = global_var:gnl_surrender_leader global_var:gnl_surrender_leader = { is_country_alive = yes } }
+			global_var:gnl_surrender_leader = { save_scope_as = nte_war_coal_lead }
+		}
+		else_if = {
+			limit = { exists = global_var:global_gnl_chair_country global_var:global_gnl_chair_country = { is_country_alive = yes } }
+			global_var:global_gnl_chair_country = { save_scope_as = nte_war_coal_lead }
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_surrender_coalition_member
+			}
+			set_variable = { name = nte_war_coal_backer days = 5 }
+		}
+	}
+
+	# Clear blockade & surrender state first so temporary naval hostilities do not overlap formal war
+	nte_end_joint_blockade = yes
+	nte_clear_surrender_conference_vars = yes
+
+	if = {
+		limit = {
+			exists = scope:nte_war_target
+			exists = scope:nte_war_coal_lead
+			scope:nte_war_target = { is_country_alive = yes }
+			scope:nte_war_coal_lead = { is_country_alive = yes }
+			NOT = { scope:nte_war_target = scope:nte_war_coal_lead }
+		}
+		# End truces and mark punitive enforcer so winning the war enforces bilateral disarmament
+		scope:nte_war_target = {
+			set_variable = { name = nte_punitive_enforcer value = scope:nte_war_coal_lead years = 5 }
+			if = { limit = { has_truce_with = scope:nte_war_coal_lead } end_truce = scope:nte_war_coal_lead }
+		}
+		scope:nte_war_coal_lead = {
+			if = { limit = { has_truce_with = scope:nte_war_target } end_truce = scope:nte_war_target }
+		}
+
+		if = {
+			limit = {
+				has_local_variable = nte_war_started_by_target
+				local_var:nte_war_started_by_target = 1
+			}
+			# Target initiates total war against Coalition Lead; other coalition powers back the defender
+			if = {
+				limit = {
+					scope:nte_war_target = {
+						NOT = { has_war_with = scope:nte_war_coal_lead }
+						is_diplomatic_play_committed_participant = no
+					}
+					scope:nte_war_coal_lead = {
+						is_diplomatic_play_committed_participant = no
+					}
+				}
+				scope:nte_war_target = {
+					create_diplomatic_play = {
+						name = nte_blockade_total_war_play
+						target_country = scope:nte_war_coal_lead
+						type = dp_humiliation
+					}
+				}
+				random_diplomatic_play = {
+					limit = {
+						is_diplomatic_play_type = dp_humiliation
+						initiator_is = scope:nte_war_target
+						target_is = scope:nte_war_coal_lead
+					}
+					save_scope_as = nte_coalition_war_play
+					every_country = {
+						limit = {
+							is_country_alive = yes
+							has_variable = nte_war_coal_backer
+							NOT = { this = scope:nte_war_coal_lead }
+							NOT = { this = scope:nte_war_target }
+							NOT = { has_war_with = scope:nte_war_target }
+							is_diplomatic_play_committed_participant = no
+						}
+						if = { limit = { has_truce_with = scope:nte_war_target } end_truce = scope:nte_war_target }
+						scope:nte_coalition_war_play = {
+							add_target_backers = { prev }
+						}
+					}
+					set_war = yes
+				}
+			}
+			else = {
+				# Fallback if a committed diplomatic play temporarily blocks create_diplomatic_play
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						OR = {
+							this = scope:nte_war_coal_lead
+							has_variable = nte_war_coal_backer
+						}
+						NOT = { this = scope:nte_war_target }
+						NOT = { has_war_with = scope:nte_war_target }
+					}
+					enable_temporary_hostilities = {
+						country = scope:nte_war_target
+						type = war
+						duration = { years = 3 }
+					}
+				}
+			}
+		}
+		else = {
+			# Coalition Lead initiates total war against Target; other coalition powers back the initiator
+			if = {
+				limit = {
+					scope:nte_war_coal_lead = {
+						NOT = { has_war_with = scope:nte_war_target }
+						is_diplomatic_play_committed_participant = no
+					}
+					scope:nte_war_target = {
+						is_diplomatic_play_committed_participant = no
+					}
+				}
+				scope:nte_war_coal_lead = {
+					create_diplomatic_play = {
+						name = nte_blockade_total_war_play
+						target_country = scope:nte_war_target
+						type = dp_humiliation
+					}
+				}
+				random_diplomatic_play = {
+					limit = {
+						is_diplomatic_play_type = dp_humiliation
+						initiator_is = scope:nte_war_coal_lead
+						target_is = scope:nte_war_target
+					}
+					save_scope_as = nte_coalition_war_play
+					every_country = {
+						limit = {
+							is_country_alive = yes
+							has_variable = nte_war_coal_backer
+							NOT = { this = scope:nte_war_coal_lead }
+							NOT = { this = scope:nte_war_target }
+							NOT = { has_war_with = scope:nte_war_target }
+							is_diplomatic_play_committed_participant = no
+						}
+						if = { limit = { has_truce_with = scope:nte_war_target } end_truce = scope:nte_war_target }
+						scope:nte_coalition_war_play = {
+							add_initiator_backers = { prev }
+						}
+					}
+					set_war = yes
+				}
+			}
+			else = {
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						OR = {
+							this = scope:nte_war_coal_lead
+							has_variable = nte_war_coal_backer
+						}
+						NOT = { this = scope:nte_war_target }
+						NOT = { has_war_with = scope:nte_war_target }
+					}
+					enable_temporary_hostilities = {
+						country = scope:nte_war_target
+						type = war
+						duration = { years = 3 }
+					}
+				}
+			}
+		}
+
+		# Notify signatories & target of full-scale war outbreak
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_war_coal_backer
+					this = scope:nte_war_target
+				}
+			}
+			trigger_event = { id = nte_blockade.9 days = 1 popup = yes }
+		}
+		every_country = {
+			remove_variable = nte_war_coal_backer
+		}
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=BLOCKADE_TOTAL_WAR"
+	}
+}
+
+# ==============================================================================
+# 5. Surrender Disarmament Conference (Conference Hall Type 7) & Execution
+# ==============================================================================
+
+# Convened when blockaded Target capitulates: halts naval hostilities & opens Conference Hall Type 7
+nte_convene_surrender_conference = {
+	if = {
+		limit = {
+			has_global_variable = gnl_blockade_active
+			exists = global_var:gnl_blockade_target
+			global_var:gnl_blockade_target = { is_country_alive = yes }
+		}
+		global_var:gnl_blockade_target = { save_scope_as = nte_surr_target }
+		if = {
+			limit = { exists = global_var:gnl_blockade_leader global_var:gnl_blockade_leader = { is_country_alive = yes } }
+			global_var:gnl_blockade_leader = { save_scope_as = nte_surr_lead }
+		}
+		else_if = {
+			limit = { exists = global_var:global_gnl_chair_country global_var:global_gnl_chair_country = { is_country_alive = yes } }
+			global_var:global_gnl_chair_country = { save_scope_as = nte_surr_lead }
+		}
+
+		set_global_variable = { name = gnl_surrender_target value = scope:nte_surr_target }
+		set_global_variable = { name = gnl_surrender_leader value = scope:nte_surr_lead }
+		set_global_variable = { name = gnl_surrender_terms value = 2 }
+		if = {
+			limit = {
+				OR = {
+					AND = { exists = global_var:gnl_blockade_target_flagship_sunk global_var:gnl_blockade_target_flagship_sunk >= 1 }
+					AND = { exists = global_var:gnl_blockade_target_fleet_wiped global_var:gnl_blockade_target_fleet_wiped >= 1 }
+					AND = { exists = global_var:gnl_blockade_target_sunk global_var:gnl_blockade_target_sunk >= 5 }
+					AND = { exists = global_var:gnl_blockade_pressure global_var:gnl_blockade_pressure >= 80 }
+				}
+			}
+			set_global_variable = { name = gnl_surrender_severe_defeat value = 1 }
+		}
+		else = {
+			set_global_variable = { name = gnl_surrender_severe_defeat value = 0 }
+		}
+
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_blockade_enforcer
+			}
+			set_variable = nte_surrender_coalition_member
+		}
+
+		# Armistice: suspend temporary naval hostilities while the Disarmament Conference convenes
+		nte_end_joint_blockade = yes
+
+		# Preempt any routine conference hall session so the Disarmament Conference opens cleanly
+		if = {
+			limit = {
+				has_global_variable = gnl_conf_hall_active
+				exists = global_var:gnl_conf_hall_type
+				global_var:gnl_conf_hall_type != 1
+			}
+			nte_hall_preempt_for_crisis = yes
+		}
+
+		set_global_variable = gnl_conf_hall_active
+		set_global_variable = { name = gnl_conf_hall_type value = 7 }
+		set_global_variable = { name = nte_hall_last_summary_code value = 0 }
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				OR = {
+					has_variable = gnl_participating_country
+					has_variable = nte_surrender_coalition_member
+					this = scope:nte_surr_target
+				}
+			}
+			set_variable = nte_hall_participant
+		}
+		set_global_variable = gnl_hall_opening_event_sent
+		nte_hall_open_round = yes
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_hall_participant
+			}
+			trigger_event = { id = nte_conf.20 days = 1 popup = yes }
+		}
+		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=SURRENDER_CONFERENCE_CONVENED"
+	}
+}
+
+# Atomic helper for signed mandatory disarmament (scraps single heaviest treaty-counted hull; works for both human & AI upon signing)
+nte_disarmament_scrap_one_treaty_ship = {
+	if = {
+		limit = {
+			any_scope_ship = {
+				nte_single_ship_effective_tonnage > 0
+				is_in_battle = no
+			}
+		}
+		ordered_scope_ship = {
+			limit = {
+				nte_single_ship_effective_tonnage > 0
+				is_in_battle = no
+			}
+			order_by = nte_single_ship_effective_tonnage
+			position = 0
+			check_range_bounds = no
+			kill_ship = yes
+		}
+	}
+}
+
+nte_disarmament_scrap_one_qualitative_ship = {
+	if = {
+		limit = {
+			any_scope_ship = {
+				nte_ship_is_qualitative_breach = yes
+				is_in_battle = no
+			}
+		}
+		ordered_scope_ship = {
+			limit = {
+				nte_ship_is_qualitative_breach = yes
+				is_in_battle = no
+			}
+			order_by = nte_single_ship_effective_tonnage
+			position = 0
+			check_range_bounds = no
+			kill_ship = yes
+		}
+	}
+}
+
+# Executes the Conference-voted Disarmament Accord when the defeated power signs (`nte_blockade.6.a`)
+nte_execute_mandatory_disarmament = {
+	save_scope_as = nte_disarmed_power
+
+	# 1. Re-admit to GNL if the defeated power had withdrawn while sanctioned
+	if = {
+		limit = {
+			has_global_variable = gnl_formed
+			NOT = { has_variable = gnl_participating_country }
+		}
+		nte_gnl_admit_member = yes
+		nte_gnl_refresh_members = yes
+	}
+
+	# 2. Apply Conference-voted regime modifier before computing post-accord cap
+	if = {
+		limit = {
+			exists = global_var:gnl_surrender_terms
+			global_var:gnl_surrender_terms = 1
+		}
+		# Versailles-style Strict Disarmament (10y -25% cap, -50% capital construction, reparations & bilateral oversight)
+		add_modifier = { name = nte_disarmament_versailles_modifier years = 10 }
+		add_modifier = { name = nte_prestige_loss_major_modifier years = 5 }
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_surrender_terms
+			global_var:gnl_surrender_terms = 2
+		}
+		# Washington-style Standard Disarmament (5y -10% cap, -25% capital construction)
+		add_modifier = { name = nte_disarmament_standard_modifier years = 5 }
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 3 }
+	}
+	else = {
+		# Lenient Reintegration (no long-term cap slash; mandatory scrap of offending & surplus hulls)
+		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+	}
+
+	nte_update_country_tonnage_vars = yes
+
+	# 3. Mandatory decommissioning of ALL qualitative-breach hulls (up to 6 hulls safely)
+	set_local_variable = { name = nte_qual_iter value = 0 }
+	while = {
+		limit = {
+			local_var:nte_qual_iter < 6
+			any_scope_ship = {
+				nte_ship_is_qualitative_breach = yes
+				is_in_battle = no
+			}
+		}
+		nte_disarmament_scrap_one_qualitative_ship = yes
+		change_local_variable = { name = nte_qual_iter add = 1 }
+	}
+	remove_variable = nte_qualitative_breach_flag
+	remove_variable = nte_qualitative_panic_sent
+	nte_update_country_tonnage_vars = yes
+
+	# 4. Mandatory hull scrapping per Conference-voted Disarmament Package
+	if = {
+		limit = {
+			exists = global_var:gnl_surrender_terms
+			global_var:gnl_surrender_terms = 1
+		}
+		# Package 1 (Strict): scrap at least 2 heaviest hulls (if > 4 warships) and up to 6 until compliant with -25% cap
+		set_local_variable = { name = nte_scrap_done value = 0 }
+		while = {
+			limit = {
+				local_var:nte_scrap_done < 6
+				navy_size > 4
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+				OR = {
+					local_var:nte_scrap_done < 2
+					AND = {
+						has_variable = nte_current_tonnage
+						has_variable = nte_current_legal_limit
+						var:nte_current_tonnage > var:nte_current_legal_limit
+					}
+				}
+			}
+			nte_disarmament_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_scrap_done add = 1 }
+			nte_update_country_tonnage_vars = yes
+		}
+		# Bilateral Naval Limitation Treaty + Reparations supervised by Coalition Lead
+		if = {
+			limit = {
+				exists = global_var:gnl_surrender_leader
+				global_var:gnl_surrender_leader = {
+					is_country_alive = yes
+					NOT = { this = scope:nte_disarmed_power }
+				}
+			}
+			global_var:gnl_surrender_leader = { save_scope_as = nte_surr_enforcer_lead }
+			if = {
+				limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
+				create_treaty = {
+					name = nte_punitive_disarmament_treaty_name
+					first_country = scope:nte_surr_enforcer_lead
+					second_country = scope:nte_disarmed_power
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{
+							article = bilateral_naval_limitation_treaty
+							source_country = scope:nte_disarmed_power
+							target_country = scope:nte_surr_enforcer_lead
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					in_default = no
+					has_technology_researched = central_banking
+					scope:nte_surr_enforcer_lead = { has_technology_researched = central_banking }
+				}
+				create_treaty = {
+					name = nte_disarmament_reparations_treaty_name
+					first_country = scope:nte_surr_enforcer_lead
+					second_country = scope:nte_disarmed_power
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{
+							article = money_transfer
+							source_country = scope:nte_disarmed_power
+							target_country = scope:nte_surr_enforcer_lead
+							inputs = {
+								{ quantity = 2500 }
+							}
+						}
+					}
+				}
+			}
+
+			else = {
+				add_modifier = { name = nte_disarmament_indemnity_modifier years = 5 }
+			}
+		}
+		if = {
+			limit = { has_global_variable = gnl_treaty_stability }
+			change_global_variable = { name = gnl_treaty_stability add = 10 }
+			nte_sync_global_stability_bars = yes
+		}
+	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_surrender_terms
+			global_var:gnl_surrender_terms = 2
+		}
+		# Package 2 (Standard): scrap at least 1 heavy hull (if > 4 warships) and up to 3 until compliant with -10% cap
+		set_local_variable = { name = nte_scrap_done value = 0 }
+		while = {
+			limit = {
+				local_var:nte_scrap_done < 3
+				navy_size > 4
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+				OR = {
+					local_var:nte_scrap_done < 1
+					AND = {
+						has_variable = nte_current_tonnage
+						has_variable = nte_current_legal_limit
+						var:nte_current_tonnage > var:nte_current_legal_limit
+					}
+				}
+			}
+			nte_disarmament_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_scrap_done add = 1 }
+			nte_update_country_tonnage_vars = yes
+		}
+		if = {
+			limit = { has_global_variable = gnl_treaty_stability }
+			change_global_variable = { name = gnl_treaty_stability add = 8 }
+			nte_sync_global_stability_bars = yes
+		}
+	}
+	else = {
+		# Package 3 (Lenient): scrap up to 2 surplus hulls only if still above legal cap
+		set_local_variable = { name = nte_scrap_done value = 0 }
+		while = {
+			limit = {
+				local_var:nte_scrap_done < 2
+				navy_size > 4
+				has_variable = nte_current_tonnage
+				has_variable = nte_current_legal_limit
+				var:nte_current_tonnage > var:nte_current_legal_limit
+				any_scope_ship = {
+					nte_single_ship_effective_tonnage > 0
+					is_in_battle = no
+				}
+			}
+			nte_disarmament_scrap_one_treaty_ship = yes
+			change_local_variable = { name = nte_scrap_done add = 1 }
+			nte_update_country_tonnage_vars = yes
+		}
+		if = {
+			limit = { has_global_variable = gnl_treaty_stability }
+			change_global_variable = { name = gnl_treaty_stability add = 6 }
+			nte_sync_global_stability_bars = yes
+		}
+	}
+
+	# 5. Clear isolation & breach state, lift embargoes, establish 5-year truces with coalition
+	if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
+	if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+	if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
+	remove_variable = nte_isolated_sanction_flag
+	remove_variable = nte_iso_min_term_lock
+	remove_variable = nte_ai_defiant_stance
+	remove_variable = nte_grace_months
+	remove_variable = nte_falsification_caught_penalty
+	set_variable = { name = nte_blockade_immunity_cd years = 5 }
+	nte_update_country_tonnage_vars = yes
+
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			NOT = { this = scope:nte_disarmed_power }
+			OR = {
+				has_variable = nte_surrender_coalition_member
+				has_variable = gnl_participating_country
+			}
+		}
+		if = {
+			limit = { has_diplomatic_pact = { who = scope:nte_disarmed_power type = embargo } }
+			remove_diplomatic_pact = { country = scope:nte_disarmed_power type = embargo }
+		}
+		if = {
+			limit = { has_variable = nte_surrender_coalition_member }
+			create_bidirectional_truce = { country = scope:nte_disarmed_power months = 60 }
+			add_modifier = { name = nte_prestige_gain_modifier years = 3 }
+		}
+	}
+
+	# Preserve summary scopes for broadcast event before clearing surrender globals
+	set_global_variable = { name = gnl_last_surrender_target value = scope:nte_disarmed_power }
+	if = {
+		limit = { exists = global_var:gnl_surrender_terms }
+		set_global_variable = { name = gnl_last_surrender_terms value = global_var:gnl_surrender_terms }
+	}
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			OR = {
+				has_variable = gnl_participating_country
+				has_variable = nte_surrender_coalition_member
+				this = scope:nte_disarmed_power
+			}
+		}
+		trigger_event = { id = nte_blockade.7 days = 1 popup = yes }
+	}
+	nte_clear_surrender_conference_vars = yes
+	debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=SURRENDER_ACCORD_SIGNED|country=[THIS.GetCountry.GetNameNoFormatting]"
+}

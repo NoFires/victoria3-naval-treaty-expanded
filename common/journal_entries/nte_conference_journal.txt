@@ -97,6 +97,11 @@ nte_gnl_conference_hall = {
 						global_var:gnl_conf_hall_type = 4
 						global_var:gnl_isolation_target ?= this
 					}
+					NAND = {
+						exists = global_var:gnl_conf_hall_type
+						global_var:gnl_conf_hall_type = 7
+						global_var:gnl_surrender_target ?= this
+					}
 				}
 			}
 			triggered_desc = {
@@ -107,6 +112,15 @@ nte_gnl_conference_hall = {
 					global_var:gnl_isolation_target ?= this
 				}
 			}
+			triggered_desc = {
+				desc = nte_hall_status_surrender_observer
+				trigger = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 7
+					global_var:gnl_surrender_target ?= this
+				}
+			}
+
 			triggered_desc = {
 				desc = nte_hall_status_voted
 				trigger = { always = yes }

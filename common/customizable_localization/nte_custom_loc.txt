@@ -301,15 +301,7 @@ nte_seat_compliance_tag = {
 	text = {
 		trigger = {
 			OR = {
-				has_variable = nte_global_over_limit_flag
 				has_variable = nte_qualitative_breach_flag
-			}
-		}
-		localization_key = nte_seat_tag_overlimit
-	}
-	text = {
-		trigger = {
-			OR = {
 				infamy >= 50
 				AND = {
 					has_global_variable = mnms_active
@@ -323,8 +315,176 @@ nte_seat_compliance_tag = {
 		localization_key = nte_seat_tag_sanctionable
 	}
 	text = {
+		trigger = { has_variable = nte_global_over_limit_flag }
+		localization_key = nte_seat_tag_grace
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = nte_seat_tag_clean
+	}
+}
+
+nte_cap_adjustment_tooltip = {
+	type = country
+	text = {
+		trigger = {
+			has_modifier = nte_escalator_clause_modifier
+			has_modifier = nte_disarmament_versailles_modifier
+		}
+		localization_key = nte_cap_adj_escalator_versailles
+	}
+	text = {
+		trigger = {
+			has_modifier = nte_escalator_clause_modifier
+			has_modifier = nte_disarmament_standard_modifier
+		}
+		localization_key = nte_cap_adj_escalator_standard
+	}
+	text = {
+		trigger = { has_modifier = nte_escalator_clause_modifier }
+		localization_key = nte_cap_adj_escalator
+	}
+	text = {
+		trigger = { has_modifier = nte_disarmament_versailles_modifier }
+		localization_key = nte_cap_adj_versailles
+	}
+	text = {
+		trigger = { has_modifier = nte_disarmament_standard_modifier }
+		localization_key = nte_cap_adj_standard
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_cap_adj_none
+	}
+}
+
+nte_sanction_grounds_desc = {
+	type = country
+	text = {
+		trigger = {
+			has_modifier = global_naval_limitation_union_penalty
+			has_variable = nte_qualitative_breach_flag
+		}
+		localization_key = nte_grounds_over_and_qual
+	}
+	text = {
+		trigger = {
+			has_variable = nte_falsification_caught_penalty
+			has_modifier = global_naval_limitation_union_penalty
+		}
+		localization_key = nte_grounds_falsify_and_over
+	}
+	text = {
+		trigger = { has_variable = nte_falsification_caught_penalty }
+		localization_key = nte_grounds_falsify
+	}
+	text = {
+		trigger = { has_modifier = global_naval_limitation_union_penalty }
+		localization_key = nte_grounds_over_tonnage
+	}
+	text = {
+		trigger = {
+			has_variable = nte_qual_breach_capital_flag
+			has_variable = nte_qual_breach_cruiser_flag
+		}
+		localization_key = nte_grounds_qual_both
+	}
+	text = {
+		trigger = { has_variable = nte_qual_breach_capital_flag }
+		localization_key = nte_grounds_qual_capital
+	}
+	text = {
+		trigger = { has_variable = nte_qual_breach_cruiser_flag }
+		localization_key = nte_grounds_qual_cruiser
+	}
+	text = {
+		trigger = { has_variable = nte_qualitative_breach_flag }
+		localization_key = nte_grounds_qual_generic
+	}
+	text = {
+		trigger = {
+			has_global_variable = mnms_active
+			has_variable = mnms_posture
+			var:mnms_posture = 3
+			has_variable = mnms_overextension
+			var:mnms_overextension >= 2
+		}
+		localization_key = nte_grounds_mnms_abuse
+	}
+	text = {
+		trigger = { infamy >= 50 }
+		localization_key = nte_grounds_infamy
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_grounds_generic
+	}
+}
+
+nte_grace_status_tooltip = {
+	type = country
+	text = {
+		trigger = { has_variable = nte_wartime_exemption_flag }
+		localization_key = nte_grace_tt_wartime
+	}
+	text = {
+		trigger = { has_variable = nte_postwar_demob_window }
+		localization_key = nte_grace_tt_postwar
+	}
+	text = {
+		trigger = {
+			has_variable = nte_grace_months
+			var:nte_grace_months >= 1
+		}
+		localization_key = nte_grace_tt_monthly
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_grace_tt_pending
+	}
+}
+
+nte_ledger_compliance_tt = {
+	type = country
+	text = {
+		trigger = { has_modifier = nte_isolated_sanction_modifier }
+		localization_key = nte_ledger_comp_isolated
+	}
+	text = {
+		trigger = { has_variable = nte_falsification_caught_penalty }
+		localization_key = nte_ledger_comp_falsify
+	}
+	text = {
+		trigger = { has_variable = nte_qual_breach_capital_flag }
+		localization_key = nte_ledger_comp_qual_cap
+	}
+	text = {
+		trigger = { has_variable = nte_qual_breach_cruiser_flag }
+		localization_key = nte_ledger_comp_qual_cru
+	}
+	text = {
+		trigger = { has_modifier = global_naval_limitation_union_penalty }
+		localization_key = nte_ledger_comp_breach
+	}
+	text = {
+		trigger = { has_variable = nte_wartime_exemption_flag }
+		localization_key = nte_ledger_comp_wartime
+	}
+	text = {
+		trigger = { has_variable = nte_postwar_demob_window }
+		localization_key = nte_ledger_comp_postwar
+	}
+	text = {
+		trigger = { has_variable = nte_global_over_limit_flag }
+		localization_key = nte_ledger_comp_grace
+	}
+	text = {
+		trigger = { infamy >= 50 }
+		localization_key = nte_ledger_comp_infamy
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_ledger_comp_ok
 	}
 }
 
@@ -665,6 +825,7 @@ nte_hall_banner_title = {
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } localization_key = nte_hall_banner_rev }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } localization_key = nte_hall_banner_iso }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } localization_key = nte_hall_banner_crisis }
+	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 } localization_key = nte_hall_banner_surrender }
 	text = { trigger = { always = yes } localization_key = nte_hall_banner_quinq }
 }
 
@@ -678,6 +839,7 @@ nte_hall_round_summary = {
 	text = { trigger = { exists = global_var:nte_hall_last_summary_code global_var:nte_hall_last_summary_code = 3 } localization_key = nte_hall_sum_yard }
 	text = { trigger = { exists = global_var:nte_hall_last_summary_code global_var:nte_hall_last_summary_code = 2 } localization_key = nte_hall_sum_custom_start }
 	text = { trigger = { exists = global_var:nte_hall_last_summary_code global_var:nte_hall_last_summary_code = 1 } localization_key = nte_hall_sum_chair }
+	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 } localization_key = nte_hall_sum_open_surrender }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } localization_key = nte_hall_sum_open_crisis }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } localization_key = nte_hall_sum_open_iso }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } localization_key = nte_hall_sum_open_rev }
@@ -789,6 +951,7 @@ nte_hall_opt1_short = {
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } localization_key = nte_hall_short_rev1 }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } localization_key = nte_hall_short_iso1 }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } localization_key = nte_hall_short_cri1 }
+	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 } localization_key = nte_hall_short_surr1 }
 	text = { trigger = { always = yes } localization_key = nte_hall_short_q1 }
 }
 
@@ -853,6 +1016,7 @@ nte_hall_opt2_short = {
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } localization_key = nte_hall_short_rev2 }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 } localization_key = nte_hall_short_iso2 }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } localization_key = nte_hall_short_cri2 }
+	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 } localization_key = nte_hall_short_surr2 }
 	text = { trigger = { always = yes } localization_key = nte_hall_short_q2 }
 }
 
@@ -916,6 +1080,7 @@ nte_hall_opt3_short = {
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 } localization_key = nte_hall_short_rat3 }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 } localization_key = nte_hall_short_rev3 }
 	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 5 } localization_key = nte_hall_short_cri3 }
+	text = { trigger = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 } localization_key = nte_hall_short_surr3 }
 	text = { trigger = { always = yes } localization_key = nte_hall_short_q3 }
 }
 
@@ -1055,6 +1220,14 @@ nte_conf_delegate_stance = {
 	}
 	text = {
 		trigger = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 7
+			global_var:gnl_surrender_target ?= this
+		}
+		localization_key = nte_stance_surrender_observer
+	}
+	text = {
+		trigger = {
 			OR = {
 				NOT = { has_variable = nte_conf_choice }
 				var:nte_conf_choice = 0
@@ -1120,6 +1293,11 @@ nte_hall_advance_btn_text = {
 				global_var:gnl_conf_hall_type = 4
 				global_var:gnl_isolation_target ?= this
 			}
+			NAND = {
+				exists = global_var:gnl_conf_hall_type
+				global_var:gnl_conf_hall_type = 7
+				global_var:gnl_surrender_target ?= this
+			}
 			OR = {
 				NOT = { has_variable = nte_conf_choice }
 				var:nte_conf_choice = 0
@@ -1143,6 +1321,11 @@ nte_hall_advance_btn_text = {
 						global_var:gnl_conf_hall_type = 4
 						global_var:gnl_isolation_target ?= this
 					}
+					NAND = {
+						exists = global_var:gnl_conf_hall_type
+						global_var:gnl_conf_hall_type = 7
+						global_var:gnl_surrender_target ?= this
+					}
 				}
 			}
 		}
@@ -1155,6 +1338,7 @@ nte_hall_advance_btn_text = {
 					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 }
 					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
 					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+					AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 }
 				}
 			}
 			has_global_variable = gnl_hall_ai_wave1b_done
@@ -1180,6 +1364,7 @@ nte_hall_advance_btn_text = {
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 }
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 }
 			}
 		}
 		localization_key = nte_hall_adv_btn_need_all
@@ -1206,9 +1391,11 @@ nte_hall_advance_tt_text = {
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 8 }
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
 				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
+				AND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 7 }
 			}
 		}
 		localization_key = nte_hall_adv_tt_full_roll
+
 	}
 	text = {
 		trigger = { always = yes }

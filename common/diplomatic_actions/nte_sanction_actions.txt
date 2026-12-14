@@ -49,19 +49,7 @@ nte_action_propose_naval_sanction = {
 			custom_tooltip = {
 				text = nte_action_target_is_breaching_mnms_tt
 				scope:target_country = {
-					OR = {
-						has_variable = nte_global_over_limit_flag
-						has_modifier = global_naval_limitation_union_penalty
-						has_variable = nte_qualitative_breach_flag
-						has_variable = nte_falsification_caught_penalty
-						infamy >= 50
-						AND = {
-							has_variable = mnms_posture
-							var:mnms_posture = 3
-							has_variable = mnms_overextension
-							var:mnms_overextension >= 2
-						}
-					}
+					nte_is_eligible_for_isolation_sanction = yes
 				}
 			}
 		}
@@ -69,13 +57,7 @@ nte_action_propose_naval_sanction = {
 			custom_tooltip = {
 				text = nte_action_target_is_breaching_tt
 				scope:target_country = {
-					OR = {
-						has_variable = nte_global_over_limit_flag
-						has_modifier = global_naval_limitation_union_penalty
-						has_variable = nte_qualitative_breach_flag
-						has_variable = nte_falsification_caught_penalty
-						infamy >= 50
-					}
+					nte_is_eligible_for_isolation_sanction = yes
 				}
 			}
 		}
@@ -285,3 +267,129 @@ nte_action_punitive_naval_enforcement = {
 		}
 	}
 }
+
+# 3. Launch a Council Joint Naval Blockade (native 1.15 temporary naval hostilities + coalition rally) against a sanctioned or breaching coastal power
+nte_action_joint_naval_blockade = {
+	groups = {
+		general
+	}
+
+	requires_approval = no
+	should_notify_third_parties = yes
+	show_effect_in_tooltip = yes
+	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+
+	selectable = {
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		has_variable = gnl_participating_country
+	}
+
+	potential = {
+		scope:target_country = {
+			NOT = { is_country_type = decentralized }
+			is_revolutionary = no
+			is_coastal = yes
+			OR = {
+				has_modifier = nte_isolated_sanction_modifier
+				AND = {
+					has_variable = gnl_participating_country
+					OR = {
+						has_modifier = global_naval_limitation_union_penalty
+						has_variable = nte_qualitative_breach_flag
+						has_variable = nte_falsification_caught_penalty
+					}
+				}
+			}
+		}
+	}
+
+	possible = {
+		is_subject = no
+		custom_tooltip = {
+			text = nte_btn_blockade_need_navy_tt
+			has_port_country = yes
+			navy_size >= 8
+		}
+		custom_tooltip = {
+			text = nte_btn_no_active_blockade_tt
+			NOT = { has_global_variable = gnl_blockade_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_no_active_conf_hall_tt
+			NOT = { has_global_variable = gnl_conf_hall_active }
+		}
+		custom_tooltip = {
+			text = nte_btn_blockade_cooldown_tt
+			NOT = { has_global_variable = gnl_blockade_cooldown }
+		}
+		scope:target_country = {
+			is_country_alive = yes
+			is_coastal = yes
+			NOT = { is_subject_of = root }
+			NOT = { has_variable = nte_blockade_immunity_cd }
+		}
+		NOT = { is_subject_of = scope:target_country }
+		NOT = { has_war_with = scope:target_country }
+		NOT = { has_truce_with = scope:target_country }
+		NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
+	}
+
+	accept_effect = {
+		custom_tooltip = nte_action_joint_naval_blockade_effect_tt
+		hidden_effect = {
+			scope:target_country = { save_scope_as = nte_blk_target_init }
+			nte_start_joint_blockade_on_target = yes
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.15
+		}
+
+		propose_score = {
+			value = 50
+			if = {
+				limit = { any_rival_country = { this = scope:target_country } }
+				add = 30
+			}
+			if = {
+				limit = { scope:target_country = { has_modifier = nte_isolated_sanction_modifier } }
+				add = 30
+			}
+			if = {
+				limit = {
+					exists = global_var:global_gnl_chair_country
+					global_var:global_gnl_chair_country ?= this
+				}
+				add = 20
+			}
+			if = {
+				limit = { scaled_debt >= 0.15 }
+				add = -25
+			}
+			min = 10
+		}
+
+		will_propose = {
+			is_at_war = no
+			in_default = no
+			scaled_debt < 0.20
+			navy_size >= 25
+			NOR = {
+				has_modifier = nte_isolated_sanction_modifier
+				has_modifier = global_naval_limitation_union_penalty
+			}
+			scope:target_country = {
+				has_modifier = nte_isolated_sanction_modifier
+			}
+			OR = {
+				any_rival_country = { this = scope:target_country }
+				"relations(scope:target_country)" < -10
+			}
+		}
+	}
+}
+

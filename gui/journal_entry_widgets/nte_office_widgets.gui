@@ -123,7 +123,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_ledger_cap_label"
 				}
 				textbox = {
@@ -160,7 +160,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_ledger_coastal_label"
 				}
 				textbox = {
@@ -197,7 +197,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_ledger_cru_label"
 				}
 				textbox = {
@@ -234,7 +234,7 @@ flowcontainer = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 14
-					default_format = "#tooltippable_name;underline"
+					default_format = "#tooltippable_name"
 					text = "nte_ledger_exempt_label"
 				}
 				textbox = {

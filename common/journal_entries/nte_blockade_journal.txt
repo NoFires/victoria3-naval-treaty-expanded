@@ -1,0 +1,82 @@
+﻿# Naval Treaty Expanded - Council Joint Naval Blockade Journal Entry (1.15)
+
+nte_gnl_joint_blockade = {
+	icon = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	group = global_naval_limitation_union_group
+
+	activation_description = { always = yes }
+	weight = 5500
+	highlight = yes
+	should_be_pinned_by_default_involved = yes
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+
+	scripted_progress_bar = nte_blockade_pressure_bar
+
+	scripted_button = nte_btn_blockade_target_sue_peace
+	scripted_button = nte_btn_blockade_escalate_total_war
+	scripted_button = nte_btn_blockade_stand_down
+	scripted_button = nte_btn_blockade_enforcer_withdraw
+
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
+		name = "widget_nte_hide_default_buttons"
+		container = "custom_widget_container_buttons"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/nte_office_widgets.gui"
+		name = "widget_nte_decree_grid"
+		container = "custom_widget_container_2"
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					has_global_variable = gnl_blockade_active
+					OR = {
+						global_var:gnl_blockade_leader ?= this
+						global_var:gnl_blockade_target ?= this
+					}
+				}
+				nte_blockade_monthly_pulse = yes
+			}
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = nte_blockade_je_status_target
+				trigger = {
+					has_global_variable = gnl_blockade_active
+					global_var:gnl_blockade_target ?= this
+				}
+			}
+			triggered_desc = {
+				desc = nte_blockade_je_status_enforcer
+				trigger = {
+					has_global_variable = gnl_blockade_active
+				}
+			}
+			triggered_desc = {
+				desc = nte_blockade_je_status_ended
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { has_global_variable = gnl_blockade_active }
+				NOR = {
+					has_variable = nte_blockade_enforcer
+					global_var:gnl_blockade_target ?= this
+				}
+			}
+		}
+	}
+}

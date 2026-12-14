@@ -350,6 +350,15 @@ nte_btn_petition_lift_isolation = {
 			text = nte_btn_not_falsifying_tt
 			NOT = { has_variable = nte_tonnage_falsification_active }
 		}
+		custom_tooltip = {
+			text = nte_btn_not_under_joint_blockade_tt
+			NOT = {
+				AND = {
+					has_global_variable = gnl_blockade_active
+					global_var:gnl_blockade_target ?= this
+				}
+			}
+		}
 	}
 
 	effect = {

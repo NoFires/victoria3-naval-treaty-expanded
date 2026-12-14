@@ -2,6 +2,23 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.2.10] - 2026-12-15
+
+### Added
+- Added **Move for Council Joint Naval Blockade** (available in the Permanent Naval Council and Diplomacy panel) and a dedicated Joint Naval Blockade journal entry using native 1.15 temporary naval hostilities: signatories can assemble fleets, engage an isolated or breaching power at sea, track sunken hulls, capital losses, flagships, and heavy port blockades, and trigger crossroads events (total war, continued hostilities, or ceasefire & surrender) as well as two-way reversal if the target defeats the coalition fleet.
+- Added the **Post-Blockade Disarmament Conference** inside the International Naval Conference Hall, where victors vote on Versailles-style, Washington Standard, or Lenient Re-accession terms; signing enforces immediate hull scrapping and treaty ceilings, while refusing ignites a full coalition war.
+- Added live ceiling formula breakdowns (`Base × +20% Escalator` / Disarmament terms), compliance grace countdowns, exact sanction grounds, and AI defiance intelligence directly inside Quota Bar, Signatory Seat, Tonnage Return, and Isolation Hearing tooltips.
+
+### Changed
+- Redesigned unilateral breach and Council isolation sanctions to focus on trade embargoes, maritime commerce disruption, and mild diplomatic/credit penalties—removing domestic shipyard and fleet supply debuffs so naval coercion comes from real Joint Naval Blockades rather than passive industrial penalties.
+- Sanctioned AI powers now weigh naval supremacy, treasury health, naval doctrine, overshoot size, and sustained embargo pressure before deciding whether to voluntarily scrap surplus ships or defy sanctions and dare a Joint Naval Blockade; mid-blockade voluntary scrapping is disabled.
+- Refined Conference Hall and treaty panel UI polish and tooltip formatting.
+
+### Fixed
+- Fixed Escalator Safeguard status priority and wording so active +20% headroom is clearly reflected right away and never shadowed by the generic threat banner, and immediately refreshes quota bars and compliance flags upon activation.
+- Fixed isolation sanction eligibility so signatories in the 4-month compliance grace period or 6-month postwar demobilization window can no longer be impeached before grace expires, and fixed wartime breach suspension so minor 0-ship colonial skirmishes no longer wipe active breach penalties or grant free postwar exemptions.
+- Fixed Council Isolation Sanctions being erased when a sanctioned power leaves, walks out of, or dissolves the treaty.
+
 ## [v0.2.9] - 2026-12-13
 
 ### Added

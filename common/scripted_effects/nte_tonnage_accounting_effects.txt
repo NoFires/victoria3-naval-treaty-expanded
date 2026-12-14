@@ -10,6 +10,8 @@ nte_compute_tonnage_breakdown = {
 	set_variable = { name = nte_cruiser_tonnage value = 0 }
 	set_variable = { name = nte_exempt_count value = 0 }
 	set_local_variable = { name = max_ship_tons value = 0 }
+	set_local_variable = { name = qual_cap_breach value = 0 }
+	set_local_variable = { name = qual_cru_breach value = 0 }
 
 	every_scope_ship = {
 		set_local_variable = {
@@ -19,6 +21,14 @@ nte_compute_tonnage_breakdown = {
 		if = {
 			limit = { local_var:ship_tons > local_var:max_ship_tons }
 			set_local_variable = { name = max_ship_tons value = local_var:ship_tons }
+		}
+		if = {
+			limit = { nte_ship_is_qualitative_capital_breach = yes }
+			set_local_variable = { name = qual_cap_breach value = 1 }
+		}
+		else_if = {
+			limit = { nte_ship_is_qualitative_cruiser_breach = yes }
+			set_local_variable = { name = qual_cru_breach value = 1 }
 		}
 		if = {
 			limit = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
@@ -110,6 +120,33 @@ nte_compute_tonnage_breakdown = {
 	set_variable = { name = nte_cruiser_tonnage value = { value = var:nte_cruiser_tonnage round = yes } }
 	set_variable = { name = nte_raw_tonnage value = { value = var:nte_raw_tonnage round = yes } }
 	set_variable = { name = nte_heaviest_ship_tonnage value = { value = local_var:max_ship_tons round = yes } }
+	if = {
+		limit = { local_var:qual_cap_breach = 1 }
+		set_variable = nte_qual_breach_capital_flag
+	}
+	else = {
+		remove_variable = nte_qual_breach_capital_flag
+	}
+	if = {
+		limit = { local_var:qual_cru_breach = 1 }
+		set_variable = nte_qual_breach_cruiser_flag
+	}
+	else = {
+		remove_variable = nte_qual_breach_cruiser_flag
+	}
+	if = {
+		limit = {
+			OR = {
+				local_var:qual_cap_breach = 1
+				local_var:qual_cru_breach = 1
+			}
+		}
+		set_variable = nte_qualitative_breach_flag
+	}
+	else = {
+		remove_variable = nte_qualitative_breach_flag
+		remove_variable = nte_qualitative_panic_sent
+	}
 }
 
 nte_sync_quota_vars_only = {
@@ -127,6 +164,10 @@ nte_sync_quota_vars_only = {
 				divide = 10
 			}
 		}
+	}
+	set_variable = {
+		name = nte_base_legal_limit
+		value = nte_global_base_legal_limit
 	}
 	set_variable = {
 		name = nte_current_legal_limit
@@ -151,8 +192,49 @@ nte_sync_quota_vars_only = {
 	}
 }
 
+# Immediate compliance-flag sync after any manual tonnage/cap change (escalator, mothball,
+# recommission, scrap, falsification). Without this, the previous month's over-limit flag
+# can survive into the current UI and let the AI table a sanction against a now-compliant fleet.
+nte_refresh_compliance_flags_immediate = {
+	if = {
+		limit = {
+			has_variable = nte_current_tonnage
+			has_variable = nte_current_legal_limit
+		}
+		# Breach handling (grace, warning, penalty) stays in the monthly pulse.
+		if = {
+			limit = { var:nte_current_tonnage <= var:nte_current_legal_limit }
+			remove_variable = nte_global_over_limit_flag
+			remove_variable = nte_wartime_exemption_flag
+			remove_variable = nte_postwar_demob_window
+			remove_variable = nte_grace_months
+			if = {
+				limit = {
+					var:nte_current_tonnage >= {
+						value = var:nte_current_legal_limit
+						multiply = 0.90
+					}
+				}
+				set_variable = nte_global_near_limit_flag
+			}
+			else = {
+				remove_variable = nte_global_near_limit_flag
+			}
+			if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
+			if = {
+				limit = {
+					NOT = { has_variable = nte_falsification_caught_penalty }
+					has_modifier = global_naval_limitation_union_penalty
+				}
+				remove_modifier = global_naval_limitation_union_penalty
+			}
+		}
+	}
+}
+
 # Refresh O(1) tonnage cache and country quota vars
 nte_update_country_tonnage_vars = {
 	nte_compute_tonnage_breakdown = yes
 	nte_sync_quota_vars_only = yes
+	nte_refresh_compliance_flags_immediate = yes
 }

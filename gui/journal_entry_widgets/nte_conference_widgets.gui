@@ -85,12 +85,6 @@ widget = {
 					}
 				}
 
-				icon = {
-					size = { 14 14 }
-					parentanchor = vcenter
-					texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
-				}
-
 				textbox = {
 					parentanchor = vcenter
 					autoresize = yes
@@ -492,14 +486,18 @@ flowcontainer = {
 					}
 				}
 
-				# 60% weighted council majority threshold hairline benchmark (60% of 472px = 283px)
+				# 60% weighted council majority threshold hairline benchmark (anchored to the bar width, not a fixed pixel offset)
 				widget = {
-					size = { 2 14 }
-					parentanchor = vcenter
-					position = { 283 0 }
-					background = {
-						texture = "gfx/interface/backgrounds/white.dds"
-						color = { 0.94 0.82 0.48 0.92 }
+					size = { 60% 14 }
+					parentanchor = left|vcenter
+
+					widget = {
+						size = { 2 14 }
+						parentanchor = right|vcenter
+						background = {
+							texture = "gfx/interface/backgrounds/white.dds"
+							color = { 0.94 0.82 0.48 0.92 }
+						}
 					}
 				}
 			}
@@ -597,6 +595,21 @@ flowcontainer = {
 								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_1').GetValue )]"
 							}
 						}
+
+						# 50% centre reference hairline (neutral split marker, not a pass threshold)
+						widget = {
+							size = { 50% 9 }
+							parentanchor = left|vcenter
+
+							widget = {
+								size = { 1 9 }
+								parentanchor = right|vcenter
+								background = {
+									texture = "gfx/interface/backgrounds/white.dds"
+									color = { 0.94 0.82 0.48 0.60 }
+								}
+							}
+						}
 					}
 				}
 			}
@@ -656,6 +669,21 @@ flowcontainer = {
 								min = 0
 								max = 100
 								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_2').GetValue )]"
+							}
+						}
+
+						# 50% centre reference hairline (neutral split marker, not a pass threshold)
+						widget = {
+							size = { 50% 9 }
+							parentanchor = left|vcenter
+
+							widget = {
+								size = { 1 9 }
+								parentanchor = right|vcenter
+								background = {
+									texture = "gfx/interface/backgrounds/white.dds"
+									color = { 0.94 0.82 0.48 0.60 }
+								}
 							}
 						}
 					}
@@ -719,6 +747,21 @@ flowcontainer = {
 								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_3').GetValue )]"
 							}
 						}
+
+						# 50% centre reference hairline (neutral split marker, not a pass threshold)
+						widget = {
+							size = { 50% 9 }
+							parentanchor = left|vcenter
+
+							widget = {
+								size = { 1 9 }
+								parentanchor = right|vcenter
+								background = {
+									texture = "gfx/interface/backgrounds/white.dds"
+									color = { 0.94 0.82 0.48 0.60 }
+								}
+							}
+						}
 					}
 				}
 			}
@@ -780,6 +823,21 @@ flowcontainer = {
 								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_4').GetValue )]"
 							}
 						}
+
+						# 50% centre reference hairline (neutral split marker, not a pass threshold)
+						widget = {
+							size = { 50% 9 }
+							parentanchor = left|vcenter
+
+							widget = {
+								size = { 1 9 }
+								parentanchor = right|vcenter
+								background = {
+									texture = "gfx/interface/backgrounds/white.dds"
+									color = { 0.94 0.82 0.48 0.60 }
+								}
+							}
+						}
 					}
 				}
 			}
@@ -839,6 +897,21 @@ flowcontainer = {
 								min = 0
 								max = 100
 								value = "[FixedPointToFloat( GetGlobalVariable('nte_hall_tally_pct_5').GetValue )]"
+							}
+						}
+
+						# 50% centre reference hairline (neutral split marker, not a pass threshold)
+						widget = {
+							size = { 50% 9 }
+							parentanchor = left|vcenter
+
+							widget = {
+								size = { 1 9 }
+								parentanchor = right|vcenter
+								background = {
+									texture = "gfx/interface/backgrounds/white.dds"
+									color = { 0.94 0.82 0.48 0.60 }
+								}
 							}
 						}
 					}
@@ -991,7 +1064,12 @@ flowcontainer = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 				margin = { 12 0 }
-				spacing = 8
+				spacing = 7
+
+				# Spacer matching the row's flag + chair-icon cells so the column labels line up with the data.
+				widget = {
+					size = { 50 1 }
+				}
 
 				textbox = {
 					layoutpolicy_horizontal = expanding
@@ -1069,12 +1147,21 @@ flowcontainer = {
 						margin = { 12 0 }
 						spacing = 7
 
-						tiny_flag = {}
+						widget = {
+							size = { 27 18 }
 
-						icon = {
-							visible = "[GetScriptedGui('nte_hall_delegate_is_chair_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tiny_flag = {}
+						}
+
+						widget = {
 							size = { 16 16 }
-							texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+
+							icon = {
+								visible = "[GetScriptedGui('nte_hall_delegate_is_chair_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+								size = { 100% 100% }
+								parentanchor = center
+								texture = "gfx/interface/icons/event_icons/nte_conference_gavel_crest.png"
+							}
 						}
 
 						textbox = {
@@ -1083,7 +1170,7 @@ flowcontainer = {
 							align = left|nobaseline
 							elide = right
 							fontsize = 14
-							default_format = "#tooltippable_name;underline"
+							default_format = "#tooltippable_name"
 							text = "nte_hall_del_row_name"
 						}
 

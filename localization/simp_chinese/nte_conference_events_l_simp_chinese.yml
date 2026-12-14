@@ -42,7 +42,7 @@
  nte_conf.4.e.tt: "不套用既成旧案！转为每两周召开一轮专题全会：依序公决#b 全洋计吨准绳#!、#b 第一席比额#!（可抑止强权）、#b 第二席比额#!、#b 第三席比额#!及#b 后列诸国比额#!。"
 
  nte_conf.5.t: "[ROOT.GetCountry.GetCustom('nte_conference_name')]终轮全会：传阅草案配额与批准用印"
- nte_conf.5.d: "历经连番舌战，全会终议决采行#b [ROOT.GetCountry.GetCustom('nte_charter_regime_name')]#!（准绳：#b [ROOT.GetCountry.GetCustom('nte_anchor_mode_name')]#!），由#b [SCOPE.sCountry('nte_conf_chair').GetName]#!主理定稿。秘书处现已将各国草案定数清册分发案头，我海军部核对名下账目如下：\n\n• 拟定海权等次：#b [ROOT.GetCountry.GetCustom('nte_seat_standing_badge')]（[ROOT.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#!\n• 现役核定吨位：#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨\n• 草案法定限额：#v [ROOT.GetCountry.MakeScope.Var('nte_draft_cap').GetValue|0]#! 吨\n\n请代表团并择首届#b 附带议定书立场#!，最终裁决#b 签押批准#!抑或当场#r 拂袖退席#!。"
+ nte_conf.5.d: "历经连番舌战，全会终议决采行#b [ROOT.GetCountry.GetCustom('nte_charter_regime_name')]#!（准绳：#b [ROOT.GetCountry.GetCustom('nte_anchor_mode_name')]#!），由#b [SCOPE.sCountry('nte_conf_chair').GetName]#!主理定稿。秘书处现已将各国草案定数清册分发案头，我海军部核对名下账目如下：\n\n•拟定海权等次：#b [ROOT.GetCountry.GetCustom('nte_seat_standing_badge')]（[ROOT.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#!\n•现役核定吨位：#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨\n•草案法定限额：#v [ROOT.GetCountry.MakeScope.Var('nte_draft_cap').GetValue|0]#! 吨\n\n请代表团并择首届#b 附带议定书立场#!，最终裁决#b 签押批准#!抑或当场#r 拂袖退席#!。"
  nte_conf.5.f: "羽毛笔尖点落火漆的一刹那，未来十余年船坞台架之荣枯皆已白纸黑字地注定。"
  nte_conf.5.a: "批准签字，并倡行三年海军假日"
  nte_conf.5.a.tt: "认可草案限额，同时推动全体签约国停造主力舰三年以享财政减负。"
@@ -59,13 +59,13 @@
  nte_conf.6.a: "各返本港，重整军备"
 
  nte_conf.7.t: "[ROOT.GetCountry.GetCustom('nte_treaty_name')]正式诏告天下！"
- nte_conf.7.d: "诸批准国全权使节在主席国#b [SCOPE.sCountry('nte_conf_chair').GetName]#!主持下于正厅正式互换批准国书：\n\n• 缔约正名：#b [ROOT.GetCountry.GetCustom('nte_treaty_name')]#!\n• 确立配额章程：#b [ROOT.GetCountry.GetCustom('nte_charter_regime_name')]#!\n• 计吨准绳依据：#b [ROOT.GetCountry.GetCustom('nte_anchor_mode_name')]#!\n• 附带议定书：#b [ROOT.GetCountry.GetCustom('nte_inaugural_protocol_name')]#!\n• 我国正式等次：#b [ROOT.GetCountry.GetCustom('nte_seat_standing_badge')]（[ROOT.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#!（#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! / #v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨）"
+ nte_conf.7.d: "诸批准国全权使节在主席国#b [SCOPE.sCountry('nte_conf_chair').GetName]#!主持下于正厅正式互换批准国书：\n\n•缔约正名：#b [ROOT.GetCountry.GetCustom('nte_treaty_name')]#!\n•确立配额章程：#b [ROOT.GetCountry.GetCustom('nte_charter_regime_name')]#!\n•计吨准绳依据：#b [ROOT.GetCountry.GetCustom('nte_anchor_mode_name')]#!\n•附带议定书：#b [ROOT.GetCountry.GetCustom('nte_inaugural_protocol_name')]#!\n•我国正式等次：#b [ROOT.GetCountry.GetCustom('nte_seat_standing_badge')]（[ROOT.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#!（#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! / #v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨）"
  nte_conf.7.f: "五洲军港之铆锤暂歇半刻，旧世纪的算盘与新世纪的钢甲一同翻开了史册新页。"
  nte_conf.7.a: "愿公海秩序永固！"
  nte_conf.7.a.tt: "[ROOT.GetCountry.GetCustom('nte_treaty_name')]自即日起全面生效，并开启海军部履约监理司诸般机关。"
 
  nte_conf.10.t: "紧急危机会议：#r [SCOPE.sCountry('nte_crisis_leaver').GetName]#! 宣布退约"
- nte_conf.10.d: "核心缔约国#r [SCOPE.sCountry('nte_crisis_leaver').GetName]#!猝然宣告脱离公约，既定大洋配额格局陡然动摇。留约诸强奉主席国#b [SCOPE.sCountry('nte_conf_chair').GetName]#!急召，连夜重聚议事大厅召开紧急善后会议，决断公约存废与走向：\n\n• 我国现役核定吨位：#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨\n• 现行临时限额：#v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨\n• 若议决#b 依新领先国重核总限#!：#v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! 吨"
+ nte_conf.10.d: "核心缔约国#r [SCOPE.sCountry('nte_crisis_leaver').GetName]#!猝然宣告脱离公约，既定大洋配额格局陡然动摇。留约诸强奉主席国#b [SCOPE.sCountry('nte_conf_chair').GetName]#!急召，连夜重聚议事大厅召开紧急善后会议，决断公约存废与走向：\n\n•我国现役核定吨位：#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨\n•现行临时限额：#v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨\n•若议决#b 依新领先国重核总限#!：#v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! 吨"
  nte_conf.10.f: "既然昔日大梁已抽身离厦，留席诸强非紧收檐宇，便须同拆此亭。"
  nte_conf.10.a: "依留约诸强实势重核总吨额并续开配额大会"
  nte_conf.10.a.tt: "支持依留约诸国新格局重新校准全洋总吨额（我国预计暂定为 #v [ROOT.GetCountry.MakeScope.Var('nte_crisis_projected_cap').GetValue|0]#! 吨）、挽回 #g +3#! 点公约稳固度，并于会后续开配额改订大会。"
@@ -96,7 +96,7 @@
  nte_conf.12.e.tt: "由大会分五轮公议新作准：先定#b 全洋计吨准绳#!，再逐一表决#b 首强 [SCOPE.sCountry('nte_reap_target').GetName]#!、#b 次席#!、#b 第三席#!及#b 后列诸国#!之配额比数。"
 
  nte_conf.13.t: "公约配额比制改订结果诏告"
- nte_conf.13.d: "列强海事理事院之比制改订公议现已落幕。自本日起，公约改采#b [ROOT.GetCountry.GetCustom('nte_charter_regime_name')]#!（准绳：#b [ROOT.GetCountry.GetCustom('nte_anchor_mode_name')]#!），由#b [SCOPE.sCountry('nte_conf_chair').GetName]#!主理成宪：\n\n• 我国最新海权等次：#b [ROOT.GetCountry.GetCustom('nte_seat_standing_badge')]（[ROOT.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#!\n• 现役核定吨位：#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨\n• 最新法定限额：#v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨"
+ nte_conf.13.d: "列强海事理事院之比制改订公议现已落幕。自本日起，公约改采#b [ROOT.GetCountry.GetCustom('nte_charter_regime_name')]#!（准绳：#b [ROOT.GetCountry.GetCustom('nte_anchor_mode_name')]#!），由#b [SCOPE.sCountry('nte_conf_chair').GetName]#!主理成宪：\n\n•我国最新海权等次：#b [ROOT.GetCountry.GetCustom('nte_seat_standing_badge')]（[ROOT.GetCountry.MakeScope.Var('nte_seat_share').GetValue|1]）#!\n•现役核定吨位：#v [ROOT.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]#! 吨\n•最新法定限额：#v [ROOT.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]#! 吨"
  nte_conf.13.f: "新法既颁，几家欢忭扩台，几家衔枚裁舰。"
  nte_conf.13.a: "谨受理事院最新比制裁定"
  nte_conf.13.b: "公然歧视！我邦即刻拂袖退约！"

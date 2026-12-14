@@ -276,6 +276,11 @@ nte_hall_sync_participants = {
 					global_var:gnl_conf_hall_type = 4
 					global_var:gnl_isolation_target ?= this
 				}
+				NAND = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 7
+					global_var:gnl_surrender_target ?= this
+				}
 			}
 			change_global_variable = { name = nte_hall_delegate_count add = 1 }
 			change_global_variable = { name = nte_hall_max_weight add = var:nte_conf_vote_weight }
@@ -1933,6 +1938,84 @@ nte_hall_ai_decide_single = {
 			}
 		}
 	}
+	else_if = {
+		limit = {
+			exists = global_var:gnl_conf_hall_type
+			global_var:gnl_conf_hall_type = 7
+		}
+		# Type 7: Post-Blockade Naval Disarmament Settlement Conference (1 = Strict Versailles, 2 = Standard Washington, 3 = Lenient Reintegration)
+		if = {
+			limit = { NOT = { global_var:gnl_surrender_target ?= this } }
+			global_var:gnl_surrender_target ?= { save_scope_as = nte_surr_t }
+			random_list = {
+				30 = {
+					modifier = {
+						if = {
+							limit = { exists = scope:nte_surr_t any_rival_country = { this = scope:nte_surr_t } }
+							add = 45
+						}
+						if = {
+							limit = { exists = scope:nte_surr_t "relations(scope:nte_surr_t)" < -20 }
+							add = 35
+						}
+						if = {
+							limit = { has_variable = nte_surrender_coalition_member }
+							add = 20
+						}
+						if = {
+							limit = { exists = global_var:gnl_surrender_severe_defeat global_var:gnl_surrender_severe_defeat = 1 }
+							add = 20
+						}
+						if = {
+							limit = { exists = scope:nte_surr_t "relations(scope:nte_surr_t)" >= 20 }
+							multiply = 0.25
+						}
+					}
+					nte_hall_cast_vote_1 = yes
+				}
+				45 = {
+					modifier = {
+						if = {
+							limit = { global_var:global_gnl_chair_country ?= this }
+							add = 25
+						}
+						if = {
+							limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+							add = 20
+						}
+						if = {
+							limit = { NOT = { has_variable = nte_surrender_coalition_member } }
+							add = 15
+						}
+					}
+					nte_hall_cast_vote_2 = yes
+				}
+				20 = {
+					modifier = {
+						if = {
+							limit = { exists = scope:nte_surr_t "relations(scope:nte_surr_t)" >= 10 }
+							add = 45
+						}
+						if = {
+							limit = {
+								OR = {
+									scaled_debt >= 0.15
+									is_at_war = yes
+									has_law_or_variant = law_type:law_merchant_navy
+								}
+							}
+							add = 25
+						}
+						if = {
+							limit = { exists = scope:nte_surr_t any_rival_country = { this = scope:nte_surr_t } }
+							multiply = 0.20
+						}
+					}
+					nte_hall_cast_vote_3 = yes
+				}
+			}
+		}
+	}
 	else = {
 		# Type 6: Quinquennial Naval Review (1 = Reaffirm, 2 = Expand +5%, 3 = Walk Out)
 		random_list = {
@@ -1990,6 +2073,11 @@ nte_hall_ai_wave_mid = {
 					global_var:gnl_conf_hall_type = 4
 					global_var:gnl_isolation_target ?= this
 				}
+				NAND = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 7
+					global_var:gnl_surrender_target ?= this
+				}
 				OR = {
 					country_rank >= rank_value:great_power
 					AND = {
@@ -2021,6 +2109,11 @@ nte_hall_ai_wave_2 = {
 					exists = global_var:gnl_conf_hall_type
 					global_var:gnl_conf_hall_type = 4
 					global_var:gnl_isolation_target ?= this
+				}
+				NAND = {
+					exists = global_var:gnl_conf_hall_type
+					global_var:gnl_conf_hall_type = 7
+					global_var:gnl_surrender_target ?= this
 				}
 			}
 			nte_hall_ai_decide_single = yes
@@ -2106,6 +2199,11 @@ nte_hall_open_round = {
 						global_var:gnl_conf_hall_type = 4
 						global_var:gnl_isolation_target ?= this
 					}
+					NAND = {
+						exists = global_var:gnl_conf_hall_type
+						global_var:gnl_conf_hall_type = 7
+						global_var:gnl_surrender_target ?= this
+					}
 					OR = {
 						global_var:gnl_prep_chair ?= this
 						global_var:global_gnl_chair_country ?= this
@@ -2186,6 +2284,11 @@ nte_hall_open_round = {
 							exists = global_var:gnl_conf_hall_type
 							global_var:gnl_conf_hall_type = 4
 							global_var:gnl_isolation_target ?= this
+						}
+						NAND = {
+							exists = global_var:gnl_conf_hall_type
+							global_var:gnl_conf_hall_type = 7
+							global_var:gnl_surrender_target ?= this
 						}
 					}
 					trigger_event = { id = nte_conf.23 days = 1 popup = yes }
@@ -2353,6 +2456,11 @@ nte_hall_daily_tick = {
 							exists = global_var:gnl_conf_hall_type
 							global_var:gnl_conf_hall_type = 4
 							global_var:gnl_isolation_target ?= this
+						}
+						NAND = {
+							exists = global_var:gnl_conf_hall_type
+							global_var:gnl_conf_hall_type = 7
+							global_var:gnl_surrender_target ?= this
 						}
 					}
 					trigger_event = { id = nte_conf.24 popup = yes }
@@ -2536,6 +2644,44 @@ nte_hall_resolve_current_round = {
 			nte_resolve_crisis_conference = yes
 			nte_hall_close_session = yes
 		}
+		else_if = {
+			limit = {
+				exists = global_var:gnl_conf_hall_type
+				global_var:gnl_conf_hall_type = 7
+			}
+			# Type 7: Post-Blockade Naval Disarmament Settlement Conference
+			if = {
+				limit = {
+					global_var:nte_hall_tally_1 >= global_var:nte_hall_tally_2
+					global_var:nte_hall_tally_1 >= global_var:nte_hall_tally_3
+					global_var:nte_hall_tally_1 > 0
+				}
+				set_global_variable = { name = gnl_surrender_terms value = 1 }
+			}
+			else_if = {
+				limit = {
+					global_var:nte_hall_tally_3 > global_var:nte_hall_tally_2
+					global_var:nte_hall_tally_3 > global_var:nte_hall_tally_1
+				}
+				set_global_variable = { name = gnl_surrender_terms value = 3 }
+			}
+			else = {
+				set_global_variable = { name = gnl_surrender_terms value = 2 }
+			}
+			nte_hall_close_session = yes
+			if = {
+				limit = {
+					exists = global_var:gnl_surrender_target
+					global_var:gnl_surrender_target = { is_country_alive = yes }
+				}
+				global_var:gnl_surrender_target = {
+					trigger_event = { id = nte_blockade.6 days = 1 popup = yes }
+				}
+			}
+			else = {
+				nte_clear_surrender_conference_vars = yes
+			}
+		}
 		else = {
 			# Type 6: Quinquennial Naval Review
 			set_global_variable = { name = gnl_conf_reaffirm_weight value = global_var:nte_hall_tally_1 }
@@ -2605,7 +2751,9 @@ nte_hall_preempt_for_crisis = {
 			exists = global_var:gnl_conf_hall_type
 			global_var:gnl_conf_hall_type != 1
 			global_var:gnl_conf_hall_type != 5
+			global_var:gnl_conf_hall_type != 7
 		}
+
 		if = {
 			limit = { global_var:gnl_conf_hall_type = 2 }
 			if = {

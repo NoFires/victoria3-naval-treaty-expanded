@@ -407,6 +407,21 @@ nte_prospective_tier_ratio = {
 	}
 }
 
+# Base treaty legal ceiling before Escalator (+20%) or Disarmament Accord (-25% / -10%) adjustments
+nte_global_base_legal_limit = {
+	value = 100
+	if = {
+		limit = {
+			exists = global_var:gnl_tonnage_base_limit
+			has_variable = nte_locked_tier_ratio
+		}
+		value = global_var:gnl_tonnage_base_limit
+		multiply = var:nte_locked_tier_ratio
+	}
+	min = 40
+	round = yes
+}
+
 nte_global_legal_limit = {
 	value = 100
 	if = {
@@ -417,10 +432,14 @@ nte_global_legal_limit = {
 		value = global_var:gnl_tonnage_base_limit
 		multiply = var:nte_locked_tier_ratio
 	}
-	# Isolation sanction reduces allowed cap by 25%
+	# Signed post-blockade Disarmament Conference accords reduce legal cap
 	if = {
-		limit = { has_modifier = nte_isolated_sanction_modifier }
+		limit = { has_modifier = nte_disarmament_versailles_modifier }
 		multiply = 0.75
+	}
+	else_if = {
+		limit = { has_modifier = nte_disarmament_standard_modifier }
+		multiply = 0.90
 	}
 	# Escalator clause adds +20% emergency allowance
 	if = {
@@ -429,6 +448,139 @@ nte_global_legal_limit = {
 	}
 	min = 40
 	round = yes
+}
+
+# Strategic AI willingness to voluntarily comply & scrap under treaty breach / isolation sanctions.
+# Score >= 10 -> comply and trim fleet; Score < 10 -> defy sanctions (keep battlefleet, brave blockade/war).
+nte_ai_compliance_willingness_score = {
+	value = 0
+	# Financial strain & trade vulnerability push AI to comply
+	if = {
+		limit = { in_default = yes }
+		add = 120
+	}
+	else_if = {
+		limit = { scaled_debt >= 0.30 }
+		add = 55
+	}
+	else_if = {
+		limit = { scaled_debt >= 0.18 }
+		add = 25
+	}
+	else_if = {
+		limit = {
+			scaled_debt < 0.12
+			net_fixed_income > 0
+		}
+		add = -20
+	}
+	if = {
+		limit = { net_fixed_income < 0 }
+		add = 20
+	}
+	if = {
+		limit = { has_law_or_variant = law_type:law_free_trade }
+		add = 15
+	}
+	# Naval doctrine & grand strategy
+	if = {
+		limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+		add = 35
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_merchant_navy }
+		add = 30
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_professional_navy }
+		add = -25
+	}
+	if = {
+		limit = {
+			OR = {
+				has_strategy = ai_strategy_colonial_expansion
+				has_strategy = ai_strategy_territorial_expansion
+				has_strategy = ai_strategy_world_revolution
+			}
+		}
+		add = -20
+	}
+	# Naval supremacy encourages defiance; weak fleets bow to Council pressure
+	if = {
+		limit = {
+			has_variable = nte_locked_tier_rank
+			var:nte_locked_tier_rank = 1
+			navy_size >= 60
+		}
+		add = -45
+	}
+	else_if = {
+		limit = {
+			OR = {
+				navy_size < 45
+				AND = {
+					exists = global_var:global_gnl_chair_country
+					NOT = { global_var:global_gnl_chair_country ?= this }
+					nte_diplomatic_naval_strength < global_var:global_gnl_chair_country.nte_diplomatic_naval_strength
+				}
+			}
+		}
+		add = 30
+	}
+	if = {
+		limit = {
+			exists = global_var:global_gnl_chair_country
+			NOT = { global_var:global_gnl_chair_country ?= this }
+			nte_diplomatic_naval_strength >= {
+				value = global_var:global_gnl_chair_country.nte_diplomatic_naval_strength
+				multiply = 1.25
+			}
+		}
+		add = -30
+	}
+	# Mild overshoot is cheap to trim; huge overshoot hurts too much to scrap voluntarily
+	if = {
+		limit = {
+			has_variable = nte_current_tonnage
+			has_variable = nte_current_legal_limit
+			var:nte_current_legal_limit > 0
+		}
+		if = {
+			limit = {
+				var:nte_current_tonnage <= {
+					value = var:nte_current_legal_limit
+					multiply = 1.12
+				}
+			}
+			add = 25
+		}
+		else_if = {
+			limit = {
+				var:nte_current_tonnage > {
+					value = var:nte_current_legal_limit
+					multiply = 1.25
+				}
+			}
+			add = -20
+		}
+	}
+	# Sustained isolation embargoes (past 12-month lock) slowly erode resolve
+	if = {
+		limit = {
+			has_modifier = nte_isolated_sanction_modifier
+			NOT = { has_variable = nte_iso_min_term_lock }
+		}
+		add = 25
+	}
+	# Mare Nostrum overextension adds pressure to de-escalate
+	if = {
+		limit = {
+			has_global_variable = mnms_active
+			has_variable = mnms_overextension
+			var:mnms_overextension >= 2
+		}
+		add = 15
+	}
 }
 
 # Personal quota usage percentage (0 - 120+)

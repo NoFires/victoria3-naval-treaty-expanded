@@ -45,7 +45,7 @@ types dlc_types {
 			size = { 62 62 }
 			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), EqualTo_string( Localize( 'je_mnms_maritime_sovereignty' ), 'je_mnms_maritime_sovereignty' ) )]"
 
-			button = {
+			widget = {
 				size = { 100% 100% }
 				tooltipwidget = {
 					nte_fancy_tooltip_dlc = {}
@@ -67,7 +67,7 @@ types dlc_types {
 			size = { 68 68 }
 			visible = "[And( Not( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ) ), Not( EqualTo_string( Localize( 'je_mnms_maritime_sovereignty' ), 'je_mnms_maritime_sovereignty' ) ) )]"
 
-			button = {
+			widget = {
 				size = { 100% 100% }
 				tooltipwidget = {
 					nte_fancy_tooltip_trinity = {}
@@ -89,7 +89,7 @@ types dlc_types {
 			size = { 62 62 }
 			visible = "[And( EqualTo_string( Localize( 'je_naval_arms_race' ), 'je_naval_arms_race' ), Not( EqualTo_string( Localize( 'je_mnms_maritime_sovereignty' ), 'je_mnms_maritime_sovereignty' ) ) )]"
 
-			button = {
+			widget = {
 				size = { 100% 100% }
 				tooltipwidget = {
 					nte_fancy_tooltip_nte_mnms = {}
@@ -110,7 +110,7 @@ types dlc_types {
 		blockoverride "text" {}
 
 		blockoverride "color" {
-			color = { 0.62 0.49 0.24 1 }
+			color = { 0.56 0.45 0.24 1 }
 		}
 
 		blockoverride "icon_background_texture" {}
@@ -165,7 +165,7 @@ types dlc_types {
 		blockoverride "text" {}
 
 		blockoverride "color" {
-			color = { 0.66 0.52 0.25 1 }
+			color = { 0.56 0.45 0.24 1 }
 		}
 
 		blockoverride "icon_background_texture" {}
@@ -224,7 +224,7 @@ types dlc_types {
 		blockoverride "text" {}
 
 		blockoverride "color" {
-			color = { 0.30 0.50 0.56 1 }
+			color = { 0.28 0.44 0.58 1 }
 		}
 
 		blockoverride "icon_background_texture" {}

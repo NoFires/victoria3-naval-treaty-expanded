@@ -1,0 +1,186 @@
+﻿l_simp_chinese:
+ # ==============================================================================
+ # 理事院联合封锁与战败裁军和会（1.15 原生海军敌对体系）
+ # ==============================================================================
+
+ # Modifiers
+ nte_disarmament_versailles_modifier: "凡尔赛式严苛裁军和约"
+ nte_disarmament_standard_modifier: "海约标准裁军和约"
+ nte_disarmament_indemnity_modifier: "裁军和约战争赔款"
+
+ # Treaty & Diplomatic Play Names
+ nte_blockade_total_war_play: "理事院海约惩戒全面战争"
+ nte_disarmament_reparations_treaty_name: "海约裁军赔款协定"
+
+ # Journal Entry & Progress Bar
+ nte_gnl_joint_blockade: "理事院联合封锁行动"
+ nte_gnl_joint_blockade_reason: "奉列强海事理事院决议，联合封锁舰队已与目标国进入原生[concept_naval_hostilities]——无须全面宣战即可在公海直接交锋并对其沿海港口实施真实封锁。\n\n#b 逼降摊牌门槛#!：单场海战击沉目标 #v 3 艘及以上战舰#!、累计击沉 #v 5 艘及以上#!、击沉 #v 1 艘及以上主力战舰#!、击沉#v 旗舰#!、全歼一支#v 舰队#!，或连续重度封锁其沿海港口达 #v 4 个月#!，即迫使目标面临三选一摊牌：#b 全面开战#!、#b 继续海军敌对#!，或#b 投降召开理事院裁军和会#!。\n\n#b 双向胜负风险#!：若目标反杀重创联合封锁舰队，封锁行动同样会动摇乃至破产，其外交孤立制裁亦可能当场翻盘解除。"
+ nte_blockade_pressure_bar_name: "联合封锁与海战逼降进度"
+ nte_blockade_pressure_bar_desc: "封锁压力 #v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0] / 100#! — 击沉目标战舰：#v [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 艘（含主力舰 #v [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 艘）·联军折损：#v [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 艘·重度封港：#v [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! 月"
+ nte_blockade_je_status_enforcer: "#b 理事院联合封锁进行中#! — 目标：#r [GetGlobalVariable('gnl_blockade_target').GetCountry.GetName]#!（#v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! 个海军缔约国参战·已击沉目标 #g [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 舰 / #g [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 主力舰·联军损失 #r [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 舰·重度封港 #v [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! 月）"
+ nte_blockade_je_status_target: "#r 我国正遭理事院联合封锁#! — 牵头国：#v [GetGlobalVariable('gnl_blockade_leader').GetCountry.GetName]#!（#v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! 支列强海军与我敌对·我方折损 #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 舰 / #r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 主力舰·击沉敌舰 #g [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 舰·遭重度封港 #r [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! 月）"
+ nte_blockade_je_status_ended: "理事院联合封锁行动业已告一段落。"
+
+ # Overview / Office Status & Map Tooltips
+ nte_je_status_joint_blockade: "#r 理事院联合封锁进行中#! — #v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! 个海军列强正对 #r [GetGlobalVariable('gnl_blockade_target').GetCountry.GetName]#! 实施海上敌对与港口封锁"
+ nte_compliance_status_blockaded: "#r 我国沿海正遭理事院联合封锁#! — 联军舰队已与我国进入[concept_naval_hostilities]！可出舰决战击溃封锁线、申请召开裁军和会，或升级为全面战争。"
+ nte_map_tt_blockaded: "#r 遭理事院联合封锁国#!：[THIS.GetState.GetOwner.GetName]（与联军处于原生[concept_naval_hostilities]与港口封锁状态）"
+ nte_btn_not_under_joint_blockade_tt: "当前并未正遭理事院联合封锁舰队围困"
+
+ # Alerts
+ nte_joint_blockade_active_alert_name: "理事院联合封锁行动进行中"
+ nte_joint_blockade_active_alert_desc: "理事院联合封锁所触发之[concept_naval_hostilities]正在公海展开。请打开「理事院联合封锁行动」日志察看沉舰战果、封港月数、升级全面战争或停火议和选项。"
+ alert_nte_joint_blockade_active_alert_name: "理事院联合封锁海战进行中！"
+ alert_nte_joint_blockade_active_alert_hint: "联军舰队与目标国正在公海展开#v 理事院联合封锁#!（封锁逼降进度：#v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0]%#!），点击前往日志察看战果或决断局势！"
+ alert_nte_joint_blockade_active_alert_action: "日志"
+ nte_joint_blockade_active_alert_setting_name: "理事院联合封锁行动警报"
+
+ # Diplomatic Action (Map-Level Joint Naval Blockade)
+ nte_action_joint_naval_blockade: "动议理事院联合封锁"
+ nte_action_joint_naval_blockade_action_name: "动议理事院联合封锁"
+ nte_action_joint_naval_blockade_action_propose_name: "动议理事院联合封锁"
+ nte_action_joint_naval_blockade_desc: "号召缔约海军列强对该遭孤立制裁或顽固违约之沿海国家实施联合封锁：直接开启原生[concept_naval_hostilities]，在无须全面宣战的情况下于公海交战并封锁其港口。重创其舰队或持续封锁港口后，将迫使其在全面开战、继续海上对抗与投降召开裁军和会间决断。"
+ nte_action_joint_naval_blockade_action_notification_name: "理事院联合封锁爆发！"
+ nte_action_joint_naval_blockade_action_notification_desc: "[INITIATOR_COUNTRY.GetName] 已发起理事院联合封锁，与我国海军进入[concept_naval_hostilities]并号召列强封锁我国港口！"
+ nte_action_joint_naval_blockade_action_notification_third_party_name: "理事院联合封锁启动"
+ nte_action_joint_naval_blockade_action_notification_third_party_desc: "[INITIATOR_COUNTRY.GetName] 已号召海约列强对 [TARGET_COUNTRY.GetName] 发动理事院联合封锁！"
+ nte_action_joint_naval_blockade_effect_tt: "对该沿海国启动#b 理事院联合封锁#!（三年间隔）：我国舰队即刻与目标进入 18 个月[concept_naval_hostilities]，同时向全体符合条件的海军缔约国发出集结响应事件，并开启「#b 理事院联合封锁行动#!」日志。"
+
+ # Scripted Buttons (Council & Joint Blockade Journal)
+ nte_btn_propose_joint_blockade_name: "决议：理事院联合封锁"
+ nte_btn_propose_joint_blockade_desc: "针对遭理事院外交孤立（即便其已企图退约避罚）或顽固违约之沿海强权发起联合封锁决议。响应参战的缔约国舰队将与目标直接进入原生[concept_naval_hostilities]，可当场展开海战并封锁港口；重创其大舰队、击沉主力舰/旗舰或持续重度封港 4 个月后，将逼迫目标在全面开战、继续敌对与投降召开裁军和会间抉择。"
+ nte_btn_propose_joint_blockade_effect_tt: "对最主要之遭孤立或违约沿海国发动#b 理事院联合封锁#!（三年间隔）：我国舰队即刻与目标进入 18 个月[concept_naval_hostilities]，并向全体合资格海军缔约国发出集结响应照会，开启「#b 理事院联合封锁行动#!」日志。欲点名封锁特定目标，可前往该国外交界面选择「#v 动议理事院联合封锁#!」。"
+ nte_btn_blockade_need_navy_tt: "我国拥有沿海港口且在役舰船不少于 8 艘"
+ nte_btn_no_active_blockade_tt: "当前并无正在进行之理事院联合封锁行动"
+ nte_btn_blockade_cooldown_tt: "距前次理事院联合封锁决议已逾三年间隔"
+ nte_btn_need_blockade_target_tt: "存在非盟友沿海国家正处于理事院外交孤立期（即便已退约）或处于持续违约状态"
+
+ nte_btn_blockade_target_sue_peace_name: "宣布停火·请求召开裁军和会"
+ nte_btn_blockade_target_sue_peace_desc: "即刻停火并向列强海事理事院请求召开#b 战败裁军和会#!。诸强将在「海事全权会议厅」公议强制裁军与和约条款；若最终呈递的和约过于屈辱，我国届时仍可拍案拒签、全面开战。"
+ nte_btn_blockade_target_sue_peace_effect_tt: "即刻中止[concept_naval_hostilities]，并由理事院在「海事全权会议厅」召集#b 战败裁军和会#!。"
+
+ nte_btn_blockade_escalate_total_war_name: "打破限度·升级为全面战争"
+ nte_btn_blockade_escalate_total_war_desc: "放弃有限海上敌对，将联合封锁危机直接升级为涵盖陆海两域的全面战争。"
+ nte_btn_blockade_leader_escalate_gate_tt: "联合封锁已持续满 3 个月，或双方已发生沉舰交战 / 港口封锁"
+ nte_btn_blockade_escalate_total_war_effect_tt: "结束临时[concept_naval_hostilities]，并#r 立即引爆全面战争#!，所有在场封锁联军成员将同步参战！"
+
+ nte_btn_blockade_stand_down_name: "撤回联合封锁舰队"
+ nte_btn_blockade_stand_down_desc: "主动鸣金收兵，撤回理事院联合封锁舰队并结束全部海上敌对，代价为两年轻度外交威望损折。"
+ nte_btn_blockade_stand_down_effect_tt: "解除全体联军与目标之间的[concept_naval_hostilities]、关闭联合封锁日志，并给予目标三年免遭再封锁缓冲期。"
+
+ nte_btn_blockade_enforcer_withdraw_name: "单方面撤出联合封锁"
+ nte_btn_blockade_enforcer_withdraw_desc: "召回本国分舰队、单独解除我国与目标之间的[concept_naval_hostilities]，其余联军国家仍可继续执行封锁。"
+ nte_btn_blockade_enforcer_withdraw_effect_tt: "立即解除我国与封锁目标之间的[concept_naval_hostilities]，退出本次联合封锁行动。"
+
+ # Conference Hall Type 7: 战败裁军和会
+ nte_hall_banner_surrender: "海约战败裁军和会 · [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]"
+ nte_hall_sum_open_surrender: "#r [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#! 已宣告停火并走上理事院裁军谈判桌。请审慎权衡历史和约条款：#v 凡尔赛式严苛条款#!裁舰最狠且附带赔款，但极易逼迫败方撕毁和约草案、当场演变为#r 全面战争#!。"
+ nte_hall_status_surrender_observer: "#r 我国作为战败待议方列席和会#! — 海上敌对暂行停火，列强正于堂前公议对我国的裁军和约条款。"
+ nte_stance_surrender_observer: "#r 战败待议方（列席）#!"
+ nte_hall_not_surr_target_tt: "作为战败待议方，不可就自身裁军和约条款投票"
+ nte_hall_short_surr1: "严苛凡尔赛条款"
+ nte_hall_short_surr2: "标准华盛顿条款"
+ nte_hall_short_surr3: "宽大复约条款"
+
+ nte_hall_opt1_surr_name: "严苛凡尔赛式裁军与赔款"
+ nte_hall_opt1_surr_desc: "向 #r [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#! 施加严厉战败裁军：当场拆解全部超标违约巨舰及至多 #r 6 艘最重战舰#!，十年内法定限额严削 #r -25%#!、主力舰建造效率 #r -50%#!，强制缔结十年双边限武条约并赔付五年战争赔款。#n 慎戒：条款过苛有极高风险招致败方拒签翻桌，当场引爆全面战争！#!"
+ nte_hall_opt2_surr_name: "标准华盛顿式强制裁军和约"
+ nte_hall_opt2_surr_desc: "令 #v [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#! 签署稳健裁军和约：当场拆解全部超标违约舰及至多 #v 3 艘超额主力战舰#!，五年内法定限额下调 #r -10%#!、主力舰建造效率 #r -25%#!；签字后解除孤立制裁与禁运，并与联军订立五年停战协定。"
+ nte_hall_opt3_surr_name: "宽大复约与限额履约和约"
+ nte_hall_opt3_surr_desc: "予 #b [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#! 以体面复约之路：仅当场拆解超标违约舰及至多 #v 2 艘超额战舰#!以回归法定上限，保留其全额条约配额，解除制裁与禁运并订立五年停战，极大降低对方翻桌开战之风险。"
+
+ nte_conf.20.t_surrender: "停火议和：海约战败裁军和会开幕"
+ nte_conf.20.d_surrender: "随着 #r [SCOPE.sCountry('nte_surrender_target').GetName]#! 在炮口下宣告停火，海上敌对行动暂歇。诸缔约国与参战封锁联军全权代表齐聚「#b 海事全权会议厅#!」，公议对该国的强制裁军与和约条款——从严苛凡尔赛式裁舰赔款到宽大复约不等。一旦落槌，最终和约将呈递败方签字——抑或在其拒签声中引爆全面战争。"
+
+ # ==============================================================================
+ # Events: nte_blockade.1 - nte_blockade.9
+ # ==============================================================================
+
+ nte_blockade.1.t: "理事院决议：集结舰队执行联合封锁"
+ nte_blockade.1.d: "#b [SCOPE.sCountry('nte_blk_leader').GetName]#! 已在列强海事理事院就 #r [SCOPE.sCountry('nte_blk_target').GetName]#! 顽固违约行径动议联合封锁。各缔约海军部正紧急集结分舰队，准备在不进入全面战争的前提下直接开启[concept_naval_hostilities]，在公海截击其战舰并封锁其通商港口，迫其低头裁军。"
+ nte_blockade.1.f: "外交通牒只会在书案上积灰；唯有横亘在港外海平线上的钢铁烟柱，方能令傲慢的海军部正眼相看。"
+ nte_blockade.1.a: "响应理事院决议，派舰队加入联合封锁"
+ nte_blockade.1.a.tt: "加入联合封锁联军：立即与 #r [SCOPE.sCountry('nte_blk_target').GetName]#! 开启为期 18 个月之[concept_naval_hostilities]并施加贸易禁运，可直接展开海战与真实港口封锁。"
+ nte_blockade.1.b: "声明中立观望，暂不派舰出征"
+ nte_blockade.1.b.tt: "拒绝派舰参与联合封锁，避免舰队折损，但将招致封锁牵头国关系恶化。"
+
+ nte_blockade.2.t: "最后通牒：理事院宣布联合封锁我国！"
+ nte_blockade.2.d: "奉列强海事理事院之名，#r [SCOPE.sCountry('nte_blk_leader').GetName]#! 及其联合舰队已对我国正式开启[concept_naval_hostilities]！敌方巡洋舰与战列舰正驶向我国外海与通商港口，企图在公海击溃我主力舰队并扼死我海上贸易。\n\n若我军在海战中遭受重创、主力舰或旗舰沉没，抑或港口遭长期重度封锁，列强将步步紧逼；反之，若我海军能正面击溃封锁舰队，这场联合封锁必将颜面扫地而瓦解。"
+ nte_blockade.2.f: "港外海天交界处煤烟滚滚——尚非全面宣战，却已是兵临城下。"
+ nte_blockade.2.a: "全舰备战，在公海迎击封锁舰队！"
+ nte_blockade.2.a.tt: "在有限[concept_naval_hostilities]下与联军舰队决胜大洋；若能反杀击沉联军重舰，便可瓦解封锁并推翻孤立制裁！"
+ nte_blockade.2.b: "忍无可忍——立即全面开战！"
+ nte_blockade.2.b.tt: "放弃有限海上对峙，#r 立即向封锁牵头国及全体参战联军引爆全面战争#!！"
+ nte_blockade.2.c: "审时度势，请求立即召开裁军和会"
+ nte_blockade.2.c.tt: "在流血前即刻停火，提请理事院在「海事全权会议厅」召开#b 战败裁军和会#!商议和约。"
+
+ nte_blockade.3.t_flagship: "海军惨变：我军旗舰在封锁海战中沉没！"
+ nte_blockade.3.t_fleet_wiped: "全军覆没：我国一支舰队在封锁战中遭歼灭！"
+ nte_blockade.3.t_capital: "主力折戟：我军主力战舰遭联军击沉！"
+ nte_blockade.3.t_ports: "港口窒息：联军重度封锁已扼断我沿海命脉"
+ nte_blockade.3.t_battle: "海战失利：联合封锁舰队步步紧逼"
+ nte_blockade.3.d_flagship: "噩耗如惊雷般传回海军部：#r [SCOPE.sCountry('nte_blk_victor').GetName]#! 舰队在公海激战中击沉了我军#r 旗舰#!！自封锁爆发以来，我国已累计折损 #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 艘战舰（含 #r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 艘主力舰）。内阁上下一片震动，此刻必须决断：是破釜沉舟全面开战、咬牙继续海上对抗，还是宣布停火召开裁军和会？"
+ nte_blockade.3.d_fleet_wiped: "我国一支参战舰队在联军围攻下#r 全军覆没#!！累计战损已达 #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 艘战舰，列强海事理事院随即递来最后通牒，催促我国即刻前往谈判桌。"
+ nte_blockade.3.d_capital: "在与 #r [SCOPE.sCountry('nte_blk_victor').GetName]#! 舰队的惨烈交锋中，我方舰队败退，当场折损 #r [GetGlobalVariable('gnl_blockade_last_battle_cap_sunk').GetValue|0]#! 艘主力战舰、共计沉没 #r [GetGlobalVariable('gnl_blockade_last_battle_sunk').GetValue|0]#! 艘战舰（累计折损 #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 艘）。#b [SCOPE.sCountry('nte_blk_leader').GetName]#! 特使随之登门，要求我国给出答复。"
+ nte_blockade.3.d_ports: "整整 #r [GetGlobalVariable('gnl_blockade_port_months').GetValue|0] 个月#!以来，#r [SCOPE.sCountry('nte_blk_leader').GetName]#! 率领的联合舰队牢牢封死了我国沿海要港，而我方舰队困守港内难越雷池一步。各大商行与港口怨声载道，理事院正待我国决断。"
+ nte_blockade.3.d_battle: "#r [SCOPE.sCountry('nte_blk_victor').GetName]#! 舰队在海上会战中重创我军，击沉我方 #r [GetGlobalVariable('gnl_blockade_last_battle_sunk').GetValue|0]#! 艘战舰（累计损失 #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 艘战舰、#r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 艘主力舰）。海事理事院随即发来摊牌照会。"
+ nte_blockade.3.f: "每一艘沉入海底的钢铁巨舰，都在压缩傲慢与妥协之间所剩无几的缝隙。"
+ nte_blockade.3.a: "与其坐以待毙——立即全面开战！"
+ nte_blockade.3.a.tt: "彻底掀翻有限海上敌对，#r 立即向全部封锁联军引爆全面战争#!！"
+ nte_blockade.3.b: "绝不屈膝，继续维持海军敌对！"
+ nte_blockade.3.b.tt: "付出轻度威望损折，将双方[concept_naval_hostilities]延长 12 个月，继续在公海周旋。"
+ nte_blockade.3.c: "宣布停火投降，召开理事院裁军和会"
+ nte_blockade.3.c.tt: "立即中止全部[concept_naval_hostilities]，在「海事全权会议厅」召开#b 战败裁军和会#!，由列强公议并呈递最终裁军和约。"
+
+ nte_blockade.4.t: "封锁舰队遭重创：理事院军心动摇！"
+ nte_blockade.4.d: "前线急报传来令议事厅哗然的败讯：#r [SCOPE.sCountry('nte_blk_target').GetName]#! 主力舰队突袭反杀，在海战中重创 #b [SCOPE.sCountry('nte_blk_beaten').GetName]#! 舰队，击沉联军 #r [GetGlobalVariable('gnl_blockade_last_coal_sunk').GetValue|0]#! 艘战舰（联军累计折损 #r [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 艘战舰、#r [GetGlobalVariable('gnl_blockade_coalition_cap_sunk').GetValue|0]#! 艘主力舰）！多国议会已开始质询这场有限联合封锁是否还能维系。"
+ nte_blockade.4.f: "海上封锁线从来不是用纸面决议画出来的，一旦失去制海权，封锁者自己便成了笑柄。"
+ nte_blockade.4.a: "动员陆海全军——升级为全面惩戒战争！"
+ nte_blockade.4.a.tt: "结束临时海上敌对，#r 立即向 [SCOPE.sCountry('nte_blk_target').GetName] 引爆全面联军战争#!！"
+ nte_blockade.4.b: "重整舰队，咬牙维持海上封锁线"
+ nte_blockade.4.b.tt: "承受两年轻度威望损折与公约稳固度 #r -4#!，继续保持[concept_naval_hostilities]。"
+ nte_blockade.4.c: "封锁业已破产——撤回舰队并解除制裁"
+ nte_blockade.4.c.tt: "承认封锁失利（公约稳固度 #r -8#!）：立即结束联合封锁，#g 解除对 [SCOPE.sCountry('nte_blk_target').GetName] 的外交孤立制裁与贸易禁运#!，并令其赢取威望与五年免封锁期。"
+
+ nte_blockade.5.t: "理事院联合封锁陷入长期僵局"
+ nte_blockade.5.d: "对 #r [SCOPE.sCountry('nte_blk_target').GetName]#! 的联合封锁业已绵延整整两年（当前封锁逼降进度：#v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0]%#!），各参战国海军部皆在等待我牵头国决断：是续行封锁、孤注一掷全面开战，还是体面收兵？"
+ nte_blockade.5.f: "无休止的海上游弋只会耗尽煤仓与国库，却未必能等来一场决战。"
+ nte_blockade.5.a: "续延海军敌对行动 12 个月"
+ nte_blockade.5.a.tt: "为全体参战联军续延 12 个月[concept_naval_hostilities]。"
+ nte_blockade.5.b: "打破僵局——升级为全面战争！"
+ nte_blockade.5.b.tt: "结束有限海上对峙，#r 立即引爆全面联军战争#!。"
+ nte_blockade.5.c: "鸣金收兵，体面结束联合封锁"
+ nte_blockade.5.c.tt: "结束联合封锁与海上敌对，给予目标三年缓冲期。"
+
+ nte_blockade.6.t_strict: "裁军和会最终和约：凡尔赛式严苛条款"
+ nte_blockade.6.t_standard: "裁军和会最终和约：标准裁军条款"
+ nte_blockade.6.t_lenient: "裁军和会最终和约：宽大复约条款"
+ nte_blockade.6.d_strict: "「海事全权会议厅」已一锤定音，将一份#r 凡尔赛式严苛裁军和约#!推至我国代表团面前：当场拆解全部超标违约巨舰及至多 #r 6 艘最重战舰#!，十年内法定配额严削 #r -25%#!、主力舰建造效率 #r -50%#!，由 #b [SCOPE.sCountry('nte_surr_lead').GetName]#! 督理十年期双边限武条约，并承付五年战争赔款。\n\n列强使节冷言相告：若我国拒不签字，联合舰队与陆军将于明日清晨#r 全面开战#!。"
+ nte_blockade.6.d_standard: "「海事全权会议厅」表决通过了#v 华盛顿式标准裁军和约#!：我国须当场拆解全部超标违约舰及至多 #v 3 艘超额主力战舰#!，并在五年内接受 #r -10%#! 吨位上限与 #r -25%#! 主力舰建造约束；签字之后，所有外交孤立制裁与贸易禁运即刻解除，并与联军订立五年停战。\n\n倘若拒签和约，理事院联军将当场#r 全面开战#!。"
+ nte_blockade.6.d_lenient: "「海事全权会议厅」最终议定了#b 宽大复约与限额履约和约#!：我国只须当场拆解超标违约舰及至多 #v 2 艘超额战舰#!以回归法定上限，原有全额配额得以保全，全部孤立制裁与禁运即刻解除，并与联军订立五年停战。\n\n然即便如此宽容，若我国执意拒签，联军仍将立即#r 全面开战#!。"
+ nte_blockade.6.f: "笔尖落纸，拆船厂的乙炔焊枪便会割开最引以为傲的战列舰龙骨；可若翻桌离席，战火将顷刻席卷陆海。"
+ nte_blockade.6.a: "忍辱签署裁军和约，执行强制拆舰"
+ nte_blockade.6.a.strict_tt: "#r 凡尔赛式强制裁军#!：立即#r 拆毁#!全部超标违约舰与至多 #r 6 艘最重战舰#!，承受十年 #r -25%#! 上限与 #r -50%#! 主力舰建造限制、十年双边限武与五年赔款；#g 解除孤立制裁与禁运#!并与联军停战五年。"
+ nte_blockade.6.a.standard_tt: "#v 标准强制裁军#!：立即#r 拆毁#!全部超标违约舰与至多 #v 3 艘超额最重战舰#!，承受五年 #r -10%#! 上限与 #r -25%#! 主力舰建造限制；#g 解除孤立制裁与禁运#!并与联军停战五年。"
+ nte_blockade.6.a.lenient_tt: "#g 宽大履约裁军#!：立即#r 拆毁#!超标违约舰及超限时的至多 #v 2 艘超额战舰#!，保全原定全额吨位上限，#g 解除孤立制裁与禁运#!并与联军停战五年。"
+ nte_blockade.6.b: "撕毁屈辱和约——全面开战！"
+ nte_blockade.6.b.tt: "公然拒绝理事院和会裁定，#r 立即与 [SCOPE.sCountry('nte_surr_lead').GetName] 及全体封锁联军爆发全面战争#!！"
+
+ nte_blockade.7.t: "海约裁军和约正式签署！"
+ nte_blockade.7.d_strict: "#r [SCOPE.sCountry('nte_disarmed_target').GetName]#! 已在列强见证下签署#b 凡尔赛式严苛裁军和约#!！拆船厂已着手解体其主力战舰，双边督约与赔款协定随同生效，孤立制裁与贸易禁运宣告解除，大洋重归五年停战。"
+ nte_blockade.7.d_standard: "#v [SCOPE.sCountry('nte_disarmed_target').GetName]#! 已签署#b 标准裁军和约#!，拆除了违约与超额战舰并接受五年裁军约束；各缔约国随之解除禁运，大洋恢复五年和平。"
+ nte_blockade.7.d_lenient: "#b [SCOPE.sCountry('nte_disarmed_target').GetName]#! 已签署#b 宽大复约和约#!，拆减超额舰艇回归公约限额，商路重开，诸强订立五年停战。"
+ nte_blockade.7.f: "纸面通牒未能折服的野心，终究在制海权的铁砧下低了头。"
+ nte_blockade.7.a: "将和约副本归档海军部"
+
+ nte_blockade.8.t_broken: "联合封锁线在海战中彻底瓦解！"
+ nte_blockade.8.t_lifted: "理事院联合封锁行动解除"
+ nte_blockade.8.d_broken: "在遭到 #b [SCOPE.sCountry('nte_blk_end_target').GetName]#! 舰队的迎头痛击之后，理事院联军被迫承认封锁破产并撤回舰队！海上敌对行动终止，针对 #b [SCOPE.sCountry('nte_blk_end_target').GetName]#! 的外交孤立制裁与贸易禁运亦随同翻盘解除，理事院威信大受震动。"
+ nte_blockade.8.d_lifted: "封锁牵头国已召回徘徊于 #b [SCOPE.sCountry('nte_blk_end_target').GetName]#! 外海的全部联军分舰队，临时[concept_naval_hostilities]正式终止，大洋航路恢复通航。"
+ nte_blockade.8.f: "铁甲与蒸汽从不说谎——大洋上的胜负，容不得议事厅里的空谈粉饰。"
+ nte_blockade.8.a: "知悉"
+
+ nte_blockade.9.t: "封锁危机彻底失控：全面战争爆发！"
+ nte_blockade.9.d: "有限海上敌对与和会外交业已彻底破产！炮火不再局限于大洋波涛之上，海约危机已演变为席卷陆海两域的#r 全面联军战争#!！"
+ nte_blockade.9.f: "当封锁与会议皆告徒劳，历史便重新将笔交回了大炮。"
+ nte_blockade.9.a: "全军进入全面战备！"
