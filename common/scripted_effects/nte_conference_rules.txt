@@ -1,0 +1,131 @@
+﻿# The ordinary cast path keeps per-country weights frozen even when instructions change.
+nte_hall_apply_instructions = {
+	if = {
+		limit = {
+			nte_hall_clause_round = yes
+			has_variable = nte_hall_participant
+			has_variable = nte_hall_mandate
+		}
+		set_local_variable = { name = vote_choice value = nte_clause_instruction }
+		nte_hall_cast_vote_common = yes
+	}
+}
+
+# An exiting signatory's contribution must leave both the bar and the weighted mean.
+nte_hall_remove_ballot = {
+	set_local_variable = { name = t_slot value = var:nte_conf_choice }
+	set_local_variable = { name = t_delta value = { value = var:nte_conf_cast_weight multiply = -1 } }
+	nte_hall_add_tally_helper = yes
+	change_global_variable = { name = nte_hall_votes_cast add = -1 }
+	change_global_variable = { name = nte_hall_total_weight subtract = var:nte_conf_cast_weight }
+	if = {
+		limit = { global_var:gnl_conf_hall_type ?= 3 }
+		change_global_variable = {
+			name = nte_hall_rev_weighted_sum
+			subtract = { value = var:nte_conf_cast_weight multiply = nte_revision_position }
+		}
+	}
+	nte_hall_recompute_tally_pcts = yes
+}
+
+# Equal weight per delegation. Freeze these means from the first debate to ratification.
+nte_snapshot_era = {
+	set_local_variable = { name = nte_era_count value = 0 }
+	set_local_variable = { name = nte_era_floor value = 0 }
+	set_local_variable = { name = nte_era_standard value = 0 }
+	set_local_variable = { name = nte_era_ceiling value = 0 }
+	every_country = {
+		limit = { is_country_alive = yes has_variable = $ROSTER$ }
+		change_local_variable = { name = nte_era_count add = 1 }
+		change_local_variable = { name = nte_era_floor add = nte_era_base_limit_min }
+		change_local_variable = { name = nte_era_standard add = nte_era_base_limit_standard }
+		change_local_variable = { name = nte_era_ceiling add = nte_era_base_limit_max }
+	}
+	if = {
+		limit = { local_var:nte_era_count > 0 }
+		set_global_variable = { name = nte_era_members value = local_var:nte_era_count }
+		set_global_variable = { name = nte_era_mean_min value = { value = local_var:nte_era_floor divide = local_var:nte_era_count round = yes } }
+		set_global_variable = { name = nte_era_mean_standard value = { value = local_var:nte_era_standard divide = local_var:nte_era_count round = yes } }
+		set_global_variable = { name = nte_era_mean_max value = { value = local_var:nte_era_ceiling divide = local_var:nte_era_count round = yes } }
+	}
+}
+
+nte_hall_lock_era = {
+	nte_snapshot_era = { ROSTER = gnl_participating_country }
+	# Never turn a vote for a cut into an increase, or vice versa.
+	set_global_variable = { name = nte_hall_era_min value = { value = nte_common_era_min max = global_var:gnl_tonnage_base_limit } }
+	set_global_variable = { name = nte_hall_era_max value = { value = nte_common_era_max min = global_var:gnl_tonnage_base_limit } }
+}
+
+nte_clear_stability_report = {
+	remove_global_variable = nte_era_members
+	remove_global_variable = nte_era_mean_min
+	remove_global_variable = nte_era_mean_standard
+	remove_global_variable = nte_era_mean_max
+	remove_global_variable = nte_review_excess
+	remove_global_variable = nte_review_designs
+	remove_global_variable = nte_review_patrols
+	remove_global_variable = nte_review_races
+	remove_global_variable = nte_review_threat
+	remove_global_variable = nte_review_war
+	remove_global_variable = nte_review_holidays
+	remove_global_variable = nte_stability_open
+	remove_global_variable = nte_stability_closed
+	remove_global_variable = nte_stability_decisions
+	remove_global_variable = nte_quinq_old_limit
+	remove_global_variable = nte_quinq_new_limit
+	remove_global_variable = nte_quinq_old_stability
+	remove_global_variable = nte_quinq_new_stability
+}
+
+nte_release_host = {
+	if = { limit = { has_modifier = nte_conference_host_modifier } remove_modifier = nte_conference_host_modifier }
+	if = { limit = { has_modifier = nte_home_secretariat } remove_modifier = nte_home_secretariat }
+	if = { limit = { has_modifier = nte_dockyard_showcase } remove_modifier = nte_dockyard_showcase }
+}
+
+# The venue is a proposal until the convention is ratified.
+nte_settle_venue = {
+	if = {
+		limit = { global_var:gnl_treaty_venue_mode ?= 2 }
+		change_global_variable = { name = gnl_treaty_stability add = 4 }
+	}
+	else_if = {
+		limit = { global_var:gnl_treaty_venue_mode ?= 3 }
+		change_global_variable = { name = gnl_treaty_stability add = 2 }
+		every_country = {
+			limit = { is_country_alive = yes has_variable = nte_conf_ratified }
+			add_modifier = { name = nte_geneva_restraint years = 3 }
+		}
+	}
+	else_if = {
+		limit = { global_var:gnl_treaty_venue_mode ?= 1 }
+		global_var:global_gnl_chair_country ?= { add_modifier = { name = nte_dockyard_showcase years = 3 } }
+	}
+	else = {
+		global_var:global_gnl_chair_country ?= { add_modifier = { name = nte_home_secretariat years = 3 } }
+	}
+}
+
+# Succession has the same finite public duties whichever death or withdrawal path found it.
+nte_hall_transfer_chair = {
+	set_global_variable = { name = global_gnl_chair_country value = this }
+	if = {
+		limit = { NOT = { has_modifier = nte_conference_host_modifier } }
+		add_modifier = { name = nte_conference_host_modifier years = 5 }
+	}
+}
+
+# Both the proposer and willing signatories assume the same naval and domestic costs.
+nte_join_voluntary_holiday = {
+	add_modifier = { name = nte_naval_holiday_modifier years = 3 }
+	ig:ig_armed_forces ?= {
+		add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+	}
+	ig:ig_intelligentsia ?= {
+		add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+	}
+	hidden_effect = {
+		set_variable = { name = nte_country_holiday_accepted years = 3 }
+	}
+}

@@ -95,10 +95,7 @@
 			set_variable = { name = nte_bilateral_enforced_by_war months = 4 }
 		}
 		scope:article_options.source_country = {
-			if = {
-				limit = { NOT = { has_modifier = nte_bilateral_capital_slowdown } }
-				add_modifier = { name = nte_bilateral_capital_slowdown years = 3 }
-			}
+			nte_accept_bilateral_undertaking = yes
 		}
 	}
 

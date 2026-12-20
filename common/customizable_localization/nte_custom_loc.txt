@@ -315,6 +315,10 @@ nte_seat_compliance_tag = {
 		localization_key = nte_seat_tag_sanctionable
 	}
 	text = {
+		trigger = { has_variable = nte_review_raw_limit }
+		localization_key = nte_review_seat_tag
+	}
+	text = {
 		trigger = { has_variable = nte_global_over_limit_flag }
 		localization_key = nte_seat_tag_grace
 	}
@@ -432,6 +436,18 @@ nte_grace_status_tooltip = {
 		localization_key = nte_grace_tt_postwar
 	}
 	text = {
+		trigger = { has_variable = nte_review_raw_limit }
+		localization_key = nte_review_active
+	}
+	text = {
+		trigger = { has_modifier = nte_isolated_sanction_modifier }
+		localization_key = nte_ledger_comp_isolated
+	}
+	text = {
+		trigger = { has_modifier = global_naval_limitation_union_penalty }
+		localization_key = nte_ledger_comp_breach
+	}
+	text = {
 		trigger = {
 			has_variable = nte_grace_months
 			var:nte_grace_months >= 1
@@ -441,6 +457,70 @@ nte_grace_status_tooltip = {
 	text = {
 		trigger = { always = yes }
 		localization_key = nte_grace_tt_pending
+	}
+}
+
+nte_review_record = {
+	type = country
+	text = {
+		trigger = { var:nte_review_result ?= 1 }
+		localization_key = nte_review_record_kept
+	}
+	text = {
+		trigger = { var:nte_review_result ?= 2 }
+		localization_key = nte_review_record_failed
+	}
+	text = {
+		trigger = { var:nte_review_result ?= 3 }
+		localization_key = nte_review_record_fraud
+	}
+	text = {
+		trigger = { var:nte_review_result ?= 4 }
+		localization_key = nte_review_record_penalty
+	}
+	text = {
+		trigger = { has_variable = nte_review_raw_limit }
+		localization_key = nte_review_record_open
+	}
+	text = {
+		trigger = { has_variable = nte_review_spent }
+		localization_key = nte_review_record_legacy
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_review_record_clear
+	}
+}
+
+nte_review_progress = {
+	type = country
+	text = {
+		trigger = { has_variable = nte_review_raw_limit }
+		localization_key = nte_review_progress_open
+	}
+	text = {
+		trigger = { has_variable = nte_review_spent NOT = { has_variable = nte_review_clean_months } }
+		localization_key = nte_review_progress_legacy
+	}
+	text = {
+		trigger = { has_variable = nte_review_spent var:nte_review_result ?= 1 }
+		localization_key = nte_review_progress_kept
+	}
+	text = {
+		trigger = { has_variable = nte_review_spent }
+		localization_key = nte_review_progress_failed
+	}
+	text = {
+		trigger = { nte_can_accept_review = yes }
+		localization_key = nte_review_progress_available
+	}
+	text = {
+		trigger = { has_variable = nte_review_result }
+		localization_key = nte_review_progress_restored
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_review_progress_initial
 	}
 }
 
@@ -473,6 +553,10 @@ nte_ledger_compliance_tt = {
 	text = {
 		trigger = { has_variable = nte_postwar_demob_window }
 		localization_key = nte_ledger_comp_postwar
+	}
+	text = {
+		trigger = { has_variable = nte_review_raw_limit }
+		localization_key = nte_review_active
 	}
 	text = {
 		trigger = { has_variable = nte_global_over_limit_flag }
@@ -1165,6 +1249,90 @@ nte_hall_opt5_short = {
 		localization_key = nte_hall_short_fw5
 	}
 	text = { trigger = { always = yes } localization_key = nte_hall_short_rev5 }
+}
+
+# Isolation is decided by support among votes cast. The indicted country may only observe.
+nte_iso_verdict = {
+	type = country
+	text = { trigger = { global_var:nte_hall_total_weight = 0 } localization_key = nte_iso_empty }
+	text = {
+		trigger = { global_var:nte_hall_tally_1 >= { value = global_var:nte_hall_total_weight multiply = 0.60 } }
+		localization_key = nte_iso_met
+	}
+	text = { trigger = { always = yes } localization_key = nte_iso_short }
+}
+
+nte_hall_first_weight = {
+	type = country
+	text = { trigger = { NOT = { global_var:gnl_conf_hall_type ?= 4 } } localization_key = nte_hall_tally_1_normal }
+	text = { trigger = { global_var:gnl_isolation_target ?= this } localization_key = nte_iso_yes_total }
+	text = {
+		trigger = { nte_iso_support_if_yes >= { value = nte_iso_total_with_us multiply = 0.60 } }
+		localization_key = nte_iso_yes_pass
+	}
+	text = { trigger = { always = yes } localization_key = nte_iso_yes_fail }
+}
+
+nte_hall_second_weight = {
+	type = country
+	text = { trigger = { NOT = { global_var:gnl_conf_hall_type ?= 4 } } localization_key = nte_hall_tally_2_normal }
+	text = { trigger = { global_var:gnl_isolation_target ?= this } localization_key = nte_iso_no_total }
+	text = {
+		trigger = { nte_iso_support_if_no >= { value = nte_iso_total_with_us multiply = 0.60 } }
+		localization_key = nte_iso_no_pass
+	}
+	text = { trigger = { always = yes } localization_key = nte_iso_no_fail }
+}
+
+nte_iso_embargo = {
+	type = country
+	text = {
+		trigger = { nte_can_impose_embargo = { TARGET = global_var:gnl_isolation_target IMPOSER = root } }
+		localization_key = nte_iso_embargo_due
+	}
+	text = { trigger = { always = yes } localization_key = nte_iso_no_new_embargo }
+}
+
+# Only describe a verifiable influence on an AI ballot, never the outcome of a random draw.
+nte_iso_inclination = {
+	type = country
+	text = {
+		trigger = {
+			OR = {
+				NOT = { global_var:gnl_conf_hall_type ?= 4 }
+				NOT = { exists = global_var:gnl_isolation_target }
+				global_var:gnl_isolation_target ?= this
+				is_ai = no
+			}
+		}
+		localization_key = nte_iso_no_hint
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_treaty_alliance_with = { TARGET = global_var:gnl_isolation_target }
+				has_treaty_defensive_pact_with = { TARGET = global_var:gnl_isolation_target }
+			}
+		}
+		localization_key = nte_iso_defence
+	}
+	text = {
+		trigger = { any_rival_country = { this = global_var:gnl_isolation_target } }
+		localization_key = nte_iso_rivalry
+	}
+	text = {
+		trigger = { "relations(global_var:gnl_isolation_target)" >= 20 }
+		localization_key = nte_iso_friendly
+	}
+	text = {
+		trigger = { "relations(global_var:gnl_isolation_target)" < 0 }
+		localization_key = nte_iso_hostile
+	}
+	text = {
+		trigger = { NOT = { has_variable = nte_global_over_limit_flag } }
+		localization_key = nte_iso_within_cap
+	}
+	text = { trigger = { always = yes } localization_key = nte_iso_no_hint }
 }
 
 # Evaluated per Country in JournalEntry.GetInvolvedCountries to show exact live vote in Delegate Roll

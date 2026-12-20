@@ -11,6 +11,17 @@ nte_global_treaty_monthly_pulse = {
 		remove_global_variable = gnl_holiday_cooldown
 	}
 
+	# Pre-existing treaties need one survey, not another monthly scan.
+	if = {
+		limit = { NOT = { has_global_variable = nte_era_members } }
+		nte_snapshot_era = { ROSTER = gnl_participating_country }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+		set_global_variable = { name = gnl_treaty_stability value = 75 }
+	}
+	set_global_variable = { name = nte_stability_open value = global_var:gnl_treaty_stability }
+	set_global_variable = { name = nte_review_holidays value = 0 }
 	set_local_variable = { name = breach_count value = 0 }
 	set_local_variable = { name = qualitative_breach_count value = 0 }
 	set_local_variable = { name = mnms_strain_count value = 0 }
@@ -25,6 +36,21 @@ nte_global_treaty_monthly_pulse = {
 			has_variable = gnl_participating_country
 		}
 		change_local_variable = { name = member_count add = 1 }
+		if = {
+			limit = {
+				has_modifier = nte_naval_intelligence_exchange_modifier
+				OR = {
+					has_modifier = nte_isolated_sanction_modifier
+					has_variable = nte_tonnage_falsification_active
+				}
+			}
+			nte_close_ledger_exchange = yes
+		}
+		if = {
+			limit = { has_variable = nte_country_holiday_accepted NOT = { has_global_variable = gnl_naval_holiday_active } }
+			remove_variable = nte_country_holiday_accepted
+			if = { limit = { has_modifier = nte_naval_holiday_modifier } remove_modifier = nte_naval_holiday_modifier }
+		}
 		if = {
 			limit = {
 				is_at_war = yes
@@ -45,6 +71,7 @@ nte_global_treaty_monthly_pulse = {
 			set_variable = { name = nte_mothball_cooldown months = 6 }
 		}
 		nte_update_country_tonnage_vars = yes
+		nte_review_monthly_audit = yes
 
 		# 3-Mod Soft-Compat Synergy (Mare Nostrum): track Maritime Monopoly Abuse & Naval Holiday claims
 		if = {
@@ -67,10 +94,8 @@ nte_global_treaty_monthly_pulse = {
 			if = {
 				limit = { has_variable = mnms_holiday_claim_breach }
 				remove_variable = mnms_holiday_claim_breach
-				if = {
-					limit = { has_global_variable = gnl_treaty_stability }
-					change_global_variable = { name = gnl_treaty_stability add = -3 }
-				}
+				change_global_variable = { name = nte_review_holidays add = 1 }
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
 				change_local_variable = { name = mnms_strain_count add = 1 }
 			}
 		}
@@ -105,104 +130,9 @@ nte_global_treaty_monthly_pulse = {
 			}
 		}
 
-		# Secret tonnage falsification exposure roll (intelligence audit + peacetime naval shadowing)
 		if = {
 			limit = { has_variable = nte_tonnage_falsification_active }
-			if = {
-				limit = {
-					has_global_variable = mnms_active
-					has_variable = mnms_under_naval_shadowing
-				}
-				random = {
-					chance = 16
-					remove_variable = nte_tonnage_falsification_active
-					if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
-					save_scope_as = nte_cheater
-					if = {
-						limit = {
-							has_variable = mnms_last_fonop_rival
-							var:mnms_last_fonop_rival ?= {
-								is_country_alive = yes
-								has_variable = gnl_participating_country
-								NOT = { this = scope:nte_cheater }
-							}
-						}
-						var:mnms_last_fonop_rival = {
-							save_scope_as = nte_discoverer
-							trigger_event = { id = nte_global.11 days = 1 }
-						}
-					}
-					else_if = {
-						limit = {
-							any_country = {
-								has_variable = gnl_participating_country
-								NOT = { this = scope:nte_cheater }
-								has_modifier = nte_naval_intelligence_exchange_modifier
-							}
-						}
-						ordered_country = {
-							limit = {
-								has_variable = gnl_participating_country
-								NOT = { this = scope:nte_cheater }
-								has_modifier = nte_naval_intelligence_exchange_modifier
-							}
-							order_by = prestige
-							position = 0
-							save_scope_as = nte_discoverer
-							trigger_event = { id = nte_global.11 days = 1 }
-						}
-					}
-					trigger_event = { id = nte_global.6 }
-				}
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_variable = nte_qualitative_breach_flag
-						any_country = {
-							has_variable = gnl_participating_country
-							NOT = { this = prev }
-							has_modifier = nte_naval_intelligence_exchange_modifier
-						}
-					}
-				}
-				random = {
-					chance = 12
-					remove_variable = nte_tonnage_falsification_active
-					if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
-					save_scope_as = nte_cheater
-					if = {
-						limit = {
-							any_country = {
-								has_variable = gnl_participating_country
-								NOT = { this = scope:nte_cheater }
-								has_modifier = nte_naval_intelligence_exchange_modifier
-							}
-						}
-						ordered_country = {
-							limit = {
-								has_variable = gnl_participating_country
-								NOT = { this = scope:nte_cheater }
-								has_modifier = nte_naval_intelligence_exchange_modifier
-							}
-							order_by = prestige
-							position = 0
-							save_scope_as = nte_discoverer
-							trigger_event = { id = nte_global.11 days = 1 }
-						}
-					}
-					trigger_event = { id = nte_global.6 }
-				}
-			}
-			else = {
-				random = {
-					chance = 5
-					remove_variable = nte_tonnage_falsification_active
-					if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
-					save_scope_as = nte_cheater
-					trigger_event = { id = nte_global.6 }
-				}
-			}
+			nte_audit_secret_returns = yes
 		}
 
 		if = {
@@ -254,8 +184,15 @@ nte_global_treaty_monthly_pulse = {
 						change_variable = { name = nte_grace_months add = 1 }
 					}
 
+					# Keep counting the original grace months. A valid public register
+					# defers both the formal penalty and the global stability cost.
 					if = {
-						limit = { var:nte_grace_months <= 4 }
+						limit = {
+							OR = {
+								var:nte_grace_months <= 4
+								nte_review_covers_audit = yes
+							}
+						}
 						if = {
 							limit = {
 								NOR = {
@@ -267,6 +204,7 @@ nte_global_treaty_monthly_pulse = {
 						}
 					}
 					else = {
+						nte_review_failed = yes
 						if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
 						if = {
 							limit = { NOT = { has_modifier = nte_isolated_sanction_modifier } }
@@ -289,8 +227,8 @@ nte_global_treaty_monthly_pulse = {
 							NOT = { has_variable = nte_postwar_demob_window }
 							has_variable = nte_grace_months
 							var:nte_grace_months > 4
+							NOT = { has_variable = nte_review_raw_limit }
 						}
-						change_local_variable = { name = breach_count add = 1 }
 						# AI chronic over-limit backstop only if the AI chose to comply (defiant naval powers refuse voluntary scrapping)
 						if = {
 							limit = {
@@ -298,6 +236,7 @@ nte_global_treaty_monthly_pulse = {
 								nte_in_major_naval_war = no
 								NOT = { has_variable = nte_ai_defiant_stance }
 								var:nte_grace_months >= 18
+								nte_policy_slot_open = yes
 								NOT = { has_variable = nte_scrapping_program_active }
 								NOT = { has_variable = nte_scrap_cooldown }
 							}
@@ -305,6 +244,10 @@ nte_global_treaty_monthly_pulse = {
 							set_variable = { name = nte_scrap_cooldown months = 48 }
 							add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
 							nte_update_country_tonnage_vars = yes
+						}
+						if = {
+							limit = { var:nte_current_tonnage > var:nte_current_legal_limit }
+							change_local_variable = { name = breach_count add = 1 }
 						}
 					}
 				}
@@ -402,6 +345,10 @@ nte_global_treaty_monthly_pulse = {
 			}
 		}
 
+		nte_inspection_monthly_audit = yes
+		nte_sync_shipyard_penalty = yes
+		nte_assess_design_council = yes
+
 		# Qualitative-breach AI compliance evaluation under isolation even when total tonnage is within cap
 		if = {
 			limit = {
@@ -421,7 +368,7 @@ nte_global_treaty_monthly_pulse = {
 			}
 			change_local_variable = { name = qualitative_breach_count subtract = 1 }
 		}
-
+		nte_track_public_return = yes
 	}
 
 	# Advance active Council Joint Naval Blockade (port strangulation, self-heal, stalemate check)
@@ -518,50 +465,21 @@ nte_global_treaty_monthly_pulse = {
 		}
 	}
 
-	# 3. Update Treaty Stability Drift & Sync SSOT Stability across all signatories
-	set_global_variable = {
-		name = gnl_stability_drift
-		value = {
-			value = 2
-			subtract = {
-				value = local_var:breach_count
-				multiply = 4
-			}
-			subtract = {
-				value = local_var:qualitative_breach_count
-				multiply = 2
-			}
-			subtract = {
-				value = local_var:mnms_strain_count
-				multiply = 2
-			}
-			subtract = {
-				value = local_var:arms_race_strain_count
-				max = 2
-			}
-			if = {
-				limit = { has_global_variable = gnl_escalator_threat_active }
-				subtract = 3
-			}
-			if = {
-				limit = { local_var:intra_treaty_war > 0 }
-				subtract = 2
-			}
-			min = -15
-			max = 4
-		}
-	}
+	# 3. Record the review before other votes or political decisions alter the balance.
+	set_global_variable = { name = nte_review_excess value = local_var:breach_count }
+	set_global_variable = { name = nte_review_designs value = local_var:qualitative_breach_count }
+	set_global_variable = { name = nte_review_patrols value = local_var:mnms_strain_count }
+	set_global_variable = { name = nte_review_races value = local_var:arms_race_strain_count }
+	set_global_variable = { name = nte_review_war value = local_var:intra_treaty_war }
+	set_global_variable = { name = nte_review_threat value = 0 }
 	if = {
-		limit = { NOT = { has_global_variable = gnl_treaty_stability } }
-		set_global_variable = { name = gnl_treaty_stability value = 75 }
+		limit = { has_global_variable = gnl_escalator_threat_active }
+		set_global_variable = { name = nte_review_threat value = 1 }
 	}
-	change_global_variable = {
-		name = gnl_treaty_stability
-		add = {
-			value = global_var:gnl_stability_drift
-			divide = 12
-		}
-	}
+	set_global_variable = { name = nte_stability_decisions value = { value = global_var:gnl_treaty_stability subtract = global_var:nte_stability_open } }
+	set_global_variable = { name = gnl_stability_drift value = nte_annual_stability_change }
+	set_global_variable = { name = gnl_treaty_stability value = nte_stability_forecast }
+	set_global_variable = { name = nte_stability_closed value = global_var:gnl_treaty_stability }
 	nte_sync_global_stability_bars = yes
 
 	# 4. Continuous Proportional Revision Vote countdown (fallback when Conference Hall inactive)

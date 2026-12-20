@@ -5,6 +5,13 @@
 nte_global.5 = {
 	type = country_event
 	placement = root
+	trigger = {
+		has_variable = gnl_participating_country
+		has_global_variable = gnl_naval_holiday_active
+		exists = scope:nte_holiday_sponsor
+		scope:nte_holiday_sponsor = { is_country_alive = yes has_variable = nte_country_holiday_accepted }
+		NOR = { has_global_variable = nte_inaugural_holiday has_variable = nte_country_holiday_accepted }
+	}
 	title = nte_global.5.t
 	desc = nte_global.5.d
 	flavor = nte_global.5.f
@@ -20,15 +27,17 @@ nte_global.5 = {
 	option = {
 		name = nte_global.5.a # Join the Naval Holiday
 		default_option = yes
-		add_modifier = { name = nte_naval_holiday_modifier years = 3 }
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
-		}
-		ig:ig_intelligentsia ?= {
-			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
-		}
-		hidden_effect = {
-			set_variable = { name = nte_country_holiday_accepted years = 3 }
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_naval_holiday_active
+				NOT = { has_variable = nte_country_holiday_accepted }
+			}
+			nte_join_voluntary_holiday = yes
+			if = {
+				limit = { scope:nte_holiday_sponsor ?= { is_country_alive = yes has_variable = nte_country_holiday_accepted } }
+				change_relations = { country = scope:nte_holiday_sponsor value = 3 }
+			}
 		}
 		ai_chance = {
 			base = 65
@@ -49,8 +58,15 @@ nte_global.5 = {
 
 	option = {
 		name = nte_global.5.b # Decline the Naval Holiday
-		change_infamy = 3
-		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = gnl_naval_holiday_active
+				NOT = { has_variable = nte_country_holiday_accepted }
+			}
+			change_infamy = 3
+			add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+		}
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -98,8 +114,13 @@ nte_global.6 = {
 		set_variable = { name = nte_falsification_caught_penalty months = 18 }
 		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
 		if = {
-			limit = { NOT = { has_variable = nte_scrapping_program_active } }
+			limit = {
+				NOT = { has_variable = nte_scrapping_program_active }
+				OR = { has_variable = gnl_participating_country has_variable = nte_bilateral_restricted_flag }
+				nte_policy_slot_open = yes
+			}
 			set_variable = { name = nte_scrapping_program_active months = 24 }
+			set_variable = { name = nte_scrap_cooldown months = 48 }
 			add_modifier = { name = nte_scrap_dividend_modifier months = 24 }
 		}
 		if = {
@@ -429,7 +450,7 @@ nte_global.11 = {
 
 	option = {
 		name = nte_global.11.b # Use evidence for quiet diplomatic leverage
-		add_modifier = { name = nte_naval_intelligence_exchange_modifier months = 12 }
+		add_modifier = { name = nte_discreet_leverage months = 12 }
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -491,4 +512,51 @@ nte_global.11 = {
 			}
 		}
 	}
+}
+
+# Voluntary retirement is never an automatic outcome of a warning, a deadline or a failed inspection.
+nte_global.24 = {
+	type = country_event
+	placement = root
+	title = nte_global.24.t
+	desc = nte_global.24.d
+	flavor = nte_global.24.f
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/nte_naval_dossier_event.png"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	duration = 1
+
+	trigger = {
+		is_player = yes
+		exists = var:nte_retirement_ship_1
+	}
+
+	option = {
+		name = nte_global.24.a
+		default_option = yes
+		if = {
+			limit = { nte_retirement_current = yes }
+			custom_tooltip = nte_retirement_cancel_tt
+		}
+		else = { custom_tooltip = nte_retirement_stale_tt }
+	}
+
+	option = {
+		name = nte_global.24.b
+		trigger = { nte_retirement_current = yes }
+		custom_tooltip = nte_retirement_approve_tt
+		hidden_effect = {
+			nte_refresh_domestic_returns = yes
+			if = {
+				limit = { nte_retirement_current = yes }
+				nte_retire_named_ship = { HULL = nte_retirement_ship_1 }
+				nte_retire_named_ship = { HULL = nte_retirement_ship_2 }
+				nte_retire_named_ship = { HULL = nte_retirement_ship_3 }
+			}
+		}
+	}
+
+	after = { nte_clear_retirement_list = yes }
 }

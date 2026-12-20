@@ -22,32 +22,51 @@ nte_grace_period_warning_modifier = {
 	state_trade_advantage_mult = -0.10
 }
 
-# Global Treaty - Breach Penalty (exceeded grace period; trade & diplomatic pressure, no domestic industrial magic)
+# Formal sanctions and isolation are mutually exclusive. Keep credit penalties modest.
 global_naval_limitation_union_penalty = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	state_trade_capacity_mult = -0.25
-	state_trade_advantage_mult = -0.20
-	building_trade_center_throughput_add = -0.20
-	country_loan_interest_rate_mult = 0.10
-	country_influence_mult = -0.15
-	country_diplomatic_reputation_add = -12
-	country_prestige_mult = -0.08
-	country_infamy_decay_mult = -0.25
-	country_prestige_from_navy_power_projection_mult = -0.20
+	state_trade_capacity_mult = -0.15
+	state_trade_advantage_mult = -0.12
+	building_trade_center_throughput_add = -0.10
+	country_loan_interest_rate_mult = 0.05
+	country_influence_mult = -0.10
+	country_diplomatic_reputation_add = -8
+	country_prestige_mult = -0.05
+	country_infamy_decay_mult = -0.15
+	country_prestige_from_navy_power_projection_mult = -0.12
 }
 
-# Global Treaty - Diplomatic Isolation Sanction (voted by members; trade-heavy + mild diplomatic/credit sanction)
 nte_isolated_sanction_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	state_trade_capacity_mult = -0.45
-	state_trade_advantage_mult = -0.35
-	building_trade_center_throughput_add = -0.35
-	country_loan_interest_rate_mult = 0.15
+	state_trade_capacity_mult = -0.40
+	state_trade_advantage_mult = -0.24
+	building_trade_center_throughput_add = -0.20
+	country_loan_interest_rate_mult = 0.08
 	country_influence_mult = -0.15
 	country_diplomatic_reputation_add = -15
 	country_prestige_mult = -0.10
 	country_infamy_decay_mult = -0.25
 	country_prestige_from_navy_power_projection_mult = -0.20
+}
+
+# One to three steps. Shipyard output supplies both new construction and repairs.
+nte_shipyard_restrictions = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds"
+	building_shipyard_throughput_add = -0.05
+	country_navy_goods_cost_mult = 0.03
+}
+
+nte_observer_mission = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	country_influence_add = -30
+}
+
+nte_inspection_relief = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	state_trade_capacity_mult = 0.20
+	state_trade_advantage_mult = 0.12
+	building_trade_center_throughput_add = 0.10
+	country_loan_interest_rate_mult = -0.04
 }
 
 # Global Treaty - Post-Blockade Disarmament Conference Accords (signed by defeated party)
@@ -124,12 +143,25 @@ nte_mothballed_fleet_modifier = {
 	country_ship_group_capital_ships_construction_efficiency_add = -0.35
 }
 
-# Global Treaty - Naval Transparency / Intelligence Exchange (real treaty-table leverage at mild audit cost)
+# Standing attachés keep the ledgers open until recalled.
 nte_naval_intelligence_exchange_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
-	country_diplomatic_reputation_add = 12
-	country_infamy_decay_mult = 0.08
-	country_bureaucracy_mult = -0.02
+	country_diplomatic_reputation_add = 6
+	country_infamy_decay_mult = 0.05
+	country_influence_add = -50
+	country_bureaucracy_mult = -0.04
+}
+
+nte_covert_reserve = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	country_ship_group_capital_ships_construction_efficiency_add = 0.15
+	country_navy_goods_cost_mult = 0.10
+}
+
+nte_discreet_leverage = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_add = 25
+	country_diplomatic_reputation_add = 5
 }
 
 # Diplomatic / Influence cost modifiers for journal buttons & bilateral enforcement
@@ -141,6 +173,11 @@ nte_falsification_cost_modifier = {
 nte_withdrawal_cost_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_influence_add = -100
+}
+
+nte_relief_mission = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	country_influence_add = -50
 }
 
 nte_bilateral_pressure_cost_modifier = {
@@ -209,6 +246,12 @@ nte_ig_navy_expansion_happy = {
 	interest_group_approval_add = 5
 }
 
+nte_yard_economies = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	country_navy_goods_cost_mult = -0.05
+	country_ship_construction_efficiency_add = -0.05
+}
+
 nte_dockyard_conversion_subsidy = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
 	state_trade_capacity_mult = 0.05
@@ -244,8 +287,37 @@ nte_maritime_peace_dividend_modifier = {
 	country_prestige_mult = 0.10
 }
 
-# Inaugural Founding Conference Host Privilege (5 years)
+nte_dissenting_guarantor = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_add = -20
+}
+
+nte_home_secretariat = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_add = 20
+}
+
+nte_dockyard_showcase = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	building_shipyard_throughput_add = 0.06
+	country_navy_goods_cost_mult = 0.03
+}
+
+nte_geneva_restraint = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_infamy_decay_mult = 0.05
+	country_prestige_from_navy_power_projection_mult = -0.05
+}
+
+nte_pledge_secretariat = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_prestige_mult = 0.05
+	country_influence_add = -15
+}
+
+# The chair maintains a five-year secretariat on taking office.
 nte_conference_host_modifier = {
+	country_influence_add = -40
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
 	country_prestige_mult = 0.05
 	country_diplomatic_reputation_add = 10
@@ -260,6 +332,7 @@ nte_treaty_cruiser_school_modifier = {
 }
 
 nte_freedom_of_seas_protocol_modifier = {
+	country_influence_add = -50
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 	country_diplomatic_reputation_add = 12
 	state_trade_capacity_mult = 0.06
@@ -272,8 +345,24 @@ nte_blueprint_secrecy_modifier = {
 	country_diplomatic_reputation_add = -6
 }
 
+# Refit the yards for a new class. Rush orders strain the naval budget.
+nte_design_retooling_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	building_shipyard_throughput_add = 0.05
+	country_navy_goods_cost_mult = 0.05
+}
+
+nte_cruiser_construction_doctrine_modifier = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	country_ship_group_cruisers_construction_efficiency_add = 0.15
+	ship_movement_speed_mult = 0.05
+	ship_detection_add = 5
+	country_navy_goods_cost_mult = 0.04
+}
+
 nte_capital_concentration_doctrine_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_ship_group_capital_ships_construction_efficiency_add = 0.15
 	ship_readiness_gain_mult = 0.10
 	country_prestige_from_navy_power_projection_mult = 0.12
 	country_navy_goods_cost_mult = 0.08
@@ -281,7 +370,7 @@ nte_capital_concentration_doctrine_modifier = {
 
 nte_flotilla_asw_doctrine_modifier = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
-	building_shipyard_throughput_add = 0.10
+	country_ship_group_torpedo_craft_construction_efficiency_add = 0.15
 	ship_detection_add = 8
 	country_navy_goods_cost_mult = -0.06
 	country_prestige_from_navy_power_projection_mult = -0.05

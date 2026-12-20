@@ -22,9 +22,44 @@ nte_ship_build_cost = {
 	round = yes
 }
 
+# Shared by the register, qualitative rulings and ShipTemplate preview.
+nte_capital_hp_limit = {
+	value = 6500
+	if = { limit = { has_global_variable = nte_naval_overhaul_detected } value = 7200 }
+}
+
+nte_capital_armor_limit = {
+	value = 410
+	if = { limit = { has_global_variable = nte_naval_overhaul_detected } value = 420 }
+}
+
+nte_capital_cost_limit = {
+	value = 5800
+	if = { limit = { has_global_variable = nte_naval_overhaul_detected } value = 13500 }
+}
+
+nte_cruiser_hp_limit = {
+	value = 3400
+	if = { limit = { has_global_variable = nte_naval_overhaul_detected } value = 3900 }
+}
+
+nte_cruiser_armor_limit = {
+	value = 310
+	if = { limit = { has_global_variable = nte_naval_overhaul_detected } value = 315 }
+}
+
+nte_cruiser_cost_limit = {
+	value = 1500
+	if = { limit = { has_global_variable = nte_naval_overhaul_detected } value = 3600 }
+}
+
 nte_single_ship_effective_tonnage = {
 	value = 0
 	if = {
+		limit = { NOT = { exists = ship_group } }
+		value = 0
+	}
+	else_if = {
 		limit = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
 		add = 14
 		if = {
@@ -205,30 +240,7 @@ nte_single_ship_effective_tonnage = {
 		}
 		# 10,000t Treaty Cruiser qualitative surcharge: super-cruisers lose Jeune Ecole discount and pay capital-grade penalty
 		if = {
-			limit = {
-				NOR = {
-					is_ship_type = ship_type:ship_type_aircraft_carrier
-					is_ship_type = ship_type:ship_type_seaplane_tender
-				}
-				OR = {
-					AND = {
-						has_global_variable = nte_naval_overhaul_detected
-						OR = {
-							nte_ship_max_hp >= 3900
-							armor >= 315
-							nte_ship_build_cost >= 3600
-						}
-					}
-					AND = {
-						NOT = { has_global_variable = nte_naval_overhaul_detected }
-						OR = {
-							nte_ship_max_hp >= 3400
-							armor >= 310
-							nte_ship_build_cost >= 1500
-						}
-					}
-				}
-			}
+			limit = { nte_ship_is_qualitative_cruiser_breach = yes }
 			add = 8
 		}
 		else_if = {
@@ -268,7 +280,65 @@ nte_tonnage_reduction_factor = {
 	min = 0.70
 }
 
-# Era-scaled baseline tonnage bounds (evaluated in Chair / Rank 1 country scope)
+# Last registered hulls, but live credits: a timed program can expire between audits.
+nte_register_basis = {
+	value = 0
+	if = {
+		limit = { has_variable = nte_preview_raw_tonnage }
+		value = var:nte_preview_raw_tonnage
+	}
+	else_if = {
+		limit = { has_variable = nte_raw_tonnage }
+		value = var:nte_raw_tonnage
+	}
+}
+
+nte_register_live = {
+	value = nte_register_basis
+	multiply = nte_tonnage_reduction_factor
+	round = yes
+}
+
+# Round both totals before subtraction, as the ledger does.
+nte_mothball_savings = {
+	value = 0
+	if = {
+		limit = { NOT = { has_modifier = nte_mothballed_fleet_modifier } }
+		value = nte_register_live
+		subtract = {
+			value = nte_register_basis
+			multiply = { value = nte_tonnage_reduction_factor subtract = 0.18 min = 0.70 }
+			round = yes
+		}
+	}
+}
+
+nte_register_twelve_savings = {
+	value = nte_register_live
+	subtract = {
+		value = nte_register_basis
+		multiply = { value = nte_tonnage_reduction_factor subtract = 0.12 min = 0.70 }
+		round = yes
+	}
+}
+
+nte_scrap_savings = {
+	value = 0
+	if = {
+		limit = { NOT = { has_variable = nte_scrapping_program_active } }
+		value = nte_register_twelve_savings
+	}
+}
+
+nte_falsify_savings = {
+	value = 0
+	if = {
+		limit = { NOT = { has_variable = nte_tonnage_falsification_active } }
+		value = nte_register_twelve_savings
+	}
+}
+
+# National technology curves used once per delegate when the convention convenes.
 nte_era_base_limit_min = {
 	value = 160
 	if = {

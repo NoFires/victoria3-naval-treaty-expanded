@@ -1,0 +1,50 @@
+﻿# Count live undertakings, including those predating the two-policy budget.
+nte_policy_commitments = {
+	value = 0
+	if = { limit = { has_modifier = nte_mothballed_fleet_modifier } add = 1 }
+	if = { limit = { has_variable = nte_scrapping_program_active } add = 1 }
+	if = { limit = { has_modifier = nte_submarine_protocol_modifier } add = 1 }
+	if = { limit = { has_modifier = nte_naval_intelligence_exchange_modifier } add = 1 }
+}
+
+# The strongest source of evidence sets the monthly pace. Shadowing cannot stack with an audit.
+nte_monthly_evidence = {
+	value = 4
+	if = {
+		limit = {
+			has_global_variable = mnms_active
+			has_variable = mnms_under_naval_shadowing
+		}
+		value = 16
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = {
+					has_variable = gnl_participating_country
+					OR = {
+						has_variable = nte_qualitative_breach_flag
+						any_country = {
+							has_variable = gnl_participating_country
+							NOT = { this = prev }
+							has_modifier = nte_naval_intelligence_exchange_modifier
+						}
+					}
+				}
+				var:nte_bilateral_enforcer ?= { has_modifier = nte_naval_intelligence_exchange_modifier }
+			}
+		}
+		value = 12
+	}
+}
+
+# Reconstruct the last return without its secret credit, even at the combined 30% cap.
+nte_corrected_register = {
+	value = nte_register_basis
+	if = {
+		limit = { has_variable = nte_public_reduction_pct }
+		multiply = { value = 100 subtract = var:nte_public_reduction_pct }
+		divide = 100
+	}
+	round = yes
+}

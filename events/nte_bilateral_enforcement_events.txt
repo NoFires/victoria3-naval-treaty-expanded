@@ -11,7 +11,7 @@ nte_bilateral.1 = {
 				desc = nte_bilateral.1.t
 				trigger = {
 					exists = scope:nte_breaker
-					scope:nte_breaker = { has_variable = nte_bilateral_formally_broken_flag }
+					exists = scope:nte_bil_tgt
 				}
 			}
 			triggered_desc = {
@@ -26,7 +26,7 @@ nte_bilateral.1 = {
 				desc = nte_bilateral.1.d
 				trigger = {
 					exists = scope:nte_breaker
-					scope:nte_breaker = { has_variable = nte_bilateral_formally_broken_flag }
+					exists = scope:nte_bil_tgt
 				}
 			}
 			triggered_desc = {
@@ -47,16 +47,18 @@ nte_bilateral.1 = {
 
 	trigger = {
 		exists = scope:nte_breaker
-		scope:nte_breaker = { is_country_alive = yes }
+		scope:nte_breaker = { nte_bilateral_case_live = yes }
 	}
 
 	option = {
 		name = nte_bilateral.1.a # Deliver Ultimatum
 		default_option = yes
-		change_relations = { country = scope:nte_breaker value = -20 }
-		scope:nte_breaker = {
-			trigger_event = { id = nte_bilateral.2 days = 5 }
+		if = {
+			limit = { scope:nte_breaker ?= { nte_bilateral_case_live = yes } }
+			change_relations = { country = scope:nte_breaker value = -20 }
+			scope:nte_breaker = { trigger_event = { id = nte_bilateral.2 days = 5 } }
 		}
+		else = { custom_tooltip = nte_relief_lapsed_tt }
 		ai_chance = {
 			base = 80
 			modifier = {
@@ -80,6 +82,7 @@ nte_bilateral.1 = {
 
 	option = {
 		name = nte_bilateral.1.b # Lodge formal protest only
+		trigger = { scope:nte_breaker ?= { nte_bilateral_case_live = yes } }
 		add_modifier = { name = nte_bilateral_appeasement_prestige_loss years = 2 }
 		ai_chance = {
 			base = 20
@@ -111,40 +114,36 @@ nte_bilateral.2 = {
 
 	trigger = {
 		exists = scope:nte_enforcer
-		scope:nte_enforcer = { is_country_alive = yes }
+		scope:nte_enforcer = { is_country_alive = yes is_at_war = no }
+		nte_bilateral_case_live = yes
 	}
 
 	option = {
 		name = nte_bilateral.2.a # Back down and accept naval slowdown
+		default_option = yes
 		if = {
-			limit = {
-				OR = {
-					has_variable = nte_bilateral_formally_broken_flag
-					NOT = { has_modifier = nte_bilateral_breach_penalty }
-				}
-			}
-			add_modifier = { name = nte_bilateral_capital_slowdown years = 3 }
-		}
-		add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
-		hidden_effect = {
-			if = {
-				limit = { has_variable = nte_bilateral_restricted_flag }
-				set_variable = { name = nte_bilateral_grace_months value = 0 }
-				set_variable = { name = nte_bilateral_crisis_triggered months = 36 }
+			limit = { nte_bilateral_case_live = yes }
+			custom_tooltip = nte_bilateral_undertaking_tt
+			nte_accept_bilateral_undertaking = yes
+			add_modifier = { name = nte_prestige_loss_small_modifier years = 2 }
+			hidden_effect = {
 				if = {
-					limit = {
-						is_ai = yes
-						is_at_war = no
-						is_diplomatic_play_committed_participant = no
+					limit = { var:nte_bilateral_enforcer ?= scope:nte_enforcer }
+					set_variable = { name = nte_bilateral_grace_months value = 0 }
+					set_variable = { name = nte_bilateral_crisis_triggered months = 36 }
+					if = {
+						limit = {
+							is_ai = yes
+							is_at_war = no
+							is_diplomatic_play_committed_participant = no
+						}
+						nte_ai_execute_bilateral_ultimatum_scrap = yes
 					}
-					nte_ai_execute_bilateral_ultimatum_scrap = yes
 				}
-			}
-			if = {
-				limit = { has_variable = nte_bilateral_formally_broken_flag }
 				remove_variable = nte_bilateral_formally_broken_flag
 			}
 		}
+		else = { custom_tooltip = nte_relief_lapsed_tt }
 		ai_chance = {
 			base = 30
 			modifier = {
@@ -166,7 +165,8 @@ nte_bilateral.2 = {
 
 	option = {
 		name = nte_bilateral.2.b # Defy the ultimatum!
-		default_option = yes
+		trigger = { nte_bilateral_case_live = yes }
+		custom_tooltip = nte_bilateral_sanction_risk_tt
 		change_infamy = 12
 		change_relations = { country = scope:nte_enforcer value = -50 }
 		scope:nte_enforcer = {
@@ -213,9 +213,15 @@ nte_bilateral.3 = {
 		default_option = yes
 		scope:nte_breaker = {
 			save_scope_as = nte_embargo_target
-			if = {
-				limit = { has_modifier = nte_bilateral_capital_slowdown }
-				remove_modifier = nte_bilateral_capital_slowdown
+			custom_tooltip = nte_bilateral_sanction_term_tt
+			hidden_effect = {
+				if = {
+					limit = { has_modifier = nte_bilateral_capital_slowdown NOT = { has_variable = nte_bilateral_undertaking } }
+					remove_modifier = nte_bilateral_capital_slowdown
+				}
+				if = { limit = { has_modifier = nte_bilateral_breach_penalty } remove_modifier = nte_bilateral_breach_penalty }
+				remove_variable = nte_relief_months
+				set_variable = { name = nte_bilateral_sanction_term years = 5 }
 			}
 			add_modifier = { name = nte_bilateral_breach_penalty years = 5 }
 		}
@@ -331,11 +337,17 @@ nte_bilateral.10 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 2
 
+	trigger = { scope:nte_breaker ?= { nte_bilateral_case_live = yes } }
+
 	option = {
 		name = nte_bilateral.10.a # Accept reality & preserve friendship (Appeasement)
 		default_option = yes
-		change_relations = { country = scope:nte_breaker value = 15 }
-		add_modifier = { name = nte_bilateral_appeasement_prestige_loss years = 3 }
+		if = {
+			limit = { scope:nte_breaker ?= { nte_bilateral_case_live = yes } }
+			change_relations = { country = scope:nte_breaker value = 15 }
+			add_modifier = { name = nte_bilateral_appeasement_prestige_loss years = 3 }
+		}
+		else = { custom_tooltip = nte_relief_lapsed_tt }
 		ai_chance = {
 			base = 70
 			modifier = {
@@ -352,12 +364,33 @@ nte_bilateral.10 = {
 
 	option = {
 		name = nte_bilateral.10.b # Express stern disappointment
+		trigger = { scope:nte_breaker ?= { nte_bilateral_case_live = yes } }
 		change_relations = { country = scope:nte_breaker value = -20 }
 		ai_chance = {
 			base = 25
 			modifier = {
 				trigger = { has_law_or_variant = law_type:law_professional_navy }
 				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = nte_bilateral.10.c
+		trigger = { scope:nte_breaker ?= { nte_bilateral_case_live = yes } }
+		change_relations = { country = scope:nte_breaker value = -20 }
+		scope:nte_breaker = { trigger_event = { id = nte_bilateral.2 days = 5 } }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					scope:nte_breaker = {
+						has_variable = nte_bilateral_cap
+						var:nte_bilateral_tonnage >= { value = var:nte_bilateral_cap multiply = 1.30 }
+					}
+					nte_ai_has_enforcement_strength_against = { TARGET = scope:nte_breaker }
+				}
+				add = 35
 			}
 		}
 	}

@@ -1,8 +1,125 @@
-﻿nte_clear_all_global_modifiers = {
+﻿# Result 1 means a pledge kept, 2 a broken pledge, 3 exposed fraud, 4 a formal penalty.
+# A continuing penalty must not obscure a broken pledge or fraud until credit recovers.
+nte_review_failed = {
+	if = {
+		limit = { has_variable = nte_review_raw_limit }
+		set_variable = { name = nte_review_result value = 2 }
+	}
+	else_if = {
+		limit = {
+			NAND = {
+				has_variable = nte_review_spent
+				OR = { var:nte_review_result ?= 2 var:nte_review_result ?= 3 }
+			}
+		}
+		set_variable = { name = nte_review_result value = 4 }
+	}
+	remove_variable = nte_review_raw_limit
+	set_variable = nte_review_spent
+	set_variable = { name = nte_review_clean_months value = 0 }
+}
+
+# An immediate fleet refresh may close a pledge or break a streak, but never awards credit.
+nte_review_reconcile = {
+	if = {
+		limit = { has_variable = nte_review_raw_limit }
+		if = {
+			limit = {
+				OR = {
+					nte_review_standing_clear = no
+					var:nte_raw_tonnage > var:nte_review_raw_limit
+				}
+			}
+			nte_review_failed = yes
+		}
+		else_if = {
+			limit = { var:nte_current_tonnage <= var:nte_current_legal_limit }
+			remove_variable = nte_review_raw_limit
+			set_variable = nte_review_spent
+			set_variable = { name = nte_review_result value = 1 }
+			set_variable = { name = nte_review_clean_months value = 0 }
+		}
+	}
+	else_if = {
+		limit = { has_variable = nte_review_clean_months nte_review_clean_audit = no }
+		set_variable = { name = nte_review_clean_months value = 0 }
+	}
+}
+
+# Only the chair's audit advances the streak. Legacy spent flags have no result and require 12 checks.
+nte_review_monthly_audit = {
+	if = {
+		limit = { has_variable = nte_review_spent NOT = { has_variable = nte_review_raw_limit } }
+		if = {
+			limit = { NOT = { has_variable = nte_review_clean_months } }
+			set_variable = { name = nte_review_clean_months value = 0 }
+		}
+		if = {
+			limit = { nte_review_clean_audit = yes }
+			change_variable = { name = nte_review_clean_months add = 1 }
+			if = {
+				limit = {
+					OR = {
+						AND = { var:nte_review_result ?= 1 var:nte_review_clean_months >= 6 }
+						var:nte_review_clean_months >= 12
+					}
+				}
+				remove_variable = nte_review_spent
+				remove_variable = nte_review_clean_months
+			}
+		}
+		else = { set_variable = { name = nte_review_clean_months value = 0 } }
+	}
+}
+
+nte_review_leave_register = {
+	if = {
+		limit = { has_variable = nte_review_raw_limit }
+		nte_review_failed = yes
+	}
+	else_if = {
+		limit = { has_variable = nte_review_spent }
+		set_variable = { name = nte_review_clean_months value = 0 }
+	}
+}
+
+nte_close_public_lead = {
+	remove_variable = nte_public_lead
+	remove_variable = nte_lead_months
+}
+
+# Do not refund a commission or drop its cooldown by walking out of the treaty.
+nte_clear_public_return = {
+	nte_close_public_lead = yes
+	remove_variable = nte_register_previous
+	remove_variable = nte_power_previous
+	remove_variable = nte_qual_previous
+}
+
+nte_correct_secret_returns = {
+	remove_variable = nte_tonnage_falsification_active
+	remove_variable = nte_case_evidence
+	if = { limit = { has_modifier = nte_covert_reserve } remove_modifier = nte_covert_reserve }
+	if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+}
+
+# Discovery closes the register at once, even when the hearing arrives two days later.
+nte_expose_tonnage_falsification = {
+	nte_close_public_lead = yes
+	nte_correct_secret_returns = yes
+	nte_review_failed = yes
+	set_variable = { name = nte_review_result value = 3 }
+}
+
+nte_clear_all_global_modifiers = {
+	nte_clear_public_return = yes
+	nte_review_leave_register = yes
+	nte_close_inspection = yes
 	if = { limit = { has_modifier = global_naval_limitation_union_bonus } remove_modifier = global_naval_limitation_union_bonus }
 	if = { limit = { has_modifier = nte_capital_ship_construction_slowdown } remove_modifier = nte_capital_ship_construction_slowdown }
 	if = { limit = { has_modifier = nte_grace_period_warning_modifier } remove_modifier = nte_grace_period_warning_modifier }
 	if = { limit = { has_modifier = global_naval_limitation_union_penalty } remove_modifier = global_naval_limitation_union_penalty }
+	nte_sync_shipyard_penalty = yes
 	# Diplomatic isolation and signed Disarmament Accords are standalone Council rulings, not treaty-membership buffs.
 
 	# Deliberately NOT cleared here: leaving, walking out, or dissolving the treaty must not
@@ -18,40 +135,59 @@
 		remove_variable = nte_mothballed_fleet_flag
 	}
 	if = { limit = { has_modifier = nte_naval_intelligence_exchange_modifier } remove_modifier = nte_naval_intelligence_exchange_modifier }
-	if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+	if = {
+		limit = { OR = { is_country_alive = no NOT = { has_variable = nte_bilateral_restricted_flag } } }
+		nte_correct_secret_returns = yes
+	}
+	else_if = {
+		limit = { has_modifier = nte_covert_reserve }
+		remove_modifier = nte_covert_reserve
+	}
 	if = { limit = { has_modifier = nte_scrap_dividend_modifier } remove_modifier = nte_scrap_dividend_modifier }
 	if = { limit = { has_modifier = nte_submarine_protocol_modifier } remove_modifier = nte_submarine_protocol_modifier }
 	if = { limit = { has_variable = nte_submarine_protocol_active } remove_variable = nte_submarine_protocol_active }
-	if = { limit = { has_modifier = nte_conference_host_modifier } remove_modifier = nte_conference_host_modifier }
+	nte_release_host = yes
+	remove_variable = nte_last_revision_weight
+	remove_variable = nte_last_revision_position
+	remove_variable = nte_hall_mandate
+	if = { limit = { has_modifier = nte_geneva_restraint } remove_modifier = nte_geneva_restraint }
+	if = { limit = { has_modifier = nte_pledge_secretariat } remove_modifier = nte_pledge_secretariat }
 	if = {
-		limit = {
-			has_variable = overhaul_arms_race_paused_by_treaty
-			NOT = { has_variable = nte_bilateral_restricted_flag }
-		}
+		limit = { has_variable = nte_bilateral_restricted_flag }
+		# Global credits just expired. Do not release the remaining treaty or its reserve fleet.
+		nte_refresh_bilateral_tonnage = yes
+	}
+	else = {
+		remove_variable = nte_mothball_cooldown
+		remove_variable = nte_falsification_caught_penalty
 		remove_variable = overhaul_arms_race_paused_by_treaty
 	}
 }
 
 nte_clear_all_bilateral_modifiers = {
-	if = { limit = { has_modifier = nte_bilateral_capital_slowdown } remove_modifier = nte_bilateral_capital_slowdown }
-	if = { limit = { has_modifier = nte_bilateral_breach_penalty } remove_modifier = nte_bilateral_breach_penalty }
-	if = { limit = { has_modifier = nte_bilateral_pressure_cost_modifier } remove_modifier = nte_bilateral_pressure_cost_modifier }
-	if = { limit = { has_modifier = nte_bilateral_attache_friction } remove_modifier = nte_bilateral_attache_friction }
-	if = {
-		limit = { NOT = { has_variable = gnl_participating_country } }
-		if = { limit = { has_modifier = nte_mothballed_fleet_modifier } remove_modifier = nte_mothballed_fleet_modifier }
-		remove_variable = nte_mothballed_fleet_flag
-		remove_variable = nte_mothball_cooldown
-	}
+	if = { limit = { has_modifier = nte_bilateral_capital_slowdown NOT = { has_variable = nte_bilateral_undertaking } } remove_modifier = nte_bilateral_capital_slowdown }
 	if = {
 		limit = {
-			has_variable = overhaul_arms_race_paused_by_treaty
-			OR = {
-				NOT = { has_variable = gnl_participating_country }
-				has_variable = nte_escalator_clause_active
-			}
+			has_modifier = nte_bilateral_breach_penalty
+			NOR = { has_variable = nte_bilateral_sanction_term has_variable = nte_falsification_caught_penalty }
 		}
-		remove_variable = overhaul_arms_race_paused_by_treaty
+		remove_modifier = nte_bilateral_breach_penalty
+	}
+	# Passing a monthly inspection only ends breach penalties. Commitments last until withdrawal.
+	if = {
+		limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
+		if = { limit = { has_modifier = nte_bilateral_attache_friction } remove_modifier = nte_bilateral_attache_friction }
+		if = {
+			limit = { NOT = { has_variable = gnl_participating_country } }
+			if = { limit = { has_modifier = nte_mothballed_fleet_modifier } remove_modifier = nte_mothballed_fleet_modifier }
+			remove_variable = nte_mothballed_fleet_flag
+			remove_variable = nte_mothball_cooldown
+			nte_correct_secret_returns = yes
+		}
+		if = {
+			limit = { OR = { NOT = { has_variable = gnl_participating_country } has_variable = nte_escalator_clause_active } }
+			remove_variable = overhaul_arms_race_paused_by_treaty
+		}
 	}
 }
 

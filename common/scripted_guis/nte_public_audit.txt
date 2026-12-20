@@ -1,0 +1,6 @@
+﻿nte_public_audit_sgui = {
+	scope = country
+	saved_scopes = { nte_audit_file }
+	is_valid = { nte_can_audit_file = { TARGET = scope:nte_audit_file } }
+	effect = { nte_submit_public_audit = yes }
+}

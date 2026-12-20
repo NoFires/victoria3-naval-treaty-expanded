@@ -12,6 +12,15 @@
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = nte_policy_discovery_warning
+				trigger = {
+					has_variable = nte_tonnage_falsification_active
+					has_variable = nte_case_evidence
+					var:nte_case_evidence >= 70
+					nte_monthly_evidence >= 12
+				}
+			}
+			triggered_desc = {
 				desc = nte_bilateral_je_status_wartime
 				trigger = {
 					has_variable = nte_bilateral_wartime_flag
@@ -48,7 +57,9 @@
 	scripted_button = nte_btn_bilateral_mothball_fleet
 	scripted_button = nte_btn_bilateral_recommission_fleet
 	scripted_button = nte_btn_bilateral_falsify_tonnage
+	scripted_button = nte_btn_correct_tonnage
 	scripted_button = nte_btn_bilateral_petition_revision
+	scripted_button = nte_btn_retire_surplus
 
 	widget = {
 		gui = "gui/journal_entry_widgets/nte_bilateral_widgets.gui"

@@ -1,0 +1,37 @@
+﻿nte_design_previous = {
+	type = country
+	text = { trigger = { var:nte_design_last_route ?= 1 } localization_key = nte_design_cruisers }
+	text = { trigger = { var:nte_design_last_route ?= 2 } localization_key = nte_design_capitals }
+	text = { trigger = { var:nte_design_last_route ?= 3 } localization_key = nte_design_escorts }
+	text = { trigger = { var:nte_design_last_route ?= 4 } localization_key = nte_design_legacy }
+	text = { trigger = { always = yes } localization_key = nte_design_none }
+}
+
+nte_design_cause = {
+	type = country
+	text = { trigger = { var:nte_design_agenda ?= 1 } localization_key = nte_design_initial }
+	text = { trigger = { var:nte_design_agenda ?= 2 } localization_key = nte_design_hull }
+	text = { trigger = { var:nte_design_agenda ?= 3 } localization_key = nte_design_overrun }
+	text = { trigger = { var:nte_design_agenda ?= 4 } localization_key = nte_design_renewed }
+	text = { trigger = { always = yes } localization_key = nte_design_lapsed_tt }
+}
+
+nte_design_status = {
+	type = country
+	text = { trigger = { has_variable = nte_design_agenda } localization_key = nte_design_pending }
+	text = {
+		trigger = {
+			OR = {
+				has_modifier = nte_cruiser_construction_doctrine_modifier
+				has_modifier = nte_capital_concentration_doctrine_modifier
+				has_modifier = nte_flotilla_asw_doctrine_modifier
+			}
+		}
+		localization_key = nte_design_active
+	}
+	text = { trigger = { OR = { is_at_war = yes has_modifier = nte_isolated_sanction_modifier } } localization_key = nte_design_suspended }
+	text = { trigger = { nte_design_issue > 0 } localization_key = nte_design_due }
+	text = { trigger = { NOT = { has_variable = nte_design_last_route } } localization_key = nte_design_first }
+	text = { trigger = { has_variable = nte_design_recovered } localization_key = nte_design_rearmed }
+	text = { trigger = { always = yes } localization_key = nte_design_wait }
+}

@@ -1,0 +1,28 @@
+﻿nte_annual_subject = {
+	type = country
+	text = { trigger = { var:nte_flavor_event_cd ?= 121 } localization_key = nte_global.12.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 122 } localization_key = nte_global.12.b }
+	text = { trigger = { var:nte_flavor_event_cd ?= 131 } localization_key = nte_global.13.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 132 } localization_key = nte_global.13.b }
+	text = { trigger = { var:nte_flavor_event_cd ?= 141 } localization_key = nte_global.14.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 142 } localization_key = nte_global.14.b }
+	text = { trigger = { var:nte_flavor_event_cd ?= 171 } localization_key = nte_global.17.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 172 } localization_key = nte_global.17.b }
+	text = { trigger = { var:nte_flavor_event_cd ?= 181 } localization_key = nte_global.18.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 182 } localization_key = nte_global.18.b }
+	text = { trigger = { var:nte_flavor_event_cd ?= 191 } localization_key = nte_global.19.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 192 } localization_key = nte_global.19.b }
+	text = { trigger = { var:nte_flavor_event_cd ?= 193 } localization_key = nte_global.19.c }
+	text = { trigger = { var:nte_flavor_event_cd ?= 221 } localization_key = nte_bilateral.22.a }
+	text = { trigger = { var:nte_flavor_event_cd ?= 222 } localization_key = nte_bilateral.22.b }
+	text = { trigger = { has_variable = nte_flavor_event_cd } localization_key = nte_annual_rest }
+	text = { trigger = { nte_annual_paper = 19 } localization_key = nte_global.19.t }
+	text = { trigger = { nte_annual_paper = 12 } localization_key = nte_global.12.t }
+	text = { trigger = { nte_annual_paper = 22 } localization_key = nte_bilateral.22.t }
+	text = { trigger = { nte_annual_paper = 18 } localization_key = nte_global.18.t }
+	text = { trigger = { nte_annual_paper = 14 } localization_key = nte_global.14.t }
+	text = { trigger = { nte_annual_paper = 13 } localization_key = nte_global.13.t }
+	text = { trigger = { nte_annual_paper = 17 } localization_key = nte_global.17.t }
+	text = { trigger = { has_variable = nte_blueprint_goal } localization_key = nte_annual_wait }
+	text = { trigger = { always = yes } localization_key = nte_annual_quiet }
+}

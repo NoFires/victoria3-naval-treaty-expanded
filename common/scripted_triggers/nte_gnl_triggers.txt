@@ -307,6 +307,130 @@ nte_in_major_naval_war = {
 	}
 }
 
+# The independent surveyors and the normal petition both require peaceful, honest accounts.
+nte_isolation_petition_standing = {
+	has_variable = gnl_participating_country
+	has_modifier = nte_isolated_sanction_modifier
+	is_at_war = no
+	has_variable = nte_current_tonnage
+	has_variable = nte_current_legal_limit
+	var:nte_current_legal_limit > 0
+	NOR = {
+		has_variable = nte_qualitative_breach_flag
+		has_variable = nte_tonnage_falsification_active
+		AND = {
+			has_global_variable = gnl_blockade_active
+			global_var:gnl_blockade_target ?= this
+		}
+	}
+}
+
+nte_observer_terms_met = {
+	nte_isolation_petition_standing = yes
+	has_variable = nte_raw_tonnage
+	NOT = { has_variable = nte_falsification_caught_penalty }
+	var:nte_current_tonnage <= { value = var:nte_current_legal_limit multiply = 1.10 }
+}
+
+nte_can_invite_observers = {
+	has_variable = nte_iso_min_term_lock
+	NOT = { has_modifier = nte_observer_mission }
+	nte_observer_terms_met = yes
+}
+
+nte_observers_have_access = {
+	has_modifier = nte_observer_mission
+	has_variable = nte_inspection_raw_limit
+	nte_observer_terms_met = yes
+	var:nte_inspection_raw_limit >= var:nte_raw_tonnage
+}
+
+nte_isolation_term_served = {
+	OR = {
+		NOT = { has_variable = nte_iso_min_term_lock }
+		AND = {
+			has_variable = nte_inspection_months
+			var:nte_inspection_months >= 6
+			nte_observers_have_access = yes
+		}
+	}
+}
+
+nte_can_end_isolation = {
+	nte_isolation_petition_standing = yes
+	nte_isolation_term_served = yes
+	var:nte_current_tonnage <= var:nte_current_legal_limit
+}
+
+# Independent grounds for sanctions disqualify both applicants and recovering signatories.
+nte_review_standing_clear = {
+	has_variable = gnl_participating_country
+	is_at_war = no
+	has_variable = nte_current_legal_limit
+	var:nte_current_legal_limit > 0
+	has_variable = nte_current_tonnage
+	has_variable = nte_raw_tonnage
+	var:nte_current_tonnage <= {
+		value = var:nte_current_legal_limit
+		multiply = 1.10
+	}
+	NOR = {
+		has_variable = nte_postwar_demob_window
+		has_variable = nte_wartime_exemption_flag
+		has_variable = nte_tonnage_falsification_active
+		has_modifier = nte_isolated_sanction_modifier
+		has_variable = nte_isolated_sanction_flag
+	}
+	nte_is_eligible_for_isolation_sanction = no
+}
+
+nte_review_terms_met = {
+	nte_review_standing_clear = yes
+	var:nte_current_tonnage > var:nte_current_legal_limit
+}
+
+nte_review_clean_audit = {
+	nte_review_standing_clear = yes
+	var:nte_current_tonnage <= var:nte_current_legal_limit
+}
+
+nte_can_accept_review = {
+	has_variable = nte_grace_months
+	var:nte_grace_months = 4
+	NOR = {
+		has_variable = nte_review_spent
+		has_variable = nte_review_raw_limit
+	}
+	nte_review_terms_met = yes
+}
+
+nte_review_covers_audit = {
+	has_variable = nte_review_raw_limit
+	has_variable = nte_grace_months
+	var:nte_grace_months > 4
+	var:nte_grace_months <= 6
+	nte_review_terms_met = yes
+	var:nte_review_raw_limit >= var:nte_raw_tonnage
+}
+
+# The hearing's preview and the eventual embargo must use the same legal tests.
+nte_can_impose_embargo = {
+	exists = $TARGET$
+	is_country_alive = yes
+	$TARGET$ = { is_country_alive = yes }
+	NOT = { this = $TARGET$ }
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	has_technology_researched = international_trade
+	has_diplomatic_relevance = $TARGET$
+	NOT = { has_diplomatic_pact = { who = $TARGET$ type = embargo } }
+	NOT = { is_in_same_power_bloc = $TARGET$ }
+	NOT = { is_subject_of = $TARGET$ }
+	NOT = { $TARGET$ = { is_subject_of = $IMPOSER$ } }
+	NOT = { $TARGET$ = { has_treaty_trade_privilege_with = { TARGET = $IMPOSER$ } } }
+	NOT = { $TARGET$ = { has_treaty_foreign_investment_rights_with = { TARGET = $IMPOSER$ } } }
+}
+
 # SSOT trigger for Council Diplomatic Isolation Sanction eligibility.
 # Deliberately requires actual post-grace breach (`global_naval_limitation_union_penalty`) or a hard
 # violation (qualitative super-heavy hull, caught falsification, infamy >= 50, or MNMS armed overextension).
@@ -334,22 +458,9 @@ nte_ship_is_qualitative_capital_breach = {
 	ship_group = ship_group:ship_group_capital_ships
 	NOT = { is_ship_type = ship_type:ship_type_coastal_defense_ship }
 	OR = {
-		AND = {
-			has_global_variable = nte_naval_overhaul_detected
-			OR = {
-				nte_ship_max_hp >= 7200
-				armor >= 420
-				nte_ship_build_cost >= 13500
-			}
-		}
-		AND = {
-			NOT = { has_global_variable = nte_naval_overhaul_detected }
-			OR = {
-				nte_ship_max_hp >= 6500
-				armor >= 410
-				nte_ship_build_cost >= 5800
-			}
-		}
+		nte_ship_max_hp >= nte_capital_hp_limit
+		armor >= nte_capital_armor_limit
+		nte_ship_build_cost >= nte_capital_cost_limit
 	}
 }
 
@@ -363,22 +474,9 @@ nte_ship_is_qualitative_cruiser_breach = {
 		is_ship_type = ship_type:ship_type_troop_ship
 	}
 	OR = {
-		AND = {
-			has_global_variable = nte_naval_overhaul_detected
-			OR = {
-				nte_ship_max_hp >= 3900
-				armor >= 315
-				nte_ship_build_cost >= 3600
-			}
-		}
-		AND = {
-			NOT = { has_global_variable = nte_naval_overhaul_detected }
-			OR = {
-				nte_ship_max_hp >= 3400
-				armor >= 310
-				nte_ship_build_cost >= 1500
-			}
-		}
+		nte_ship_max_hp >= nte_cruiser_hp_limit
+		armor >= nte_cruiser_armor_limit
+		nte_ship_build_cost >= nte_cruiser_cost_limit
 	}
 }
 

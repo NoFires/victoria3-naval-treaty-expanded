@@ -114,7 +114,7 @@ nte_global.15 = {
 			save_scope_as = nte_subject_country
 			set_local_variable = { name = conf_kind value = 1 }
 			nte_queue_membership_conference = yes
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_ACCEDED|country=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_ACCEDED|country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 		ai_chance = {
 			base = 50

@@ -1,0 +1,36 @@
+﻿nte_policy_slot_open = {
+	nte_policy_commitments < 2
+}
+
+nte_can_exchange_ledgers = {
+	has_variable = gnl_participating_country
+	custom_tooltip = {
+		text = nte_policy_slot_tt
+		nte_policy_slot_open = yes
+	}
+	custom_tooltip = {
+		text = nte_btn_intel_cooldown_tt
+		NOT = { has_variable = nte_intel_cooldown }
+	}
+	custom_tooltip = {
+		text = nte_policy_exchange_eligible_tt
+		influence >= 50
+		bureaucracy >= 25
+		NOR = {
+			has_variable = nte_tonnage_falsification_active
+			has_modifier = nte_naval_intelligence_exchange_modifier
+			has_modifier = nte_blueprint_secrecy_modifier
+			has_modifier = nte_isolated_sanction_modifier
+		}
+	}
+}
+
+nte_can_rush_covert_orders = {
+	has_variable = gnl_participating_country
+	has_variable = nte_quota_usage_pct
+	var:nte_quota_usage_pct >= 90
+	OR = {
+		has_global_variable = gnl_crisis_active
+		has_global_variable = gnl_escalator_threat_active
+	}
+}

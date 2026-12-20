@@ -1,0 +1,84 @@
+﻿# Restricted country. A foreign war or a false return cannot certify a clean month.
+nte_relief_clean = {
+	has_variable = nte_bilateral_restricted_flag
+	is_at_war = no
+	NOR = {
+		has_variable = nte_bilateral_lapsed_flag
+		has_variable = nte_tonnage_falsification_active
+		has_variable = nte_falsification_caught_penalty
+	}
+	has_variable = nte_bilateral_tonnage
+	has_variable = nte_bilateral_cap
+	var:nte_bilateral_tonnage <= var:nte_bilateral_cap
+}
+
+nte_relief_due = {
+	has_variable = nte_relief_months
+	var:nte_relief_months >= 12
+	var:nte_bilateral_ratio_pct < 75
+	var:nte_bilateral_tonnage >= { value = var:nte_bilateral_cap multiply = 0.90 }
+}
+
+# Supervisor. Recheck the original treaty and its terms while the reply is open.
+nte_petition_current = {
+	is_at_war = no
+	exists = scope:nte_petitioner
+	scope:nte_petitioner = {
+		is_country_alive = yes
+		var:nte_bilateral_enforcer ?= root
+		has_variable = nte_relief_pending
+		var:nte_relief_pending = var:nte_bilateral_ratio_pct
+		nte_relief_clean = yes
+		nte_relief_due = yes
+		nte_relief_cap > var:nte_bilateral_cap
+	}
+}
+
+# The supervisor may have more than one agreement awaiting renewal.
+nte_renewal_current = {
+	is_at_war = no
+	exists = scope:nte_bilateral_target
+	var:nte_bilateral_renewal_target ?= scope:nte_bilateral_target
+	scope:nte_bilateral_target = {
+		is_country_alive = yes
+		is_at_war = no
+		has_variable = nte_bilateral_restricted_flag
+		var:nte_bilateral_enforcer ?= root
+		var:nte_bilateral_months_active >= 120
+		NOT = { has_variable = nte_bilateral_lapsed_flag }
+		var:nte_bilateral_tonnage <= var:nte_bilateral_cap
+	}
+}
+
+# An unchanged overrun does not merit another ultimatum after the clock expires.
+nte_notice_due = {
+	var:nte_bilateral_tonnage > var:nte_bilateral_cap
+	NOT = { has_variable = nte_bilateral_crisis_triggered }
+	OR = {
+		NOT = { has_variable = nte_bilateral_notice_floor }
+		var:nte_bilateral_notice_floor <= var:nte_bilateral_tonnage
+	}
+}
+
+nte_bilateral_case_live = {
+	is_country_alive = yes
+	is_at_war = no
+	OR = {
+		# Use the original article scopes, including in older saves. An open
+		# overrun case must not become a second ultimatum after withdrawal.
+		AND = {
+			has_variable = nte_bilateral_formally_broken_flag
+			exists = scope:nte_bil_src
+			exists = scope:nte_bil_tgt
+			this ?= scope:nte_bil_src
+			scope:nte_enforcer ?= scope:nte_bil_tgt
+		}
+		AND = {
+			NOT = { exists = scope:nte_bil_src }
+			has_variable = nte_bilateral_restricted_flag
+			NOT = { has_variable = nte_bilateral_lapsed_flag }
+			var:nte_bilateral_enforcer ?= scope:nte_enforcer
+			var:nte_bilateral_tonnage > var:nte_bilateral_cap
+		}
+	}
+}

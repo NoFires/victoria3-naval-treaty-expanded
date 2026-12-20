@@ -1,0 +1,20 @@
+﻿nte_retirement_limit = {
+	value = var:nte_current_tonnage
+	if = {
+		limit = { has_variable = gnl_participating_country }
+		max = var:nte_current_legal_limit
+	}
+	if = {
+		limit = {
+			has_variable = nte_bilateral_restricted_flag
+			NOT = { has_variable = nte_bilateral_lapsed_flag }
+		}
+		max = var:nte_bilateral_cap
+	}
+}
+
+nte_retirement_projection = {
+	value = var:nte_retirement_remaining
+	multiply = nte_tonnage_reduction_factor
+	round = yes
+}

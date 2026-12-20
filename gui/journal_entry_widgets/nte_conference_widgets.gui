@@ -294,6 +294,7 @@ flowcontainer = {
 
 		# 3-Mod Soft-Compat: Our Live Maritime Sovereignty Voting Mandate Strip (only when Mare Nostrum is loaded)
 		widget = {
+			tooltip = "nte_mandate_breakdown_tt"
 			visible = "[GetGlobalVariable('mnms_active').IsSet]"
 			size = { 496 28 }
 			parentanchor = hcenter
@@ -319,15 +320,7 @@ flowcontainer = {
 				}
 
 				textbox = {
-					visible = "[Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))]"
-					autoresize = yes
-					align = right|nobaseline
-					fontsize = 14
-					text = "nte_seat_tt_mnms_censure"
-				}
-
-				textbox = {
-					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80'))]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80')]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
@@ -335,7 +328,7 @@ flowcontainer = {
 				}
 
 				textbox = {
-					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80')))]"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80'))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
@@ -343,7 +336,7 @@ flowcontainer = {
 				}
 
 				textbox = {
-					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40')))]"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40'))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
@@ -351,11 +344,19 @@ flowcontainer = {
 				}
 
 				textbox = {
-					visible = "[And(Not(Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15'))]"
+					visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15')]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
 					text = "nte_seat_tt_mnms_none"
+				}
+
+				textbox = {
+					visible = "[Or(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "nte_seat_tt_mnms_censure"
 				}
 			}
 		}
@@ -426,6 +427,7 @@ flowcontainer = {
 					align = left|nobaseline
 					fontsize = 14
 					text = "nte_hall_rev_avg_label"
+					tooltip = "nte_hall_revision_tt"
 				}
 
 				textbox = {
@@ -433,6 +435,7 @@ flowcontainer = {
 					align = right|nobaseline
 					fontsize = 14
 					text = "nte_hall_rev_avg_num"
+					tooltip = "nte_hall_revision_tt"
 				}
 			}
 		}
@@ -951,6 +954,73 @@ flowcontainer = {
 
 				nte_conference_card = {
 					parentanchor = center
+				}
+			}
+		}
+	}
+
+	# Instructions expire with the five technical clauses.
+	widget = {
+		visible = "[GetScriptedGui('nte_hall_mandate_sgui').IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+		size = { 508 36 }
+		background = { using = dark_area alpha = 0.55 }
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 6 0 }
+			spacing = 4
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 22 }
+				elide = right
+				align = left|nobaseline
+				fontsize = 14
+				text = "nte_hall_mandate_label"
+				tooltip = "nte_hall_mandate_tt"
+			}
+			button = {
+				using = default_button_action
+				size = { 108 29 }
+				enabled = "[GetScriptedGui('nte_hall_mandate_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				onclick = "[GetScriptedGui('nte_hall_mandate_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "nte_hall_mandate_tt"
+				textbox = {
+					parentanchor = center
+					size = { 102 22 }
+					align = center|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_hall_mandate_1"
+				}
+			}
+			button = {
+				using = default_button_action
+				size = { 108 29 }
+				enabled = "[GetScriptedGui('nte_hall_mandate_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				onclick = "[GetScriptedGui('nte_hall_mandate_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				tooltip = "nte_hall_mandate_tt"
+				textbox = {
+					parentanchor = center
+					size = { 102 22 }
+					align = center|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_hall_mandate_2"
+				}
+			}
+			button = {
+				using = default_button_action
+				size = { 108 29 }
+				enabled = "[GetScriptedGui('nte_hall_mandate_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+				onclick = "[GetScriptedGui('nte_hall_mandate_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'mandate', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+				tooltip = "nte_hall_mandate_tt"
+				textbox = {
+					parentanchor = center
+					size = { 102 22 }
+					align = center|nobaseline
+					elide = right
+					fontsize = 14
+					text = "nte_hall_mandate_0"
 				}
 			}
 		}

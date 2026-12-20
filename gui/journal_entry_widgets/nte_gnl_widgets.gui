@@ -376,6 +376,104 @@ flowcontainer = {
 			}
 		}
 
+		# The journal already tracks every signatory, including those outside the five seats.
+		divider_clean = {
+			size = { 492 2 }
+			parentanchor = hcenter
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			visible = "[And(Not(GetMetaPlayer.IsObserver), ObjectsEqual(JournalEntry.GetCountry.Self, GetPlayer.Self))]"
+
+			textbox = {
+				size = { 486 25 }
+				parentanchor = hcenter
+				fontsize = 15
+				align = left|nobaseline
+				elide = right
+				text = "nte_public_audit_heading"
+				tooltip = "nte_public_audit_rules"
+			}
+			textbox = {
+				visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_audit_protected').IsSet]"
+				size = { 486 25 }
+				parentanchor = hcenter
+				fontsize = 14
+				align = left|nobaseline
+				elide = right
+				text = "nte_public_audit_visit"
+				tooltip = "nte_public_audit_visit_tt"
+			}
+			textbox = {
+				visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_audit_verdict').IsSet]"
+				size = { 486 25 }
+				parentanchor = hcenter
+				fontsize = 14
+				align = left|nobaseline
+				elide = right
+				text = "nte_public_audit_receipt"
+				tooltip = "nte_public_audit_receipt_tt"
+			}
+
+			flowcontainer = {
+				datamodel = "[JournalEntry.GetInvolvedCountries]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+				item = {
+					widget = {
+						visible = "[And(And(Country.IsValid, Country.Exists), And(Country.MakeScope.Var('nte_public_lead').IsSet, Not(ObjectsEqual(Country.Self, JournalEntry.GetCountry.Self))))]"
+						size = { 496 34 }
+						background = { using = dark_area alpha = 0.30 }
+						tooltip = "nte_public_audit_row_tt"
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							margin = { 8 0 }
+							spacing = 6
+
+							widget = {
+								size = { 27 18 }
+								tiny_flag = {}
+							}
+							textbox = {
+								layoutpolicy_horizontal = expanding
+								size = { 0 24 }
+								align = left|nobaseline
+								fontsize = 14
+								elide = right
+								text = "[Country.GetNameNoFormatting]"
+							}
+							textbox = {
+								size = { 193 24 }
+								align = right|nobaseline
+								fontsize = 14
+								elide = right
+								text = "nte_public_audit_reason"
+							}
+							button = {
+								using = default_button_action
+								size = { 124 29 }
+								enabled = "[GetScriptedGui('nte_public_audit_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'nte_audit_file', Country.MakeScope ).End )]"
+								onclick = "[GetScriptedGui('nte_public_audit_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'nte_audit_file', Country.MakeScope ).End )]"
+								tooltip = "nte_public_audit_row_tt"
+								textbox = {
+									parentanchor = center
+									size = { 118 23 }
+									align = center|nobaseline
+									elide = right
+									fontsize = 14
+									text = "nte_public_audit_order"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
 		# Prominent Crimson Guidance Banner whenever a non-allied fellow signatory is eligible for sanctions
 		widget = {
 			visible = "[GetScriptedGui('nte_has_sanctionable_breacher_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
@@ -468,6 +566,7 @@ widget = {
 					align = center|nobaseline
 					fontsize = 14
 					text = "nte_portrait_caption_self_chair"
+					tooltip = "[JournalEntry.GetCountry.GetName]"
 				}
 			}
 		}
@@ -516,6 +615,7 @@ widget = {
 					align = center|nobaseline
 					fontsize = 14
 					text = "nte_portrait_caption_own"
+					tooltip = "[JournalEntry.GetCountry.GetName]"
 				}
 			}
 		}
@@ -563,6 +663,7 @@ widget = {
 					align = center|nobaseline
 					fontsize = 14
 					text = "nte_portrait_caption_chair"
+					tooltip = "[GetGlobalVariable('global_gnl_chair_country').GetCountry.GetName]"
 				}
 			}
 		}

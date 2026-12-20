@@ -2,6 +2,19 @@
 
 # Changelog — Naval Treaty Expanded
 
+## [v0.3.0] - 2026-12-20
+
+### Added
+- Added three-tier over-limit sanctions (dockyard throughput −5/−10/−15%, navy goods +3/+6/+9%), voluntary public register disclosure with grace relief and 6/12-month credit recovery cycles, and in-port inspection compromises for isolated powers.
+- Added the 2-of-4 Admiralty Inspectorate policy framework, proactive attaché audits based on public register vs. projection gaps, crisis-window falsification with voluntary correction, and voluntary surplus retirement preview/execution.
+- Added venue-specific institutional effects, delegation mandates that auto-advance technical rounds, diplomatic backing costs when opposing isolation, visible delegate voting rationales, and a standalone, re-openable Naval Design Council.
+
+### Changed
+- Separated legal counted tonnage from naval projection power, anchored common era bands to member technologies, added live delta previews and history records for revision ballots, and shifted annual docket reviews to causal triggers based on deliveries and shifting fleets.
+
+### Fixed
+- Fixed displayed quota usage clamping at 120% when exceeding legal ceilings, added null-group guards to single-ship tonnage calculations, and added an observer guard to `nte_tooltips.gui`.
+
 ## [v0.2.10] - 2026-12-15
 
 ### Added

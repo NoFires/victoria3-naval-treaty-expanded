@@ -1,0 +1,35 @@
+﻿nte_relief_status = {
+	type = country
+	text = { trigger = { has_variable = nte_bilateral_over_limit_flag } localization_key = nte_relief_over }
+	text = { trigger = { has_variable = nte_relief_pending } localization_key = nte_relief_waiting }
+	text = { trigger = { has_variable = nte_bilateral_sanction_term } localization_key = nte_relief_sanction }
+	text = { trigger = { has_variable = nte_bilateral_undertaking } localization_key = nte_relief_undertaking }
+	text = { trigger = { has_variable = nte_relief_granted } localization_key = nte_relief_success }
+	text = { trigger = { var:nte_bilateral_ratio_pct >= 75 } localization_key = nte_relief_full }
+	text = {
+		trigger = {
+			has_variable = nte_relief_relations
+			"relations(var:nte_bilateral_enforcer)" < var:nte_relief_relations
+		}
+		localization_key = nte_relief_rebuild
+	}
+	text = {
+		trigger = {
+			nte_relief_clean = yes
+			nte_relief_due = yes
+			nte_relief_cap > var:nte_bilateral_cap
+			NOR = { has_variable = nte_bilateral_petition_cd has_modifier = nte_relief_mission }
+			var:nte_bilateral_enforcer ?= { is_at_war = no }
+			influence >= 50
+		}
+		localization_key = nte_relief_ready
+	}
+	text = { trigger = { always = yes } localization_key = nte_relief_progress }
+}
+
+nte_relief_advice = {
+	type = country
+	text = { trigger = { has_variable = nte_bilateral_over_limit_flag } localization_key = nte_relief_over_tt }
+	text = { trigger = { var:nte_bilateral_ratio_pct >= 75 } localization_key = nte_relief_full_tt }
+	text = { trigger = { always = yes } localization_key = nte_relief_petition_tt }
+}

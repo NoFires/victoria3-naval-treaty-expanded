@@ -1,0 +1,188 @@
+﻿nte_clause_number = {
+	value = 0
+	if = { limit = { global_var:gnl_conf_hall_type ?= 1 } value = global_var:gnl_prep_phase }
+	else_if = { limit = { global_var:gnl_conf_hall_type ?= 2 } value = global_var:gnl_reap_phase }
+}
+
+# A balanced schedule uses the era standard. National instructions favour the delegate's own seat.
+nte_clause_instruction = {
+	value = 2
+	if = {
+		limit = { var:nte_hall_mandate ?= 2 }
+		value = 3
+		if = {
+			limit = {
+				OR = {
+					nte_clause_number = 3
+					AND = { nte_clause_number = 4 global_var:gnl_neg_cand1 ?= this }
+					AND = { nte_clause_number = 5 global_var:gnl_neg_cand2 ?= this }
+					AND = { nte_clause_number = 6 global_var:gnl_neg_cand3 ?= this }
+					AND = {
+						nte_clause_number = 7
+						NOR = {
+							global_var:gnl_neg_cand1 ?= this
+							global_var:gnl_neg_cand2 ?= this
+							global_var:gnl_neg_cand3 ?= this
+						}
+					}
+				}
+			}
+			value = 1
+		}
+	}
+	else_if = { limit = { nte_clause_number = 3 } value = 3 }
+}
+
+nte_revision_position = {
+	value = 0
+	if = { limit = { var:nte_conf_choice ?= 1 } value = -15 }
+	else_if = { limit = { var:nte_conf_choice ?= 2 } value = -5 }
+	else_if = { limit = { var:nte_conf_choice ?= 4 } value = 5 }
+	else_if = { limit = { var:nte_conf_choice ?= 5 } value = 15 }
+}
+
+# Deduct the recorded vote once before forecasting each replacement.
+nte_revision_without_us = {
+	value = global_var:nte_hall_rev_weighted_sum
+	subtract = { value = nte_revision_position multiply = nte_iso_ballot_weight }
+}
+
+nte_revision_if_1 = {
+	value = global_var:gnl_tonnage_base_limit
+	add = {
+		value = nte_revision_without_us
+		add = { value = nte_iso_ballot_weight multiply = -15 }
+		multiply = global_var:gnl_tonnage_base_limit
+		divide = { value = nte_iso_total_with_us min = 1 multiply = 100 }
+	}
+	min = global_var:nte_hall_era_min
+	max = global_var:nte_hall_era_max
+	round = yes
+}
+
+nte_revision_if_2 = {
+	value = global_var:gnl_tonnage_base_limit
+	add = {
+		value = nte_revision_without_us
+		add = { value = nte_iso_ballot_weight multiply = -5 }
+		multiply = global_var:gnl_tonnage_base_limit
+		divide = { value = nte_iso_total_with_us min = 1 multiply = 100 }
+	}
+	min = global_var:nte_hall_era_min
+	max = global_var:nte_hall_era_max
+	round = yes
+}
+
+nte_revision_if_3 = {
+	value = global_var:gnl_tonnage_base_limit
+	add = {
+		value = nte_revision_without_us
+		add = { value = nte_iso_ballot_weight multiply = 0 }
+		multiply = global_var:gnl_tonnage_base_limit
+		divide = { value = nte_iso_total_with_us min = 1 multiply = 100 }
+	}
+	min = global_var:nte_hall_era_min
+	max = global_var:nte_hall_era_max
+	round = yes
+}
+
+nte_revision_if_4 = {
+	value = global_var:gnl_tonnage_base_limit
+	add = {
+		value = nte_revision_without_us
+		add = { value = nte_iso_ballot_weight multiply = 5 }
+		multiply = global_var:gnl_tonnage_base_limit
+		divide = { value = nte_iso_total_with_us min = 1 multiply = 100 }
+	}
+	min = global_var:nte_hall_era_min
+	max = global_var:nte_hall_era_max
+	round = yes
+}
+
+nte_revision_if_5 = {
+	value = global_var:gnl_tonnage_base_limit
+	add = {
+		value = nte_revision_without_us
+		add = { value = nte_iso_ballot_weight multiply = 15 }
+		multiply = global_var:gnl_tonnage_base_limit
+		divide = { value = nte_iso_total_with_us min = 1 multiply = 100 }
+	}
+	min = global_var:nte_hall_era_min
+	max = global_var:nte_hall_era_max
+	round = yes
+}
+
+# Late accession during the founding moratorium binds only the unexpired term.
+nte_opening_holiday_term = {
+	value = 36
+	if = { limit = { has_global_variable = gnl_months_active } subtract = global_var:gnl_months_active }
+	min = 1
+}
+
+# The chair records counts once. Both ledger and forecast use these annual rates.
+nte_annual_stability_change = {
+	value = 2
+	subtract = { value = global_var:nte_review_excess multiply = 4 }
+	subtract = { value = global_var:nte_review_designs multiply = 2 }
+	subtract = { value = global_var:nte_review_patrols multiply = 2 }
+	subtract = { value = global_var:nte_review_races max = 2 }
+	subtract = { value = global_var:nte_review_threat multiply = 3 }
+	subtract = { value = global_var:nte_review_war multiply = 2 }
+	min = -15
+	max = 4
+}
+
+nte_stability_forecast = {
+	value = global_var:gnl_treaty_stability
+	if = {
+		limit = { has_global_variable = gnl_stability_drift }
+		add = { value = global_var:gnl_stability_drift divide = 12 }
+	}
+	min = 0
+	max = 100
+}
+
+# The old country ladders are inputs, also used while migrating a pre-conference save.
+nte_common_era_min = {
+	value = nte_era_base_limit_min
+	if = { limit = { has_global_variable = nte_era_members } value = global_var:nte_era_mean_min }
+}
+
+nte_common_era_standard = {
+	value = nte_era_base_limit_standard
+	if = { limit = { has_global_variable = nte_era_members } value = global_var:nte_era_mean_standard }
+}
+
+nte_common_era_max = {
+	value = nte_era_base_limit_max
+	if = { limit = { has_global_variable = nte_era_members } value = global_var:nte_era_mean_max }
+}
+
+nte_quinquennial_limit = {
+	value = global_var:gnl_tonnage_base_limit
+	multiply = 1.05
+	max = global_var:nte_hall_era_max
+	min = global_var:gnl_tonnage_base_limit
+	round = yes
+}
+
+nte_modernization_limit = {
+	value = global_var:gnl_tonnage_base_limit
+	multiply = 1.10
+	max = nte_common_era_max
+	min = global_var:gnl_tonnage_base_limit
+	round = yes
+}
+
+# Present the likely settlement alongside the raw vote percentage.
+nte_revision_settlement = {
+	value = global_var:gnl_tonnage_base_limit
+	add = {
+		value = global_var:nte_hall_rev_weighted_sum
+		multiply = global_var:gnl_tonnage_base_limit
+		divide = { value = global_var:nte_hall_total_weight min = 1 multiply = 100 }
+	}
+	min = global_var:nte_hall_era_min
+	max = global_var:nte_hall_era_max
+	round = yes
+}

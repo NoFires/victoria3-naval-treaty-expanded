@@ -111,7 +111,7 @@ nte_neg_prepare_yardstick_previews = {
 			set_global_variable = {
 				name = gnl_neg_preview_std_5
 				value = {
-					value = nte_era_base_limit_standard
+					value = nte_common_era_standard
 					multiply = 1.67
 					min = 40
 					round = yes
@@ -120,7 +120,7 @@ nte_neg_prepare_yardstick_previews = {
 			set_global_variable = {
 				name = gnl_neg_preview_min_5
 				value = {
-					value = nte_era_base_limit_min
+					value = nte_common_era_min
 					multiply = 1.67
 					min = 40
 					round = yes
@@ -158,7 +158,7 @@ nte_neg_compute_selected_base = {
 			exists = global_var:gnl_neg_cand1
 		}
 		global_var:gnl_neg_cand1 = {
-			set_global_variable = { name = gnl_neg_base_unit value = nte_era_base_limit_min }
+			set_global_variable = { name = gnl_neg_base_unit value = nte_common_era_min }
 		}
 	}
 	else_if = {
@@ -168,7 +168,7 @@ nte_neg_compute_selected_base = {
 			exists = global_var:gnl_neg_cand1
 		}
 		global_var:gnl_neg_cand1 = {
-			set_global_variable = { name = gnl_neg_base_unit value = nte_era_base_limit_standard }
+			set_global_variable = { name = gnl_neg_base_unit value = nte_common_era_standard }
 		}
 	}
 	else_if = {
@@ -192,7 +192,7 @@ nte_neg_compute_selected_base = {
 		}
 	}
 	else = {
-		set_global_variable = { name = gnl_neg_base_unit value = nte_era_base_limit_standard }
+		set_global_variable = { name = gnl_neg_base_unit value = nte_common_era_standard }
 	}
 }
 
@@ -457,6 +457,7 @@ nte_schedule_prep_tick = {
 
 # Called from global_naval_limitation_on_start when no treaty or conference exists yet.
 nte_start_founding_conference = {
+	nte_clear_stability_report = yes
 	nte_conference_reset_vars = yes
 	nte_crisis_reset_vars = yes
 	remove_global_variable = gnl_tier_regime
@@ -517,7 +518,7 @@ nte_start_founding_conference = {
 			capital = {
 				set_global_variable = { name = gnl_treaty_venue_state value = this }
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PREP_CONVENED|host=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_PREP_CONVENED|host=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 	else = {
@@ -535,7 +536,7 @@ nte_start_founding_conference = {
 			capital = {
 				set_global_variable = { name = gnl_treaty_venue_state value = this }
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PREP_CONVENED|host=[THIS.GetCountry.GetNameNoFormatting]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_PREP_CONVENED|host=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}
 
@@ -759,6 +760,7 @@ nte_conference_advance_phase = {
 				}
 			}
 
+			nte_snapshot_era = { ROSTER = nte_conf_delegate }
 			set_global_variable = { name = gnl_prep_phase value = 1 }
 			set_global_variable = { name = nte_hall_last_summary_code value = 0 }
 			every_country = {
@@ -885,20 +887,24 @@ nte_conference_advance_phase = {
 				nte_hall_prepare_venue_states = yes
 				global_var:gnl_prep_chair = {
 					random_list = {
-						55 = {
+						35 = {
+							modifier = { if = { limit = { influence < 40 } add = 85 } }
 							set_global_variable = { name = gnl_treaty_venue_mode value = 0 }
 							global_var:gnl_venue_cap_state ?= { set_global_variable = { name = gnl_treaty_venue_state value = this } }
 						}
 						20 = {
+							modifier = { if = { limit = { has_law_or_variant = law_type:law_professional_navy scaled_debt < 0.20 } add = 45 } }
 							trigger = { exists = global_var:gnl_venue_port_state }
 							set_global_variable = { name = gnl_treaty_venue_mode value = 1 }
 							global_var:gnl_venue_port_state = { set_global_variable = { name = gnl_treaty_venue_state value = this } }
 						}
-						15 = {
+						25 = {
+							modifier = { if = { limit = { has_law_or_variant = law_type:law_diplomatic_navy } add = 50 } }
 							set_global_variable = { name = gnl_treaty_venue_mode value = 2 }
 							remove_global_variable = gnl_treaty_venue_state
 						}
-						10 = {
+						20 = {
+							modifier = { if = { limit = { infamy >= 25 } add = 60 } }
 							set_global_variable = { name = gnl_treaty_venue_mode value = 3 }
 							remove_global_variable = gnl_treaty_venue_state
 						}

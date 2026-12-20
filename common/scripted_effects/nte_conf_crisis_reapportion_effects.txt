@@ -27,6 +27,7 @@ nte_grant_reapportion_grace = {
 	else_if = {
 		limit = {
 			NOR = {
+				has_variable = nte_review_raw_limit
 				has_modifier = nte_isolated_sanction_modifier
 				has_modifier = global_naval_limitation_union_penalty
 			}
@@ -429,13 +430,9 @@ nte_crisis_walkout_member = {
 	remove_variable = nte_qual_breach_cruiser_flag
 	remove_variable = nte_qualitative_panic_sent
 	remove_variable = nte_ai_defiant_stance
-	remove_variable = nte_tonnage_falsification_active
-	remove_variable = nte_falsification_caught_penalty
 	remove_variable = nte_scrapping_program_active
 	remove_variable = nte_iso_voted_yes
-	remove_variable = nte_mothball_cooldown
 	remove_variable = nte_intel_cooldown
-	remove_variable = nte_falsification_cooldown
 	remove_variable = nte_scrap_cooldown
 	remove_variable = nte_escalator_threat_country
 	remove_variable = nte_escalator_clause_active
@@ -445,7 +442,6 @@ nte_crisis_walkout_member = {
 	remove_variable = nte_exposure_crisis_cooldown
 	remove_variable = nte_wartime_exemption_flag
 	remove_variable = nte_postwar_demob_window
-	remove_variable = overhaul_arms_race_paused_by_treaty
 	remove_variable = naval_arms_race_frozen_cd
 	if = {
 		limit = { has_variable = nte_hall_participant }
@@ -542,7 +538,7 @@ nte_crisis_walkout_member = {
 				}
 				order_by = nte_country_cached_effective_tonnage
 				position = 0
-				set_global_variable = { name = global_gnl_chair_country value = this }
+				nte_hall_transfer_chair = yes
 			}
 		}
 	}
@@ -644,7 +640,7 @@ nte_resolve_crisis_conference = {
 				}
 				add_modifier = { name = nte_escalator_clause_modifier years = 3 }
 				set_variable = { name = nte_escalator_clause_active years = 3 }
-				if = { limit = { has_variable = overhaul_arms_race_paused_by_treaty } remove_variable = overhaul_arms_race_paused_by_treaty }
+				if = { limit = { NOT = { has_variable = nte_bilateral_restricted_flag } } remove_variable = overhaul_arms_race_paused_by_treaty }
 				if = { limit = { has_variable = naval_arms_race_frozen_cd } remove_variable = naval_arms_race_frozen_cd }
 				nte_update_country_tonnage_vars = yes
 				trigger_event = { id = nte_conf.11 }
@@ -1060,8 +1056,8 @@ nte_reapportion_advance_phase = {
 							value = {
 								value = global_var:gnl_tonnage_base_limit
 								multiply = 0.90
-								min = nte_era_base_limit_min
-								max = nte_era_base_limit_max
+								min = nte_common_era_min
+								max = nte_common_era_max
 								round = yes
 							}
 						}

@@ -82,14 +82,14 @@ nte_blockade.1 = {
 						navy_size < 12
 					}
 				}
-				multiply = 0.15
+				factor = 0.15
 			}
 			modifier = {
 				trigger = {
 					exists = scope:nte_blk_target
 					"relations(scope:nte_blk_target)" >= 20
 				}
-				multiply = 0.10
+				factor = 0.10
 			}
 		}
 	}
@@ -180,7 +180,7 @@ nte_blockade.2 = {
 			}
 			modifier = {
 				trigger = { is_at_war = yes }
-				multiply = 0
+				factor = 0
 			}
 		}
 	}
@@ -285,7 +285,7 @@ nte_blockade.3 = {
 						scaled_debt >= 0.40
 					}
 				}
-				multiply = 0.10
+				factor = 0.10
 			}
 		}
 	}
@@ -319,7 +319,7 @@ nte_blockade.3 = {
 					exists = global_var:gnl_blockade_pressure
 					global_var:gnl_blockade_pressure >= 75
 				}
-				multiply = 0.35
+				factor = 0.35
 			}
 		}
 	}
@@ -419,7 +419,7 @@ nte_blockade.4 = {
 						scaled_debt >= 0.30
 					}
 				}
-				multiply = 0.10
+				factor = 0.10
 			}
 		}
 	}
@@ -463,6 +463,8 @@ nte_blockade.4 = {
 				if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
 				remove_variable = nte_isolated_sanction_flag
 				remove_variable = nte_iso_min_term_lock
+				nte_close_inspection = yes
+				nte_sync_shipyard_penalty = yes
 				set_variable = { name = nte_blockade_immunity_cd years = 5 }
 				add_modifier = { name = nte_prestige_gain_modifier years = 3 }
 				every_country = {
@@ -579,7 +581,7 @@ nte_blockade.5 = {
 			base = 10
 			modifier = {
 				trigger = { is_at_war = yes }
-				multiply = 0
+				factor = 0
 			}
 		}
 	}
@@ -734,7 +736,7 @@ nte_blockade.6 = {
 					exists = global_var:gnl_surrender_terms
 					global_var:gnl_surrender_terms = 3
 				}
-				multiply = 0.05
+				factor = 0.05
 			}
 			modifier = {
 				trigger = {
@@ -743,7 +745,7 @@ nte_blockade.6 = {
 						in_default = yes
 					}
 				}
-				multiply = 0
+				factor = 0
 			}
 		}
 	}

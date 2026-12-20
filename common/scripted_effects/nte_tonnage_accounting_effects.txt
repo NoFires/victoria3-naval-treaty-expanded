@@ -115,6 +115,8 @@ nte_compute_tonnage_breakdown = {
 			max = 30
 		}
 	}
+	# The designer adds the new hull before applying national reductions and rounding.
+	set_variable = { name = nte_preview_raw_tonnage value = var:nte_raw_tonnage }
 	set_variable = { name = nte_capital_tonnage value = { value = var:nte_capital_tonnage round = yes } }
 	set_variable = { name = nte_coastal_def_tonnage value = { value = var:nte_coastal_def_tonnage round = yes } }
 	set_variable = { name = nte_cruiser_tonnage value = { value = var:nte_cruiser_tonnage round = yes } }
@@ -201,6 +203,7 @@ nte_refresh_compliance_flags_immediate = {
 			has_variable = nte_current_tonnage
 			has_variable = nte_current_legal_limit
 		}
+		nte_review_reconcile = yes
 		# Breach handling (grace, warning, penalty) stays in the monthly pulse.
 		if = {
 			limit = { var:nte_current_tonnage <= var:nte_current_legal_limit }
@@ -229,6 +232,8 @@ nte_refresh_compliance_flags_immediate = {
 				remove_modifier = global_naval_limitation_union_penalty
 			}
 		}
+		nte_sync_inspection = yes
+		nte_sync_shipyard_penalty = yes
 	}
 }
 

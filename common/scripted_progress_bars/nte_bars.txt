@@ -2,29 +2,15 @@
 
 nte_treaty_stability_bar = {
 	name = "nte_treaty_stability_bar_name"
-	desc = "nte_treaty_stability_bar_desc"
+	desc = "nte_treaty_stability_bar_label"
+	second_desc = "nte_treaty_stability_bar_forecast"
 
 	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
 	background_texture = "gfx/interface/progressbar/progressbar_bad.dds"
 	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
 	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
-	marker = yes
 
-	yearly_progress = {
-		scope:journal_entry ?= {
-			progress_condition = {
-				limit = {
-					exists = global_var:gnl_stability_drift
-					NOT = { global_var:gnl_stability_drift = 0 }
-				}
-				add = {
-					desc = "nte_stability_drift_tt"
-					value = global_var:gnl_stability_drift
-				}
-			}
-		}
-	}
-
+	# The chair settles annual drift / 12 once a month. This bar mirrors the ledger.
 	start_value = 75
 	min_value = 0
 	max_value = 100
@@ -33,6 +19,7 @@ nte_treaty_stability_bar = {
 nte_personal_quota_bar = {
 	name = "nte_personal_quota_bar_name"
 	desc = "nte_personal_quota_bar_desc"
+	second_desc = "nte_personal_quota_bar_usage"
 
 	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
 	background_texture = "gfx/interface/progressbar/progressbar_default.dds"
@@ -78,6 +65,7 @@ nte_bilateral_enforcer_quota_bar = {
 nte_hall_round_timer_bar = {
 	name = "nte_hall_round_timer_bar_name"
 	desc = "nte_hall_round_timer_bar_desc"
+	second_desc = "nte_hall_round_timer_votes"
 
 	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
 	background_texture = "gfx/interface/progressbar/progressbar_default.dds"
@@ -92,7 +80,7 @@ nte_hall_round_timer_bar = {
 # Pushed on naval battles & monthly onto nte_gnl_joint_blockade: coalition blockade pressure (0..100).
 nte_blockade_pressure_bar = {
 	name = "nte_blockade_pressure_bar_name"
-	desc = "nte_blockade_pressure_bar_desc"
+	desc = "nte_blockade_pressure_bar_label"
 
 	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
 	background_texture = "gfx/interface/progressbar/progressbar_default.dds"

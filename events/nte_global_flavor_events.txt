@@ -20,25 +20,10 @@ nte_global.10 = {
 	option = {
 		name = nte_global.10.a # Chair accommodates modern hull designs (+10% global limit, -2 stability)
 		default_option = yes
-		trigger = {
-			exists = global_var:global_gnl_chair_country
-			this = global_var:global_gnl_chair_country
-			has_global_variable = gnl_tonnage_base_limit
-		}
+		trigger = { nte_can_modernize_limit = yes }
 		custom_tooltip = nte_global.10.a.tt
 		hidden_effect = {
-			change_global_variable = {
-				name = gnl_tonnage_base_limit
-				multiply = 1.10
-			}
-			set_global_variable = {
-				name = gnl_tonnage_base_limit
-				value = {
-					value = global_var:gnl_tonnage_base_limit
-					round = yes
-					max = nte_era_base_limit_max
-				}
-			}
+			set_global_variable = { name = gnl_tonnage_base_limit value = nte_modernization_limit }
 			every_country = {
 				limit = { has_variable = gnl_participating_country }
 				nte_update_country_tonnage_vars = yes
@@ -62,15 +47,7 @@ nte_global.10 = {
 	option = {
 		name = nte_global.10.c # Non-chair presses Admiralty refit autonomy (race panic, Armed Forces happy, -2 stability)
 		default_option = yes
-		trigger = {
-			NOT = {
-				AND = {
-					exists = global_var:global_gnl_chair_country
-					this = global_var:global_gnl_chair_country
-					has_global_variable = gnl_tonnage_base_limit
-				}
-			}
-		}
+		trigger = { nte_can_modernize_limit = no }
 		add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
 		ig:ig_armed_forces ?= {
 			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
@@ -139,10 +116,18 @@ nte_global.12 = {
 	option = {
 		name = nte_global.12.a # Subsidize civilian merchant-hull conversion
 		default_option = yes
-		add_modifier = { name = nte_dockyard_conversion_subsidy years = 2 }
-		ig:ig_industrialists ?= {
-			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+		if = {
+			limit = { nte_annual_paper = 12 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 121 months = 6 }
+				set_variable = nte_yards_heard
+			}
+			add_modifier = { name = nte_dockyard_conversion_subsidy years = 2 }
+			ig:ig_industrialists ?= {
+				add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 60
 			modifier = {
@@ -159,9 +144,18 @@ nte_global.12 = {
 
 	option = {
 		name = nte_global.12.b # Maintain strict austerity in state shipyards
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+		if = {
+			limit = { nte_annual_paper = 12 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 122 months = 6 }
+				set_variable = nte_yards_heard
+			}
+			add_modifier = { name = nte_yard_economies years = 2 }
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 35
 			modifier = {
@@ -191,15 +185,25 @@ nte_global.13 = {
 	option = {
 		name = nte_global.13.a # Uphold strict 10,000t / 8-inch cruiser limits
 		default_option = yes
-		add_modifier = { name = nte_prestige_gain_modifier years = 1 }
-		custom_tooltip = nte_global.13.a.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = 2 }
-				nte_sync_global_stability_bars = yes
+		if = {
+			limit = { nte_annual_paper = 13 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 131 months = 6 }
+				set_variable = nte_calibre_heard
+				if = { limit = { has_variable = nte_qual_breach_cruiser_flag } set_variable = nte_calibre_breach_heard }
+				set_variable = { name = nte_calibre_promise years = 4 }
+			}
+			add_modifier = { name = nte_prestige_gain_modifier years = 1 }
+			custom_tooltip = nte_global.13.a.tt
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					nte_sync_global_stability_bars = yes
+				}
 			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 55
 			modifier = {
@@ -216,17 +220,27 @@ nte_global.13 = {
 
 	option = {
 		name = nte_global.13.b # Insist on Admiralty design autonomy
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
-		}
-		custom_tooltip = nte_global.13.b.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = -2 }
-				nte_sync_global_stability_bars = yes
+		if = {
+			limit = { nte_annual_paper = 13 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 132 months = 6 }
+				set_variable = nte_calibre_heard
+				if = { limit = { has_variable = nte_qual_breach_cruiser_flag } set_variable = nte_calibre_breach_heard }
+				remove_variable = nte_calibre_promise
+			}
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+			}
+			custom_tooltip = nte_global.13.b.tt
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = -2 }
+					nte_sync_global_stability_bars = yes
+				}
 			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 40
 			modifier = {
@@ -264,12 +278,26 @@ nte_global.14 = {
 	option = {
 		name = nte_global.14.a # Reaffirm civilian diplomatic control
 		default_option = yes
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+		if = {
+			limit = { nte_annual_paper = 14 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 141 months = 6 }
+				set_variable = nte_hawks_heard
+			}
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_disappointed years = 2 }
+			}
+			ig:ig_intelligentsia ?= {
+				add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
+			}
+			if = {
+				limit = { has_variable = nte_calibre_promise }
+				custom_tooltip = nte_annual_promise_honoured
+				add_modifier = { name = nte_prestige_gain_modifier years = 1 }
+			}
+			hidden_effect = { remove_variable = nte_calibre_promise }
 		}
-		ig:ig_intelligentsia ?= {
-			add_modifier = { name = nte_ig_peace_dividend_happy years = 2 }
-		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 65
 			modifier = {
@@ -286,10 +314,24 @@ nte_global.14 = {
 
 	option = {
 		name = nte_global.14.b # Placate the Admiralty with reserve readiness funds
-		add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		if = {
+			limit = { nte_annual_paper = 14 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 142 months = 6 }
+				set_variable = nte_hawks_heard
+			}
+			add_modifier = { name = nte_naval_race_panic_modifier years = 2 }
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+			}
+			if = {
+				limit = { has_variable = nte_calibre_promise }
+				custom_tooltip = nte_annual_promise_broken
+				add_modifier = { name = nte_prestige_loss_small_modifier years = 1 }
+			}
+			hidden_effect = { remove_variable = nte_calibre_promise }
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 30
 			modifier = {
@@ -327,18 +369,27 @@ nte_global.17 = {
 	option = {
 		name = nte_global.17.a # Endorse high-spec Treaty Cruiser blueprints
 		default_option = yes
-		add_modifier = { name = nte_treaty_cruiser_school_modifier years = 3 }
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
-		}
-		custom_tooltip = nte_global.17.a.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = -2 }
-				nte_sync_global_stability_bars = yes
+		if = {
+			limit = { nte_annual_paper = 17 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 171 months = 6 }
+				set_variable = { name = nte_next_cruiser_review value = nte_cruiser_growth_goal }
+				set_variable = { name = nte_blueprint_goal value = { value = var:nte_cruiser_tonnage add = 8 } months = 36 }
+			}
+			add_modifier = { name = nte_treaty_cruiser_school_modifier years = 3 }
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+			}
+			custom_tooltip = nte_global.17.a.tt
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = -2 }
+					nte_sync_global_stability_bars = yes
+				}
 			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 55
 			modifier = {
@@ -355,15 +406,23 @@ nte_global.17 = {
 
 	option = {
 		name = nte_global.17.b # Propose stricter cruiser tonnage transparency
-		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
-		custom_tooltip = nte_global.17.b.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = 4 }
-				nte_sync_global_stability_bars = yes
+		if = {
+			limit = { nte_annual_paper = 17 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 172 months = 6 }
+				set_variable = { name = nte_next_cruiser_review value = nte_cruiser_growth_goal }
+			}
+			add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+			custom_tooltip = nte_global.17.b.tt
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					nte_sync_global_stability_bars = yes
+				}
 			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 45
 			modifier = {
@@ -393,40 +452,29 @@ nte_global.18 = {
 	option = {
 		name = nte_global.18.a # Champion the Freedom of the Seas Protocol
 		default_option = yes
-		add_modifier = { name = nte_freedom_of_seas_protocol_modifier years = 3 }
-		custom_tooltip = nte_global.18.a.tt
 		if = {
-			limit = {
-				has_global_variable = mnms_active
-				has_variable = mnms_owned_zone_count
-				var:mnms_owned_zone_count >= 1
+			limit = { nte_annual_paper = 18 scope:nte_protocol_water ?= { nte_protocol_pressure = yes } }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 181 months = 6 }
+				set_variable = nte_protocol_heard
 			}
+			add_modifier = { name = nte_freedom_of_seas_protocol_modifier years = 3 }
+			custom_tooltip = nte_global.18.a.tt
 			custom_tooltip = nte_global.18.a.mnms_tt
 			hidden_effect = {
-				save_temporary_scope_as = nte_fots_actor
-				every_state_region = {
-					limit = {
-						is_state_region_land = no
-						has_variable = mnms_owner
-						var:mnms_owner ?= scope:nte_fots_actor
-						has_variable = mnms_tension
-						var:mnms_tension > 0
-					}
+				scope:nte_protocol_water = {
 					change_variable = { name = mnms_tension add = -15 }
-					if = {
-						limit = { var:mnms_tension < 0 }
-						set_variable = { name = mnms_tension value = 0 }
-					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					nte_sync_global_stability_bars = yes
 				}
 			}
 		}
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = 5 }
-				nte_sync_global_stability_bars = yes
-			}
-		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 55
 			modifier = {
@@ -448,18 +496,26 @@ nte_global.18 = {
 
 	option = {
 		name = nte_global.18.b # Reserve Admiralty sea-lane sovereignty outside tonnage talks
-		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
-		}
-		custom_tooltip = nte_global.18.b.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = -3 }
-				nte_sync_global_stability_bars = yes
+		if = {
+			limit = { nte_annual_paper = 18 scope:nte_protocol_water ?= { nte_protocol_pressure = yes } }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 182 months = 6 }
+				set_variable = nte_protocol_heard
+			}
+			add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+			}
+			custom_tooltip = nte_global.18.b.tt
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = -2 }
+					nte_sync_global_stability_bars = yes
+				}
 			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 45
 			modifier = {
@@ -498,10 +554,24 @@ nte_global.19 = {
 	option = {
 		name = nte_global.19.a # Expel the attaches and lock down shipyard blueprints
 		default_option = yes
-		add_modifier = { name = nte_blueprint_secrecy_modifier years = 3 }
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		if = {
+			limit = { nte_annual_paper = 19 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 191 months = 6 }
+				remove_variable = nte_blueprint_goal
+			}
+			if = {
+				limit = { has_modifier = nte_naval_intelligence_exchange_modifier }
+				custom_tooltip = nte_policy_recall_tt
+				hidden_effect = { nte_close_ledger_exchange = yes }
+			}
+			add_modifier = { name = nte_blueprint_secrecy_modifier years = 3 }
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+			}
+			custom_tooltip = nte_closed_drawings_tt
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -518,15 +588,33 @@ nte_global.19 = {
 
 	option = {
 		name = nte_global.19.b # Propose reciprocal treaty dockyard verification instead
-		add_modifier = { name = nte_naval_intelligence_exchange_modifier years = 2 }
-		custom_tooltip = nte_global.19.b.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = 3 }
-				nte_sync_global_stability_bars = yes
+		trigger = {
+			OR = {
+				has_modifier = nte_naval_intelligence_exchange_modifier
+				nte_can_exchange_ledgers = yes
 			}
 		}
+		if = {
+			limit = { nte_annual_paper = 19 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 192 months = 6 }
+				remove_variable = nte_blueprint_goal
+			}
+			if = {
+				limit = { nte_can_exchange_ledgers = yes }
+				custom_tooltip = nte_btn_intel_exchange_effect_tt
+				hidden_effect = { nte_open_ledger_exchange = yes }
+			}
+			custom_tooltip = nte_global.19.b.tt
+			hidden_effect = {
+				if = {
+					limit = { has_global_variable = gnl_treaty_stability }
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					nte_sync_global_stability_bars = yes
+				}
+			}
+		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 45
 			modifier = {
@@ -543,9 +631,32 @@ nte_global.19 = {
 			}
 		}
 	}
+
+	option = {
+		name = nte_global.19.c
+		trigger = {
+			NOT = { has_modifier = nte_naval_intelligence_exchange_modifier }
+			nte_can_exchange_ledgers = no
+		}
+		if = {
+			limit = { nte_annual_paper = 19 }
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 193 months = 6 }
+				remove_variable = nte_blueprint_goal
+			}
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_disappointed years = 1 }
+			}
+			ig:ig_industrialists ?= {
+				add_modifier = { name = nte_ig_peace_dividend_happy years = 1 }
+			}
+		}
+		else = { custom_tooltip = nte_annual_lapsed }
+		ai_chance = { base = 30 }
+	}
 }
 
-# 20: Admiralty Design Council — Capital vs. Cruiser Doctrine (3-Mod Convergence Event)
+# 20: Admiralty Design Council when quota pressure or hull breaches change
 nte_global.20 = {
 	type = country_event
 	placement = root
@@ -564,10 +675,13 @@ nte_global.20 = {
 	option = {
 		name = nte_global.20.a # Standardize high-endurance Treaty Cruisers for blue-water sea lanes
 		default_option = yes
-		add_modifier = { name = nte_treaty_cruiser_school_modifier years = 4 }
-		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		nte_choose_design_route = { ROUTE = 1 DOCTRINE = nte_cruiser_construction_doctrine_modifier CAPITAL = no ESCORT = no }
 		ai_chance = {
 			base = 40
+			modifier = {
+				trigger = { var:nte_design_last_route ?= 1 }
+				add = 10
+			}
 			modifier = {
 				trigger = {
 					OR = {
@@ -589,20 +703,13 @@ nte_global.20 = {
 
 	option = {
 		name = nte_global.20.b # Concentrate tonnage quota into heavily armored battleline capitals
-		add_modifier = { name = nte_capital_concentration_doctrine_modifier years = 4 }
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 3 }
-		}
-		custom_tooltip = nte_global.20.b.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = -2 }
-				nte_sync_global_stability_bars = yes
-			}
-		}
+		nte_choose_design_route = { ROUTE = 2 DOCTRINE = nte_capital_concentration_doctrine_modifier CAPITAL = yes ESCORT = no }
 		ai_chance = {
 			base = 35
+			modifier = {
+				trigger = { var:nte_design_last_route ?= 2 }
+				add = 10
+			}
 			modifier = {
 				trigger = {
 					OR = {
@@ -612,22 +719,31 @@ nte_global.20 = {
 				}
 				add = 30
 			}
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt > 0.20
+						has_variable = nte_global_over_limit_flag
+					}
+				}
+				factor = 0.25
+			}
 		}
 	}
 
 	option = {
-		name = nte_global.20.c # Expand treaty-exempt destroyer screens and submarine flotillas
-		add_modifier = { name = nte_flotilla_asw_doctrine_modifier years = 4 }
-		custom_tooltip = nte_global.20.c.tt
-		hidden_effect = {
-			if = {
-				limit = { has_global_variable = gnl_treaty_stability }
-				change_global_variable = { name = gnl_treaty_stability add = 3 }
-				nte_sync_global_stability_bars = yes
-			}
-		}
+		name = nte_global.20.c # Prioritize escorts and torpedo craft
+		nte_choose_design_route = { ROUTE = 3 DOCTRINE = nte_flotilla_asw_doctrine_modifier CAPITAL = no ESCORT = yes }
 		ai_chance = {
 			base = 25
+			modifier = {
+				trigger = { var:nte_design_last_route ?= 3 }
+				add = 10
+			}
+			modifier = {
+				trigger = { OR = { has_variable = nte_global_over_limit_flag has_variable = nte_qualitative_breach_flag } }
+				add = 40
+			}
 			modifier = {
 				trigger = {
 					OR = {

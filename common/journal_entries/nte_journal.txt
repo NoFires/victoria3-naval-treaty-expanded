@@ -48,6 +48,10 @@
 				}
 			}
 			triggered_desc = {
+				desc = nte_review_available
+				trigger = { nte_can_accept_review = yes }
+			}
+			triggered_desc = {
 				desc = nte_je_status_escalator_active
 				trigger = {
 					has_modifier = nte_escalator_clause_modifier
@@ -62,7 +66,7 @@
 			triggered_desc = {
 				desc = nte_je_status_holiday
 				trigger = {
-					has_global_variable = gnl_naval_holiday_active
+					has_global_variable = gnl_naval_holiday_active has_variable = nte_country_holiday_accepted
 				}
 			}
 			triggered_desc = {
@@ -165,6 +169,10 @@
 			custom_tooltip_no_bullet = "nte_map_tt_breach"
 		}
 		else_if = {
+			limit = { owner = { has_variable = nte_review_raw_limit } }
+			custom_tooltip_no_bullet = "nte_map_tt_review"
+		}
+		else_if = {
 			limit = {
 				owner = {
 					has_variable = gnl_participating_country
@@ -243,6 +251,13 @@
 	# and self-heals legacy saves with already-GC'd dangling involved-country references.
 	on_weekly_pulse = {
 		effect = {
+			# Foreign decisions can change the shared figure between two chair reviews.
+			if = {
+				limit = { has_global_variable = gnl_treaty_stability }
+				scope:journal_entry = {
+					set_bar_progress = { name = nte_treaty_stability_bar value = global_var:gnl_treaty_stability }
+				}
+			}
 			nte_gnl_sync_this_je_involved = yes
 		}
 	}
@@ -315,10 +330,7 @@
 					}
 					order_by = nte_country_cached_effective_tonnage
 					position = 0
-					set_global_variable = {
-						name = global_gnl_chair_country
-						value = this
-					}
+					nte_hall_transfer_chair = yes
 					# Only run pulse immediately if this country itself is the newly elected chair;
 					# otherwise wait for the new chair's own monthly pulse (or next tick) to avoid double execution.
 					if = {
@@ -338,7 +350,10 @@
 		color = "gold_positive"
 		conclusion_desc = nte_outcome_peace_desc
 		trigger = {
-			has_global_variable = gnl_peace_achieved
+			custom_tooltip = {
+				text = nte_outcome_peace_tt
+				has_global_variable = gnl_peace_achieved
+			}
 		}
 		effect = {
 			add_modifier = { name = nte_maritime_peace_dividend_modifier years = 10 }
@@ -351,9 +366,12 @@
 		color = "blue_negative"
 		conclusion_desc = nte_outcome_withdrawn_desc
 		trigger = {
-			has_global_variable = gnl_formed
-			NOT = { has_global_variable = gnl_peace_achieved }
-			NOT = { has_variable = gnl_participating_country }
+			custom_tooltip = {
+				text = nte_outcome_withdrawn_tt
+				has_global_variable = gnl_formed
+				NOT = { has_global_variable = gnl_peace_achieved }
+				NOT = { has_variable = gnl_participating_country }
+			}
 		}
 	}
 
@@ -364,15 +382,18 @@
 		conclusion_desc = nte_outcome_collapse_desc
 		# Also closes every copy once the treaty is gone, otherwise no outcome is valid after dissolution.
 		trigger = {
-			NOT = { has_global_variable = gnl_peace_achieved }
-			OR = {
-				NOT = { has_global_variable = gnl_formed }
-				has_global_variable = gnl_dissolved_flag
-				trigger_if = {
-					limit = { has_global_variable = gnl_treaty_stability }
-					global_var:gnl_treaty_stability <= 0
+			custom_tooltip = {
+				text = nte_outcome_collapse_tt
+				NOT = { has_global_variable = gnl_peace_achieved }
+				OR = {
+					NOT = { has_global_variable = gnl_formed }
+					has_global_variable = gnl_dissolved_flag
+					trigger_if = {
+						limit = { has_global_variable = gnl_treaty_stability }
+						global_var:gnl_treaty_stability <= 0
+					}
+					trigger_else = { always = no }
 				}
-				trigger_else = { always = no }
 			}
 		}
 		effect = {

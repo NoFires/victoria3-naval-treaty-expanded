@@ -1,0 +1,9 @@
+﻿# Water, with the member country as previous scope.
+nte_protocol_pressure = {
+	var:mnms_owner ?= prev
+	has_variable = mnms_tension
+	var:mnms_tension >= 20
+	has_variable = mnms_fonop_streak
+	var:mnms_fonop_streak >= 2
+	exists = var:mnms_top_challenger
+}

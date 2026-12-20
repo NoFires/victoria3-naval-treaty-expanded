@@ -181,6 +181,7 @@ nte_hall_opt_leading_sgui = {
 	is_valid = {
 		has_global_variable = gnl_conf_hall_active
 		NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 3 }
+		NAND = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 4 }
 		exists = global_var:nte_hall_tally_1
 		exists = global_var:nte_hall_tally_2
 		exists = global_var:nte_hall_tally_3
@@ -230,6 +231,35 @@ nte_hall_opt_leading_sgui = {
 	}
 }
 
+nte_hall_mandate_sgui = {
+	scope = country
+	saved_scopes = { mandate }
+
+	is_shown = {
+		has_variable = nte_hall_participant
+		nte_hall_clause_round = yes
+	}
+	is_valid = {
+		has_variable = nte_hall_participant
+		nte_hall_clause_round = yes
+		OR = {
+			AND = { scope:mandate = 0 has_variable = nte_hall_mandate }
+			AND = { scope:mandate = 1 NOT = { var:nte_hall_mandate ?= 1 } }
+			AND = { scope:mandate = 2 NOT = { var:nte_hall_mandate ?= 2 } }
+		}
+	}
+	effect = {
+		if = {
+			limit = { scope:mandate = 0 }
+			remove_variable = nte_hall_mandate
+		}
+		else = {
+			set_variable = { name = nte_hall_mandate value = scope:mandate }
+			nte_hall_apply_instructions = yes
+		}
+	}
+}
+
 nte_hall_advance_sgui = {
 	scope = country
 
@@ -245,6 +275,7 @@ nte_hall_advance_sgui = {
 
 	is_valid = {
 		has_global_variable = gnl_conf_hall_active
+		has_variable = nte_hall_participant
 		# Case 2: Solo Chair Venue & Title Selection -> Immediate once Chair picks
 		trigger_if = {
 			limit = { exists = global_var:gnl_conf_hall_type global_var:gnl_conf_hall_type = 1 global_var:gnl_prep_phase ?= 11 }

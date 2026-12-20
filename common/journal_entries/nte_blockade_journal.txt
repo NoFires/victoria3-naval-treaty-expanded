@@ -70,11 +70,14 @@ nte_gnl_joint_blockade = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			OR = {
-				NOT = { has_global_variable = gnl_blockade_active }
-				NOR = {
-					has_variable = nte_blockade_enforcer
-					global_var:gnl_blockade_target ?= this
+			custom_tooltip = {
+				text = nte_blockade_outcome_tt
+				OR = {
+					NOT = { has_global_variable = gnl_blockade_active }
+					NOR = {
+						has_variable = nte_blockade_enforcer
+						global_var:gnl_blockade_target ?= this
+					}
 				}
 			}
 		}

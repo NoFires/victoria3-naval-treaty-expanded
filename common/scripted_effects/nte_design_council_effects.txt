@@ -1,0 +1,132 @@
+﻿# Consume all pressures visible at this decision, including simultaneous breaches.
+nte_record_design_pressure = {
+	remove_variable = nte_design_recovered
+	remove_variable = nte_design_overrun_seen
+	remove_variable = nte_design_quality_seen
+	if = {
+		limit = { has_variable = nte_qualitative_breach_flag }
+		set_variable = nte_design_quality_seen
+	}
+	if = {
+		limit = { var:nte_current_tonnage > { value = var:nte_current_legal_limit multiply = 1.10 } }
+		set_variable = nte_design_overrun_seen
+	}
+}
+
+nte_assess_design_council = {
+	# Import the previous one-shot record. Expired programmes have no identifiable hull.
+	if = {
+		limit = {
+			NOT = { has_variable = nte_design_last_route }
+			OR = {
+				has_variable = nte_design_council_seen
+				has_modifier = nte_cruiser_construction_doctrine_modifier
+				has_modifier = nte_capital_concentration_doctrine_modifier
+				has_modifier = nte_flotilla_asw_doctrine_modifier
+			}
+		}
+		if = {
+			limit = { has_modifier = nte_cruiser_construction_doctrine_modifier }
+			set_variable = { name = nte_design_last_route value = 1 }
+		}
+		else_if = {
+			limit = { has_modifier = nte_capital_concentration_doctrine_modifier }
+			set_variable = { name = nte_design_last_route value = 2 }
+		}
+		else_if = {
+			limit = { has_modifier = nte_flotilla_asw_doctrine_modifier }
+			set_variable = { name = nte_design_last_route value = 3 }
+		}
+		else = { set_variable = { name = nte_design_last_route value = 4 } }
+		nte_record_design_pressure = yes
+	}
+
+	# Track recovery even during the four-year order. Concealment cannot reset either quota threshold.
+	if = {
+		limit = {
+			has_variable = nte_design_last_route
+			NOR = {
+				has_variable = nte_design_recovered
+				has_variable = nte_tonnage_falsification_active
+			}
+			var:nte_current_legal_limit > 0
+			var:nte_current_tonnage <= { value = var:nte_current_legal_limit multiply = 0.80 }
+		}
+		set_variable = nte_design_recovered
+	}
+	if = {
+		limit = {
+			has_variable = nte_design_overrun_seen
+			NOT = { has_variable = nte_tonnage_falsification_active }
+			var:nte_current_tonnage <= var:nte_current_legal_limit
+		}
+		remove_variable = nte_design_overrun_seen
+	}
+	if = {
+		limit = {
+			has_variable = nte_design_quality_seen
+			NOT = { has_variable = nte_qualitative_breach_flag }
+		}
+		remove_variable = nte_design_quality_seen
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = nte_design_agenda }
+			nte_design_issue > 0
+		}
+		set_variable = { name = nte_design_agenda value = nte_design_issue months = 4 }
+		trigger_event = { id = nte_global.20 popup = yes }
+	}
+}
+
+# A pending council can lapse if the treaty, the fleet or the grounds change.
+nte_choose_design_route = {
+	if = {
+		limit = {
+			has_variable = nte_design_agenda
+			nte_design_issue = var:nte_design_agenda
+		}
+		add_modifier = { name = $DOCTRINE$ years = 4 }
+		if = {
+			limit = {
+				has_variable = nte_design_last_route
+				var:nte_design_last_route < 4
+				NOT = { var:nte_design_last_route = $ROUTE$ }
+			}
+			add_modifier = { name = nte_design_retooling_modifier years = 1 }
+		}
+		if = {
+			limit = { always = $CAPITAL$ }
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 3 }
+			}
+		}
+		# Only the initial public declaration moves treaty stability.
+		if = {
+			limit = { var:nte_design_agenda = 1 has_global_variable = gnl_treaty_stability }
+			if = {
+				limit = { always = $CAPITAL$ }
+				custom_tooltip = nte_global.20.b.tt
+				hidden_effect = {
+					change_global_variable = { name = gnl_treaty_stability add = -1 }
+					nte_sync_global_stability_bars = yes
+				}
+			}
+			else_if = {
+				limit = { always = $ESCORT$ }
+				custom_tooltip = nte_global.20.c.tt
+				hidden_effect = {
+					change_global_variable = { name = gnl_treaty_stability add = 1 }
+					nte_sync_global_stability_bars = yes
+				}
+			}
+		}
+		hidden_effect = {
+			set_variable = nte_design_council_seen
+			set_variable = { name = nte_design_last_route value = $ROUTE$ }
+			nte_record_design_pressure = yes
+		}
+	}
+	else = { custom_tooltip = nte_design_lapsed_tt }
+	remove_variable = nte_design_agenda
+}

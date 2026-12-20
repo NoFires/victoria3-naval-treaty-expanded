@@ -29,8 +29,7 @@ nte_btn_bilateral_attache_inspection = {
 				if = {
 					limit = { has_variable = nte_tonnage_falsification_active }
 					save_scope_as = nte_cheater
-					remove_variable = nte_tonnage_falsification_active
-					if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+					nte_expose_tonnage_falsification = yes
 					trigger_event = { id = nte_global.6 days = 2 }
 					scope:nte_discoverer = {
 						trigger_event = { id = nte_global.11 days = 1 }
@@ -92,10 +91,8 @@ nte_btn_bilateral_enforce_sanctions = {
 			text = nte_btn_bilateral_target_breaching_tt
 			var:nte_bilateral_enforcing_target = {
 				NOT = { has_variable = nte_bilateral_wartime_flag }
-				OR = {
-					has_variable = nte_bilateral_over_limit_flag
-					has_modifier = nte_bilateral_breach_penalty
-				}
+				var:nte_bilateral_enforcer ?= root
+				nte_notice_due = yes
 			}
 		}
 		custom_tooltip = {
@@ -113,6 +110,7 @@ nte_btn_bilateral_enforce_sanctions = {
 			set_variable = { name = nte_bilateral_enforce_cd months = 24 }
 			save_scope_as = nte_enforcer
 			var:nte_bilateral_enforcing_target = {
+				nte_open_bilateral_case = yes
 				save_scope_as = nte_breaker
 				trigger_event = { id = nte_bilateral.2 days = 3 popup = yes }
 			}
@@ -153,6 +151,7 @@ nte_btn_bilateral_ease_terms = {
 	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
 
 	possible = {
+		is_at_war = no
 		hidden_trigger = {
 			exists = var:nte_bilateral_enforcing_target
 			var:nte_bilateral_enforcing_target = {
@@ -165,12 +164,29 @@ nte_btn_bilateral_ease_terms = {
 			var:nte_bilateral_enforcing_target = {
 				has_variable = nte_bilateral_ratio_pct
 				var:nte_bilateral_ratio_pct < 75
+				var:nte_bilateral_enforcer ?= root
+			}
+		}
+		custom_tooltip = {
+			text = nte_reconciliation_eligible_tt
+			var:nte_bilateral_enforcing_target = {
+				is_at_war = no
+				has_variable = nte_bilateral_months_active
+				var:nte_bilateral_months_active >= 6
+				nte_reconciliation_cap > var:nte_bilateral_cap
+				NOR = {
+					has_variable = nte_relief_pending
+					has_variable = nte_bilateral_lapsed_flag
+					has_variable = nte_falsification_caught_penalty
+				}
 			}
 		}
 	}
 
 	effect = {
-		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = nte_ig_navy_disappointed months = 12 }
+		}
 		var:nte_bilateral_enforcing_target = {
 			change_relations = { country = root value = 20 }
 		}
@@ -184,17 +200,9 @@ nte_btn_bilateral_ease_terms = {
 			var:nte_bilateral_enforcing_target = {
 				save_temporary_scope_as = nte_ease_target
 				set_variable = { name = nte_bilateral_ratio_pct value = 75 }
-				set_variable = {
-					name = nte_bilateral_cap
-					value = {
-						value = root.nte_country_effective_tonnage
-						multiply = 75
-						divide = 100
-						min = 20
-						round = yes
-					}
-				}
-				nte_sync_bilateral_enforcer_je = yes
+				nte_clear_relief_record = yes
+				set_variable = { name = nte_relief_granted months = 12 }
+				nte_refresh_bilateral_tonnage = yes
 			}
 			if = {
 				limit = { has_global_variable = mnms_active }
@@ -228,6 +236,7 @@ nte_btn_bilateral_ease_terms = {
 			limit = {
 				exists = var:nte_bilateral_enforcing_target
 				"relations(var:nte_bilateral_enforcing_target)" >= 35
+				NOT = { any_rival_country = { this = root.var:nte_bilateral_enforcing_target } }
 			}
 			add = 15
 		}
@@ -245,6 +254,10 @@ nte_btn_bilateral_mothball_fleet = {
 	}
 
 	possible = {
+		custom_tooltip = {
+			text = nte_policy_slot_tt
+			nte_policy_slot_open = yes
+		}
 		hidden_trigger = {
 			has_variable = nte_bilateral_restricted_flag
 		}
@@ -346,6 +359,10 @@ nte_btn_bilateral_falsify_tonnage = {
 	desc = "nte_btn_bilateral_falsify_tonnage_desc"
 	icon = "gfx/interface/illustrations/journal/je_group_illu_historical_content.dds"
 
+	visible = {
+		NOT = { has_variable = nte_tonnage_falsification_active }
+	}
+
 	possible = {
 		hidden_trigger = {
 			has_variable = nte_bilateral_restricted_flag
@@ -355,12 +372,24 @@ nte_btn_bilateral_falsify_tonnage = {
 			NOT = { has_variable = nte_tonnage_falsification_active }
 		}
 		custom_tooltip = {
+			text = nte_no_review_tt
+			NOT = { has_variable = nte_review_raw_limit }
+		}
+		custom_tooltip = {
+			text = nte_btn_falsify_room_tt
+			nte_falsify_savings > 0
+		}
+		custom_tooltip = {
 			text = nte_btn_falsify_cooldown_tt
 			NOT = { has_variable = nte_falsification_cooldown }
 		}
 		NOT = { has_modifier = nte_bilateral_breach_penalty }
 		NOT = { has_modifier = nte_isolated_sanction_modifier }
 		NOT = { has_modifier = nte_submarine_protocol_modifier }
+		custom_tooltip = {
+			text = nte_policy_no_exchange_tt
+			NOT = { has_modifier = nte_naval_intelligence_exchange_modifier }
+		}
 		influence >= 50
 	}
 
@@ -371,15 +400,11 @@ nte_btn_bilateral_falsify_tonnage = {
 			limit = { has_global_variable = mnms_active }
 			custom_tooltip = nte_btn_falsify_mnms_tt
 		}
-		hidden_effect = {
-			set_variable = { name = nte_tonnage_falsification_active months = 24 }
-			set_variable = { name = nte_falsification_cooldown months = 48 }
-			nte_refresh_bilateral_tonnage = yes
-			if = {
-				limit = { has_variable = gnl_participating_country }
-				nte_update_country_tonnage_vars = yes
-			}
+		if = {
+			limit = { nte_can_rush_covert_orders = yes }
+			custom_tooltip = nte_policy_covert_rush_tt
 		}
+		hidden_effect = { nte_file_secret_returns = yes }
 	}
 
 	ai_chance = {
@@ -396,7 +421,16 @@ nte_btn_bilateral_falsify_tonnage = {
 				has_global_variable = mnms_active
 				has_variable = mnms_under_naval_shadowing
 			}
-			add = -10
+			add = -15
+		}
+		if = {
+			limit = {
+				nte_can_rush_covert_orders = yes
+				infamy < 25
+				nte_monthly_evidence < 16
+				influence >= 100
+			}
+			add = 30
 		}
 	}
 }
@@ -413,25 +447,39 @@ nte_btn_bilateral_petition_revision = {
 			var:nte_bilateral_enforcer = { is_country_alive = yes }
 		}
 		custom_tooltip = {
-			text = nte_btn_bilateral_self_below_75_tt
-			has_variable = nte_bilateral_ratio_pct
-			var:nte_bilateral_ratio_pct < 75
+			text = nte_btn_bilateral_compliant_tt
+			nte_relief_clean = yes
+			var:nte_bilateral_enforcer = { is_at_war = no }
 		}
 		custom_tooltip = {
-			text = nte_btn_bilateral_compliant_tt
-			NOT = { has_variable = nte_bilateral_over_limit_flag }
+			text = nte_relief_due_tt
+			nte_relief_due = yes
+			nte_relief_cap > var:nte_bilateral_cap
 		}
 		custom_tooltip = {
 			text = nte_btn_bilateral_petition_cd_tt
-			NOT = { has_variable = nte_bilateral_petition_cd }
+			NOR = {
+				has_variable = nte_bilateral_petition_cd
+				has_variable = nte_relief_pending
+				has_modifier = nte_relief_mission
+			}
+		}
+		custom_tooltip = {
+			text = nte_relief_relations_tt
+			OR = {
+				NOT = { has_variable = nte_relief_relations }
+				"relations(var:nte_bilateral_enforcer)" >= var:nte_relief_relations
+			}
 		}
 		influence >= 50
 	}
 
 	effect = {
+		add_modifier = { name = nte_relief_mission months = 12 }
 		custom_tooltip = nte_btn_bilateral_petition_effect_tt
 		hidden_effect = {
-			set_variable = { name = nte_bilateral_petition_cd months = 48 }
+			set_variable = { name = nte_bilateral_petition_cd months = 12 }
+			set_variable = { name = nte_relief_pending value = var:nte_bilateral_ratio_pct months = 4 }
 			save_scope_as = nte_petitioner
 			var:nte_bilateral_enforcer = {
 				trigger_event = { id = nte_bilateral.23 days = 5 }
@@ -445,9 +493,10 @@ nte_btn_bilateral_petition_revision = {
 			limit = {
 				exists = var:nte_bilateral_enforcer
 				"relations(var:nte_bilateral_enforcer)" >= 10
+				influence >= 75
 				has_variable = nte_bilateral_near_limit_flag
 			}
-			add = 15
+			add = 30
 		}
 	}
 }

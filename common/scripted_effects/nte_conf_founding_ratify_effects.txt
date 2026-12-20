@@ -201,7 +201,7 @@ nte_conference_compute_draft_caps = {
 		ordered_country = {
 			limit = { is_country_alive = yes has_variable = nte_conf_delegate has_variable = nte_draft_tier var:nte_draft_tier = 1 }
 			position = 0
-			set_local_variable = { name = classic_base value = nte_era_base_limit_min }
+			set_local_variable = { name = classic_base value = nte_common_era_min }
 		}
 	}
 	else_if = {
@@ -212,7 +212,7 @@ nte_conference_compute_draft_caps = {
 		ordered_country = {
 			limit = { is_country_alive = yes has_variable = nte_conf_delegate has_variable = nte_draft_tier var:nte_draft_tier = 1 }
 			position = 0
-			set_local_variable = { name = classic_base value = nte_era_base_limit_standard }
+			set_local_variable = { name = classic_base value = nte_common_era_standard }
 		}
 	}
 	else_if = {
@@ -382,7 +382,7 @@ nte_conference_fail = {
 	remove_global_variable = gnl_inaugural_protocol
 	nte_conference_reset_vars = yes
 	nte_hall_close_session = yes
-	debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PREP_FAILED"
+	debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_PREP_FAILED"
 }
 
 nte_conference_ratify_and_launch = {
@@ -637,7 +637,7 @@ nte_conference_ratify_and_launch = {
 			exists = scope:rat_seat1
 		}
 		scope:rat_seat1 = {
-			set_local_variable = { name = final_classic_base value = nte_era_base_limit_min }
+			set_local_variable = { name = final_classic_base value = nte_common_era_min }
 		}
 	}
 	else_if = {
@@ -647,7 +647,7 @@ nte_conference_ratify_and_launch = {
 			exists = scope:rat_seat1
 		}
 		scope:rat_seat1 = {
-			set_local_variable = { name = final_classic_base value = nte_era_base_limit_standard }
+			set_local_variable = { name = final_classic_base value = nte_common_era_standard }
 		}
 	}
 	else_if = {
@@ -703,11 +703,12 @@ nte_conference_ratify_and_launch = {
 	# Initialize Treaty Union globals BEFORE admitting members
 	set_global_variable = gnl_formed
 	set_global_variable = gnl_tiers_initialized
+	set_global_variable = nte_v21_cooldown_migrated
 	set_global_variable = { name = gnl_conference_months value = 0 }
 	set_global_variable = { name = gnl_revision_cooldown months = 12 }
 	set_global_variable = { name = gnl_isolation_cooldown months = 6 }
 	set_global_variable = { name = gnl_holiday_cooldown months = 12 }
-	set_global_variable = { name = gnl_stability_drift value = 1 }
+	set_global_variable = { name = gnl_stability_drift value = 2 }
 	set_global_variable = { name = gnl_treaty_stability value = 75 }
 	set_global_variable = { name = gnl_months_active value = 0 }
 	set_global_variable = { name = gnl_peaceful_months value = 0 }
@@ -716,6 +717,7 @@ nte_conference_ratify_and_launch = {
 	if = {
 		limit = { global_var:gnl_inaugural_protocol = 1 }
 		set_global_variable = { name = gnl_naval_holiday_active months = 36 }
+		set_global_variable = { name = nte_inaugural_holiday months = 36 }
 		set_global_variable = { name = gnl_holiday_cooldown months = 84 }
 		set_global_variable = { name = gnl_treaty_stability value = 78 }
 	}
@@ -723,6 +725,8 @@ nte_conference_ratify_and_launch = {
 		limit = { global_var:gnl_inaugural_protocol = 2 }
 		set_global_variable = { name = gnl_treaty_stability value = 80 }
 	}
+
+	nte_settle_venue = yes
 
 	# Admit all ratifying signatories (suppress duplicate nte_global.1 via nte_joined_notified)
 	every_country = {
@@ -733,13 +737,8 @@ nte_conference_ratify_and_launch = {
 		set_variable = nte_joined_notified
 		nte_gnl_admit_member = yes
 		if = {
-			limit = { global_var:gnl_inaugural_protocol = 1 }
-			add_modifier = { name = nte_naval_holiday_modifier years = 3 }
-			set_variable = { name = nte_country_holiday_accepted months = 36 }
-		}
-		else_if = {
 			limit = { global_var:gnl_inaugural_protocol = 2 }
-			add_modifier = { name = nte_prestige_gain_modifier years = 2 }
+			add_modifier = { name = nte_pledge_secretariat years = 2 }
 		}
 	}
 
@@ -756,7 +755,7 @@ nte_conference_ratify_and_launch = {
 	}
 
 	global_var:global_gnl_chair_country = {
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_FORMED_CONFERENCE|chair=[THIS.GetCountry.GetNameNoFormatting]"
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_FORMED_CONFERENCE|chair=[THIS.GetCountry.GetNameNoFormatting]"
 	}
 
 	nte_conference_reset_vars = yes

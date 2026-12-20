@@ -1,16 +1,16 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Naval Treaty Expanded `[Early Demo v0.2.9]`
+# Naval Treaty Expanded `[Early Demo v0.3.0]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3838936983-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **⚠️ Early Demo Notice (`v0.2.9`):** Currently in early playable demo stage. Real ship tonnage, the International Naval Conference Hall, treaty sanctions, and war-enforceable bilateral disarmament are implemented while balance continues to be tuned. Feedback and bug reports are welcome.
+**Naval Treaty Expanded** draws on the Washington and London Naval Treaties. Extra armor on a single cruiser may send your delegation back to negotiate a larger quota.
 
-**Naval Treaty Expanded** is a naval arms limitation and maritime diplomacy mod for **Victoria 3 (`1.15.*`)**. Inspired by the Washington and London Naval Treaties, it adds real ship tonnage tracking, multilateral naval treaties with enforceable sanctions, and coercive bilateral disarmament.
+> **Early Demo** Balance is still being tuned. Feedback is welcome.
 
-**Load Order:** Recommended after framework mods (such as Community Mod Framework) and before total conversions. Compatible with **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** in any load order.
+Load after frameworks such as Community Mod Framework and before total conversions. Play alone or alongside **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)**.
 
 ---
 
@@ -23,45 +23,57 @@
 
 ## Compatibility
 
-- Uses `INJECT:` and isolated namespaces (`nte_*` / `gnl_*`), appending only a small displacement block to `gui/custom_tooltip.gui` without modifying vanilla ship types or the Ship Designer UI.
-- Adds standalone treaty articles, journals, alerts, and bilingual localization; compatible with most economy, politics, and UI mods.
-- No hard dependencies on **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** or **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)**; cross-mod interactions activate automatically when loaded together.
+Keeps vanilla ship types and designer. Mods replacing `gui/custom_tooltip.gui` or `gui/frontend/frontend_dlc.gui` may overwrite the ship card or menu badge.
+
+**[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** and **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** are optional. The three navy mods may load in any order.
 
 ---
 
-## Current Features (`v0.2.9`)
+## Playing a naval power
 
-### Real Tonnage, Qualitative Limits & Fleet Roster
-- Near treaty limits, navies favor escorts and curb peacetime expansion; over-limit or sanctioned AI powers halt new treaty-counted hulls and gradually scrap obsolete excess warships while at peace (sparing exempt escorts, transports, and flagships). Recommissioning checks both bilateral and multilateral limits.
-- Calculates treaty tonnage from hull class, `HP`, armor belt, and armament/yard build cost, alongside main-gun caliber limits.
-- Capital ships and cruisers count toward quotas; destroyers, torpedo boats, submarines, supply ships, and troopships are exempt.
-- Hovering ships, templates, ledger rows, or signatory seats shows a live single-ship displacement card and a grouped fleet roster with quota progress bars.
-- Navy law bonuses: **`Jeune École`** applies a `0.72x` tonnage discount to compliant cruisers, and **`Diplomatic Navy`** adds `+15%` council voting weight.
+### Call a conference
 
-### Multilateral Naval Conferences & Dynamic Treaties
-- After unlocking `Ironclad`, coastal Great and Major Powers (`>= 10` ships, `>= 20` tonnage) can call a naval conference across a linked 4-entry journal (**Overview**, **Treaty Council**, **Fleet Compliance**, **Naval Diplomacy**).
-- Delegates vote live inside the pinned **International Naval Conference Hall**: elect a Chair by effective tonnage, choose a signing venue (London, The Hague, Geneva, or major ports), fast-track standard formulas (unipolar, two-power, tripartite) or negotiate yardsticks and seat ratios clause by clause; the Council automatically reconvenes to recalibrate caps whenever signatories join or withdraw.
-- Settled by a single Chair country for MP sync; wartime signatories are exempt from breach escalation with a 6-month postwar grace period, and upholding the accord for 15 years reaches a peaceful conclusion.
+- After researching **Ironclads**, propose an **International Naval Limitation Treaty**. Both coastal states must be Major Powers or higher, one a Great Power. Each needs 10 ships or 20 treaty tons. To found the pact, one needs 25 ships or 180 tons.
+- Hover over seats in the **International Naval Conference Hall** for declared tons, votes and priorities. The Chair chooses a venue. A naval port boosts yard output at extra expense. The Hague adds 4 stability. Choose a standard framework or delegate technical votes under **Balance** or **National**. You may change your vote. Ratification and withdrawal stay in your hands.
+- **Diplomatic Navy** adds 15% voting weight. Preview revisions from −15% to +15% within legal limits. Recasting a vote keeps its weight. A three-year holiday at ratification binds all members for its remaining term. Later **Permanent Naval Council** holidays let other members opt in.
+- The Escalator Safeguard can raise caps by 20% under external threat. Peaceful settlement requires two or more members, 180 peaceful months and stability of at least 85.
 
-### Treaty Sanctions, Embargoes & Diplomacy
-- **Revisions & Sanctions**: Propose `-15%` to `+15%` cap revisions, or open a violator's Diplomacy panel (**Move for Naval Treaty Sanctions**, aided by top-bar alerts and roster tags). A **60%+** majority (or direct action in 2-power treaties) strips the Chair, adds `+10` Infamy, cuts caps `-25%`, imposes **formal trade embargoes** from backing powers, penalizes credit/shipyards/fleet supply, and unlocks **zero-infamy Punitive Naval Enforcement** plays (AI weighs fleet strength and threat before acting).
-- **Lifting Isolation**: Isolated states that stay below their punished cap for 12 months can submit to lift isolation and trade embargoes early.
-- **Escalator Clause, Naval Holidays, Mothballing & Falsification**: Invoke the `+20%` Escalator Clause if a non-signatory GP exceeds `85%` of Seat 1 (`5.0`) or `100%` of Seat 2 (`3.0`); call a 3-year Naval Holiday, mothball peacetime reserves (`-18%` tonnage, `-20%` upkeep), scrap old battleships, sign the London Submarine Protocol, or hide `12%` tonnage via Falsification (risking sanctions if exposed).
+### Read your register
 
-### Bilateral Naval Limitation Treaty (War-Enforceable)
-- Includes dedicated Enforcer and Restricted-party journals: defaults to a **`60%`** cap, with post-signing **`30% / 50% / 60% / 75%`** tiers.
-- Enforceable via **Diplomatic Play Wargoal**; auto-ends if enforcer and target go to war and pauses breach escalation during third-party wars.
-- Enforcers receive breach alerts, **Deliver Breach Ultimatum**, and 0-infamy punitive enforcement; restricted states can mothball reserves, falsify displacement, or petition for cap relief.
+- Hover over a ship to see its treaty tonnage before national allowances. Class sets the base. HP, armor and build cost add tons and each has a design limit. Coastal defense ships, carriers and seaplane tenders count toward quotas but are exempt from design limits. Destroyers, torpedo boats, submarines, supply ships and troopships count for zero.
+- **Jeune École** cruisers pay 72% if compliant. An oversized cruiser loses the discount and adds 8 tons. At 90% quota use, a peaceful member outside isolation can choose a four-year plan for cruisers, the battle line or escorts. Afterward, a fresh design breach, crossing 110%, or a fall to 80% and return to 90% can reopen debate.
+- Check savings in the **Admiralty Treaty Inspectorate**. **Review retirements** lists up to three named ships. Signing permanently retires eligible hulls. Yard conversion keeps them in service.
+
+### Choose two standing orders
+
+- In the **Inspectorate**, mothball ships for up to 18% relief at the cost of projection or convert yards for two years for up to 12% at the cost of capital construction. Recommission after a year or immediately at war. Total relief is capped at 30%.
+- In the **Maritime Diplomacy Office**, the five-year Submarine Protocol and the standing exchange of dockyard ledgers each occupy one slot and prevent falsification. The exchange costs 50 influence and 4% bureaucracy. Recall frees a slot for other orders. Repost after 12 months.
+- On the **Signatory Tonnage Roll**, investigate suspicious changes in returns and projection. Pay for an inquiry once per year. A false return gains 70 evidence. An inconclusive inquiry costs 8 relations.
+- Spend 50 influence to hide up to 12% for two years. At 90% quota use, a withdrawal crisis or escalation threat can unlock rush orders. Evidence rises by 4 a month, or 12 with a design breach or foreign ledger exchange. Battles and inspections may expose you early. At 100 you are caught. **Correct Returns** costs 2 infamy and restores the registered tonnage. Discovery costs 8–18 infamy and further penalties.
+
+### Recover from a breach
+
+- At peace in month four of ordinary grace, an eligible member up to 10% over quota can **Open the Naval Register**. Keep gross tonnage from rising and comply by audit six. Rebuild credit with six consecutive clean peacetime audits after success, twelve after a broken pledge.
+- Continuing breaches reduce yard throughput by 5%, 10% or 15% and raise naval goods costs by 3%, 6% or 9%. Penalties rise above 10% and 30% excess. Design violations and exposed fraud can bring the highest grade.
+- Move for sanctions through Diplomacy or the Council. Isolation takes 60% of voting weight in a hearing, or direct action in a two-member pact. Backers lose relations and impose embargoes where lawful. Dissent commits 20 influence for a year and gains 8 relations. Isolation lasts three years and survives withdrawal.
+- Once compliant, at peace and free of blockade, petition after 12 months or six clean audits in a row with Council surveyors. Invite surveyors in year one if you use at most 110% of your quota. They cost 30 influence for 12 months. Keeping the agreed register earns partial relief.
+- AI powers may scrap old ships or defy sanctions. A **Joint Blockade** puts pressure on either side through naval losses and closed ports. Refusing disarmament risks coalition war.
+
+### Negotiate bilateral limits
+
+- A **Bilateral Naval Limitation Treaty** can be imposed by war. The cap starts at 60% of the enforcer’s tonnage. A new ultimatum needs a larger overrun or a fresh breach after recovery.
+- After 12 clean months at peace and at least 90% quota use, seek 15 percentage points more, up to 75%. Budget 50 influence for a year even if refused. Repair relations before trying again. The enforcer can offer 75% after six months for +20 relations and −3 Armed Forces approval for a year. Six clean audits can lift a building slowdown, twelve can end sanctions.
 
 ### Mod Synergy
-- **With [Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)**: Displacement scales with hull `HP`, armor, and armament cost, making 10-slot refits a tradeoff between ship quality and fleet tonnage while treaty-exempt destroyers and submarines remain effective asymmetric counters.
-- **With [Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)**: Sea powers gain extra conference voting weight, Naval Holidays double new-claim infamy, Council Isolation Sanctions reduce naval projection and Admiralty Capacity, and custom Admiralty medallions appear on the main menu.
+
+- **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** ties ten-slot refits to tonnage. Hover over a design for the adjusted limits.
+- **[Mare Nostrum: Maritime Sovereignty](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)** links sea power to votes. Isolation reduces projection. Under a holiday pledge, claims cost 3 infamy and challenges cost 4.5.
 
 ---
 
 ## Version Info
 
-- **Current Version**: `v0.2.9` (Early Demo)
+- **Current Version**: `v0.3.0` (Early Demo)
 - **Supported Languages**: English, 简体中文
 - **Multiplayer**: Synchronized
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)

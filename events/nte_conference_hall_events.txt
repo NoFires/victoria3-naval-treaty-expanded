@@ -209,6 +209,10 @@ nte_conf.21 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = { has_global_variable = nte_last_iso_direct }
+				desc = nte_conf.21.d_direct
+			}
+			triggered_desc = {
 				trigger = { exists = global_var:gnl_last_iso_passed  global_var:gnl_last_iso_passed = 1 }
 				desc = nte_conf.21.d_passed
 			}
@@ -251,6 +255,10 @@ nte_conf.22 = {
 			triggered_desc = {
 				trigger = { exists = global_var:gnl_last_quinq_expanded  global_var:gnl_last_quinq_expanded = 1 }
 				desc = nte_conf.22.d_expanded
+			}
+			triggered_desc = {
+				trigger = { global_var:gnl_last_quinq_expanded ?= 2 }
+				desc = nte_conf.22.d_unchanged
 			}
 			triggered_desc = {
 				trigger = { always = yes }

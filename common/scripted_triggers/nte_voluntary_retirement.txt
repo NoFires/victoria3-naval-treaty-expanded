@@ -1,0 +1,49 @@
+﻿nte_retirement_candidate = {
+	is_in_battle = no
+	is_flagship = no
+	nte_single_ship_effective_tonnage > 0
+}
+
+nte_retirement_safe = {
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	NOT = {
+		has_global_variable = gnl_blockade_active
+		global_var:gnl_blockade_target ?= this
+	}
+}
+
+nte_retirement_over = {
+	OR = {
+		AND = {
+			has_variable = gnl_participating_country
+			has_variable = nte_current_legal_limit
+			var:nte_current_tonnage > var:nte_current_legal_limit
+		}
+		AND = {
+			has_variable = nte_bilateral_restricted_flag
+			NOT = { has_variable = nte_bilateral_lapsed_flag }
+			has_variable = nte_bilateral_cap
+			var:nte_bilateral_tonnage > var:nte_bilateral_cap
+		}
+	}
+}
+
+# The entire list expires if its legal basis or any named hull has changed.
+nte_retirement_current = {
+	nte_retirement_safe = yes
+	nte_retirement_over = yes
+	has_variable = nte_retirement_count
+	var:nte_retirement_initial = var:nte_current_tonnage
+	var:nte_retirement_raw = var:nte_preview_raw_tonnage
+	var:nte_retirement_cap = nte_retirement_limit
+	any_scope_ship = { this ?= root.var:nte_retirement_ship_1 nte_retirement_candidate = yes }
+	OR = {
+		var:nte_retirement_count < 2
+		any_scope_ship = { this ?= root.var:nte_retirement_ship_2 nte_retirement_candidate = yes }
+	}
+	OR = {
+		var:nte_retirement_count < 3
+		any_scope_ship = { this ?= root.var:nte_retirement_ship_3 nte_retirement_candidate = yes }
+	}
+}

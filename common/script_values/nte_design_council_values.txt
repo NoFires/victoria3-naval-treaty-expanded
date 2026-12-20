@@ -1,0 +1,47 @@
+﻿# Monthly register, in member country scope. Zero means there is no new question.
+nte_design_issue = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = gnl_participating_country
+			is_at_war = no
+			has_variable = nte_current_legal_limit
+			var:nte_current_legal_limit > 0
+			has_variable = nte_current_tonnage
+			NOR = {
+				has_modifier = nte_isolated_sanction_modifier
+				has_modifier = nte_cruiser_construction_doctrine_modifier
+				has_modifier = nte_capital_concentration_doctrine_modifier
+				has_modifier = nte_flotilla_asw_doctrine_modifier
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = nte_design_last_route } }
+			if = {
+				limit = { var:nte_current_tonnage >= { value = var:nte_current_legal_limit multiply = 0.90 } }
+				value = 1
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = nte_qualitative_breach_flag
+				NOT = { has_variable = nte_design_quality_seen }
+			}
+			value = 2
+		}
+		else_if = {
+			limit = {
+				var:nte_current_tonnage > { value = var:nte_current_legal_limit multiply = 1.10 }
+				NOT = { has_variable = nte_design_overrun_seen }
+			}
+			value = 3
+		}
+		else_if = {
+			limit = {
+				has_variable = nte_design_recovered
+				var:nte_current_tonnage >= { value = var:nte_current_legal_limit multiply = 0.90 }
+			}
+			value = 4
+		}
+	}
+}

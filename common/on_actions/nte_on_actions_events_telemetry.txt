@@ -10,6 +10,9 @@ nte_yearly_telemetry_pulse = {
 					has_variable = gnl_participating_country
 					has_variable = nte_bilateral_restricted_flag
 				}
+				# Annual fleet snapshots are only for hands-off monitoring.
+				is_player = no
+				NOT = { any_country = { is_player = yes } }
 			}
 			set_variable = { name = nte_tel_navy value = navy_size }
 			set_variable = { name = nte_tel_cap value = 0 }
@@ -121,7 +124,7 @@ nte_yearly_telemetry_pulse = {
 			else = {
 				set_variable = { name = nte_tel_race value = 0 }
 			}
-			debug_log = "V3NAVY_TELEMETRY|date=[TimeKeeper.GetCurrentDate.GetString]|country=[THIS.GetCountry.GetNameNoFormatting]|navy=[THIS.GetCountry.MakeScope.Var('nte_tel_navy').GetValue|0]|cap=[THIS.GetCountry.MakeScope.Var('nte_tel_cap').GetValue|0]|dn=[THIS.GetCountry.MakeScope.Var('nte_tel_dn').GetValue|0]|cru=[THIS.GetCountry.MakeScope.Var('nte_tel_cru').GetValue|0]|dd=[THIS.GetCountry.MakeScope.Var('nte_tel_dd').GetValue|0]|sub=[THIS.GetCountry.MakeScope.Var('nte_tel_sub').GetValue|0]|ton=[THIS.GetCountry.MakeScope.Var('nte_tel_ton').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_tel_lim').GetValue|0]|gnl=[THIS.GetCountry.MakeScope.Var('nte_tel_gnl').GetValue|0]|bil=[THIS.GetCountry.MakeScope.Var('nte_tel_bil').GetValue|0]|race=[THIS.GetCountry.MakeScope.Var('nte_tel_race').GetValue|0]"
+			debug_log = "V3NAVY_TELEMETRY|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|country=[THIS.GetCountry.GetNameNoFormatting]|navy=[THIS.GetCountry.MakeScope.Var('nte_tel_navy').GetValue|0]|cap=[THIS.GetCountry.MakeScope.Var('nte_tel_cap').GetValue|0]|dn=[THIS.GetCountry.MakeScope.Var('nte_tel_dn').GetValue|0]|cru=[THIS.GetCountry.MakeScope.Var('nte_tel_cru').GetValue|0]|dd=[THIS.GetCountry.MakeScope.Var('nte_tel_dd').GetValue|0]|sub=[THIS.GetCountry.MakeScope.Var('nte_tel_sub').GetValue|0]|ton=[THIS.GetCountry.MakeScope.Var('nte_tel_ton').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_tel_lim').GetValue|0]|gnl=[THIS.GetCountry.MakeScope.Var('nte_tel_gnl').GetValue|0]|bil=[THIS.GetCountry.MakeScope.Var('nte_tel_bil').GetValue|0]|race=[THIS.GetCountry.MakeScope.Var('nte_tel_race').GetValue|0]"
 			remove_variable = nte_tel_navy
 			remove_variable = nte_tel_cap
 			remove_variable = nte_tel_cru
@@ -159,8 +162,7 @@ nte_at_sea_exposure_battle_action = {
 			save_scope_as = nte_discoverer
 			scope:enemy_country = {
 				save_scope_as = nte_cheater
-				remove_variable = nte_tonnage_falsification_active
-				if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+				nte_expose_tonnage_falsification = yes
 				set_variable = { name = nte_exposure_crisis_cooldown months = 6 }
 				trigger_event = { id = nte_global.6 days = 2 }
 			}
@@ -184,8 +186,7 @@ nte_at_sea_exposure_battle_action = {
 			random = {
 				chance = 35
 				save_scope_as = nte_cheater
-				remove_variable = nte_tonnage_falsification_active
-				if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+				nte_expose_tonnage_falsification = yes
 				set_variable = { name = nte_exposure_crisis_cooldown months = 6 }
 				scope:enemy_country = {
 					save_scope_as = nte_discoverer
@@ -212,8 +213,7 @@ nte_at_sea_exposure_flagship_action = {
 			save_scope_as = nte_discoverer
 			scope:other_country = {
 				save_scope_as = nte_cheater
-				remove_variable = nte_tonnage_falsification_active
-				if = { limit = { has_modifier = nte_falsification_cost_modifier } remove_modifier = nte_falsification_cost_modifier }
+				nte_expose_tonnage_falsification = yes
 				set_variable = { name = nte_exposure_crisis_cooldown months = 6 }
 				trigger_event = { id = nte_global.6 days = 2 }
 			}
@@ -223,106 +223,106 @@ nte_at_sea_exposure_flagship_action = {
 }
 
 nte_yearly_flavor_pulse = {
+	trigger = {
+		OR = {
+			has_variable = gnl_participating_country
+			has_variable = nte_bilateral_restricted_flag
+		}
+	}
 	effect = {
+		# Retire the old five-year cooldown in upgraded saves. New replies
+		# expire in six months, well before the next yearly review.
+		if = {
+			limit = { has_variable = nte_flavor_event_cd }
+			remove_variable = nte_flavor_event_cd
+		}
+		# An interval of quiet must be visible at the review. A toggle between
+		# two reviews or a false return cannot farm another decision.
 		if = {
 			limit = {
-				is_country_alive = yes
-				NOT = { has_variable = nte_flavor_event_cd }
+				has_variable = nte_yards_heard
+				NOR = { has_modifier = nte_naval_holiday_modifier has_variable = nte_scrapping_program_active }
+			}
+			remove_variable = nte_yards_heard
+		}
+		if = {
+			limit = { has_variable = nte_calibre_breach_heard NOT = { has_variable = nte_qual_breach_cruiser_flag } }
+			remove_variable = nte_calibre_breach_heard
+		}
+		if = {
+			limit = {
+				has_variable = nte_protocol_heard
+				OR = {
+					NOT = { has_variable_list = mnms_owned_seas_list }
+					NOT = {
+						any_in_list = {
+							variable = mnms_owned_seas_list
+							var:mnms_owner ?= prev
+							has_variable = mnms_fonop_streak
+							var:mnms_fonop_streak >= 2
+						}
+					}
+				}
+			}
+			remove_variable = nte_protocol_heard
+		}
+		if = {
+			limit = { NOT = { has_variable = nte_tonnage_falsification_active } }
+			if = {
+				limit = { has_variable = nte_hawks_heard has_variable = nte_quota_usage_pct var:nte_quota_usage_pct <= 80 }
+				remove_variable = nte_hawks_heard
 			}
 			if = {
 				limit = {
-					has_variable = gnl_participating_country
+					has_variable = nte_visit_heard
 					OR = {
-						has_modifier = nte_naval_holiday_modifier
-						has_variable = nte_scrapping_program_active
-					}
-				}
-				random = {
-					chance = 20
-					set_variable = { name = nte_flavor_event_cd years = 5 }
-					trigger_event = { id = nte_global.12 days = 15 }
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = nte_bilateral_restricted_flag
-					has_variable = nte_bilateral_enforcer
-				}
-				random = {
-					chance = 15
-					set_variable = { name = nte_flavor_event_cd years = 5 }
-					trigger_event = { id = nte_bilateral.22 days = 15 }
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = gnl_participating_country
-					has_global_variable = naval_overhaul_active
-					has_global_variable = mnms_active
-					has_technology_researched = pre_dreadnought_tech
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count >= 1
-					NOT = { has_variable = nte_design_council_seen }
-				}
-				random = {
-					chance = 22
-					set_variable = { name = nte_flavor_event_cd years = 5 }
-					set_variable = { name = nte_design_council_seen years = 15 }
-					trigger_event = { id = nte_global.20 days = 15 }
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = gnl_participating_country
-					has_global_variable = mnms_active
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count >= 1
-				}
-				random = {
-					chance = 16
-					set_variable = { name = nte_flavor_event_cd years = 5 }
-					trigger_event = { id = nte_global.18 days = 15 }
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = gnl_participating_country
-					any_scope_ship = {
-						ship_group = ship_group:ship_group_cruisers
-					}
-					has_technology_researched = ironclad_tech
-				}
-				random = {
-					chance = 14
-					set_variable = { name = nte_flavor_event_cd years = 5 }
-					random_list = {
-						50 = { trigger_event = { id = nte_global.17 days = 15 } }
-						50 = { trigger_event = { id = nte_global.19 days = 15 } }
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = gnl_participating_country
-					has_technology_researched = dreadnought_tech
-				}
-				random = {
-					chance = 12
-					set_variable = { name = nte_flavor_event_cd years = 5 }
-					if = {
-						limit = {
-							OR = {
-								has_variable = nte_global_near_limit_flag
-								has_variable = nte_global_over_limit_flag
-							}
+						NOT = { var:nte_bilateral_enforcer ?= var:nte_visit_heard }
+						AND = {
+							has_variable = nte_bilateral_cap
+							has_variable = nte_bilateral_tonnage
+							var:nte_bilateral_tonnage <= { value = var:nte_bilateral_cap multiply = 0.80 }
 						}
-						trigger_event = { id = nte_global.14 days = 15 }
-					}
-					else = {
-						trigger_event = { id = nte_global.13 days = 15 }
 					}
 				}
+				remove_variable = nte_visit_heard
 			}
+		}
+		set_local_variable = { name = nte_paper value = nte_annual_paper }
+		if = {
+			limit = { local_var:nte_paper = 18 }
+			ordered_in_list = {
+				variable = mnms_owned_seas_list
+				limit = { nte_protocol_pressure = yes }
+				order_by = var:mnms_tension
+				position = 0
+				save_scope_as = nte_protocol_water
+			}
+			trigger_event = { id = nte_global.18 popup = yes }
+		}
+		else_if = {
+			limit = { local_var:nte_paper = 22 }
+			var:nte_bilateral_enforcer = { save_scope_as = nte_visiting_power }
+			trigger_event = { id = nte_bilateral.22 popup = yes }
+		}
+		else_if = {
+			limit = { local_var:nte_paper = 19 }
+			trigger_event = { id = nte_global.19 popup = yes }
+		}
+		else_if = {
+			limit = { local_var:nte_paper = 12 }
+			trigger_event = { id = nte_global.12 popup = yes }
+		}
+		else_if = {
+			limit = { local_var:nte_paper = 14 }
+			trigger_event = { id = nte_global.14 popup = yes }
+		}
+		else_if = {
+			limit = { local_var:nte_paper = 13 }
+			trigger_event = { id = nte_global.13 popup = yes }
+		}
+		else_if = {
+			limit = { local_var:nte_paper = 17 }
+			trigger_event = { id = nte_global.17 popup = yes }
 		}
 	}
 }
@@ -360,6 +360,8 @@ nte_punitive_disarmament_enforced = {
 				if = { limit = { has_modifier = nte_isolated_sanction_modifier } remove_modifier = nte_isolated_sanction_modifier }
 				if = { limit = { has_variable = nte_isolated_sanction_flag } remove_variable = nte_isolated_sanction_flag }
 				if = { limit = { has_variable = nte_iso_min_term_lock } remove_variable = nte_iso_min_term_lock }
+				nte_close_inspection = yes
+				nte_sync_shipyard_penalty = yes
 			}
 			scope:actor = {
 				set_variable = { name = nte_bilateral_enforced_by_war months = 4 }
@@ -386,7 +388,9 @@ nte_punitive_disarmament_enforced = {
 					set_variable = { name = nte_bilateral_months_active value = 0 }
 					remove_variable = nte_bilateral_grace_months
 					remove_variable = nte_bilateral_crisis_triggered
-					add_modifier = { name = nte_bilateral_capital_slowdown years = 3 }
+					remove_variable = nte_bilateral_notice_floor
+					nte_clear_relief_record = yes
+					nte_accept_bilateral_undertaking = yes
 					save_scope_as = nte_bilateral_target
 				}
 				scope:actor = {
@@ -412,10 +416,7 @@ nte_punitive_disarmament_enforced = {
 					}
 				}
 				scope:target = {
-					if = {
-						limit = { NOT = { has_modifier = nte_bilateral_capital_slowdown } }
-						add_modifier = { name = nte_bilateral_capital_slowdown years = 3 }
-					}
+					nte_accept_bilateral_undertaking = yes
 				}
 			}
 		}

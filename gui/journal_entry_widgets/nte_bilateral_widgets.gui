@@ -81,6 +81,7 @@ widget = {
 			align = center|nobaseline
 			fontsize = 16
 			text = "nte_bilateral_banner_ratio_self"
+			tooltip = "nte_relief_ribbon_tt"
 		}
 	}
 
@@ -131,9 +132,9 @@ widget = {
 		}
 	}
 
-	# 3-Mod Soft-Compat: Mare Nostrum Maritime Disarmament Impact Ribbon
+	# Current treaty position. The tooltip also reports any maritime restrictions.
 	widget = {
-		visible = "[GetGlobalVariable('mnms_active').IsSet]"
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcer').GetCountry.IsValid]"
 		parentanchor = bottom|hcenter
 		size = { 494 24 }
 		position = { 0 -2 }
@@ -147,8 +148,11 @@ widget = {
 			parentanchor = center
 			autoresize = yes
 			align = center|nobaseline
-			fontsize = 13
-			text = "nte_bilateral_banner_mnms_restricted_pill"
+			fontsize = 14
+			max_width = 480
+			elide = right
+			text = "nte_relief_ribbon"
+			tooltip = "nte_relief_ribbon_tt"
 		}
 	}
 }
@@ -234,6 +238,7 @@ widget = {
 			align = center|nobaseline
 			fontsize = 16
 			text = "nte_bilateral_banner_ratio_enforcer"
+			tooltip = "nte_reconciliation_ribbon_tt"
 		}
 	}
 
@@ -284,9 +289,9 @@ widget = {
 		}
 	}
 
-	# 3-Mod Soft-Compat: Mare Nostrum Maritime Disarmament Impact Ribbon
+	# Current treaty position. The tooltip also reports any maritime restrictions.
 	widget = {
-		visible = "[GetGlobalVariable('mnms_active').IsSet]"
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_enforcing_target').GetCountry.IsValid]"
 		parentanchor = bottom|hcenter
 		size = { 494 24 }
 		position = { 0 -2 }
@@ -300,8 +305,11 @@ widget = {
 			parentanchor = center
 			autoresize = yes
 			align = center|nobaseline
-			fontsize = 13
-			text = "nte_bilateral_banner_mnms_enforcer_pill"
+			fontsize = 14
+			max_width = 480
+			elide = right
+			text = "nte_reconciliation_ribbon"
+			tooltip = "nte_reconciliation_ribbon_tt"
 		}
 	}
 }

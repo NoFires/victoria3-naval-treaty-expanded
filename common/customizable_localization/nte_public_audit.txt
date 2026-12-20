@@ -1,0 +1,37 @@
+﻿nte_public_audit_access = {
+	type = country
+	text = { trigger = { has_variable = nte_audit_verdict } localization_key = nte_public_audit_filed }
+	text = { trigger = { has_modifier = nte_isolated_sanction_modifier } localization_key = nte_public_audit_isolated }
+	text = { trigger = { NOT = { has_modifier = nte_naval_intelligence_exchange_modifier } } localization_key = nte_public_audit_need_attache }
+	text = { trigger = { is_at_war = yes } localization_key = nte_public_audit_wartime }
+	text = { trigger = { OR = { in_default = yes scaled_debt >= 0.75 } } localization_key = nte_public_audit_debt }
+	text = { trigger = { always = yes } localization_key = nte_public_audit_ready }
+}
+
+nte_public_audit_reason = {
+	type = country
+	text = { trigger = { is_at_war = yes } localization_key = nte_public_audit_wartime }
+	text = { trigger = { var:nte_public_lead ?= 1 } localization_key = nte_public_audit_tons }
+	text = { trigger = { var:nte_public_lead ?= 2 } localization_key = nte_public_audit_power }
+	text = { trigger = { var:nte_public_lead ?= 3 } localization_key = nte_public_audit_hull }
+	text = { trigger = { always = yes } localization_key = nte_public_audit_clear }
+}
+
+nte_public_audit_subject = {
+	type = country
+	text = { trigger = { var:nte_audit_subject ?= { is_country_alive = yes } } localization_key = nte_public_audit_named }
+	text = { trigger = { always = yes } localization_key = nte_public_audit_archived }
+}
+
+nte_public_audit_visitor = {
+	type = country
+	text = { trigger = { var:nte_audit_protected ?= { is_country_alive = yes } } localization_key = nte_public_audit_visitor_name }
+	text = { trigger = { always = yes } localization_key = nte_public_audit_archived }
+}
+
+nte_public_audit_result = {
+	type = country
+	text = { trigger = { has_variable = nte_audit_followup } localization_key = nte_public_audit_followed }
+	text = { trigger = { var:nte_audit_verdict ?= 1 } localization_key = nte_public_audit_confirmed }
+	text = { trigger = { always = yes } localization_key = nte_public_audit_unproven }
+}

@@ -57,6 +57,17 @@ on_wargoal_enforced = {
 
 nte_monthly_tonnage_cache_action = {
 	effect = {
+		# Former signatories are outside the chair pulse. Keep the Council ruling until expiry.
+		if = {
+			limit = {
+				NOT = { has_variable = gnl_participating_country }
+				OR = {
+					has_modifier = nte_isolated_sanction_modifier
+					has_modifier = nte_shipyard_restrictions
+				}
+			}
+			nte_sync_shipyard_penalty = yes
+		}
 		# Self-healing guard: clear orphaned or wartime mothballed reserve fleet modifier
 		if = {
 			limit = { has_modifier = nte_mothballed_fleet_modifier }
@@ -68,11 +79,13 @@ nte_monthly_tonnage_cache_action = {
 					}
 				}
 				remove_modifier = nte_mothballed_fleet_modifier
+				remove_variable = nte_mothballed_fleet_flag
 				remove_variable = nte_mothball_cooldown
 			}
 			else_if = {
 				limit = { is_at_war = yes }
 				remove_modifier = nte_mothballed_fleet_modifier
+				remove_variable = nte_mothballed_fleet_flag
 				set_variable = { name = nte_mothball_cooldown months = 6 }
 			}
 		}
@@ -192,10 +205,7 @@ nte_monthly_global_chair_fallback = {
 						}
 						order_by = nte_country_cached_effective_tonnage
 						position = 0
-						set_global_variable = {
-							name = global_gnl_chair_country
-							value = this
-						}
+						nte_hall_transfer_chair = yes
 					}
 				}
 			}

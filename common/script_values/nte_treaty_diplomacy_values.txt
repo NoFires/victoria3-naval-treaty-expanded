@@ -98,6 +98,49 @@ nte_country_vote_weight = {
 	round = yes
 }
 
+# A changed ballot keeps the weight recorded on the first vote.
+nte_iso_ballot_weight = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { global_var:gnl_conf_hall_type ?= 4 global_var:gnl_isolation_target ?= this }
+				AND = { global_var:gnl_conf_hall_type ?= 7 global_var:gnl_surrender_target ?= this }
+			}
+		}
+		value = 0
+	}
+	else_if = {
+		limit = { has_variable = nte_conf_cast_weight }
+		add = var:nte_conf_cast_weight
+	}
+	else_if = {
+		limit = { has_variable = nte_conf_vote_weight }
+		add = var:nte_conf_vote_weight
+	}
+}
+
+nte_iso_total_with_us = {
+	value = global_var:nte_hall_total_weight
+	if = {
+		limit = { NAND = { has_variable = nte_conf_choice var:nte_conf_choice > 0 } }
+		add = nte_iso_ballot_weight
+	}
+}
+
+nte_iso_support_if_no = {
+	value = global_var:nte_hall_tally_1
+	if = {
+		limit = { has_variable = nte_conf_choice var:nte_conf_choice = 1 }
+		subtract = nte_iso_ballot_weight
+	}
+}
+
+nte_iso_support_if_yes = {
+	value = nte_iso_support_if_no
+	add = nte_iso_ballot_weight
+}
+
 # Recommissioning locks out mothballing for a year. Check both caps without
 # relying on temporary scrapping credits or falsified tonnage.
 nte_ai_recommission_chance = {
@@ -583,8 +626,60 @@ nte_ai_compliance_willingness_score = {
 	}
 }
 
-# Personal quota usage percentage (0 - 120+)
-nte_personal_quota_usage_pct = {
+# Dockyard restrictions follow the legal assessment, never the capped progress bar.
+nte_shipyard_penalty_tier = {
+	value = 0
+	if = {
+		# Isolation still binds a former member, but its old quota is no longer assessed.
+		limit = {
+			has_modifier = nte_isolated_sanction_modifier
+			NOT = { has_variable = gnl_participating_country }
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			has_variable = nte_current_tonnage
+			has_variable = nte_current_legal_limit
+			var:nte_current_legal_limit > 0
+			OR = {
+				has_modifier = nte_isolated_sanction_modifier
+				AND = {
+					has_modifier = global_naval_limitation_union_penalty
+					NOR = {
+						has_variable = nte_postwar_demob_window
+						has_variable = nte_wartime_exemption_flag
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					var:nte_current_tonnage > { value = var:nte_current_legal_limit multiply = 1.30 }
+					has_variable = nte_qualitative_breach_flag
+					has_variable = nte_falsification_caught_penalty
+				}
+			}
+			value = 3
+		}
+		else_if = {
+			limit = {
+				OR = {
+					var:nte_current_tonnage > { value = var:nte_current_legal_limit multiply = 1.10 }
+					AND = {
+						has_modifier = nte_isolated_sanction_modifier
+						NOT = { has_modifier = nte_inspection_relief }
+					}
+				}
+			}
+			value = 2
+		}
+		else = { value = 1 }
+	}
+}
+
+nte_quota_display_pct = {
 	value = 0
 	if = {
 		limit = {
@@ -596,8 +691,13 @@ nte_personal_quota_usage_pct = {
 		divide = var:nte_current_legal_limit
 		multiply = 100
 		min = 0
-		max = 120
 	}
+}
+
+# The progress bar itself stops at 120%.
+nte_personal_quota_usage_pct = {
+	value = nte_quota_display_pct
+	max = 120
 }
 
 # Estimated share of total fixed expenses spent specifically on the NAVY (0.0 - 1.0)

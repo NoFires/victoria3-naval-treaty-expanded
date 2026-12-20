@@ -9,7 +9,7 @@
  nte_bilateral.1.b: "Lodge a formal diplomatic protest only"
 
  nte_bilateral.2.t: "Ultimatum from [SCOPE.sCountry('nte_enforcer').GetName]"
- nte_bilateral.2.d: "[SCOPE.sCountry('nte_enforcer').GetName] demands we return to our bilateral naval limits or face diplomatic isolation and armed intervention."
+ nte_bilateral.2.d: "An attaché from [SCOPE.sCountry('nte_enforcer').GetName] has delivered an ultimatum. Accepting a slower building programme leaves the choice of ships to our Admiralty. Refusal risks embargo and armed confrontation."
  nte_bilateral.2.f: "The dispatch sits heavy upon the cabinet table."
  nte_bilateral.2.a: "Acquiesce and curb capital construction"
  nte_bilateral.2.b: "Defy the ultimatum!"
@@ -21,10 +21,10 @@
  nte_bilateral.3.b: "Launch Punitive Enforcement [concept_diplomatic_play]!"
  nte_bilateral.3.c: "Stand down for now"
 
- nte_bilateral.10.t: "Friendly Power Requests Bilateral Release"
- nte_bilateral.10.d: "Friendly [SCOPE.sCountry('nte_breaker').GetName] seeks release from our bilateral naval cap. To preserve amity, the cabinet recommends graceful concession."
+ nte_bilateral.10.t: "A Dispute with a Friendly Power"
+ nte_bilateral.10.d: "[SCOPE.sCountry('nte_breaker').GetName] has broken its bilateral naval commitments. The Foreign Office seeks room to negotiate. The naval attaché recommends an ultimatum."
  nte_bilateral.10.f: "Yielding to a friend is called statesmanship—or appeasement."
- nte_bilateral.10.a: "Concede gracefully to preserve our cordial ties"
+ nte_bilateral.10.a: "Preserve relations at a cost to prestige"
  nte_bilateral.10.b: "Express grave diplomatic disappointment"
 
  nte_bilateral.20.t: "Bilateral Naval Tonnage Ratio Dispatch"
@@ -56,11 +56,11 @@
  nte_bilateral.22.b: "Confine attachés to ceremonial tours"
 
  nte_bilateral.23.t: "[SCOPE.sCountry('nte_petitioner').GetName] Petitions for Cap Relief"
- nte_bilateral.23.d: "Citing years of faithful compliance, [SCOPE.sCountry('nte_petitioner').GetName]'s foreign office has delivered a formal diplomatic note asking us to ease its bilateral naval ceiling in return for lasting amity."
+ nte_bilateral.23.d: "[SCOPE.sCountry('nte_petitioner').GetName] has passed twelve monthly inspections. Our attaché lays two ledgers on the desk. The fleet accounts for #v [SCOPE.sCountry('nte_petitioner').MakeScope.Var('nte_bilateral_tonnage').GetValue|0]#! tons against a limit of #v [SCOPE.sCountry('nte_petitioner').MakeScope.Var('nte_bilateral_cap').GetValue|0]#!. Its envoys ask for #v [SCOPE.sCountry('nte_petitioner').MakeScope.ScriptValue('nte_relief_cap')|0]#! tons."
  nte_bilateral.23.f: "Draw the rein too taut and it parts; yield an inch and the steed keeps pace."
- nte_bilateral.23.a: "Grant Modest Cap Relief to Foster Amity"
- nte_bilateral.23.a.tt: "Raises [SCOPE.sCountry('nte_petitioner').GetName]'s bilateral limit ratio by #g +15%#! (up to 75%)."
- nte_bilateral.23.b: "Refuse — Uphold the dictated ratio"
+ nte_bilateral.23.a: "Grant a measured increase"
+ nte_bilateral.23.a.tt: "Set the ratio to #p [SCOPE.sCountry('nte_petitioner').MakeScope.ScriptValue('nte_relief_ratio')|0]%#!. Maritime disputes remain open."
+ nte_bilateral.23.b: "Uphold the present terms"
 
  je_nte_bilateral_treaty: "Bilateral Naval Limitation"
  je_nte_bilateral_treaty_desc: "Our [concept_fleet] operates under a bilateral tonnage ceiling (#v [Country.MakeScope.Var('nte_bilateral_months_active').GetValue|0] / 120#! months elapsed). Counted tonnage: #v [SCOPE.ScriptValue('nte_country_cached_effective_tonnage')|0]#! / #v [Country.MakeScope.Var('nte_bilateral_cap').GetValue|0]#! tons ([Country.MakeScope.Var('nte_bilateral_ratio_pct').GetValue|0]% cap)."

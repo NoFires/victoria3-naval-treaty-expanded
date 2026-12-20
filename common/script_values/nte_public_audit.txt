@@ -1,0 +1,48 @@
+﻿# Use Vic3's naval projection directly. Treaty tons are a separate measure.
+nte_registry_power = {
+	value = naval_power_projection
+}
+
+nte_public_audit_fee = {
+	value = tax_income
+	multiply = 0.05
+	min = 250
+	max = 25000
+	round = yes
+}
+
+# Compare public monthly returns only. Fleet replacements, lawful credits and
+# newly commissioned exempt escorts can all produce a legitimate discrepancy.
+nte_public_signal = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nte_register_previous
+			has_variable = nte_power_previous
+		}
+		if = {
+			limit = {
+				has_variable = nte_qualitative_breach_flag
+				NOT = { has_variable = nte_qual_previous }
+			}
+			value = 3
+		}
+		else_if = {
+			limit = {
+				var:nte_register_previous >= 10
+				var:nte_current_tonnage <= { value = var:nte_register_previous multiply = 0.92 }
+				naval_power_projection >= var:nte_power_previous
+			}
+			value = 1
+		}
+		else_if = {
+			limit = {
+				var:nte_power_previous > 0
+				var:nte_register_previous >= 10
+				naval_power_projection >= { value = var:nte_power_previous multiply = 1.10 }
+				var:nte_current_tonnage <= { value = var:nte_register_previous multiply = 1.02 }
+			}
+			value = 2
+		}
+	}
+}

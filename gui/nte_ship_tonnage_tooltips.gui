@@ -74,7 +74,7 @@
 		# Cruisers - Standard (not triggering +8t heavy cruiser surcharge)
 		flowcontainer = {
 			ignoreinvisible = yes
-			visible = "[Not(Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500'))))))]"
+			visible = "[Not(NteCardCruiserBreach)]"
 
 			textbox = {
 				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)]"
@@ -123,7 +123,7 @@
 		# Cruisers - Heavy Treaty Cruiser Surcharge (+8t)
 		flowcontainer = {
 			ignoreinvisible = yes
-			visible = "[Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500')))))]"
+			visible = "[NteCardCruiserBreach]"
 
 			textbox = {
 				visible = "[ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_frigate').Self)]"
@@ -491,7 +491,7 @@
 				# 5a. Treaty Heavy Cruiser Surcharge (+8t) when active
 				widget = {
 					size = { 496 22 }
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500'))))))))]"
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), NteCardCruiserBreach)))]"
 					hbox = {
 						spacing = 6
 						textbox = {
@@ -513,7 +513,7 @@
 
 				# 5b. Jeune Ecole note on compliant cruisers
 				custom_tooltip_textbox_fixed_width = {
-					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), Not(And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500')))))))))]"
+					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), Not(And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self)), NteCardCruiserBreach))))]"
 					text = "nte_ship_card_jeune_note"
 				}
 
@@ -532,11 +532,11 @@
 					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_capital_ships'), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_coastal_defense_ship').Self)))]"
 
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)7200'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)420'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)13500')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)6500'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)410'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)5800')))))]"
+						visible = "[NteCardCapitalBreach]"
 						text = "nte_ship_card_redline_cap_breach"
 					}
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Not(Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)7200'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)420'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)13500')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)6500'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)410'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)5800'))))))]"
+						visible = "[Not(NteCardCapitalBreach)]"
 						text = "nte_ship_card_redline_cap_ok"
 					}
 					custom_tooltip_textbox_fixed_width = {
@@ -553,11 +553,11 @@
 					visible = "[And(EqualTo_string(ShipTemplate.GetType.GetGroup.GetKey, 'ship_group_cruisers'), And(Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_aircraft_carrier').Self)), Not(ObjectsEqual(ShipTemplate.GetType.Self, GetShipType('ship_type_seaplane_tender').Self))))]"
 
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500')))))]"
+						visible = "[NteCardCruiserBreach]"
 						text = "nte_ship_card_redline_cru_breach"
 					}
 					custom_tooltip_textbox_fixed_width = {
-						visible = "[Not(Or(And(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3900'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)315'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)3600')))), And(Not(GetGlobalVariable('nte_naval_overhaul_detected').IsSet), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetHitPointsMax, '(CFixedPoint)3400'), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)310'), GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)1500'))))))]"
+						visible = "[Not(NteCardCruiserBreach)]"
 						text = "nte_ship_card_redline_cru_ok"
 					}
 					custom_tooltip_textbox_fixed_width = {

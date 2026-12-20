@@ -1,0 +1,22 @@
+﻿# Read the same cached register and apply the same minimum as the bilateral audit.
+nte_relief_ratio = {
+	value = var:nte_bilateral_ratio_pct
+	add = 15
+	max = 75
+}
+
+nte_relief_cap = {
+	value = var:nte_bilateral_enforcer.nte_country_cached_effective_tonnage
+	multiply = nte_relief_ratio
+	divide = 100
+	min = 20
+	round = yes
+}
+
+nte_reconciliation_cap = {
+	value = var:nte_bilateral_enforcer.nte_country_cached_effective_tonnage
+	multiply = 75
+	divide = 100
+	min = 20
+	round = yes
+}

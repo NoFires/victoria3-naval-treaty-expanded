@@ -1,0 +1,58 @@
+﻿# One proposal at a time. The country holds the ship references for the confirmation screen.
+nte_clear_retirement_list = {
+	remove_variable = nte_retirement_ship_1
+	remove_variable = nte_retirement_ship_2
+	remove_variable = nte_retirement_ship_3
+	remove_variable = nte_retirement_count
+	remove_variable = nte_retirement_initial
+	remove_variable = nte_retirement_raw
+	remove_variable = nte_retirement_remaining
+	remove_variable = nte_retirement_cap
+}
+
+nte_prepare_retirement_list = {
+	save_temporary_scope_as = nte_applicant
+	set_variable = { name = nte_retirement_count value = 0 days = 90 }
+	set_variable = { name = nte_retirement_initial value = var:nte_current_tonnage days = 90 }
+	set_variable = { name = nte_retirement_raw value = var:nte_preview_raw_tonnage days = 90 }
+	set_variable = { name = nte_retirement_remaining value = var:nte_preview_raw_tonnage days = 90 }
+	set_variable = { name = nte_retirement_cap value = nte_retirement_limit days = 90 }
+	ordered_scope_ship = {
+		limit = { nte_retirement_candidate = yes }
+		order_by = nte_ai_scrap_priority_score
+		max = 3
+		check_range_bounds = no
+		save_temporary_scope_as = nte_candidate
+		scope:nte_applicant = {
+			if = {
+				limit = { nte_retirement_projection > var:nte_retirement_cap }
+				change_variable = { name = nte_retirement_remaining subtract = scope:nte_candidate.nte_single_ship_effective_tonnage }
+				change_variable = { name = nte_retirement_count add = 1 }
+				if = {
+					limit = { var:nte_retirement_count = 1 }
+					set_variable = { name = nte_retirement_ship_1 value = scope:nte_candidate days = 90 }
+				}
+				else_if = {
+					limit = { var:nte_retirement_count = 2 }
+					set_variable = { name = nte_retirement_ship_2 value = scope:nte_candidate days = 90 }
+				}
+				else = { set_variable = { name = nte_retirement_ship_3 value = scope:nte_candidate days = 90 } }
+			}
+		}
+	}
+}
+
+# Only the explicit confirmation may call this effect. Never substitute another ship.
+nte_retire_named_ship = {
+	if = {
+		limit = {
+			is_player = yes
+			nte_retirement_safe = yes
+			nte_retirement_over = yes
+			exists = var:$HULL$
+			any_scope_ship = { this ?= root.var:$HULL$ nte_retirement_candidate = yes }
+		}
+		var:$HULL$ = { kill_ship = yes }
+		nte_refresh_domestic_returns = yes
+	}
+}

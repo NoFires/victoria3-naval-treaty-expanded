@@ -1,0 +1,97 @@
+﻿nte_track_public_return = {
+	if = {
+		limit = { has_variable = nte_public_lead }
+		change_variable = { name = nte_lead_months subtract = 1 }
+		if = {
+			limit = { var:nte_lead_months <= 0 }
+			nte_close_public_lead = yes
+		}
+	}
+	if = {
+		limit = {
+			NOR = {
+				has_variable = nte_public_lead
+				has_variable = nte_audit_protected
+				has_variable = nte_falsification_caught_penalty
+			}
+			nte_public_signal > 0
+		}
+		set_variable = { name = nte_public_lead value = nte_public_signal }
+		set_variable = { name = nte_lead_months value = 6 }
+	}
+	set_variable = { name = nte_register_previous value = var:nte_current_tonnage }
+	set_variable = { name = nte_power_previous value = naval_power_projection }
+	if = {
+		limit = { has_variable = nte_qualitative_breach_flag }
+		set_variable = nte_qual_previous
+	}
+	else = { remove_variable = nte_qual_previous }
+
+	# Give delegations time to observe a case. Hostile powers then prefer
+	# established rivals and use the same public file without reading secrets.
+	if = {
+		limit = { has_variable = nte_public_lead var:nte_lead_months <= 3 }
+		save_scope_as = nte_audit_file
+		ordered_country = {
+			limit = {
+				is_ai = yes
+				scaled_debt < 0.25
+				OR = {
+					any_rival_country = { this = scope:nte_audit_file }
+					"relations(scope:nte_audit_file)" < -20
+				}
+				nte_can_audit_file = { TARGET = scope:nte_audit_file }
+			}
+			order_by = {
+				value = 1
+				if = { limit = { any_rival_country = { this = scope:nte_audit_file } } add = 2 }
+			}
+			position = 0
+			nte_submit_public_audit = yes
+		}
+	}
+}
+
+# The first valid request consumes the lead for every signatory. Inconclusive
+# reports are identical whether the return was honest or proof was incomplete.
+nte_submit_public_audit = {
+	if = {
+		limit = { nte_can_audit_file = { TARGET = scope:nte_audit_file } }
+		save_scope_as = nte_discoverer
+		set_variable = { name = nte_audit_subject value = scope:nte_audit_file months = 12 }
+		set_variable = { name = nte_audit_paid value = nte_public_audit_fee months = 12 }
+		add_treasury = { value = var:nte_audit_paid multiply = -1 }
+		scope:nte_audit_file = {
+			nte_close_public_lead = yes
+			set_variable = { name = nte_audit_protected value = scope:nte_discoverer months = 6 }
+			if = {
+				limit = { has_variable = nte_tonnage_falsification_active }
+				if = {
+					limit = { NOT = { has_variable = nte_case_evidence } }
+					set_variable = { name = nte_case_evidence value = 0 months = 24 }
+				}
+				change_variable = { name = nte_case_evidence add = 70 }
+			}
+		}
+		if = {
+			limit = {
+				scope:nte_audit_file = {
+					has_variable = nte_tonnage_falsification_active
+					var:nte_case_evidence >= 100
+				}
+			}
+			set_variable = { name = nte_audit_verdict value = 1 months = 12 }
+			scope:nte_audit_file = {
+				save_scope_as = nte_cheater
+				nte_expose_tonnage_falsification = yes
+				nte_refresh_domestic_returns = yes
+				trigger_event = { id = nte_global.6 days = 2 }
+			}
+			trigger_event = { id = nte_global.11 days = 1 }
+		}
+		else = {
+			set_variable = { name = nte_audit_verdict value = 2 months = 12 }
+			change_relations = { country = scope:nte_audit_file value = -8 }
+		}
+	}
+}

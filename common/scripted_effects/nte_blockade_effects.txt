@@ -254,7 +254,7 @@ nte_start_joint_blockade_on_target = {
 			trigger_event = { id = nte_blockade.1 days = 1 popup = yes }
 		}
 
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=JOINT_BLOCKADE_STARTED|leader=[THIS.GetCountry.GetNameNoFormatting]"
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=JOINT_BLOCKADE_STARTED|leader=[THIS.GetCountry.GetNameNoFormatting]"
 	}
 }
 
@@ -1122,7 +1122,7 @@ nte_escalate_blockade_to_total_war = {
 		every_country = {
 			remove_variable = nte_war_coal_backer
 		}
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=BLOCKADE_TOTAL_WAR"
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=BLOCKADE_TOTAL_WAR"
 	}
 }
 
@@ -1210,7 +1210,7 @@ nte_convene_surrender_conference = {
 			}
 			trigger_event = { id = nte_conf.20 days = 1 popup = yes }
 		}
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=SURRENDER_CONFERENCE_CONVENED"
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=SURRENDER_CONFERENCE_CONVENED"
 	}
 }
 
@@ -1473,6 +1473,7 @@ nte_execute_mandatory_disarmament = {
 	remove_variable = nte_iso_min_term_lock
 	remove_variable = nte_ai_defiant_stance
 	remove_variable = nte_grace_months
+	nte_review_failed = yes
 	remove_variable = nte_falsification_caught_penalty
 	set_variable = { name = nte_blockade_immunity_cd years = 5 }
 	nte_update_country_tonnage_vars = yes
@@ -1515,5 +1516,5 @@ nte_execute_mandatory_disarmament = {
 		trigger_event = { id = nte_blockade.7 days = 1 popup = yes }
 	}
 	nte_clear_surrender_conference_vars = yes
-	debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=SURRENDER_ACCORD_SIGNED|country=[THIS.GetCountry.GetNameNoFormatting]"
+	debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=SURRENDER_ACCORD_SIGNED|country=[THIS.GetCountry.GetNameNoFormatting]"
 }

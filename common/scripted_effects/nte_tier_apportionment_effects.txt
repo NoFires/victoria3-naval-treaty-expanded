@@ -93,8 +93,8 @@ nte_compute_base_from_country = {
 			value = var:nte_current_tonnage
 			divide = local_var:anchor_div
 			add = 0.495
-			min = nte_era_base_limit_min
-			max = nte_era_base_limit_max
+			min = nte_common_era_min
+			max = nte_common_era_max
 			round = yes
 		}
 	}
@@ -571,7 +571,7 @@ nte_assign_locked_tiers = {
 				exists = global_var:gnl_rank1_country
 			}
 			global_var:gnl_rank1_country = {
-				set_global_variable = { name = gnl_tonnage_base_limit value = nte_era_base_limit_min }
+				set_global_variable = { name = gnl_tonnage_base_limit value = nte_common_era_min }
 			}
 		}
 		else_if = {
@@ -581,7 +581,7 @@ nte_assign_locked_tiers = {
 				exists = global_var:gnl_rank1_country
 			}
 			global_var:gnl_rank1_country = {
-				set_global_variable = { name = gnl_tonnage_base_limit value = nte_era_base_limit_standard }
+				set_global_variable = { name = gnl_tonnage_base_limit value = nte_common_era_standard }
 			}
 		}
 		else_if = {
@@ -700,7 +700,7 @@ nte_assign_locked_tiers = {
 	}
 	if = {
 		limit = { NOT = { has_global_variable = gnl_tonnage_base_limit } }
-		set_global_variable = { name = gnl_tonnage_base_limit value = nte_era_base_limit_min }
+		set_global_variable = { name = gnl_tonnage_base_limit value = nte_common_era_min }
 	}
 	every_country = {
 		limit = { has_variable = gnl_participating_country }

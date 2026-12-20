@@ -1,0 +1,36 @@
+﻿# Only the yardstick and four seat schedules can be delegated.
+nte_hall_clause_round = {
+	has_global_variable = gnl_conf_hall_active
+	OR = {
+		AND = {
+			global_var:gnl_conf_hall_type ?= 1
+			has_global_variable = gnl_prep_phase
+			global_var:gnl_prep_phase >= 3
+			global_var:gnl_prep_phase <= 7
+		}
+		AND = {
+			global_var:gnl_conf_hall_type ?= 2
+			has_global_variable = gnl_reap_phase
+			global_var:gnl_reap_phase >= 3
+			global_var:gnl_reap_phase <= 7
+		}
+	}
+}
+
+# The majority denominator includes every eligible uncast ballot.
+nte_hall_locked_procedure = {
+	has_global_variable = gnl_hall_ai_wave2_done
+	global_var:nte_hall_has_majority ?= 1
+	global_var:nte_hall_days_left <= 4
+	OR = {
+		AND = { global_var:gnl_conf_hall_type ?= 1 global_var:gnl_prep_phase >= 1 global_var:gnl_prep_phase <= 7 }
+		AND = { global_var:gnl_conf_hall_type ?= 2 global_var:gnl_reap_phase >= 2 global_var:gnl_reap_phase <= 7 }
+	}
+}
+
+nte_can_modernize_limit = {
+	global_var:global_gnl_chair_country ?= this
+	has_global_variable = gnl_tonnage_base_limit
+	NOT = { has_global_variable = gnl_conf_hall_active }
+	nte_modernization_limit > global_var:gnl_tonnage_base_limit
+}

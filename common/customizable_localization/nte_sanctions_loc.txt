@@ -1,0 +1,102 @@
+﻿nte_dockyard_grade = {
+	type = country
+	text = {
+		trigger = { nte_shipyard_penalty_tier = 3 }
+		localization_key = nte_dockyard_severe
+	}
+	text = {
+		trigger = { nte_shipyard_penalty_tier = 2 }
+		localization_key = nte_dockyard_medium
+	}
+	text = {
+		trigger = { nte_shipyard_penalty_tier = 1 }
+		localization_key = nte_dockyard_light
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_dockyard_clear
+	}
+}
+
+nte_inspection_status = {
+	type = country
+	text = {
+		trigger = { nte_can_end_isolation = yes }
+		localization_key = nte_compliance_petition_ready
+	}
+	text = {
+		trigger = { nte_can_invite_observers = yes }
+		localization_key = nte_inspection_offer
+	}
+	text = {
+		trigger = { has_global_variable = gnl_blockade_active global_var:gnl_blockade_target ?= this }
+		localization_key = nte_inspection_blockade
+	}
+	text = {
+		trigger = { is_at_war = yes }
+		localization_key = nte_inspection_war
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_variable = nte_tonnage_falsification_active
+				has_variable = nte_falsification_caught_penalty
+			}
+		}
+		localization_key = nte_inspection_fraud
+	}
+	text = {
+		trigger = { has_variable = nte_qualitative_breach_flag }
+		localization_key = nte_inspection_design
+	}
+	text = {
+		trigger = {
+			has_variable = nte_inspection_raw_limit
+			var:nte_raw_tonnage > var:nte_inspection_raw_limit
+		}
+		localization_key = nte_inspection_growth
+	}
+	text = {
+		trigger = {
+			has_modifier = nte_inspection_relief
+			var:nte_current_tonnage > var:nte_current_legal_limit
+		}
+		localization_key = nte_inspection_partial
+	}
+	text = {
+		trigger = { has_variable = nte_inspection_months has_modifier = nte_inspection_relief }
+		localization_key = nte_inspection_progress
+	}
+	text = {
+		trigger = { has_variable = nte_iso_min_term_lock }
+		localization_key = nte_inspection_excess
+	}
+	text = {
+		trigger = { nte_can_accept_review = yes }
+		localization_key = nte_inspection_register_open
+	}
+	text = {
+		trigger = { has_variable = nte_review_raw_limit }
+		localization_key = nte_inspection_register_signed
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_inspection_reduce
+	}
+}
+
+nte_inspection_note = {
+	type = country
+	text = {
+		trigger = { has_variable = nte_inspection_raw_limit }
+		localization_key = nte_observers_record
+	}
+	text = {
+		trigger = { has_modifier = nte_isolated_sanction_modifier }
+		localization_key = nte_observers_guide
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nte_ordinary_sanctions
+	}
+}

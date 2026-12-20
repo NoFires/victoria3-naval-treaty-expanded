@@ -1,0 +1,136 @@
+﻿# One review a year, in country scope. The shared ledger reads this same order of business.
+nte_annual_paper = {
+	value = 0
+	if = {
+		limit = {
+			is_country_alive = yes
+			has_port_country = yes
+			is_at_war = no
+			NOR = {
+				has_variable = nte_flavor_event_cd
+				has_variable = nte_design_agenda
+				has_variable = nte_review_raw_limit
+				has_variable = nte_relief_pending
+				has_variable = nte_conf_delegate
+				has_modifier = nte_isolated_sanction_modifier
+				has_modifier = nte_inspection_relief
+				AND = {
+					has_variable = gnl_participating_country
+					OR = {
+						has_global_variable = gnl_isolation_vote_active
+						has_global_variable = gnl_crisis_active
+						nte_design_issue > 0
+					}
+				}
+			}
+		}
+		# A funded project has a limited window for actual deliveries.
+		if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_variable = nte_blueprint_goal
+				has_variable = nte_cruiser_tonnage
+				var:nte_cruiser_tonnage >= var:nte_blueprint_goal
+			}
+			value = 19
+		}
+		else_if = {
+			limit = {
+				has_variable = gnl_participating_country
+				NOT = { has_variable = nte_yards_heard }
+				OR = {
+					has_modifier = nte_naval_holiday_modifier
+					has_variable = nte_scrapping_program_active
+				}
+				any_scope_state = { has_building = building_shipyard }
+			}
+			value = 12
+		}
+		else_if = {
+			limit = {
+				has_variable = nte_bilateral_restricted_flag
+				exists = var:nte_bilateral_enforcer
+				has_variable = nte_bilateral_cap
+				var:nte_bilateral_cap > 0
+				has_variable = nte_bilateral_tonnage
+				var:nte_bilateral_tonnage >= { value = var:nte_bilateral_cap multiply = 0.90 }
+				NOR = {
+					has_variable = nte_visit_heard
+					has_variable = nte_relief_granted
+					has_variable = nte_bilateral_crisis_triggered
+					has_modifier = nte_bilateral_attache_friction
+				}
+			}
+			value = 22
+		}
+		else_if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_global_variable = mnms_active
+				has_variable_list = mnms_owned_seas_list
+				NOR = { has_variable = nte_protocol_heard has_modifier = nte_freedom_of_seas_protocol_modifier }
+				any_in_list = { variable = mnms_owned_seas_list nte_protocol_pressure = yes }
+			}
+			value = 18
+		}
+		else_if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_technology_researched = dreadnought_tech
+				has_variable = nte_quota_usage_pct
+				var:nte_quota_usage_pct >= 90
+				NOR = { has_variable = nte_hawks_heard has_modifier = nte_naval_race_panic_modifier }
+			}
+			value = 14
+		}
+		else_if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_technology_researched = dreadnought_tech
+				has_variable = nte_cruiser_count
+				var:nte_cruiser_count >= 1
+				has_variable = nte_quota_usage_pct
+				var:nte_quota_usage_pct < 90
+				OR = {
+					NOT = { has_variable = nte_calibre_heard }
+					AND = {
+						has_variable = nte_qual_breach_cruiser_flag
+						NOT = { has_variable = nte_calibre_breach_heard }
+					}
+				}
+			}
+			value = 13
+		}
+		else_if = {
+			limit = {
+				has_variable = gnl_participating_country
+				has_technology_researched = ironclad_tech
+				has_variable = nte_cruiser_tonnage
+				var:nte_cruiser_tonnage >= 8
+				OR = {
+					NOT = { has_variable = nte_next_cruiser_review }
+					var:nte_cruiser_tonnage >= var:nte_next_cruiser_review
+				}
+				NOR = {
+					has_variable = nte_blueprint_goal
+					has_modifier = nte_treaty_cruiser_school_modifier
+					has_modifier = nte_blueprint_secrecy_modifier
+				}
+			}
+			value = 17
+		}
+	}
+}
+
+# Use the unreduced register. Mothballing or filing a false return is not a new class.
+nte_cruiser_growth_goal = {
+	value = var:nte_cruiser_tonnage
+	multiply = 0.50
+	min = 8
+	add = var:nte_cruiser_tonnage
+	ceiling = yes
+}
+
+# Pulse logs run outside the UI. Script months start at zero.
+nte_log_year = { value = year }
+nte_log_month = { value = month add = 1 }

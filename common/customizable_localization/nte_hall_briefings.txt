@@ -1,0 +1,71 @@
+﻿# Only public interests behind the weighted choice. The ballot remains visible separately.
+nte_delegate_brief = {
+	type = country
+	text = { trigger = { OR = { is_ai = no NOT = { has_variable = nte_conf_choice } var:nte_conf_choice = 0 } } localization_key = nte_brief_empty }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 1 var:nte_ballot_nominee ?= this } localization_key = nte_brief_nominee }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 1 exists = var:nte_ballot_nominee OR = { has_treaty_alliance_with = { TARGET = var:nte_ballot_nominee } has_treaty_defensive_pact_with = { TARGET = var:nte_ballot_nominee } } } localization_key = nte_brief_ally }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 1 has_global_variable = mnms_active var:nte_ballot_nominee ?= { has_variable = mnms_owned_zone_count var:mnms_owned_zone_count >= 3 } } localization_key = nte_brief_waters }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 1 has_global_variable = naval_overhaul_active var:nte_ballot_nominee ?= { has_variable = overhaul_arms_race_victor_flag } } localization_key = nte_brief_victor }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 1 exists = var:nte_ballot_nominee "relations(var:nte_ballot_nominee)" >= 20 } localization_key = nte_brief_friend }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 1 } localization_key = nte_brief_chair }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 8 var:nte_conf_choice ?= 4 has_variable = nte_draft_excess_pct var:nte_draft_excess_pct >= 120 } localization_key = nte_brief_excess }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 8 var:nte_conf_choice ?= 1 } localization_key = nte_brief_moratorium }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 8 var:nte_conf_choice ?= 2 } localization_key = nte_brief_honour }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 1 nte_clause_number = 8 } localization_key = nte_brief_terms }
+	text = { trigger = { OR = { global_var:gnl_conf_hall_type ?= 1 global_var:gnl_conf_hall_type ?= 2 } nte_clause_number = 2 var:nte_conf_choice ?= 5 has_global_variable = mnms_active has_variable = mnms_fonop_alert_flag } localization_key = nte_brief_hear }
+	text = { trigger = { OR = { global_var:gnl_conf_hall_type ?= 1 global_var:gnl_conf_hall_type ?= 2 } nte_clause_number = 2 var:nte_conf_choice ?= 1 OR = { global_var:gnl_prep_cand1 ?= this global_var:gnl_neg_cand1 ?= this } } localization_key = nte_brief_lead }
+	text = { trigger = { OR = { global_var:gnl_conf_hall_type ?= 1 global_var:gnl_conf_hall_type ?= 2 } nte_clause_number = 2 } localization_key = nte_brief_charter }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 3 var:nte_conf_choice ?= 4 } localization_key = nte_brief_austerity }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 3 } localization_key = nte_brief_yardstick }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 4 global_var:gnl_neg_cand1 ?= { var:mnms_posture ?= 3 has_variable = mnms_overextension var:mnms_overextension >= 2 } has_global_variable = mnms_active var:nte_conf_choice ?= 4 } localization_key = nte_brief_inspection }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 4 global_var:gnl_neg_cand1 ?= this var:nte_conf_choice ?= 1 } localization_key = nte_brief_seat }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 4 var:nte_conf_choice >= 3 any_rival_country = { this = global_var:gnl_neg_cand1 } } localization_key = nte_brief_rival }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 5 global_var:gnl_neg_cand2 ?= this var:nte_conf_choice ?= 1 } localization_key = nte_brief_seat }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 5 var:nte_conf_choice >= 3 any_rival_country = { this = global_var:gnl_neg_cand2 } } localization_key = nte_brief_rival }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 6 global_var:gnl_neg_cand3 ?= this var:nte_conf_choice ?= 1 } localization_key = nte_brief_seat }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 6 var:nte_conf_choice >= 3 any_rival_country = { this = global_var:gnl_neg_cand3 } } localization_key = nte_brief_rival }
+	text = { trigger = { nte_hall_clause_round = yes nte_clause_number = 7 NOR = { global_var:gnl_neg_cand1 ?= this global_var:gnl_neg_cand2 ?= this global_var:gnl_neg_cand3 ?= this } var:nte_conf_choice <= 2 } localization_key = nte_brief_junior }
+	text = { trigger = { nte_hall_clause_round = yes } localization_key = nte_brief_balance }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 3 var:nte_conf_choice ?= 1 has_global_variable = mnms_active has_variable = mnms_overextension var:mnms_overextension >= 2 } localization_key = nte_brief_strain }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 3 var:nte_conf_choice ?= 1 OR = { scaled_debt > 0.2 has_law_or_variant = law_type:law_merchant_navy } } localization_key = nte_brief_fiscal }
+	text = { trigger = { OR = { AND = { global_var:gnl_conf_hall_type ?= 3 var:nte_conf_choice >= 4 } AND = { global_var:gnl_conf_hall_type ?= 6 var:nte_conf_choice ?= 2 } } has_variable = nte_global_over_limit_flag } localization_key = nte_brief_over }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 3 var:nte_conf_choice ?= 4 has_variable = nte_quota_usage_pct var:nte_quota_usage_pct >= 85 } localization_key = nte_brief_close }
+	text = { trigger = { OR = { AND = { global_var:gnl_conf_hall_type ?= 3 var:nte_conf_choice >= 4 } AND = { global_var:gnl_conf_hall_type ?= 6 var:nte_conf_choice ?= 2 } } has_global_variable = mnms_active has_variable = mnms_contested_count var:mnms_contested_count >= 2 } localization_key = nte_brief_alarm }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 3 } localization_key = nte_brief_revision }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 4 has_global_variable = mnms_active var:mnms_last_fonop_rival ?= global_var:gnl_isolation_target } localization_key = nte_brief_friction }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 4 global_var:gnl_isolation_target ?= { OR = { has_variable = nte_falsification_caught_penalty has_modifier = global_naval_limitation_union_penalty } } } localization_key = nte_brief_fault }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 4 } localization_key = nte_brief_hearing }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 5 var:nte_conf_choice ?= 2 OR = { has_variable = naval_arms_race_rival AND = { has_global_variable = mnms_active has_variable = mnms_fonop_alert_flag } } } localization_key = nte_brief_danger }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 5 has_variable = nte_crisis_excess_pct var:nte_crisis_excess_pct > 110 } localization_key = nte_brief_crisis }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 5 } localization_key = nte_brief_withdrawal }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 6 var:nte_conf_choice ?= 3 infamy > 40 } localization_key = nte_brief_infamy }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 6 } localization_key = nte_brief_review }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 7 var:nte_conf_choice ?= 1 OR = { any_rival_country = { this = global_var:gnl_surrender_target } has_variable = nte_surrender_coalition_member } } localization_key = nte_brief_enforce }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 7 var:nte_conf_choice ?= 3 exists = global_var:gnl_surrender_target "relations(global_var:gnl_surrender_target)" >= 10 } localization_key = nte_brief_lenient }
+	text = { trigger = { global_var:gnl_conf_hall_type ?= 7 } localization_key = nte_brief_settlement }
+	text = { trigger = { always = yes } localization_key = nte_brief_empty }
+}
+
+nte_hall_instructions = {
+	type = country
+	text = { trigger = { var:nte_hall_mandate ?= 1 } localization_key = nte_instruction_parity }
+	text = { trigger = { var:nte_hall_mandate ?= 2 } localization_key = nte_instruction_national }
+	text = { trigger = { always = yes } localization_key = nte_instruction_manual }
+}
+
+nte_hall_revision_record = {
+	type = country
+	text = {
+		trigger = { has_variable = nte_last_revision_weight has_global_variable = nte_last_revision_new }
+		localization_key = nte_hall_last_revision
+	}
+	text = { trigger = { always = yes } localization_key = nte_brief_empty }
+}
+
+nte_hall_venue_result = {
+	type = country
+	text = { trigger = { global_var:gnl_treaty_venue_mode ?= 1 } localization_key = nte_venue_port }
+	text = { trigger = { global_var:gnl_treaty_venue_mode ?= 2 } localization_key = nte_venue_hague }
+	text = { trigger = { global_var:gnl_treaty_venue_mode ?= 3 } localization_key = nte_venue_geneva }
+	text = { trigger = { always = yes } localization_key = nte_venue_capital }
+}

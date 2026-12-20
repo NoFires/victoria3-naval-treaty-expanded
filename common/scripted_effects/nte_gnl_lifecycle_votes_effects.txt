@@ -3,7 +3,7 @@
 nte_dissolve_global_treaty = {
 	if = {
 		limit = { has_global_variable = gnl_formed }
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_DISSOLVED"
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_DISSOLVED"
 		set_global_variable = { name = gnl_dissolved_flag months = 36 }
 		remove_global_variable = gnl_formed
 		remove_global_variable = gnl_tiers_initialized
@@ -28,6 +28,13 @@ nte_dissolve_global_treaty = {
 		remove_global_variable = gnl_holiday_cooldown
 		remove_global_variable = gnl_naval_holiday_active
 		remove_global_variable = gnl_last_vote_pct_change
+		remove_global_variable = nte_last_revision_old
+		remove_global_variable = nte_last_revision_new
+		remove_global_variable = nte_last_revision_total
+		remove_global_variable = nte_last_revision_min
+		remove_global_variable = nte_last_revision_max
+		remove_global_variable = nte_inaugural_holiday
+		nte_clear_stability_report = yes
 		remove_global_variable = gnl_stability_drift
 		remove_global_variable = gnl_treaty_stability
 		remove_global_variable = gnl_rank1_country
@@ -87,13 +94,9 @@ nte_dissolve_global_treaty = {
 			remove_variable = nte_quota_usage_pct
 			remove_variable = nte_qualitative_breach_flag
 			remove_variable = nte_qualitative_panic_sent
-			remove_variable = nte_tonnage_falsification_active
-			remove_variable = nte_falsification_caught_penalty
 			remove_variable = nte_scrapping_program_active
 					remove_variable = nte_iso_voted_yes
-			remove_variable = nte_mothball_cooldown
 			remove_variable = nte_intel_cooldown
-			remove_variable = nte_falsification_cooldown
 			remove_variable = nte_scrap_cooldown
 			remove_variable = nte_escalator_threat_country
 			remove_variable = nte_escalator_clause_active
@@ -103,7 +106,6 @@ nte_dissolve_global_treaty = {
 			remove_variable = nte_exposure_crisis_cooldown
 			remove_variable = nte_wartime_exemption_flag
 			remove_variable = nte_postwar_demob_window
-			remove_variable = overhaul_arms_race_paused_by_treaty
 			remove_variable = naval_arms_race_frozen_cd
 			if = {
 				limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
@@ -129,7 +131,7 @@ nte_dissolve_global_treaty = {
 nte_conclude_peaceful_treaty = {
 	if = {
 		limit = { has_global_variable = gnl_formed }
-		debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=GNL_PEACE_ACHIEVED"
+		debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=GNL_PEACE_ACHIEVED"
 		set_global_variable = { name = gnl_peace_achieved months = 12 }
 		remove_global_variable = gnl_formed
 		remove_global_variable = gnl_tiers_initialized
@@ -154,6 +156,13 @@ nte_conclude_peaceful_treaty = {
 		remove_global_variable = gnl_holiday_cooldown
 		remove_global_variable = gnl_naval_holiday_active
 		remove_global_variable = gnl_last_vote_pct_change
+		remove_global_variable = nte_last_revision_old
+		remove_global_variable = nte_last_revision_new
+		remove_global_variable = nte_last_revision_total
+		remove_global_variable = nte_last_revision_min
+		remove_global_variable = nte_last_revision_max
+		remove_global_variable = nte_inaugural_holiday
+		nte_clear_stability_report = yes
 		remove_global_variable = gnl_stability_drift
 		remove_global_variable = gnl_treaty_stability
 		remove_global_variable = gnl_rank1_country
@@ -206,13 +215,9 @@ nte_conclude_peaceful_treaty = {
 			remove_variable = nte_quota_usage_pct
 			remove_variable = nte_qualitative_breach_flag
 			remove_variable = nte_qualitative_panic_sent
-			remove_variable = nte_tonnage_falsification_active
-			remove_variable = nte_falsification_caught_penalty
 			remove_variable = nte_scrapping_program_active
 					remove_variable = nte_iso_voted_yes
-			remove_variable = nte_mothball_cooldown
 			remove_variable = nte_intel_cooldown
-			remove_variable = nte_falsification_cooldown
 			remove_variable = nte_scrap_cooldown
 			remove_variable = nte_escalator_threat_country
 			remove_variable = nte_escalator_clause_active
@@ -222,7 +227,6 @@ nte_conclude_peaceful_treaty = {
 			remove_variable = nte_exposure_crisis_cooldown
 			remove_variable = nte_wartime_exemption_flag
 			remove_variable = nte_postwar_demob_window
-			remove_variable = overhaul_arms_race_paused_by_treaty
 			remove_variable = naval_arms_race_frozen_cd
 			if = {
 				limit = { NOT = { has_variable = nte_bilateral_restricted_flag } }
@@ -245,29 +249,25 @@ nte_conclude_peaceful_treaty = {
 
 # Resolve Quinquennial Conference Two-Stage Weighted Tally
 nte_resolve_quinquennial_conference = {
+	if = {
+		limit = { NOT = { has_global_variable = nte_hall_era_max } }
+		nte_hall_lock_era = yes
+	}
 	remove_global_variable = gnl_conference_pending
 	if = {
+		limit = { NOT = { has_global_variable = gnl_treaty_stability } }
+		set_global_variable = { name = gnl_treaty_stability value = 75 }
+	}
+	set_global_variable = { name = nte_quinq_old_limit value = global_var:gnl_tonnage_base_limit }
+	# No mandate or no headroom means no change, including no stability charge.
+	set_global_variable = { name = gnl_last_quinq_expanded value = 2 }
+	if = {
 		limit = {
-			exists = global_var:gnl_conf_expand_weight
-			exists = global_var:gnl_conf_reaffirm_weight
 			global_var:gnl_conf_expand_weight > global_var:gnl_conf_reaffirm_weight
+			nte_quinquennial_limit > global_var:gnl_tonnage_base_limit
 		}
-		if = {
-			limit = { has_global_variable = gnl_tonnage_base_limit }
-			change_global_variable = { name = gnl_tonnage_base_limit multiply = 1.05 }
-			set_global_variable = {
-				name = gnl_tonnage_base_limit
-				value = {
-					value = global_var:gnl_tonnage_base_limit
-					round = yes
-					max = nte_era_base_limit_max
-				}
-			}
-		}
-		if = {
-			limit = { NOT = { has_global_variable = gnl_treaty_stability } }
-			set_global_variable = { name = gnl_treaty_stability value = 75 }
-		}
+		set_global_variable = { name = gnl_last_quinq_expanded value = 1 }
+		set_global_variable = { name = gnl_tonnage_base_limit value = nte_quinquennial_limit }
 		change_global_variable = { name = gnl_treaty_stability add = -4 }
 		every_country = {
 			limit = { has_variable = gnl_participating_country }
@@ -276,16 +276,15 @@ nte_resolve_quinquennial_conference = {
 	}
 	else_if = {
 		limit = {
-			exists = global_var:gnl_conf_reaffirm_weight
 			global_var:gnl_conf_reaffirm_weight > 0
+			global_var:gnl_conf_reaffirm_weight >= global_var:gnl_conf_expand_weight
 		}
-		if = {
-			limit = { NOT = { has_global_variable = gnl_treaty_stability } }
-			set_global_variable = { name = gnl_treaty_stability value = 75 }
-		}
+		set_global_variable = { name = gnl_last_quinq_expanded value = 0 }
 		change_global_variable = { name = gnl_treaty_stability add = 3 }
 	}
 	nte_sync_global_stability_bars = yes
+	set_global_variable = { name = nte_quinq_new_stability value = global_var:gnl_treaty_stability }
+	set_global_variable = { name = nte_quinq_new_limit value = global_var:gnl_tonnage_base_limit }
 	remove_global_variable = gnl_conf_reaffirm_weight
 	remove_global_variable = gnl_conf_expand_weight
 }
@@ -294,50 +293,49 @@ nte_resolve_quinquennial_conference = {
 nte_resolve_revision_vote = {
 	remove_global_variable = gnl_voting_active
 	if = {
-		limit = {
-			exists = global_var:gnl_vote_total_weight
-			global_var:gnl_vote_total_weight > 0
-		}
-		set_local_variable = {
-			name = avg_pct_change
-			value = {
-				value = global_var:gnl_vote_weighted_sum
-				divide = global_var:gnl_vote_total_weight
-			}
-		}
+		limit = { NOT = { has_global_variable = nte_hall_era_min } }
+		nte_hall_lock_era = yes
+	}
+	set_global_variable = { name = nte_last_revision_old value = global_var:gnl_tonnage_base_limit }
+	set_global_variable = { name = nte_last_revision_total value = global_var:gnl_vote_total_weight }
+	set_global_variable = { name = nte_last_revision_min value = global_var:nte_hall_era_min }
+	set_global_variable = { name = nte_last_revision_max value = global_var:nte_hall_era_max }
+	set_global_variable = { name = gnl_last_vote_pct_change value = 0 }
+	if = {
+		limit = { global_var:gnl_vote_total_weight > 0 }
 		set_global_variable = {
 			name = gnl_last_vote_pct_change
-			value = {
-				value = local_var:avg_pct_change
-				round = yes
-			}
+			value = { value = global_var:gnl_vote_weighted_sum divide = global_var:gnl_vote_total_weight }
 		}
 		set_global_variable = {
 			name = gnl_tonnage_base_limit
 			value = {
-				value = global_var:gnl_tonnage_base_limit
-				multiply = {
-					value = 1
-					add = {
-						value = local_var:avg_pct_change
-						divide = 100
-					}
+				value = global_var:nte_last_revision_old
+				add = {
+					value = global_var:gnl_vote_weighted_sum
+					multiply = global_var:nte_last_revision_old
+					divide = { value = global_var:gnl_vote_total_weight multiply = 100 }
 				}
-				min = nte_era_base_limit_min
-				max = nte_era_base_limit_max
+				min = global_var:nte_hall_era_min
+				max = global_var:nte_hall_era_max
 				round = yes
 			}
 		}
 	}
-	else = {
-		set_global_variable = { name = gnl_last_vote_pct_change value = 0 }
-	}
+	set_global_variable = { name = nte_last_revision_new value = global_var:gnl_tonnage_base_limit }
 	remove_global_variable = gnl_vote_weighted_sum
 	remove_global_variable = gnl_vote_total_weight
 	remove_global_variable = gnl_voting_months_left
 	nte_assign_locked_tiers = yes
 	every_country = {
 		limit = { has_variable = gnl_participating_country }
+		set_variable = { name = nte_last_revision_weight value = 0 }
+		set_variable = { name = nte_last_revision_position value = 0 }
+		if = {
+			limit = { has_variable = nte_hall_participant has_variable = nte_conf_cast_weight }
+			set_variable = { name = nte_last_revision_weight value = var:nte_conf_cast_weight }
+			set_variable = { name = nte_last_revision_position value = nte_revision_position }
+		}
 		nte_update_country_tonnage_vars = yes
 		trigger_event = { id = nte_global.4 }
 	}
@@ -348,20 +346,7 @@ nte_apply_sanction_embargo_on_target = {
 	save_scope_as = nte_embargo_imposer
 	if = {
 		limit = {
-			exists = scope:nte_embargo_target
-			is_country_alive = yes
-			scope:nte_embargo_target = { is_country_alive = yes }
-			NOT = { this = scope:nte_embargo_target }
-			NOT = { is_country_type = decentralized }
-			is_revolutionary = no
-			has_technology_researched = international_trade
-			has_diplomatic_relevance = scope:nte_embargo_target
-			NOT = { has_diplomatic_pact = { who = scope:nte_embargo_target type = embargo } }
-			NOT = { is_in_same_power_bloc = scope:nte_embargo_target }
-			NOT = { is_subject_of = scope:nte_embargo_target }
-			NOT = { scope:nte_embargo_target = { is_subject_of = scope:nte_embargo_imposer } }
-			NOT = { scope:nte_embargo_target = { has_treaty_trade_privilege_with = { TARGET = scope:nte_embargo_imposer } } }
-			NOT = { scope:nte_embargo_target = { has_treaty_foreign_investment_rights_with = { TARGET = scope:nte_embargo_imposer } } }
+			nte_can_impose_embargo = { TARGET = scope:nte_embargo_target IMPOSER = scope:nte_embargo_imposer }
 		}
 		create_diplomatic_pact = {
 			country = scope:nte_embargo_target
@@ -377,7 +362,7 @@ nte_strip_chair_from_sanctioned = {
 			exists = global_var:global_gnl_chair_country
 			global_var:global_gnl_chair_country ?= this
 		}
-		if = { limit = { has_modifier = nte_conference_host_modifier } remove_modifier = nte_conference_host_modifier }
+		nte_release_host = yes
 		ordered_country = {
 			limit = {
 				is_country_alive = yes
@@ -387,8 +372,7 @@ nte_strip_chair_from_sanctioned = {
 			}
 			order_by = nte_country_effective_tonnage
 			position = 0
-			set_global_variable = { name = global_gnl_chair_country value = this }
-			add_modifier = { name = nte_conference_host_modifier }
+			nte_hall_transfer_chair = yes
 		}
 	}
 }
@@ -443,6 +427,7 @@ nte_launch_sanction_motion_on_target = {
 		else = {
 			set_global_variable = { name = gnl_isolation_cooldown months = 24 }
 			set_global_variable = { name = gnl_last_iso_passed value = 1 }
+			set_global_variable = { name = nte_last_iso_direct days = 7 }
 			scope:nte_sanction_target = {
 				set_global_variable = { name = gnl_last_iso_target value = this }
 				save_scope_as = nte_embargo_target
@@ -469,6 +454,7 @@ nte_launch_sanction_motion_on_target = {
 
 # Resolve Diplomatic Isolation Sanction Vote (60% weighted council majority)
 nte_resolve_isolation_vote = {
+	remove_global_variable = nte_last_iso_direct
 	remove_global_variable = gnl_isolation_vote_active
 	remove_global_variable = gnl_isolation_months_left
 	set_global_variable = { name = gnl_last_iso_passed value = 0 }
@@ -482,15 +468,26 @@ nte_resolve_isolation_vote = {
 			exists = global_var:gnl_iso_total_weight
 			global_var:gnl_iso_total_weight > 0
 		}
-		set_local_variable = {
-			name = iso_support_ratio
-			value = {
-				value = global_var:gnl_iso_yes_weight
-				divide = global_var:gnl_iso_total_weight
+		# A recorded dissent buys goodwill but commits a year of diplomatic staff.
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = nte_hall_participant
+				has_variable = gnl_participating_country
+				has_variable = nte_conf_choice
+				var:nte_conf_choice = 2
+				NOT = { global_var:gnl_isolation_target ?= this }
+				NOT = { has_modifier = nte_dissenting_guarantor }
 			}
+			add_modifier = { name = nte_dissenting_guarantor months = 12 }
+			change_relations = { country = global_var:gnl_isolation_target value = 8 }
+		}
+		set_local_variable = {
+			name = iso_threshold
+			value = { value = global_var:gnl_iso_total_weight multiply = 0.60 }
 		}
 		if = {
-			limit = { local_var:iso_support_ratio >= 0.60 }
+			limit = { global_var:gnl_iso_yes_weight >= local_var:iso_threshold }
 			set_global_variable = { name = gnl_last_iso_passed value = 1 }
 			global_var:gnl_isolation_target = {
 				save_scope_as = nte_embargo_target

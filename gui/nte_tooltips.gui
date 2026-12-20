@@ -486,7 +486,10 @@ types nte_tooltip_types
 				}
 			}
 
-			nte_country_fleet_category_table = {}
+			# Gross subtotals and the ship-by-ship drill-down are domestic records.
+			nte_country_fleet_category_table = {
+				visible = "[And(Not(GetMetaPlayer.IsObserver), ObjectsEqual(Country.Self, GetPlayer.Self))]"
+			}
 
 			flowcontainer = {
 				direction = vertical
@@ -519,14 +522,14 @@ types nte_tooltip_types
 									align = left|nobaseline
 									elide = right
 									using = tooltip_font
-									text = "nte_seat_tt_heaviest_l"
+									text = "nte_registry_power_l"
 								}
 
 								textbox = {
 									autoresize = yes
 									align = right|nobaseline
 									using = tooltip_font
-									text = "nte_seat_tt_heaviest_r"
+									text = "nte_registry_power_r"
 								}
 							}
 						}
@@ -576,6 +579,7 @@ types nte_tooltip_types
 				ignoreinvisible = yes
 
 				widget = {
+					tooltip = "nte_mandate_breakdown_tt"
 					size = { 500 24 }
 					hbox = {
 						margin = { 4 0 }
@@ -591,15 +595,7 @@ types nte_tooltip_types
 						}
 
 						textbox = {
-							visible = "[Or(EqualTo_CFixedPoint(Country.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))]"
-							autoresize = yes
-							align = right|nobaseline
-							using = tooltip_font
-							text = "nte_seat_tt_mnms_censure"
-						}
-
-						textbox = {
-							visible = "[And(Not(Or(EqualTo_CFixedPoint(Country.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80'))]"
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80')]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -607,7 +603,7 @@ types nte_tooltip_types
 						}
 
 						textbox = {
-							visible = "[And(Not(Or(EqualTo_CFixedPoint(Country.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), And(GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40'), LessThan_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80')))]"
+							visible = "[And(GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40'), LessThan_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)80'))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -615,7 +611,7 @@ types nte_tooltip_types
 						}
 
 						textbox = {
-							visible = "[And(Not(Or(EqualTo_CFixedPoint(Country.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), And(GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15'), LessThan_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40')))]"
+							visible = "[And(GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15'), LessThan_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)40'))]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
@@ -623,11 +619,19 @@ types nte_tooltip_types
 						}
 
 						textbox = {
-							visible = "[And(Not(Or(EqualTo_CFixedPoint(Country.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))), LessThan_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15'))]"
+							visible = "[LessThan_CFixedPoint(Country.MakeScope.Var('mnms_effective_score').GetValue, '(CFixedPoint)15')]"
 							autoresize = yes
 							align = right|nobaseline
 							using = tooltip_font
 							text = "nte_seat_tt_mnms_none"
+						}
+
+						textbox = {
+							visible = "[Or(EqualTo_CFixedPoint(Country.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3'), GreaterThanOrEqualTo_CFixedPoint(Country.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)2'))]"
+							autoresize = yes
+							align = right|nobaseline
+							using = tooltip_font
+							text = "nte_seat_tt_mnms_censure"
 						}
 					}
 				}

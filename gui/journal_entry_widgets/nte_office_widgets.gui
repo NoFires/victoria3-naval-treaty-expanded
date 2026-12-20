@@ -297,6 +297,74 @@ flowcontainer = {
 				}
 			}
 		}
+
+		textbox = {
+			visible = "[And(JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet, Or(Or(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet, JournalEntry.GetCountry.MakeScope.Var('nte_isolated_sanction_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('nte_falsification_caught_penalty').IsSet))]"
+			size = { 468 26 }
+			parentanchor = hcenter
+			align = left|nobaseline
+			fontsize = 14
+			elide = right
+			text = "nte_sanction_ledger"
+			tooltip = "nte_sanction_ledger_tt"
+		}
+
+		textbox = {
+			visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_tonnage_falsification_active').IsSet]"
+			size = { 468 26 }
+			parentanchor = hcenter
+			align = left|nobaseline
+			fontsize = 14
+			elide = right
+			text = "nte_policy_evidence"
+			tooltip = "nte_policy_evidence_tt"
+		}
+
+		textbox = {
+			visible = "[JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet]"
+			size = { 468 26 }
+			parentanchor = hcenter
+			align = left|nobaseline
+			fontsize = 14
+			elide = right
+			text = "nte_design_ledger"
+			tooltip = "nte_design_ledger_tt"
+		}
+
+		textbox = {
+			visible = "[JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet]"
+			size = { 468 26 }
+			parentanchor = hcenter
+			align = left|nobaseline
+			fontsize = 14
+			elide = right
+			text = "nte_policy_summary"
+			tooltip = "nte_policy_summary_tt"
+		}
+
+		textbox = {
+			size = { 468 26 }
+			parentanchor = hcenter
+			align = left|nobaseline
+			fontsize = 14
+			elide = right
+			text = "nte_annual_line"
+			tooltip = "nte_annual_tt"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_nte_policy_strip"
+	parentanchor = hcenter
+	margin = { 0 4 }
+	textbox = {
+		size = { 468 26 }
+		align = left|nobaseline
+		fontsize = 14
+		elide = right
+		text = "nte_policy_summary"
+		tooltip = "nte_policy_summary_tt"
 	}
 }
 
@@ -353,6 +421,7 @@ nte_office_banner = {
 	}
 	blockoverride "banner_right_text" {
 		text = "nte_office_council_banner_right"
+		tooltip = "nte_treaty_stability_bar_desc"
 	}
 }
 

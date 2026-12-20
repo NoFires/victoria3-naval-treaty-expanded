@@ -22,6 +22,7 @@ nte_bilateral.20 = {
 		scope:nte_bilateral_target = {
 			is_country_alive = yes
 			has_variable = nte_bilateral_restricted_flag
+			var:nte_bilateral_enforcer ?= root
 		}
 	}
 
@@ -44,17 +45,7 @@ nte_bilateral.20 = {
 					name = nte_bilateral_ratio_pct
 					value = 30
 				}
-				set_variable = {
-					name = nte_bilateral_cap
-					value = {
-						value = root.nte_country_effective_tonnage
-						multiply = 30
-						divide = 100
-						min = 20
-						round = yes
-					}
-				}
-				nte_sync_bilateral_enforcer_je = yes
+				nte_refresh_bilateral_tonnage = yes
 			}
 		}
 		ai_chance = {
@@ -96,17 +87,7 @@ nte_bilateral.20 = {
 					name = nte_bilateral_ratio_pct
 					value = 50
 				}
-				set_variable = {
-					name = nte_bilateral_cap
-					value = {
-						value = root.nte_country_effective_tonnage
-						multiply = 50
-						divide = 100
-						min = 20
-						round = yes
-					}
-				}
-				nte_sync_bilateral_enforcer_je = yes
+				nte_refresh_bilateral_tonnage = yes
 			}
 		}
 		ai_chance = { base = 25 }
@@ -126,17 +107,7 @@ nte_bilateral.20 = {
 					name = nte_bilateral_ratio_pct
 					value = 60
 				}
-				set_variable = {
-					name = nte_bilateral_cap
-					value = {
-						value = root.nte_country_effective_tonnage
-						multiply = 60
-						divide = 100
-						min = 20
-						round = yes
-					}
-				}
-				nte_sync_bilateral_enforcer_je = yes
+				nte_refresh_bilateral_tonnage = yes
 			}
 		}
 		ai_chance = { base = 45 }
@@ -156,17 +127,7 @@ nte_bilateral.20 = {
 					name = nte_bilateral_ratio_pct
 					value = 75
 				}
-				set_variable = {
-					name = nte_bilateral_cap
-					value = {
-						value = root.nte_country_effective_tonnage
-						multiply = 75
-						divide = 100
-						min = 20
-						round = yes
-					}
-				}
-				nte_sync_bilateral_enforcer_je = yes
+				nte_refresh_bilateral_tonnage = yes
 			}
 		}
 		ai_chance = {
@@ -203,31 +164,22 @@ nte_bilateral.21 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 2
 
-	trigger = {
-		has_variable = nte_bilateral_renewal_target
-		exists = var:nte_bilateral_renewal_target
-		var:nte_bilateral_renewal_target = {
-			is_country_alive = yes
-			has_variable = nte_bilateral_restricted_flag
-		}
-	}
+	trigger = { nte_renewal_current = yes }
 
 	option = {
 		name = nte_bilateral.21.a # Renew the bilateral limitation for another decade
 		default_option = yes
 		if = {
-			limit = { exists = var:nte_bilateral_renewal_target }
-			change_relations = { country = var:nte_bilateral_renewal_target value = 10 }
-		}
-		add_modifier = { name = nte_bilateral_pressure_cost_modifier months = 12 }
-		custom_tooltip = nte_bilateral.21.a.tt
-		hidden_effect = {
-			if = {
-				limit = { exists = var:nte_bilateral_renewal_target }
+			limit = { nte_renewal_current = yes }
+			change_relations = { country = scope:nte_bilateral_target value = 10 }
+			add_modifier = { name = nte_bilateral_pressure_cost_modifier months = 12 }
+			custom_tooltip = nte_bilateral.21.a.tt
+			hidden_effect = {
 				nte_bilateral_on_renewal = yes
+				remove_variable = nte_bilateral_renewal_target
 			}
-			remove_variable = nte_bilateral_renewal_target
 		}
+		else = { custom_tooltip = nte_relief_lapsed_tt }
 		ai_chance = {
 			base = 45
 			modifier = {
@@ -258,22 +210,19 @@ nte_bilateral.21 = {
 
 	option = {
 		name = nte_bilateral.21.b # Ease the ratio to 75% as a goodwill gesture
-		trigger = { exists = var:nte_bilateral_renewal_target }
+		trigger = {
+			nte_renewal_current = yes
+			scope:nte_bilateral_target ?= {
+				var:nte_bilateral_ratio_pct < 75
+				nte_reconciliation_cap > var:nte_bilateral_cap
+			}
+		}
 		change_relations = { country = var:nte_bilateral_renewal_target value = 20 }
 		custom_tooltip = nte_bilateral.21.b.tt
 		hidden_effect = {
 			var:nte_bilateral_renewal_target = {
 				set_variable = { name = nte_bilateral_ratio_pct value = 75 }
-				set_variable = {
-					name = nte_bilateral_cap
-					value = {
-						value = root.nte_country_effective_tonnage
-						multiply = 75
-						divide = 100
-						min = 20
-						round = yes
-					}
-				}
+				nte_clear_relief_record = yes
 			}
 			nte_bilateral_on_renewal = yes
 			remove_variable = nte_bilateral_renewal_target
@@ -292,18 +241,13 @@ nte_bilateral.21 = {
 
 	option = {
 		name = nte_bilateral.21.c # Allow the bilateral treaty to lapse peacefully
+		trigger = { nte_renewal_current = yes }
 		add_modifier = { name = nte_prestige_gain_modifier years = 2 }
-		if = {
-			limit = { exists = var:nte_bilateral_renewal_target }
-			change_relations = { country = var:nte_bilateral_renewal_target value = 25 }
-		}
+		change_relations = { country = scope:nte_bilateral_target value = 25 }
 		if = { limit = { has_modifier = nte_bilateral_pressure_cost_modifier } remove_modifier = nte_bilateral_pressure_cost_modifier }
 		custom_tooltip = nte_bilateral.21.c.tt
 		hidden_effect = {
-			if = {
-				limit = { exists = var:nte_bilateral_renewal_target }
-				var:nte_bilateral_renewal_target = { set_variable = nte_bilateral_lapsed_flag }
-			}
+			scope:nte_bilateral_target = { set_variable = nte_bilateral_lapsed_flag }
 			remove_variable = nte_bilateral_renewal_target
 		}
 		ai_chance = {
@@ -338,11 +282,23 @@ nte_bilateral.22 = {
 	option = {
 		name = nte_bilateral.22.a # Grant full dockyard ledger access
 		default_option = yes
-		add_modifier = { name = nte_bilateral_attache_friction months = 12 }
 		if = {
-			limit = { has_variable = nte_bilateral_enforcer }
-			change_relations = { country = var:nte_bilateral_enforcer value = 10 }
+			limit = {
+				nte_annual_paper = 22
+				var:nte_bilateral_enforcer ?= scope:nte_visiting_power
+				scope:nte_visiting_power ?= { is_country_alive = yes }
+			}
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 221 months = 6 }
+				set_variable = { name = nte_visit_heard value = var:nte_bilateral_enforcer }
+			}
+			add_modifier = { name = nte_bilateral_attache_friction months = 12 }
+			if = {
+				limit = { has_variable = nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = 10 }
+			}
 		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 60
 			modifier = {
@@ -364,12 +320,24 @@ nte_bilateral.22 = {
 	option = {
 		name = nte_bilateral.22.b # Restrict attaches to ceremonial visits
 		if = {
-			limit = { has_variable = nte_bilateral_enforcer }
-			change_relations = { country = var:nte_bilateral_enforcer value = -10 }
+			limit = {
+				nte_annual_paper = 22
+				var:nte_bilateral_enforcer ?= scope:nte_visiting_power
+				scope:nte_visiting_power ?= { is_country_alive = yes }
+			}
+			hidden_effect = {
+				set_variable = { name = nte_flavor_event_cd value = 222 months = 6 }
+				set_variable = { name = nte_visit_heard value = var:nte_bilateral_enforcer }
+			}
+			if = {
+				limit = { has_variable = nte_bilateral_enforcer }
+				change_relations = { country = var:nte_bilateral_enforcer value = -10 }
+			}
+			ig:ig_armed_forces ?= {
+				add_modifier = { name = nte_ig_navy_expansion_happy years = 1 }
+			}
 		}
-		ig:ig_armed_forces ?= {
-			add_modifier = { name = nte_ig_navy_expansion_happy years = 1 }
-		}
+		else = { custom_tooltip = nte_annual_lapsed }
 		ai_chance = {
 			base = 35
 			modifier = {
@@ -379,7 +347,7 @@ nte_bilateral.22 = {
 						has_law_or_variant = law_type:law_professional_navy
 						AND = {
 							has_variable = nte_bilateral_enforcer
-							any_rival_country = { this = var:nte_bilateral_enforcer }
+							any_rival_country = { this = root.var:nte_bilateral_enforcer }
 						}
 					}
 				}
@@ -405,33 +373,22 @@ nte_bilateral.23 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	duration = 2
 
-	trigger = {
-		exists = scope:nte_petitioner
-		scope:nte_petitioner = {
-			is_country_alive = yes
-			has_variable = nte_bilateral_restricted_flag
-			exists = var:nte_bilateral_enforcer
-			var:nte_bilateral_enforcer ?= root
-		}
-	}
+	trigger = { nte_petition_current = yes }
 
 	option = {
-		name = nte_bilateral.23.a # Grant +15% cap relief (up to 75%)
-		default_option = yes
-		add_modifier = { name = nte_prestige_gain_modifier years = 1 }
-		change_relations = { country = scope:nte_petitioner value = 20 }
-		custom_tooltip = nte_bilateral.23.a.tt
-		hidden_effect = {
-			scope:nte_petitioner = {
-				set_variable = {
-					name = nte_bilateral_ratio_pct
-					value = {
-						value = var:nte_bilateral_ratio_pct
-						add = 15
-						max = 75
-					}
+		name = nte_bilateral.23.a
+		trigger = { nte_petition_current = yes }
+		if = {
+			limit = { nte_petition_current = yes }
+			change_relations = { country = scope:nte_petitioner value = 10 }
+			custom_tooltip = nte_bilateral.23.a.tt
+			hidden_effect = {
+				scope:nte_petitioner = {
+					set_variable = { name = nte_bilateral_ratio_pct value = nte_relief_ratio }
+					nte_clear_relief_record = yes
+					set_variable = { name = nte_relief_granted months = 12 }
+					nte_refresh_bilateral_tonnage = yes
 				}
-				nte_refresh_bilateral_tonnage = yes
 			}
 		}
 		ai_chance = {
@@ -457,13 +414,23 @@ nte_bilateral.23 = {
 	}
 
 	option = {
-		name = nte_bilateral.23.b # Refuse and uphold current ratio
-		change_relations = { country = scope:nte_petitioner value = -15 }
-		scope:nte_petitioner = {
-			ig:ig_armed_forces ?= {
-				add_modifier = { name = nte_ig_navy_expansion_happy years = 2 }
+		name = nte_bilateral.23.b
+		default_option = yes
+		if = {
+			limit = { nte_petition_current = yes }
+			change_relations = { country = scope:nte_petitioner value = -10 }
+			custom_tooltip = nte_relief_refusal_tt
+			hidden_effect = {
+				scope:nte_petitioner = {
+					nte_clear_relief_record = yes
+					set_variable = {
+						name = nte_relief_relations
+						value = { value = "relations(root)" add = 10 max = 100 }
+					}
+				}
 			}
 		}
+		else = { custom_tooltip = nte_relief_lapsed_tt }
 		ai_chance = {
 			base = 55
 			modifier = {

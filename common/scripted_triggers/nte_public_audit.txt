@@ -1,0 +1,26 @@
+﻿# Same validation for scripted GUI, the AI and the moment of payment.
+nte_can_audit_file = {
+	has_global_variable = gnl_formed
+	is_country_alive = yes
+	has_variable = gnl_participating_country
+	has_modifier = nte_naval_intelligence_exchange_modifier
+	is_at_war = no
+	in_default = no
+	scaled_debt < 0.75
+	NOR = {
+		has_variable = nte_audit_verdict
+		has_modifier = nte_isolated_sanction_modifier
+	}
+	exists = $TARGET$
+	$TARGET$ = {
+		is_country_alive = yes
+		has_variable = gnl_participating_country
+		is_at_war = no
+		has_variable = nte_public_lead
+		NOR = {
+			this = prev
+			has_variable = nte_audit_protected
+			has_variable = nte_falsification_caught_penalty
+		}
+	}
+}

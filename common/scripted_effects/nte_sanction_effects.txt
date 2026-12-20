@@ -1,0 +1,59 @@
+﻿# Country scope. A new assessment replaces the previous one, including any harsher tier.
+nte_sync_shipyard_penalty = {
+	if = {
+		limit = { has_modifier = nte_shipyard_restrictions }
+		remove_modifier = nte_shipyard_restrictions
+	}
+	if = {
+		limit = { nte_shipyard_penalty_tier > 0 }
+		add_modifier = { name = nte_shipyard_restrictions multiplier = nte_shipyard_penalty_tier months = 2 }
+	}
+}
+
+# The 12-month diplomatic expense survives a suspension or an early petition.
+nte_close_inspection = {
+	if = { limit = { has_modifier = nte_inspection_relief } remove_modifier = nte_inspection_relief }
+	remove_variable = nte_inspection_raw_limit
+	remove_variable = nte_inspection_months
+}
+
+# Immediate tonnage updates revoke or restore relief without counting an audit.
+nte_sync_inspection = {
+	if = {
+		limit = { has_variable = nte_inspection_raw_limit }
+		if = {
+			limit = {
+				NAND = {
+					has_modifier = nte_observer_mission
+					has_modifier = nte_isolated_sanction_modifier
+				}
+			}
+			nte_close_inspection = yes
+		}
+		else_if = {
+			limit = { nte_observers_have_access = yes }
+			add_modifier = { name = nte_inspection_relief months = 2 }
+			if = {
+				limit = { var:nte_current_tonnage > var:nte_current_legal_limit }
+				set_variable = { name = nte_inspection_months value = 0 }
+			}
+		}
+		else = {
+			if = { limit = { has_modifier = nte_inspection_relief } remove_modifier = nte_inspection_relief }
+			set_variable = { name = nte_inspection_months value = 0 }
+		}
+	}
+}
+
+nte_inspection_monthly_audit = {
+	nte_sync_inspection = yes
+	if = {
+		limit = {
+			has_modifier = nte_inspection_relief
+			has_variable = nte_inspection_months
+			var:nte_inspection_months < 6
+			var:nte_current_tonnage <= var:nte_current_legal_limit
+		}
+		change_variable = { name = nte_inspection_months add = 1 }
+	}
+}

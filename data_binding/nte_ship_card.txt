@@ -1,0 +1,145 @@
+﻿# ShipTemplate can be foreign or viewed by an observer. Only show hull values before national allowances.
+
+macro = {
+    definition = "NteCardRound(Amount)"
+    replace_with = "IntToFixedPoint(FixedPointToInt(Add_CFixedPoint(Amount, '(CFixedPoint)0.5')))"
+}
+
+macro = {
+    definition = "NteCardHP"
+    replace_with = "NteCardRound(ShipTemplate.GetHitPointsMax)"
+}
+
+macro = {
+    definition = "NteCardCost"
+    replace_with = "NteCardRound(ShipTemplate.GetConstructionCost)"
+}
+
+# The threshold schedule is global. test_ship_preview compares both schedules to nte_*_limit.
+
+macro = {
+    definition = "NteCardLimit(Normal,Overhaul)"
+    replace_with = "IntToFixedPoint(Select_int32(GetGlobalVariable('nte_naval_overhaul_detected').IsSet, Overhaul, Normal))"
+}
+
+macro = {
+    definition = "NteCardCapitalHPLimit"
+    replace_with = "NteCardLimit('(int32)6500', '(int32)7200')"
+}
+
+macro = {
+    definition = "NteCardCapitalArmorLimit"
+    replace_with = "NteCardLimit('(int32)410', '(int32)420')"
+}
+
+macro = {
+    definition = "NteCardCapitalCostLimit"
+    replace_with = "NteCardLimit('(int32)5800', '(int32)13500')"
+}
+
+macro = {
+    definition = "NteCardCapitalBreach"
+    replace_with = "Or(GreaterThanOrEqualTo_CFixedPoint(NteCardHP, NteCardCapitalHPLimit), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, NteCardCapitalArmorLimit), GreaterThanOrEqualTo_CFixedPoint(NteCardCost, NteCardCapitalCostLimit)))"
+}
+
+macro = {
+    definition = "NteCardCruiserHPLimit"
+    replace_with = "NteCardLimit('(int32)3400', '(int32)3900')"
+}
+
+macro = {
+    definition = "NteCardCruiserArmorLimit"
+    replace_with = "NteCardLimit('(int32)310', '(int32)315')"
+}
+
+macro = {
+    definition = "NteCardCruiserCostLimit"
+    replace_with = "NteCardLimit('(int32)1500', '(int32)3600')"
+}
+
+macro = {
+    definition = "NteCardCruiserBreach"
+    replace_with = "Or(GreaterThanOrEqualTo_CFixedPoint(NteCardHP, NteCardCruiserHPLimit), Or(GreaterThanOrEqualTo_CFixedPoint(ShipTemplate.GetArmor, NteCardCruiserArmorLimit), GreaterThanOrEqualTo_CFixedPoint(NteCardCost, NteCardCruiserCostLimit)))"
+}
+
+macro = {
+    definition = "NteCardPremium(Stat,Minimum,Step,Cap)"
+    replace_with = "FixedPointToInt(Min_CFixedPoint(Cap, Max_CFixedPoint('(CFixedPoint)0', Divide_CFixedPoint(Subtract_CFixedPoint(Stat, Minimum), Step))))"
+}
+
+macro = {
+    definition = "NteCardCoastalHP"
+    replace_with = "NteCardPremium(NteCardHP, '(CFixedPoint)1400', '(CFixedPoint)250', '(CFixedPoint)12')"
+}
+
+macro = {
+    definition = "NteCardCoastalArmor"
+    replace_with = "NteCardPremium(ShipTemplate.GetArmor, '(CFixedPoint)40', '(CFixedPoint)20', '(CFixedPoint)8')"
+}
+
+macro = {
+    definition = "NteCardCoastalCost"
+    replace_with = "NteCardPremium(NteCardCost, '(CFixedPoint)600', '(CFixedPoint)200', '(CFixedPoint)8')"
+}
+
+macro = {
+    definition = "NteCardCoastalTons(Base)"
+    replace_with = "Add_int32(Base, Add_int32(NteCardCoastalHP, Add_int32(NteCardCoastalArmor, NteCardCoastalCost)))"
+}
+
+macro = {
+    definition = "NteCardCapitalHP"
+    replace_with = "NteCardPremium(NteCardHP, '(CFixedPoint)2000', '(CFixedPoint)200', '(CFixedPoint)40')"
+}
+
+macro = {
+    definition = "NteCardCapitalArmor"
+    replace_with = "NteCardPremium(ShipTemplate.GetArmor, '(CFixedPoint)60', '(CFixedPoint)15', '(CFixedPoint)30')"
+}
+
+macro = {
+    definition = "NteCardCapitalCost"
+    replace_with = "NteCardPremium(NteCardCost, '(CFixedPoint)1000', '(CFixedPoint)400', '(CFixedPoint)35')"
+}
+
+macro = {
+    definition = "NteCardCapitalTons(Base)"
+    replace_with = "Add_int32(Base, Add_int32(NteCardCapitalHP, Add_int32(NteCardCapitalArmor, NteCardCapitalCost)))"
+}
+
+macro = {
+    definition = "NteCardCruiserHP"
+    replace_with = "NteCardPremium(NteCardHP, '(CFixedPoint)1200', '(CFixedPoint)200', '(CFixedPoint)16')"
+}
+
+macro = {
+    definition = "NteCardCruiserArmor"
+    replace_with = "NteCardPremium(ShipTemplate.GetArmor, '(CFixedPoint)50', '(CFixedPoint)20', '(CFixedPoint)14')"
+}
+
+macro = {
+    definition = "NteCardCruiserCost"
+    replace_with = "NteCardPremium(NteCardCost, '(CFixedPoint)600', '(CFixedPoint)200', '(CFixedPoint)14')"
+}
+
+macro = {
+    definition = "NteCardCruiserTons(Base)"
+    replace_with = "Add_int32(Base, Add_int32(NteCardCruiserHP, Add_int32(NteCardCruiserArmor, NteCardCruiserCost)))"
+}
+
+# mnms_ship_bluewater_power before damage, flagship or deployment. One construction point equals 150 AI value.
+
+macro = {
+    definition = "NteCardCapitalPower"
+    replace_with = "Add_CFixedPoint(Add_CFixedPoint(ShipTemplate.GetPowerProjection, Min_CFixedPoint('(CFixedPoint)220', Multiply_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)0.65'))), Add_CFixedPoint(Min_CFixedPoint('(CFixedPoint)180', Divide_CFixedPoint(NteCardHP, '(CFixedPoint)45')), Min_CFixedPoint('(CFixedPoint)160', Divide_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)20'))))"
+}
+
+macro = {
+    definition = "NteCardCruiserPower"
+    replace_with = "Add_CFixedPoint(Add_CFixedPoint(Multiply_CFixedPoint(ShipTemplate.GetPowerProjection, '(CFixedPoint)0.85'), Min_CFixedPoint('(CFixedPoint)150', Multiply_CFixedPoint(ShipTemplate.GetMovementSpeed, '(CFixedPoint)14'))), Add_CFixedPoint(Min_CFixedPoint('(CFixedPoint)120', Multiply_CFixedPoint(ShipTemplate.GetArmor, '(CFixedPoint)0.45')), Min_CFixedPoint('(CFixedPoint)110', Divide_CFixedPoint(Multiply_CFixedPoint(ShipTemplate.GetConstructionCost, '(CFixedPoint)150'), '(CFixedPoint)3500'))))"
+}
+
+macro = {
+    definition = "NteCardScreenPower"
+    replace_with = "Min_CFixedPoint('(CFixedPoint)30', Multiply_CFixedPoint(ShipTemplate.GetPowerProjection, '(CFixedPoint)0.12'))"
+}

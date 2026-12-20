@@ -16,6 +16,8 @@
  nte_gnl_joint_blockade: "理事院联合封锁行动"
  nte_gnl_joint_blockade_reason: "奉列强海事理事院决议，联合封锁舰队已与目标国进入原生[concept_naval_hostilities]——无须全面宣战即可在公海直接交锋并对其沿海港口实施真实封锁。\n\n#b 逼降摊牌门槛#!：单场海战击沉目标 #v 3 艘及以上战舰#!、累计击沉 #v 5 艘及以上#!、击沉 #v 1 艘及以上主力战舰#!、击沉#v 旗舰#!、全歼一支#v 舰队#!，或连续重度封锁其沿海港口达 #v 4 个月#!，即迫使目标面临三选一摊牌：#b 全面开战#!、#b 继续海军敌对#!，或#b 投降召开理事院裁军和会#!。\n\n#b 双向胜负风险#!：若目标反杀重创联合封锁舰队，封锁行动同样会动摇乃至破产，其外交孤立制裁亦可能当场翻盘解除。"
  nte_blockade_pressure_bar_name: "联合封锁与海战逼降进度"
+ nte_blockade_pressure_bar_label: "#tooltippable;tooltip:nte_blockade_pressure_bar_desc 封锁压力#!　#v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0] / 100#!"
+ nte_blockade_outcome_tt: "联合封锁结束，或我国不再参与这场海上冲突。"
  nte_blockade_pressure_bar_desc: "封锁压力 #v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0] / 100#! — 击沉目标战舰：#v [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 艘（含主力舰 #v [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 艘）·联军折损：#v [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 艘·重度封港：#v [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! 月"
  nte_blockade_je_status_enforcer: "#b 理事院联合封锁进行中#! — 目标：#r [GetGlobalVariable('gnl_blockade_target').GetCountry.GetName]#!（#v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! 个海军缔约国参战·已击沉目标 #g [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 舰 / #g [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 主力舰·联军损失 #r [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 舰·重度封港 #v [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! 月）"
  nte_blockade_je_status_target: "#r 我国正遭理事院联合封锁#! — 牵头国：#v [GetGlobalVariable('gnl_blockade_leader').GetCountry.GetName]#!（#v [GetGlobalVariable('gnl_blockade_enforcer_count').GetValue|0]#! 支列强海军与我敌对·我方折损 #r [GetGlobalVariable('gnl_blockade_target_sunk').GetValue|0]#! 舰 / #r [GetGlobalVariable('gnl_blockade_target_cap_sunk').GetValue|0]#! 主力舰·击沉敌舰 #g [GetGlobalVariable('gnl_blockade_coalition_sunk').GetValue|0]#! 舰·遭重度封港 #r [GetGlobalVariable('gnl_blockade_port_months').GetValue|0]#! 月）"
@@ -73,7 +75,7 @@
  nte_btn_blockade_enforcer_withdraw_effect_tt: "立即解除我国与封锁目标之间的[concept_naval_hostilities]，退出本次联合封锁行动。"
 
  # Conference Hall Type 7: 战败裁军和会
- nte_hall_banner_surrender: "海约战败裁军和会 · [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]"
+ nte_hall_banner_surrender: "海约战败裁军和会·[GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]"
  nte_hall_sum_open_surrender: "#r [GetGlobalVariable('gnl_surrender_target').GetCountry.GetName]#! 已宣告停火并走上理事院裁军谈判桌。请审慎权衡历史和约条款：#v 凡尔赛式严苛条款#!裁舰最狠且附带赔款，但极易逼迫败方撕毁和约草案、当场演变为#r 全面战争#!。"
  nte_hall_status_surrender_observer: "#r 我国作为战败待议方列席和会#! — 海上敌对暂行停火，列强正于堂前公议对我国的裁军和约条款。"
  nte_stance_surrender_observer: "#r 战败待议方（列席）#!"
@@ -140,7 +142,7 @@
  nte_blockade.4.b: "重整舰队，咬牙维持海上封锁线"
  nte_blockade.4.b.tt: "承受两年轻度威望损折与公约稳固度 #r -4#!，继续保持[concept_naval_hostilities]。"
  nte_blockade.4.c: "封锁业已破产——撤回舰队并解除制裁"
- nte_blockade.4.c.tt: "承认封锁失利（公约稳固度 #r -8#!）：立即结束联合封锁，#g 解除对 [SCOPE.sCountry('nte_blk_target').GetName] 的外交孤立制裁与贸易禁运#!，并令其赢取威望与五年免封锁期。"
+ nte_blockade.4.c.tt: "承认封锁失利（公约稳固度 #r -8#!）：立即结束联合封锁，#g 解除#! #b [SCOPE.sCountry('nte_blk_target').GetName]#! #g 的外交孤立制裁与贸易禁运#!，并令其赢取威望与五年免封锁期。"
 
  nte_blockade.5.t: "理事院联合封锁陷入长期僵局"
  nte_blockade.5.d: "对 #r [SCOPE.sCountry('nte_blk_target').GetName]#! 的联合封锁业已绵延整整两年（当前封锁逼降进度：#v [GetGlobalVariable('gnl_blockade_pressure').GetValue|0]%#!），各参战国海军部皆在等待我牵头国决断：是续行封锁、孤注一掷全面开战，还是体面收兵？"
@@ -164,7 +166,7 @@
  nte_blockade.6.a.standard_tt: "#v 标准强制裁军#!：立即#r 拆毁#!全部超标违约舰与至多 #v 3 艘超额最重战舰#!，承受五年 #r -10%#! 上限与 #r -25%#! 主力舰建造限制；#g 解除孤立制裁与禁运#!并与联军停战五年。"
  nte_blockade.6.a.lenient_tt: "#g 宽大履约裁军#!：立即#r 拆毁#!超标违约舰及超限时的至多 #v 2 艘超额战舰#!，保全原定全额吨位上限，#g 解除孤立制裁与禁运#!并与联军停战五年。"
  nte_blockade.6.b: "撕毁屈辱和约——全面开战！"
- nte_blockade.6.b.tt: "公然拒绝理事院和会裁定，#r 立即与 [SCOPE.sCountry('nte_surr_lead').GetName] 及全体封锁联军爆发全面战争#!！"
+ nte_blockade.6.b.tt: "公然拒绝理事院和会裁定，#r 立即与#! #b [SCOPE.sCountry('nte_surr_lead').GetName]#! #r 及全体封锁联军爆发全面战争#!！"
 
  nte_blockade.7.t: "海约裁军和约正式签署！"
  nte_blockade.7.d_strict: "#r [SCOPE.sCountry('nte_disarmed_target').GetName]#! 已在列强见证下签署#b 凡尔赛式严苛裁军和约#!！拆船厂已着手解体其主力战舰，双边督约与赔款协定随同生效，孤立制裁与贸易禁运宣告解除，大洋重归五年停战。"

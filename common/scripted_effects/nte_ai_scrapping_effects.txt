@@ -156,9 +156,15 @@ nte_ai_execute_gnl_scrapping = {
 					NOT = { has_variable = nte_postwar_demob_window }
 					has_variable = nte_grace_months
 					var:nte_grace_months >= 3
-					var:nte_current_tonnage > {
-						value = var:nte_current_legal_limit
-						multiply = 1.05
+					OR = {
+						AND = {
+							has_variable = nte_review_raw_limit
+							var:nte_grace_months = 6
+						}
+						var:nte_current_tonnage > {
+							value = var:nte_current_legal_limit
+							multiply = 1.05
+						}
 					}
 				}
 				set_local_variable = { name = nte_scrap_quota value = 1 }
@@ -231,11 +237,11 @@ nte_ai_execute_gnl_scrapping = {
 
 		if = {
 			limit = { local_var:nte_qual_scrapped > 0 }
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=qualitative|ton=[THIS.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=qualitative|ton=[THIS.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
 		}
 		if = {
 			limit = { local_var:nte_tonnage_scrapped > 0 }
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=tonnage|ton=[THIS.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=tonnage|ton=[THIS.GetCountry.MakeScope.Var('nte_current_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_current_legal_limit').GetValue|0]"
 		}
 		}
 	}
@@ -333,7 +339,7 @@ nte_ai_execute_bilateral_scrapping = {
 				limit = { has_variable = gnl_participating_country }
 				nte_sync_quota_vars_only = yes
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=bilateral|ton=[THIS.GetCountry.MakeScope.Var('nte_bilateral_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_bilateral_cap').GetValue|0]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=bilateral|ton=[THIS.GetCountry.MakeScope.Var('nte_bilateral_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_bilateral_cap').GetValue|0]"
 		}
 	}
 }
@@ -405,7 +411,7 @@ nte_ai_execute_bilateral_ultimatum_scrap = {
 				limit = { has_variable = gnl_participating_country }
 				nte_sync_quota_vars_only = yes
 			}
-			debug_log = "V3NAVY_EVENT|date=[TimeKeeper.GetCurrentDate.GetString]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=bilateral_ultimatum|ton=[THIS.GetCountry.MakeScope.Var('nte_bilateral_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_bilateral_cap').GetValue|0]"
+			debug_log = "V3NAVY_EVENT|date=[THIS.ScriptValue('nte_log_year')|0].[THIS.ScriptValue('nte_log_month')|0]|event=AI_TREATY_SCRAP|country=[THIS.GetCountry.GetNameNoFormatting]|reason=bilateral_ultimatum|ton=[THIS.GetCountry.MakeScope.Var('nte_bilateral_tonnage').GetValue|0]|lim=[THIS.GetCountry.MakeScope.Var('nte_bilateral_cap').GetValue|0]"
 		}
 	}
 }

@@ -1,0 +1,37 @@
+﻿nte_policy_reserve = {
+	type = country
+	text = { trigger = { has_modifier = nte_mothballed_fleet_modifier } localization_key = nte_policy_reserve_on }
+	text = { trigger = { always = yes } localization_key = nte_policy_reserve_off }
+}
+
+nte_policy_conversion = {
+	type = country
+	text = { trigger = { has_variable = nte_scrapping_program_active } localization_key = nte_policy_conversion_on }
+	text = { trigger = { always = yes } localization_key = nte_policy_conversion_off }
+}
+
+nte_policy_protocol = {
+	type = country
+	text = { trigger = { has_modifier = nte_submarine_protocol_modifier } localization_key = nte_policy_protocol_on }
+	text = { trigger = { always = yes } localization_key = nte_policy_protocol_off }
+}
+
+nte_policy_exchange = {
+	type = country
+	text = { trigger = { has_modifier = nte_naval_intelligence_exchange_modifier } localization_key = nte_policy_exchange_on }
+	text = { trigger = { always = yes } localization_key = nte_policy_exchange_off }
+}
+
+nte_policy_case_source = {
+	type = country
+	text = { trigger = { nte_monthly_evidence = 16 } localization_key = nte_policy_shadow }
+	text = { trigger = { nte_monthly_evidence = 12 has_variable = gnl_participating_country has_variable = nte_qualitative_breach_flag } localization_key = nte_policy_oversize }
+	text = { trigger = { nte_monthly_evidence = 12 } localization_key = nte_policy_exchange_audit }
+	text = { trigger = { always = yes } localization_key = nte_policy_routine }
+}
+
+nte_policy_rush_status = {
+	type = country
+	text = { trigger = { has_modifier = nte_covert_reserve } localization_key = nte_policy_rush_on }
+	text = { trigger = { always = yes } localization_key = nte_policy_rush_off }
+}
